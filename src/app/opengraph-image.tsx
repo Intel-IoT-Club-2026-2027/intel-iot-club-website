@@ -9,7 +9,32 @@ export const size = {
 };
 export const contentType = 'image/png';
 
+const TOKENS = {
+  bg: '#0E1117',
+  surface: '#161B24',
+  border: '#222C3C',
+  ink: '#F0EDE6',
+  muted: '#8A96A8',
+  accent: '#4A9EBF',
+};
+
 export default async function Image() {
+  // Load official project fonts from static TTF buffers
+  const [dmSerifData, dmSansData] = await Promise.all([
+    fetch(
+      'https://cdn.jsdelivr.net/fontsource/fonts/dm-serif-display@latest/latin-400-normal.ttf'
+    ).then((res) => {
+      if (!res.ok) throw new Error('Failed to fetch DM Serif Display font');
+      return res.arrayBuffer();
+    }),
+    fetch(
+      'https://cdn.jsdelivr.net/fontsource/fonts/dm-sans@latest/latin-400-normal.ttf'
+    ).then((res) => {
+      if (!res.ok) throw new Error('Failed to fetch DM Sans font');
+      return res.arrayBuffer();
+    }),
+  ]);
+
   return new ImageResponse(
     (
       <div
@@ -19,133 +44,128 @@ export default async function Image() {
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          backgroundColor: '#070a12',
-          backgroundImage:
-            'linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px)',
-          backgroundSize: '48px 48px',
-          color: '#ffffff',
-          fontFamily: 'sans-serif',
-          padding: '72px 84px',
+          backgroundColor: TOKENS.bg,
+          color: TOKENS.ink,
+          fontFamily: 'DM Sans',
+          padding: '80px',
           boxSizing: 'border-box',
-          position: 'relative',
         }}
       >
-        {/* Hardware Corner Brackets */}
-        <div style={{ position: 'absolute', top: '24px', left: '24px', width: '20px', height: '20px', borderTop: '2px solid #0071C5', borderLeft: '2px solid #0071C5' }} />
-        <div style={{ position: 'absolute', top: '24px', right: '24px', width: '20px', height: '20px', borderTop: '2px solid #0071C5', borderRight: '2px solid #0071C5' }} />
-        <div style={{ position: 'absolute', bottom: '24px', left: '24px', width: '20px', height: '20px', borderBottom: '2px solid #0071C5', borderLeft: '2px solid #0071C5' }} />
-        <div style={{ position: 'absolute', bottom: '24px', right: '24px', width: '20px', height: '20px', borderBottom: '2px solid #0071C5', borderRight: '2px solid #0071C5' }} />
-
-        {/* Top Header Row */}
+        {/* Top Header */}
         <div
           style={{
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
+            borderBottom: `1px solid ${TOKENS.border}`,
+            paddingBottom: '24px',
             width: '100%',
           }}
         >
           <span
             style={{
-              fontSize: 18,
-              fontWeight: 700,
-              letterSpacing: '0.12em',
-              textTransform: 'uppercase',
-              color: '#94a3b8',
+              fontFamily: 'DM Sans',
+              fontSize: 20,
+              fontWeight: 400,
+              color: TOKENS.muted,
             }}
           >
-            Amrita Vishwa Vidyapeetham • Coimbatore
+            Amrita Vishwa Vidyapeetham, Coimbatore
           </span>
 
-          {/* Motto Pill Badge */}
-          <div
+          <span
             style={{
-              display: 'flex',
-              alignItems: 'center',
-              border: '1px solid #1e293b',
-              backgroundColor: 'rgba(15, 23, 42, 0.6)',
-              padding: '6px 14px',
-              borderRadius: '9999px',
+              fontFamily: 'DM Sans',
+              fontSize: 16,
+              color: TOKENS.muted,
             }}
           >
-            <span
-              style={{
-                fontSize: 12,
-                fontWeight: 700,
-                color: '#94a3b8',
-                letterSpacing: '0.08em',
-                fontFamily: 'monospace',
-              }}
-            >
-              INNOVATE • CONNECT • BUILD
-            </span>
-          </div>
+            Student community
+          </span>
         </div>
 
-        {/* Center Identity Section */}
+        {/* Center Main Identity */}
         <div
           style={{
             display: 'flex',
             flexDirection: 'column',
-            gap: '18px',
+            gap: '24px',
             maxWidth: '960px',
           }}
         >
-          {/* Brand Split Title */}
           <div
             style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '18px',
+              fontFamily: 'DM Serif Display',
               fontSize: 88,
-              fontWeight: 900,
-              letterSpacing: '-0.035em',
-              lineHeight: 1.0,
+              lineHeight: 1.05,
+              color: TOKENS.ink,
+              fontWeight: 400,
             }}
           >
-            <span style={{ color: '#00C7FD' }}>Intel</span>
-            <span style={{ color: '#f8fafc' }}>IoT Club</span>
+            Intel IoT Club
           </div>
-
           <div
             style={{
-              fontSize: 27,
-              lineHeight: 1.45,
-              color: '#cbd5e1',
-              fontWeight: 400,
-              maxWidth: '860px',
+              fontFamily: 'DM Sans',
+              fontSize: 24,
+              lineHeight: 1.6,
+              color: TOKENS.muted,
+              maxWidth: '820px',
             }}
           >
-            An engineering club working at the edge of AI and physical systems.
+            An engineering club working at the edge of physical computing, embedded systems, and machine intelligence.
           </div>
         </div>
 
-        {/* Bottom Bar: Production URL */}
+        {/* Bottom Bar */}
         <div
           style={{
             display: 'flex',
             alignItems: 'center',
-            borderTop: '1px solid rgba(255, 255, 255, 0.08)',
+            justifyContent: 'space-between',
+            borderTop: `1px solid ${TOKENS.border}`,
             paddingTop: '24px',
             width: '100%',
           }}
         >
           <span
             style={{
+              fontFamily: 'DM Sans',
               fontSize: 18,
-              color: '#38bdf8',
-              fontWeight: 600,
-              fontFamily: 'monospace',
-              letterSpacing: '0.02em',
+              color: TOKENS.accent,
             }}
           >
             intel-iot-club.vercel.app
+          </span>
+
+          <span
+            style={{
+              fontFamily: 'DM Sans',
+              fontSize: 15,
+              color: TOKENS.muted,
+            }}
+          >
+            Not affiliated with Intel Corporation
           </span>
         </div>
       </div>
     ),
     {
       ...size,
+      fonts: [
+        {
+          name: 'DM Serif Display',
+          data: dmSerifData,
+          style: 'normal',
+          weight: 400,
+        },
+        {
+          name: 'DM Sans',
+          data: dmSansData,
+          style: 'normal',
+          weight: 400,
+        },
+      ],
     }
   );
 }
