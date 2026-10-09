@@ -1,0 +1,46 @@
+name: Task
+description: A scoped, actionable task for the website
+title: "[Task]: "
+labels: ["task"]
+assignees: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for opening a task. Fill in as much detail as you can.
+  - type: input
+    id: summary
+    attributes:
+      label: Summary
+      description: One sentence describing what needs to be done.
+      placeholder: "Add the team member card for …"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Design system / tokens
+        - Component
+        - Page
+        - Content
+        - Performance
+        - Accessibility
+        - Infrastructure
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: Detail
+      description: What exactly needs to change and why?
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Definition of done
+      description: How will you know this task is complete?
+    validations:
+      required: true
