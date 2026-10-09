@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Intel IoT Club website
 
-## Getting Started
+Public marketing and information website for Intel IoT Club at Amrita Vishwa Vidyapeetham, Coimbatore.
 
-First, run the development server:
+Built with Next.js 16, Tailwind CSS v4, Framer Motion, and pnpm.
+
+---
+
+## Setup in 5 commands
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+git clone https://github.com/Intel-IoT-Club-2026-2027/intel-iot-club-website
+cd intel-iot-club-website
+pnpm install
 pnpm dev
-# or
-bun dev
+# open http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Other commands
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+pnpm build      # production build
+pnpm lint       # eslint
+pnpm typecheck  # typescript strict check
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project structure
 
-## Learn More
+```
+src/
+  app/          — Next.js App Router pages
+  components/   — Shared components (Header, Footer, RuleList, etc.)
+  styles/       — tokens.css (all design values)
+content/
+  projects.json — real project data
+  wings.json    — wing data
+public/         — static assets (photos go here when ready)
+CLAUDE.md       — design rules for contributors
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Design system
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+All colours, fonts and spacing are defined as CSS variables in `src/styles/tokens.css`.
+**Never hard-code hex values in components.** See `CLAUDE.md` for the full design guide.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Contributing
 
-## Deploy on Vercel
+1. Read `CLAUDE.md` fully before touching any component.
+2. Open an issue using the task template in `.github/ISSUE_TEMPLATE/task.yml`.
+3. Open a PR using the template in `.github/pull_request_template.md`.
+4. All checklist items in the PR template must pass before merge.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Intel IoT Club is a student community at Amrita Vishwa Vidyapeetham. Not affiliated with Intel Corporation.

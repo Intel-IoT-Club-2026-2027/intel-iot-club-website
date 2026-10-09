@@ -1,0 +1,61 @@
+import type { Metadata } from "next";
+import { Header } from "@/src/components/Header";
+import { Footer } from "@/src/components/Footer";
+import { RuleList, type RuleItem } from "@/src/components/RuleList";
+import projectsData from "@/content/projects.json";
+
+export const metadata: Metadata = {
+  title: "Projects",
+  description:
+    "Hardware and software projects built and shipped by Intel IoT Club members at Amrita Coimbatore.",
+};
+
+const PROJECTS: RuleItem[] = (
+  projectsData as Array<{
+    id: string;
+    title: string;
+    tagline: string;
+    description: string;
+    status: string;
+    github: string;
+  }>
+).map((p) => ({
+  id: p.id,
+  title: p.title,
+  summary: p.tagline,
+  status: p.status,
+  href: p.github,
+  hrefLabel: "GitHub",
+  detail: p.description,
+}));
+
+export default function ProjectsPage() {
+  return (
+    <>
+      <Header />
+      <main>
+        <div
+          className="mx-auto px-6 pt-16 pb-24"
+          style={{ maxWidth: "var(--container-max)" }}
+        >
+          <h1
+            className="font-display text-ink leading-tight mb-3"
+            style={{ fontSize: "var(--text-h1)", fontFamily: "var(--font-display)" }}
+          >
+            Projects
+          </h1>
+          <p
+            className="text-muted mb-12"
+            style={{ fontSize: "var(--text-body)", lineHeight: "var(--leading-body)", maxWidth: "var(--measure)" }}
+          >
+            Hardware and software we&apos;ve built and shipped. Click a row to
+            read more.
+          </p>
+
+          <RuleList items={PROJECTS} />
+        </div>
+      </main>
+      <Footer />
+    </>
+  );
+}

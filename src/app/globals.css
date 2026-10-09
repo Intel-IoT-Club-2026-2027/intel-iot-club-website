@@ -1,0 +1,91 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+/*
+ * globals.css — global base styles
+ * Imports Tailwind and our design tokens.
+ * No component styles here — use tokens.css variables in component files.
+ */
+
+/* --- Base reset / defaults ------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* --- Typography defaults --------------------------------------------------- */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+p {
+  max-width: var(--measure);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* --- Focus ring ------------------------------------------------------------ */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-control);
+}
+
+/* --- Reduced motion -------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* --- Utilities ------------------------------------------------------------- */
+@keyframes subtleFade {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade {
+  animation: subtleFade 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+
+.animation-delay-100 { opacity: 0; animation-delay: 100ms; }
+.animation-delay-200 { opacity: 0; animation-delay: 200ms; }
+.animation-delay-300 { opacity: 0; animation-delay: 300ms; }
+.animation-delay-400 { opacity: 0; animation-delay: 400ms; }
