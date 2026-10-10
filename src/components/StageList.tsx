@@ -108,7 +108,6 @@ export function StageList() {
 
   useEffect(() => {
     if (prefersReduced) {
-      setVisibleSet(new Set(STAGES.map((s) => s.number)));
       return;
     }
 
