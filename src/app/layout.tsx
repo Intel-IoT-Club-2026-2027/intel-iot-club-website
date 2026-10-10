@@ -1,6 +1,7 @@
 import "./globals.css";
 import type { Metadata } from "next";
 import { DM_Serif_Display, DM_Sans } from "next/font/google";
+import { ScrollToTop } from "@/src/components/ScrollToTop";
 
 /* --- Fonts ---------------------------------------------------------------- */
 const dmSerifDisplay = DM_Serif_Display({
@@ -47,6 +48,7 @@ export default function RootLayout({
     >
       <body>
         {children}
+        <ScrollToTop />
       </body>
     </html>
   );
