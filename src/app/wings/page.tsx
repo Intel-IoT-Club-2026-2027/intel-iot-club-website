@@ -31,18 +31,15 @@ export default function WingsPage() {
       <Header />
       <main>
         <div
-          className="mx-auto px-6 pt-16 pb-24"
-          style={{ maxWidth: "var(--container-max)" }}
+          className="mx-auto px-6 pt-16 pb-24 max-w-[var(--container-max)]"
         >
           <h1
-            className="font-display text-ink leading-tight mb-3"
-            style={{ fontSize: "var(--text-h1)", fontFamily: "var(--font-display)" }}
+            className="font-display text-ink leading-tight mb-3 text-[length:var(--text-h1)] font-display"
           >
             Wings
           </h1>
           <p
-            className="text-muted mb-12"
-            style={{ fontSize: "var(--text-body)", lineHeight: "var(--leading-body)", maxWidth: "var(--measure)" }}
+            className="text-muted mb-12 text-[length:var(--text-body)] leading-[var(--leading-body)] max-w-[var(--measure)]"
           >
             The club operates across three specialist wings. Each wing has a
             head who owns technical direction and membership.

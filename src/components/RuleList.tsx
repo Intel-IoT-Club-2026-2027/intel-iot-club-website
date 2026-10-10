@@ -131,7 +131,7 @@ export function RuleList({ items, className = "" }: RuleListProps) {
                       duration: 0.22,
                       ease: [0.2, 0.7, 0.2, 1],
                     }}
-                    style={{ overflow: "hidden" }}
+                    className="overflow-hidden"
                   >
                     <p className="pb-4 text-sm text-muted leading-relaxed max-w-[var(--measure)]">
                       {item.detail}

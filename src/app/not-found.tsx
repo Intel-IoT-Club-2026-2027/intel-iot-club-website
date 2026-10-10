@@ -9,26 +9,17 @@ export default function NotFound() {
 
       <main className="min-h-[calc(100vh-20rem)] flex items-center py-20">
         <div
-          className="mx-auto px-6 w-full"
-          style={{ maxWidth: "var(--container-max)" }}
+          className="mx-auto px-6 w-full max-w-[var(--container-max)]"
         >
           <div className="max-w-[var(--measure)]">
             <h1
-              className="text-ink font-display leading-tight"
-              style={{
-                fontSize: "var(--text-h1)",
-                fontFamily: "var(--font-display)",
-              }}
+              className="text-ink leading-tight text-[length:var(--text-h1)] font-display"
             >
               404 — Page not found
             </h1>
 
             <p
-              className="mt-6 text-muted leading-relaxed"
-              style={{
-                fontSize: "var(--text-body)",
-                lineHeight: "var(--leading-body)",
-              }}
+              className="mt-6 text-muted text-[length:var(--text-body)] leading-[var(--leading-body)]"
             >
               The page you are looking for does not exist, may have been relocated, or is temporarily unavailable.
             </p>

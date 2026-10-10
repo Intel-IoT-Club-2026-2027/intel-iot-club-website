@@ -7,8 +7,7 @@ export function Footer() {
   return (
     <footer className="border-t border-border mt-24">
       <div
-        className="mx-auto px-6 py-12"
-        style={{ maxWidth: "var(--container-max)" }}
+        className="mx-auto px-6 py-12 max-w-[var(--container-max)]"
       >
         <div className="flex flex-col gap-y-6 sm:flex-row sm:justify-between sm:items-start">
           {/* Left: club identity */}

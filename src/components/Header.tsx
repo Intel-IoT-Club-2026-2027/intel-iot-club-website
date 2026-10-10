@@ -17,12 +17,10 @@ export function Header() {
 
   return (
     <header
-      className="sticky top-0 z-50 bg-surface border-b border-border"
-      style={{ backdropFilter: "blur(0)" /* no glass */ }}
+      className="sticky top-0 z-50 bg-surface border-b border-border backdrop-blur-none"
     >
       <div
-        className="mx-auto flex items-center justify-between px-6 py-4"
-        style={{ maxWidth: "var(--container-max)" }}
+        className="mx-auto flex items-center justify-between px-6 py-4 max-w-[var(--container-max)]"
       >
         {/* Logo */}
         <Link

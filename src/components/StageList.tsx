@@ -48,8 +48,8 @@ function StageItem({ stage, isVisible, reducedMotion }: StageItemProps) {
         "transition-opacity",
         active ? "opacity-100" : "opacity-40",
         !reducedMotion ? "duration-[400ms]" : "",
+        "ease-[var(--ease-out)]",
       ].join(" ")}
-      style={{ transitionTimingFunction: "var(--ease-out)" }}
     >
       {/* Vertical spine */}
       <span
@@ -60,8 +60,8 @@ function StageItem({ stage, isVisible, reducedMotion }: StageItemProps) {
           "transition-colors",
           active ? "bg-accent" : "bg-border",
           !reducedMotion ? "duration-[400ms]" : "",
+          "ease-[var(--ease-out)]",
         ].join(" ")}
-        style={{ transitionTimingFunction: "var(--ease-out)" }}
       />
 
       {/* Stage number dot */}
@@ -76,8 +76,8 @@ function StageItem({ stage, isVisible, reducedMotion }: StageItemProps) {
             ? "bg-accent text-bg border-accent"
             : "bg-surface text-muted border-border",
           !reducedMotion ? "duration-[400ms]" : "",
+          "ease-[var(--ease-out)]",
         ].join(" ")}
-        style={{ transitionTimingFunction: "var(--ease-out)" }}
       >
         {stage.number}
       </span>

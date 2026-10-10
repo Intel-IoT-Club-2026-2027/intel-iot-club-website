@@ -15,18 +15,15 @@ export default function JoinPage() {
       <Header />
       <main>
         <div
-          className="mx-auto px-6 pt-16 pb-24"
-          style={{ maxWidth: "var(--container-max)" }}
+          className="mx-auto px-6 pt-16 pb-24 max-w-[var(--container-max)]"
         >
           <h1
-            className="font-display text-ink leading-tight mb-3"
-            style={{ fontSize: "var(--text-h1)", fontFamily: "var(--font-display)" }}
+            className="font-display text-ink leading-tight mb-3 text-[length:var(--text-h1)] font-display"
           >
             Join the club
           </h1>
           <p
-            className="text-muted mb-12"
-            style={{ fontSize: "var(--text-body)", lineHeight: "var(--leading-body)", maxWidth: "var(--measure)" }}
+            className="text-muted mb-12 text-[length:var(--text-body)] leading-[var(--leading-body)] max-w-[var(--measure)]"
           >
             We recruit trainees at the start of each academic semester.
             Recruitment is open to all students at Amrita Vishwa Vidyapeetham,
@@ -35,8 +32,7 @@ export default function JoinPage() {
 
           {/* TODO(content): Add joining criteria, application link, and contact for queries */}
           <div
-            className="border border-border rounded-[var(--radius-panel)] px-6 py-8"
-            style={{ maxWidth: "var(--measure)" }}
+            className="border border-border rounded-[var(--radius-panel)] px-6 py-8 max-w-[var(--measure)]"
           >
             <p className="text-sm text-muted mb-6">
               <strong className="text-ink">TODO(content)</strong> — joining

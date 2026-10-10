@@ -52,8 +52,7 @@ export function SignalTrace() {
         aria-hidden="true"
         viewBox="0 0 440 80"
         preserveAspectRatio="none"
-        className="w-full h-16 block"
-        style={{ overflow: "visible" }}
+        className="w-full h-16 block overflow-visible"
       >
         <path
           d={TRACE_PATH}
@@ -72,8 +71,7 @@ export function SignalTrace() {
       aria-hidden="true"
       viewBox="0 0 440 80"
       preserveAspectRatio="none"
-      className="w-full h-16 block"
-      style={{ overflow: "visible" }}
+      className="w-full h-16 block overflow-visible"
     >
       <motion.path
         ref={pathRef}

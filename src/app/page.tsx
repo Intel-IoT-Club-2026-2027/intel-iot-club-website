@@ -25,15 +25,13 @@ function Section({
   return (
     <section id={id} aria-labelledby={`${id}-heading`} className="py-16 border-t border-border">
       <div
-        className="mx-auto px-6 flex flex-col md:flex-row gap-x-12 gap-y-6"
-        style={{ maxWidth: "var(--container-max)" }}
+        className="mx-auto px-6 flex flex-col md:flex-row gap-x-12 gap-y-6 max-w-[var(--container-max)]"
       >
         {/* Label column */}
-        <div className="shrink-0" style={{ width: "var(--label-col)" }}>
+        <div className="shrink-0 w-[var(--label-col)]">
           <h2
             id={`${id}-heading`}
-            className="text-sm font-medium text-muted uppercase tracking-wide"
-            style={{ fontFamily: "var(--font-body)", fontSize: "var(--text-sm)" }}
+            className="text-sm font-medium text-muted uppercase tracking-wide font-body text-sm"
           >
             {label}
           </h2>
@@ -129,23 +127,16 @@ export default function HomePage() {
           className="relative pt-20 pb-0 overflow-hidden"
         >
           <div
-            className="mx-auto px-6 animate-fade"
-            style={{ maxWidth: "var(--container-max)" }}
+            className="mx-auto px-6 animate-fade max-w-[var(--container-max)]"
           >
             <h1
-              className="text-ink font-display leading-tight"
-              style={{ fontSize: "var(--text-h1)", fontFamily: "var(--font-display)", maxWidth: "20ch" }}
+              className="text-ink font-display leading-tight text-[length:var(--text-h1)] max-w-[20ch]"
             >
               Building intelligent systems, from silicon to software.
             </h1>
 
             <p
-              className="mt-6 text-muted leading-relaxed"
-              style={{
-                fontSize: "var(--text-body)",
-                lineHeight: "var(--leading-body)",
-                maxWidth: "var(--measure)",
-              }}
+              className="mt-6 text-muted text-[length:var(--text-body)] leading-[var(--leading-body)] max-w-[var(--measure)]"
             >
               We are a student-led engineering team at Amrita Vishwa Vidyapeetham exploring the intersection of artificial intelligence, backend systems, and physical computing.
             </p>

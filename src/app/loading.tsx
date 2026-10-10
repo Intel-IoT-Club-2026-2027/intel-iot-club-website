@@ -8,33 +8,19 @@ export default function Loading() {
     <div
       role="status"
       aria-label="Loading"
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-        minHeight: "100dvh",
-        gap: "1.5rem",
-      }}
+      className="flex flex-col items-center justify-center min-h-[100dvh] gap-6"
     >
       {/* Spinner ring */}
       <div
-        style={{
-          width: 40,
-          height: 40,
-          borderRadius: "50%",
-          border: "3px solid var(--border)",
-          borderTopColor: "var(--accent)",
-          animation: "loading-spin 0.8s linear infinite",
-        }}
+        className="w-10 h-10 rounded-full border-[3px] border-border border-t-accent"
+        style={{ animation: "loading-spin 0.8s linear infinite" }}
       />
 
       {/* Pulsing label */}
       <span
+        className="text-sm text-muted"
         style={{
           fontFamily: "var(--font-body)",
-          fontSize: "var(--text-sm)",
-          color: "var(--muted)",
           animation: "loading-pulse 1.6s ease-in-out infinite",
         }}
       >
