@@ -1,55 +1,230 @@
 # Intel IoT Club website
 
-Public marketing and information website for Intel IoT Club at Amrita Vishwa Vidyapeetham, Coimbatore.
+Welcome! 👋 This is the public marketing and information website for **Intel IoT Club** at Amrita Vishwa Vidyapeetham, Coimbatore.
 
-Built with Next.js 16, Tailwind CSS v4, Framer Motion, and pnpm.
+Built with **Next.js 16**, **Tailwind CSS v4**, **Framer Motion**, and **pnpm**.
+
+Whether you're a first-time contributor or a returning member, this guide will walk you through getting the project running on your machine in just a few minutes.
 
 ---
 
-## Setup in 5 commands
+## Prerequisites
+
+Before you start, make sure you have the following installed on your machine:
+
+| Tool | Minimum version | Download |
+|------|----------------|----------|
+| **Node.js** | `>= 20.x` | [nodejs.org](https://nodejs.org/) (LTS recommended) |
+| **Git** | any recent version | [git-scm.com](https://git-scm.com/downloads) |
+| **pnpm** | `>= 11.x` | See install step below |
+
+> **Why pnpm?** This project uses [pnpm](https://pnpm.io/) as its package manager — **not npm or yarn**. pnpm is faster, uses less disk space, and enforces a strict `node_modules` layout. The lockfile (`pnpm-lock.yaml`) is committed to the repo, so all contributors get identical dependencies.
+
+### Install pnpm
+
+This project pins **pnpm 11.10.0** via the `packageManager` field in `package.json`.
+
+**Option A — Corepack (recommended)**
+
+Node.js 20+ ships with [Corepack](https://nodejs.org/api/corepack.html), which automatically installs the correct pnpm version for you:
 
 ```bash
-git clone https://github.com/Intel-IoT-Club-2026-2027/intel-iot-club-website
+corepack enable
+corepack prepare          # downloads pnpm 11.10.0 automatically
+```
+
+**Option B — macOS & Linux install**
+
+Using standalone curl script:
+
+```bash
+curl -fsSL https://get.pnpm.io/install.sh | sh -
+```
+
+Using Homebrew (macOS / Linux):
+
+```bash
+brew install pnpm
+```
+
+**Option C — Global npm install**
+
+If you prefer installing via npm:
+
+```bash
+npm i -g pnpm
+```
+
+Either way, verify pnpm is available:
+
+```bash
+pnpm --version
+```
+
+You should see `11.x.x` or higher.
+
+---
+
+## Getting started
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Intel-IoT-Club-2026-2027/intel-iot-club-website.git
 cd intel-iot-club-website
-pnpm install
-pnpm dev
-# open http://localhost:3000
 ```
 
-## Other commands
+### 2. Install dependencies
 
 ```bash
-pnpm build      # production build
-pnpm lint       # eslint
-pnpm typecheck  # typescript strict check
+pnpm install
 ```
+
+This reads `pnpm-lock.yaml` and installs exact versions of every dependency.
+
+### 3. Start the dev server
+
+```bash
+pnpm dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) in your browser. The page auto-reloads when you edit any file.
+
+### 4. Verify everything works
+
+Run the full check suite to confirm your setup is clean:
+
+```bash
+pnpm lint        # ESLint
+pnpm typecheck   # TypeScript strict check (tsc --noEmit)
+pnpm build       # Production build — must pass with zero errors
+```
+
+All three commands must pass before you open a pull request.
+
+---
 
 ## Project structure
 
 ```
-src/
-  app/          — Next.js App Router pages
-  components/   — Shared components (Header, Footer, RuleList, etc.)
-  styles/       — tokens.css (all design values)
-content/
-  projects.json — real project data
-  wings.json    — wing data
-public/         — static assets (photos go here when ready)
-CLAUDE.md       — design rules for contributors
+intel-iot-club-website/
+├── src/
+│   ├── app/              Next.js App Router pages
+│   │   ├── layout.tsx    Root layout (fonts, metadata)
+│   │   ├── page.tsx      Homepage
+│   │   ├── projects/     /projects page
+│   │   ├── wings/        /wings page
+│   │   ├── team/         /team page
+│   │   ├── programme/    /programme page
+│   │   ├── join/         /join page
+│   │   └── contact/      /contact page
+│   ├── components/       Shared components (Header, Footer, RuleList, etc.)
+│   └── styles/
+│       └── tokens.css    All design tokens (colours, fonts, spacing)
+├── content/
+│   ├── projects.json     Project data
+│   └── wings.json        Wing data
+├── public/               Static assets (logo, images)
+├── .github/
+│   ├── ISSUE_TEMPLATE/
+│   │   └── task.yml      Issue template for new tasks
+│   └── pull_request_template.md
+├── CLAUDE.md             Design rules & contributor guide
+├── AGENTS.md             Agent-specific instructions
+├── package.json
+├── pnpm-lock.yaml        Lockfile — always commit changes to this
+├── pnpm-workspace.yaml   Workspace configuration
+├── next.config.ts
+├── tsconfig.json
+└── eslint.config.mjs
 ```
-
-## Design system
-
-All colours, fonts and spacing are defined as CSS variables in `src/styles/tokens.css`.
-**Never hard-code hex values in components.** See `CLAUDE.md` for the full design guide.
-
-## Contributing
-
-1. Read `CLAUDE.md` fully before touching any component.
-2. Open an issue using the task template in `.github/ISSUE_TEMPLATE/task.yml`.
-3. Open a PR using the template in `.github/pull_request_template.md`.
-4. All checklist items in the PR template must pass before merge.
 
 ---
 
-Intel IoT Club is a student community at Amrita Vishwa Vidyapeetham. Not affiliated with Intel Corporation.
+## Design system
+
+All colours, fonts, and spacing are defined as CSS custom properties in `src/styles/tokens.css`. **Never hard-code hex values in components.** Read [`CLAUDE.md`](CLAUDE.md) for the full design guide, including the palette, typography rules, animation tokens, and the AI-made blocklist.
+
+---
+
+## Contributing
+
+We welcome contributions from all club members — whether it's fixing a typo, building a new page, or reporting a bug. Here's the workflow:
+
+### Step 1 — Read the design guide
+
+Read [`CLAUDE.md`](CLAUDE.md) in full before touching any component. It's the single source of truth for how this project should look and feel. It covers:
+
+- The **colour palette** and typography rules
+- The **AI-made blocklist** — common patterns to avoid
+- **Animation rules** — what's allowed and what's banned
+- **Code quality** expectations (semantic HTML, accessibility, responsive design)
+
+> [!TIP]
+> If you're using an AI coding assistant (Copilot, Claude, etc.), point it at `CLAUDE.md` so it follows the same rules.
+
+### Step 2 — Open an issue
+
+Before writing code, open an issue so the team knows what you're working on and can give early feedback.
+
+1. Go to the **Issues** tab on GitHub
+2. Click **New issue** → select the **Task** template
+3. Fill in the required fields:
+   - **Summary** — one sentence describing the work
+   - **Area** — pick the affected area (component, page, design system, etc.)
+   - **Detail** — what exactly needs to change and why
+   - **Definition of done** — how you'll know the task is complete
+
+Use the same **Task** template for both **new features** and **bug reports** — just describe the bug in the Detail field and what "fixed" looks like in Definition of done.
+
+> The template lives at [`.github/ISSUE_TEMPLATE/task.yml`](.github/ISSUE_TEMPLATE/task.yml) if you're curious about the fields.
+
+### Step 3 — Create a branch and make your changes
+
+```bash
+git checkout -b your-branch-name
+```
+
+Keep commits focused and descriptive. One logical change per commit is ideal.
+
+### Step 4 — Run checks before pushing
+
+All three commands **must** pass before you open a pull request:
+
+```bash
+pnpm lint        # ESLint — catches code quality issues
+pnpm typecheck   # TypeScript strict mode (tsc --noEmit)
+pnpm build       # Production build — zero errors and zero warnings
+```
+
+### Step 5 — Open a pull request
+
+1. Push your branch and open a PR on GitHub
+2. The PR template ([`.github/pull_request_template.md`](.github/pull_request_template.md)) will auto-fill — go through every checklist item:
+   - Lint, typecheck, and build all pass
+   - No hardcoded hex — all colours from `tokens.css`
+   - No items from the AI-made blocklist
+   - Keyboard accessible with visible focus rings
+   - Works at 360px width, no horizontal scroll
+   - `prefers-reduced-motion` respected
+3. Add screenshots for any UI changes (mobile, tablet, desktop)
+4. Link the related issue with `Closes #<issue-number>`
+
+---
+
+## Useful links
+
+- [Next.js docs](https://nextjs.org/docs)
+- [Tailwind CSS v4 docs](https://tailwindcss.com/docs)
+- [Framer Motion docs](https://motion.dev)
+- [pnpm docs](https://pnpm.io)
+
+---
+
+## Need help?
+
+Stuck on setup? Not sure where a change should go? Open a [GitHub Discussion](https://github.com/Intel-IoT-Club-2026-2027/intel-iot-club-website/discussions) or reach out to any team member. No question is too small — we'd rather help you get unblocked than have you stuck in silence.
+
+---
+
+<sub>Intel IoT Club is a student community at Amrita Vishwa Vidyapeetham. Not affiliated with Intel Corporation.</sub>
