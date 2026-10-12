@@ -1,4 +1,5 @@
 import React from "react";
+import { WingIcon } from "@/src/components/WingIcon";
 
 export interface WingHead {
   name: string;
@@ -52,7 +53,10 @@ export function WingCard({ wing, index }: WingCardProps) {
         {/* Asymmetric label & leadership column */}
         <div className="w-full lg:w-[var(--label-col)] shrink-0 flex flex-col justify-between gap-6">
           <div>
-            <div className="flex items-center gap-2 mb-3">
+            <div className="flex items-center gap-2.5 mb-3">
+              <span className="p-1 border border-border bg-surface text-accent rounded-[var(--radius-control)] inline-flex items-center justify-center">
+                <WingIcon id={wing.id} className="w-3.5 h-3.5" />
+              </span>
               <span className="font-mono text-xs text-accent">
                 {indexFormatted}
               </span>

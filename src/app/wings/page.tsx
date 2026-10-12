@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Header } from "@/src/components/Header";
 import { Footer } from "@/src/components/Footer";
 import { WingCard, type WingData } from "@/src/components/WingCard";
+import { WingSideNav } from "@/src/components/WingSideNav";
+import { WingIcon } from "@/src/components/WingIcon";
 import wingsData from "@/content/wings.json";
 
 export const metadata: Metadata = {
@@ -13,9 +15,15 @@ export const metadata: Metadata = {
 const wings = wingsData as unknown as WingData[];
 
 export default function WingsPage() {
+  const navTargets = wings.map((w) => ({ id: w.id, name: w.name }));
+
   return (
     <>
       <Header />
+
+      {/* Floating side navigation dock on the side of the website */}
+      <WingSideNav wings={navTargets} />
+
       <main>
         {/* Page Hero */}
         <section
@@ -45,6 +53,7 @@ export default function WingsPage() {
                 href={`#${wing.id}`}
                 className="inline-flex items-center gap-2 text-xs font-mono text-muted bg-surface border border-border px-3 py-1.5 rounded-[var(--radius-control)] hover:text-ink hover:border-accent transition-colors duration-[var(--dur-fast)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
+                <WingIcon id={wing.id} className="w-3.5 h-3.5 text-accent" />
                 <span className="text-accent">{`0${i + 1}`}</span>
                 <span>{wing.name}</span>
               </a>
