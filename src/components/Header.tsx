@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { Button } from "./Button";
+import Image from "next/image";
 
 const NAV_LINKS = [
   { href: "/projects", label: "Projects" },
@@ -44,10 +44,13 @@ export function Header() {
             "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent rounded-[var(--radius-control)]",
           ].join(" ")}
         >
-          <img
+          <Image
             src="/logo.jpeg"
             alt="Intel IoT Club Logo"
+            width={120}
+            height={40}
             className="h-10 w-auto"
+            priority
           />
         </Link>
 

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useRef } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 
 /*
@@ -23,22 +23,6 @@ const TRACE_PATH =
   "L130 40 L145 20 L155 58 L165 12 L175 52 L185 28 L195 48 " +
   "L205 35 L215 42 L225 38 L235 44 " +
   "L260 40 L290 40 L330 39 L380 40 L440 40";
-
-function getPathLength(path: string): number {
-  if (typeof window === "undefined") return 600;
-  try {
-    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-    const el = document.createElementNS("http://www.w3.org/2000/svg", "path");
-    el.setAttribute("d", path);
-    svg.appendChild(el);
-    document.body.appendChild(svg);
-    const len = el.getTotalLength();
-    document.body.removeChild(svg);
-    return len;
-  } catch {
-    return 600;
-  }
-}
 
 export function SignalTrace() {
   const prefersReduced = useReducedMotion();
