@@ -1,0 +1,23 @@
+[
+  {
+    "id": "ai-software",
+    "title": "AI & Software",
+    "description": "AI systems, agents, backend infrastructure, developer tooling.",
+    "head": "Tharun N V",
+    "headConfirmed": true
+  },
+  {
+    "id": "physical-ai",
+    "title": "Physical AI",
+    "description": "Edge AI, IoT, embedded systems, sensors, robotics.",
+    "head": null,
+    "headConfirmed": false
+  },
+  {
+    "id": "pr",
+    "title": "PR",
+    "description": "Events, outreach, industry connections.",
+    "head": null,
+    "headConfirmed": false
+  }
+]

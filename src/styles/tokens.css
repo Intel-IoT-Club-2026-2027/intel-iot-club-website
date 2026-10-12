@@ -1,0 +1,96 @@
+/*
+ * tokens.css — Intel IoT Club Design System
+ * All visual values live here. Never hard-code hex values in components.
+ * Import this file in the root layout and it applies globally.
+ */
+
+/* --- Palette --------------------------------------------------------------- */
+:root {
+  --bg:         #0E1117; /* dark slate page background                        */
+  --surface:    #161B24; /* slightly lighter for panels, nav                  */
+  --border:     #222C3C; /* subtle dividers and rules                         */
+  --ink:        #F0EDE6; /* warm off-white, primary text                      */
+  --muted:      #8A96A8; /* secondary text, metadata                          */
+  --accent:     #4A9EBF; /* steel blue — links, CTA, focus rings              */
+  --accent-dim: #1E3A4A; /* accent at low opacity for hover backgrounds       */
+}
+
+/* --- Typography ------------------------------------------------------------ */
+:root {
+  --font-display: var(--font-dm-serif-display), "DM Serif Display", Georgia, "Times New Roman", serif;
+  --font-body:    var(--font-dm-sans), "DM Sans", system-ui, -apple-system, sans-serif;
+
+  --text-body:    17px;
+  --leading-body: 1.65;
+  --measure:      66ch;
+
+  /* Fluid heading scale via clamp(min, preferred, max) */
+  --text-h1: clamp(2rem, 4vw + 1rem, 3.5rem);
+  --text-h2: clamp(1.5rem, 2.5vw + 0.75rem, 2.25rem);
+  --text-h3: clamp(1.125rem, 1.5vw + 0.5rem, 1.5rem);
+  --text-sm: 0.875rem;
+  --text-xs: 0.75rem;
+}
+
+/* --- Spacing --------------------------------------------------------------- */
+:root {
+  --space-1:  0.25rem;
+  --space-2:  0.5rem;
+  --space-3:  0.75rem;
+  --space-4:  1rem;
+  --space-6:  1.5rem;
+  --space-8:  2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+
+  /* Layout */
+  --container-max: 72rem;   /* 1152px */
+  --label-col:     24ch;
+}
+
+/* --- Border radius --------------------------------------------------------- */
+:root {
+  --radius-control: 2px;
+  --radius-panel:   4px;
+}
+
+/* --- Animation tokens ------------------------------------------------------ */
+:root {
+  --ease-out:  cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast:  120ms;   /* hover, press                     */
+  --dur-base:  220ms;   /* disclosure, focus                */
+  --dur-slow:  480ms;   /* page transition                  */
+  --dur-trace: 1600ms;  /* signal trace, fires once on load */
+}
+
+/* --- Tailwind v4 theme registration ---------------------------------------- */
+/*
+ * Maps CSS variables into Tailwind's design token system so that
+ * bg-bg, text-ink, border-border etc. work in components.
+ * All colours reference our variables — never the default palette.
+ */
+@theme inline {
+  /* Colours */
+  --color-bg:         var(--bg);
+  --color-surface:    var(--surface);
+  --color-border:     var(--border);
+  --color-ink:        var(--ink);
+  --color-muted:      var(--muted);
+  --color-accent:     var(--accent);
+  --color-accent-dim: var(--accent-dim);
+
+  /* Typography */
+  --font-display: var(--font-display);
+  --font-body:    var(--font-body);
+
+  /* Radii */
+  --radius-control: var(--radius-control);
+  --radius-panel:   var(--radius-panel);
+
+  /* Durations */
+  --duration-fast:  var(--dur-fast);
+  --duration-base:  var(--dur-base);
+  --duration-slow:  var(--dur-slow);
+  --duration-trace: var(--dur-trace);
+}
