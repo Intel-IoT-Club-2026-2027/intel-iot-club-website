@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { Button } from "./Button";
 
@@ -14,6 +14,19 @@ const NAV_LINKS = [
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMenuOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [menuOpen]);
 
   return (
     <header
@@ -31,9 +44,9 @@ export function Header() {
             "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent rounded-[var(--radius-control)]",
           ].join(" ")}
         >
-          <img 
-            src="/logo.jpeg" 
-            alt="Intel IoT Club Logo" 
+          <img
+            src="/logo.jpeg"
+            alt="Intel IoT Club Logo"
             className="h-10 w-auto"
           />
         </Link>
@@ -62,6 +75,7 @@ export function Header() {
 
         {/* Mobile hamburger */}
         <button
+          ref={toggleRef}
           type="button"
           aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={menuOpen}
