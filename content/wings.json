@@ -1,23 +1,144 @@
 [
   {
     "id": "ai-software",
+    "name": "AI & Software",
     "title": "AI & Software",
-    "description": "AI systems, agents, backend infrastructure, developer tooling.",
-    "head": "Tharun N V",
-    "headConfirmed": true
+    "tagline": "Autonomous agents, scalable backend infrastructure, developer tooling, and modern web systems.",
+    "mission": "Architecting reliable AI systems, autonomous agent toolchains, high-throughput backend infrastructure, and modern web applications.",
+    "description": "Architecting reliable AI systems, autonomous agent toolchains, high-throughput backend infrastructure, and modern web applications.",
+    "head": {
+      "name": "Tharun N V",
+      "status": "Confirmed",
+      "confirmed": true,
+      "role": "Wing Head",
+      "note": "Leads AI systems, backend infrastructure, and developer tooling work."
+    },
+    "focusAreas": [
+      {
+        "title": "Agentic AI & Systems",
+        "description": "Autonomous agents, vector search, retrieval-augmented generation (RAG), and model orchestration pipelines."
+      },
+      {
+        "title": "Backend Infrastructure",
+        "description": "High-throughput APIs, streaming endpoints, asynchronous message queues, and resilient database architectures."
+      },
+      {
+        "title": "Web Architecture & UX",
+        "description": "Modern full-stack web platforms built with Next.js, TypeScript, and accessible, responsive design systems."
+      },
+      {
+        "title": "Developer Tooling & DX",
+        "description": "Automated CI/CD workflows, containerization with Docker, and internal engineering utilities."
+      }
+    ],
+    "technologies": [
+      "PyTorch",
+      "Next.js",
+      "FastAPI",
+      "TypeScript",
+      "Docker",
+      "PostgreSQL",
+      "LangChain",
+      "Redis"
+    ],
+    "projects": [
+      "Autonomous Agent Toolchains",
+      "Intel IoT Club Official Web Platform",
+      "Real-time Telemetry Ingestion Gateway"
+    ]
   },
   {
     "id": "physical-ai",
+    "name": "Physical AI",
     "title": "Physical AI",
-    "description": "Edge AI, IoT, embedded systems, sensors, robotics.",
-    "head": null,
-    "headConfirmed": false
+    "tagline": "Embedded firmware, robotics perception, edge neural networks, and cyber-physical telemetry.",
+    "mission": "Bridging physical hardware and intelligent computation through edge ML, embedded microcontrollers, robotics, and cyber-physical sensor systems.",
+    "description": "Bridging physical hardware and intelligent computation through edge ML, embedded microcontrollers, robotics, and cyber-physical sensor systems.",
+    "head": {
+      "name": "TBA",
+      "status": "In confirmation",
+      "confirmed": false,
+      "role": "Wing Head",
+      "note": "Leadership appointment to be confirmed for the upcoming academic cycle."
+    },
+    "focusAreas": [
+      {
+        "title": "Robotics & Spatial Computing",
+        "description": "Kinematics, localization, obstacle avoidance, and robot control systems built with ROS2 and Gazebo."
+      },
+      {
+        "title": "Edge AI & TinyML",
+        "description": "Running quantized neural networks on resource-constrained microcontrollers for low-power on-device intelligence."
+      },
+      {
+        "title": "Embedded Systems & Firmware",
+        "description": "Bare-metal and RTOS firmware in C/C++, sensor integration via I2C, SPI, and UART, and power management."
+      },
+      {
+        "title": "Cyber-Physical IoT Networks",
+        "description": "Device telemetry and remote actuator command pipelines communicating over MQTT and WebSocket networks."
+      }
+    ],
+    "technologies": [
+      "ROS2",
+      "ESP32",
+      "TinyML",
+      "OpenCV",
+      "C/C++",
+      "MQTT",
+      "FreeRTOS",
+      "STM32"
+    ],
+    "projects": [
+      "Smart Grocery Basket (Automated Checkout with ESP32 & Barcode Scanner)",
+      "Bicycle Stand Locker (Solenoid Actuation & App Authentication)",
+      "Autonomous Mobile Research Rover"
+    ]
   },
   {
     "id": "pr",
+    "name": "PR",
     "title": "PR",
-    "description": "Events, outreach, industry connections.",
-    "head": null,
-    "headConfirmed": false
+    "tagline": "Technical hackathons, symposiums, industry partnerships, and public engineering communications.",
+    "mission": "Driving external community engagement, industry sponsorships, technical hackathons, symposiums, and the club's public voice.",
+    "description": "Driving external community engagement, industry sponsorships, technical hackathons, symposiums, and the club's public voice.",
+    "head": {
+      "name": "TBA",
+      "status": "In confirmation",
+      "confirmed": false,
+      "role": "Wing Head",
+      "note": "Leadership appointment to be confirmed for the upcoming academic cycle."
+    },
+    "focusAreas": [
+      {
+        "title": "Technical Events & Hackathons",
+        "description": "Curating problem statements, mentoring sessions, and operational logistics for campus-wide hackathons and workshops."
+      },
+      {
+        "title": "Industry Relations & Sponsorships",
+        "description": "Connecting student engineers with industrial mentors, technology sponsors, and campus innovation programs."
+      },
+      {
+        "title": "Technical Documentation & Releases",
+        "description": "Writing engineering teardowns, project release summaries, and editorial content detailing club technical output."
+      },
+      {
+        "title": "Design & Community Operations",
+        "description": "Brand design systems in Figma, digital assets, community forum moderation, and cohort onboarding."
+      }
+    ],
+    "technologies": [
+      "Figma",
+      "Technical Writing",
+      "Markdown",
+      "Event Operations",
+      "Community Strategy",
+      "Sponsorship Outreach"
+    ],
+    "projects": [
+      "Annual IoT Symposium & Tech Showcase",
+      "Campus Hands-On IoT Bootcamps",
+      "Student Open Source Spotlights"
+    ]
   }
 ]
