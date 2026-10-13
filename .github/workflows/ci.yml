@@ -32,12 +32,17 @@ jobs:
         env:
           PR_TITLE: ${{ github.event.pull_request.title }}
         run: |
-          if [[ ! "$PR_TITLE" =~ ^(feat|fix|docs|ci|chore)(\([^)]+\))?:\ .+ && ! "$PR_TITLE" =~ ^refactor:\ .+ ]]; then
-            echo "Invalid pull request title: '$PR_TITLE'"
-            echo "Expected: feat:, fix:, docs:, ci:, chore:, or refactor:, with a non-empty description."
-            echo "Scopes are allowed for feat, fix, docs, ci, and chore (for example: feat(ui): add dashboard)."
-            exit 1
-          fi
+          node <<'NODE'
+          const title = process.env.PR_TITLE ?? "";
+          const validTitle = /^(?:(?:feat|fix|docs|ci|chore)(?:\([^)]+\))?: .+|refactor: .+)$/.test(title);
+
+          if (!validTitle) {
+            console.error(`Invalid pull request title: '${title}'`);
+            console.error("Expected: feat:, fix:, docs:, ci:, chore:, or refactor:, with a non-empty description.");
+            console.error("Scopes are allowed for feat, fix, docs, ci, and chore (for example: feat(ui): add dashboard).");
+            process.exit(1);
+          }
+          NODE
 
       - name: Run Linter
         run: pnpm lint
