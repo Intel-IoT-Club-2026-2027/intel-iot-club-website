@@ -2,12 +2,15 @@ import type { Metadata } from "next";
 import { Header } from "@/src/components/Header";
 import { Footer } from "@/src/components/Footer";
 import { ContactForm } from "@/src/components/ContactForm";
+import { CopyButton } from "@/src/components/CopyButton";
 
 export const metadata: Metadata = {
   title: "Contact",
   description:
     "Get in touch with Intel IoT Club at Amrita Vishwa Vidyapeetham, Coimbatore.",
 };
+
+const GITHUB_URL = "https://github.com/Intel-IoT-Club-2026-2027";
 
 export default function ContactPage() {
   return (
@@ -18,7 +21,7 @@ export default function ContactPage() {
           className="mx-auto px-6 pt-16 pb-24 max-w-[var(--container-max)]"
         >
           <h1
-            className="font-display text-ink leading-tight mb-3 text-[length:var(--text-h1)] font-display"
+            className="font-display text-ink leading-tight mb-3 text-[length:var(--text-h1)]"
           >
             Contact
           </h1>
@@ -41,16 +44,22 @@ export default function ContactPage() {
               <p className="text-sm text-muted mb-4 leading-relaxed">
                 For open-source projects, repository discussions, and technical contributions, reach us via our official GitHub organisation.
               </p>
-              <p className="mb-6">
+              <div className="flex flex-col gap-3 mb-6">
                 <a
-                  href="https://github.com/Intel-IoT-Club-2026-2027"
+                  href={GITHUB_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-sm text-accent underline decoration-1 underline-offset-2 hover:decoration-2 transition-all duration-[var(--dur-fast)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-[var(--radius-control)]"
                 >
                   GitHub organisation
                 </a>
-              </p>
+                <div className="flex items-center justify-between gap-2 pt-2 border-t border-border">
+                  <code className="text-xs text-muted font-mono truncate">
+                    {GITHUB_URL}
+                  </code>
+                  <CopyButton textToCopy={GITHUB_URL} label="Copy URL" />
+                </div>
+              </div>
               <div className="border-t border-border pt-4">
                 <h3 className="text-xs font-medium text-muted uppercase tracking-wide mb-1">
                   Location
@@ -67,4 +76,3 @@ export default function ContactPage() {
     </>
   );
 }
-
