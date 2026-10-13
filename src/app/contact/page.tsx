@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Header } from "@/src/components/Header";
 import { Footer } from "@/src/components/Footer";
+import { ContactForm } from "@/src/components/ContactForm";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -28,24 +29,37 @@ export default function ContactPage() {
             out to the club leads.
           </p>
 
-          {/* TODO(content): Add official email, LinkedIn, and any contact form */}
-          <div
-            className="border border-border rounded-[var(--radius-panel)] px-6 py-8 max-w-[var(--measure)]"
-          >
-            <p className="text-sm text-muted">
-              <strong className="text-ink">TODO(content)</strong> — official
-              contact details will be added here. In the meantime, reach us
-              via the{" "}
-              <a
-                href="https://github.com/Intel-IoT-Club-2026-2027"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-accent underline decoration-1 underline-offset-2 hover:decoration-2 transition-all duration-[var(--dur-fast)]"
-              >
-                GitHub organisation
-              </a>
-              .
-            </p>
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-12 items-start max-w-[var(--container-max)]">
+            <div className="max-w-[var(--measure)] w-full">
+              <ContactForm />
+            </div>
+
+            <aside className="border border-border rounded-[var(--radius-panel)] p-6 bg-surface">
+              <h2 className="text-sm font-medium text-ink uppercase tracking-wide mb-3">
+                Official channels
+              </h2>
+              <p className="text-sm text-muted mb-4 leading-relaxed">
+                For open-source projects, repository discussions, and technical contributions, reach us via our official GitHub organisation.
+              </p>
+              <p className="mb-6">
+                <a
+                  href="https://github.com/Intel-IoT-Club-2026-2027"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm text-accent underline decoration-1 underline-offset-2 hover:decoration-2 transition-all duration-[var(--dur-fast)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-[var(--radius-control)]"
+                >
+                  GitHub organisation
+                </a>
+              </p>
+              <div className="border-t border-border pt-4">
+                <h3 className="text-xs font-medium text-muted uppercase tracking-wide mb-1">
+                  Location
+                </h3>
+                <p className="text-xs text-muted leading-relaxed">
+                  Amrita Vishwa Vidyapeetham, Coimbatore
+                </p>
+              </div>
+            </aside>
           </div>
         </div>
       </main>
@@ -53,3 +67,4 @@ export default function ContactPage() {
     </>
   );
 }
+
