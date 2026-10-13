@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Header } from "@/src/components/Header";
 import { Footer } from "@/src/components/Footer";
 import { StageList } from "@/src/components/StageList";
+import { StageChecklist } from "@/src/components/StageChecklist";
 
 export const metadata: Metadata = {
   title: "Programme",
@@ -30,6 +31,8 @@ export default function ProgrammePage() {
           </p>
 
           <StageList />
+
+          <StageChecklist />
 
           {/* TODO(content): Add more detail on each stage, mentors, and expectations */}
           <p className="mt-16 text-xs text-muted border border-border px-4 py-3 rounded-[var(--radius-panel)]">
