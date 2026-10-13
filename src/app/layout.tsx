@@ -1,6 +1,7 @@
 import "./globals.css";
 import type { Metadata } from "next";
 import { DM_Serif_Display, DM_Sans } from "next/font/google";
+import { ScrollProgressBar } from "@/src/components/ScrollProgressBar";
 import { ScrollToTop } from "@/src/components/ScrollToTop";
 import { StructuredData } from "@/src/components/StructuredData";
 
@@ -51,6 +52,7 @@ export default function RootLayout({
         <StructuredData />
       </head>
       <body>
+        <ScrollProgressBar />
         {children}
         <ScrollToTop />
       </body>
