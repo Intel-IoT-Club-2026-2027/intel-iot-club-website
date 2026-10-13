@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import { SocialLinks } from "./SocialLinks";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -16,6 +17,10 @@ export function Footer() {
             <p className="text-xs text-muted">
               Amrita Vishwa Vidyapeetham, Coimbatore
             </p>
+            {/* Social Links Component Added Here */}
+            <div className="mt-2">
+              <SocialLinks />
+            </div>
           </div>
 
           {/* Right: text links only */}

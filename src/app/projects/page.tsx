@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Header } from "@/src/components/Header";
 import { Footer } from "@/src/components/Footer";
-import { RuleList, type RuleItem } from "@/src/components/RuleList";
+import { type RuleItem } from "@/src/components/RuleList";
+import { ProjectsContent } from "@/src/components/ProjectsContent";
 import projectsData from "@/content/projects.json";
 
 export const metadata: Metadata = {
@@ -49,7 +50,7 @@ export default function ProjectsPage() {
             read more.
           </p>
 
-          <RuleList items={PROJECTS} />
+          <ProjectsContent items={PROJECTS} />
         </div>
       </main>
       <Footer />

@@ -95,12 +95,13 @@ Open [http://localhost:3000](http://localhost:3000) in your browser. The page au
 Run the full check suite to confirm your setup is clean:
 
 ```bash
-pnpm lint        # ESLint
-pnpm typecheck   # TypeScript strict check (tsc --noEmit)
-pnpm build       # Production build — must pass with zero errors
+pnpm lint         # ESLint
+pnpm typecheck    # TypeScript strict check (tsc --noEmit)
+pnpm build        # Production build — must pass with zero errors
+pnpm verify:docs  # markdown, local links, and spelling
 ```
 
-All three commands must pass before you open a pull request.
+All four commands must pass before you open a pull request.
 
 ---
 
@@ -189,12 +190,13 @@ Keep commits focused and descriptive. One logical change per commit is ideal.
 
 ### Step 4 — Run checks before pushing
 
-All three commands **must** pass before you open a pull request:
+All four commands **must** pass before you open a pull request:
 
 ```bash
-pnpm lint        # ESLint — catches code quality issues
-pnpm typecheck   # TypeScript strict mode (tsc --noEmit)
-pnpm build       # Production build — zero errors and zero warnings
+pnpm lint         # ESLint — catches code quality issues
+pnpm typecheck    # TypeScript strict mode (tsc --noEmit)
+pnpm build        # Production build — zero errors and zero warnings
+pnpm verify:docs  # markdown, local links, and spelling
 ```
 
 ### Step 5 — Open a pull request
