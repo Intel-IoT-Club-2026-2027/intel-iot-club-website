@@ -2,6 +2,7 @@ import "./globals.css";
 import type { Metadata } from "next";
 import { DM_Serif_Display, DM_Sans } from "next/font/google";
 import { ScrollToTop } from "@/src/components/ScrollToTop";
+import { StructuredData } from "@/src/components/StructuredData";
 
 /* --- Fonts ---------------------------------------------------------------- */
 const dmSerifDisplay = DM_Serif_Display({
@@ -46,6 +47,9 @@ export default function RootLayout({
       lang="en"
       className={`${dmSerifDisplay.variable} ${dmSans.variable}`}
     >
+      <head>
+        <StructuredData />
+      </head>
       <body>
         {children}
         <ScrollToTop />
