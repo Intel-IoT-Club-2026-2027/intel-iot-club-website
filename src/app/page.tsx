@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Header } from "@/src/components/Header";
 import { Footer } from "@/src/components/Footer";
 import { Button } from "@/src/components/Button";
 import { RuleList, type RuleItem } from "@/src/components/RuleList";
 import { SignalTrace } from "@/src/components/SignalTrace";
 import { StageList } from "@/src/components/StageList";
+import projectsData from "@/content/projects.json";
+import wingsData from "@/content/wings.json";
 
 export const metadata: Metadata = {
   title: "Intel IoT Club — Amrita Coimbatore",
@@ -28,14 +31,14 @@ function Section({
         className="mx-auto px-6 flex flex-col md:flex-row gap-x-12 gap-y-6 max-w-[var(--container-max)]"
       >
         {/* Label column */}
-        <div className="shrink-0 w-[var(--label-col)]">
+        <header className="shrink-0 w-[var(--label-col)]">
           <h2
             id={`${id}-heading`}
-            className="text-sm font-medium text-muted uppercase tracking-wide font-body text-sm"
+            className="text-sm font-medium text-muted uppercase tracking-wide font-body"
           >
             {label}
           </h2>
-        </div>
+        </header>
 
         {/* Content column */}
         <div className="flex-1 min-w-0">{children}</div>
@@ -44,52 +47,61 @@ function Section({
   );
 }
 
-/* --- Real data ------------------------------------------------------------ */
-const PROJECTS: RuleItem[] = [
-  {
-    id: "smart-grocery-basket",
-    title: "Smart Grocery Basket",
-    summary:
-      "IoT barcode-scanning cart that handles checkout automatically. Node.js + Next.js + ESP32.",
-    status: "shipped",
-    href: "https://github.com/Intel-IoT-Club-2026-2027",
-    hrefLabel: "GitHub",
-    detail:
-      "A smart grocery cart built around an ESP32 microcontroller and a barcode scanner. Items are identified as they are scanned and added to a live bill tracked by a Node.js backend. A Next.js frontend displays the running total and allows cashier-less checkout. The system uses WebSockets for real-time communication between the cart and the server.",
-  },
-  {
-    id: "bicycle-stand-locker",
-    title: "Bicycle Stand Locker",
-    summary: "Smart bike lock system controlled via app. Node.js + ESP32.",
-    status: "shipped",
-    href: "https://github.com/Intel-IoT-Club-2026-2027",
-    hrefLabel: "GitHub",
-    detail:
-      "An IoT smart bicycle lock that replaces physical keys with app-based authentication. An ESP32 drives a solenoid lock; a Node.js backend handles user sessions and lock commands; a JavaScript frontend lets students lock and unlock their bikes from their phones. Designed and deployed for the campus bicycle stand.",
-  },
-];
+/* --- Dynamic data mapping ------------------------------------------------ */
+interface ProjectData {
+  id: string;
+  title: string;
+  tagline: string;
+  description?: string;
+  status?: string;
+  github?: string;
+  href?: string;
+  hrefLabel?: string;
+  meta?: string;
+}
 
-const WINGS: RuleItem[] = [
-  {
-    id: "ai-software",
-    title: "AI & Software",
-    summary:
-      "AI systems, agents, backend infrastructure, developer tooling.",
-    meta: "Head: Tharun N V",
-  },
-  {
-    id: "physical-ai",
-    title: "Physical AI",
-    summary: "Edge AI, IoT, embedded systems, sensors, robotics.",
-    meta: "Head: TODO(content)",
-  },
-  {
-    id: "pr",
-    title: "PR",
-    summary: "Events, outreach, industry connections.",
-    meta: "Head: TODO(content)",
-  },
-];
+interface WingData {
+  id: string;
+  name?: string;
+  title?: string;
+  tagline?: string;
+  description?: string;
+  mission?: string;
+  head?: {
+    name: string;
+    status?: string;
+    confirmed?: boolean;
+    role?: string;
+    note?: string;
+  };
+  status?: string;
+  href?: string;
+  hrefLabel?: string;
+  detail?: string;
+  meta?: string;
+}
+
+const PROJECTS: RuleItem[] = (projectsData as ProjectData[]).map((p) => ({
+  id: p.id,
+  title: p.title,
+  summary: p.tagline,
+  status: p.status,
+  href: p.github ?? p.href,
+  hrefLabel: p.hrefLabel ?? "GitHub",
+  detail: p.description,
+  meta: p.meta,
+}));
+
+const WINGS: RuleItem[] = (wingsData as WingData[]).map((w) => ({
+  id: w.id,
+  title: w.title ?? w.name ?? w.id,
+  summary: w.tagline ?? w.description ?? "",
+  status: w.status,
+  href: w.href,
+  hrefLabel: w.hrefLabel ?? "View",
+  detail: w.detail ?? w.description ?? w.mission,
+  meta: w.meta ?? (w.head?.name ? `Head: ${w.head.name}` : undefined),
+}));
 
 const TEAM: RuleItem[] = [
   {
@@ -161,9 +173,17 @@ export default function HomePage() {
         <Section id="projects" label="Recent Work">
           <div className="animate-fade animation-delay-100">
             <RuleList items={PROJECTS} />
-            <p className="mt-6 text-xs text-muted">
-              Click a row to read more about the project.
-            </p>
+            <footer className="mt-6 flex flex-wrap items-center justify-between gap-4">
+              <p className="text-xs text-muted">
+                Click a row to read more about the project.
+              </p>
+              <Link
+                href="/projects"
+                className="text-xs text-accent underline underline-offset-2 hover:decoration-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-[var(--radius-control)] transition-all duration-[var(--dur-fast)]"
+              >
+                Explore all projects →
+              </Link>
+            </footer>
           </div>
         </Section>
 
@@ -171,6 +191,17 @@ export default function HomePage() {
         <Section id="wings" label="Our Focus Areas">
           <div className="animate-fade animation-delay-200">
             <RuleList items={WINGS} />
+            <footer className="mt-6 flex flex-wrap items-center justify-between gap-4">
+              <p className="text-xs text-muted">
+                Click a wing to view its core mission and focus areas.
+              </p>
+              <Link
+                href="/wings"
+                className="text-xs text-accent underline underline-offset-2 hover:decoration-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-[var(--radius-control)] transition-all duration-[var(--dur-fast)]"
+              >
+                Learn about our wings →
+              </Link>
+            </footer>
           </div>
         </Section>
 
