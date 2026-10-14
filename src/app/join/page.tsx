@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Header } from "@/src/components/Header";
 import { Footer } from "@/src/components/Footer";
 import { RecruitmentTimeline } from "@/src/components/RecruitmentTimeline";
+import { FaqAccordion } from "@/src/components/FaqAccordion";
 
 export const metadata: Metadata = {
   title: "Join",
@@ -25,6 +26,16 @@ export default function JoinPage() {
           </p>
 
           <RecruitmentTimeline />
+
+          <section aria-labelledby="faq-heading" className="mt-16 pt-16 border-t border-border">
+            <h2
+              id="faq-heading"
+              className="font-display text-ink text-[length:var(--text-h2)] leading-tight mb-8"
+            >
+              Frequently asked questions
+            </h2>
+            <FaqAccordion />
+          </section>
         </div>
       </main>
       <Footer />
