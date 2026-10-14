@@ -1,5 +1,5 @@
 import "./globals.css";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { DM_Serif_Display, DM_Sans } from "next/font/google";
 import { ScrollToTop } from "@/src/components/ScrollToTop";
 import { StructuredData } from "@/src/components/StructuredData";
@@ -20,6 +20,11 @@ const dmSans = DM_Sans({
   fallback: ["system-ui", "-apple-system", "sans-serif"],
   axes: ["opsz"],
 });
+
+/* --- Viewport & Theme ----------------------------------------------------- */
+export const viewport: Viewport = {
+  themeColor: "#0E1117",
+};
 
 /* --- Metadata ------------------------------------------------------------- */
 export const metadata: Metadata = {
