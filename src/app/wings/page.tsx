@@ -4,6 +4,7 @@ import { Footer } from "@/src/components/Footer";
 import { WingCard, type WingData } from "@/src/components/WingCard";
 import { WingSideNav } from "@/src/components/WingSideNav";
 import { WingIcon } from "@/src/components/WingIcon";
+import { Breadcrumbs } from "@/src/components/Breadcrumbs";
 import wingsData from "@/content/wings.json";
 
 export const metadata: Metadata = {
@@ -30,6 +31,7 @@ export default function WingsPage() {
           aria-label="Wings introduction"
           className="mx-auto px-6 pt-16 pb-12 max-w-[var(--container-max)]"
         >
+          <Breadcrumbs />
           <div className="flex items-center gap-2 mb-3">
             <span className="font-mono text-xs text-accent">03 divisions</span>
             <span className="font-mono text-xs text-muted">/ club structure</span>

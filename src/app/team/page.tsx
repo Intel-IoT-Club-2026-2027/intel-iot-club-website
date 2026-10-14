@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Header } from "@/src/components/Header";
 import { Footer } from "@/src/components/Footer";
 import { RuleList, type RuleItem } from "@/src/components/RuleList";
+import { Breadcrumbs } from "@/src/components/Breadcrumbs";
 
 export const metadata: Metadata = {
   title: "Team",
@@ -40,6 +41,7 @@ export default function TeamPage() {
         <div
           className="mx-auto px-6 pt-16 pb-24 max-w-[var(--container-max)]"
         >
+          <Breadcrumbs />
           <h1
             className="font-display text-ink leading-tight mb-3 text-[length:var(--text-h1)] font-display"
           >

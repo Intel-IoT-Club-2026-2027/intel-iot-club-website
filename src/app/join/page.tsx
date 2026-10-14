@@ -3,6 +3,7 @@ import { Header } from "@/src/components/Header";
 import { Footer } from "@/src/components/Footer";
 import { Button } from "@/src/components/Button";
 import { FaqAccordion } from "@/src/components/FaqAccordion";
+import { Breadcrumbs } from "@/src/components/Breadcrumbs";
 
 export const metadata: Metadata = {
   title: "Join",
@@ -16,6 +17,7 @@ export default function JoinPage() {
       <Header />
       <main>
         <div className="mx-auto px-6 pt-16 pb-24 max-w-[var(--container-max)]">
+          <Breadcrumbs />
           <h1 className="font-display text-ink leading-tight mb-3 text-[length:var(--text-h1)]">
             Join the club
           </h1>
