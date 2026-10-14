@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import { Header } from "@/src/components/Header";
 import { Footer } from "@/src/components/Footer";
 import { type RuleItem } from "@/src/components/RuleList";
-import { ProjectsContent } from "@/src/components/ProjectsContent";
+import {
+  ProjectsContent,
+  type SearchableProject,
+} from "@/src/components/ProjectsContent";
 import projectsData from "@/content/projects.json";
 
 export const metadata: Metadata = {
@@ -11,16 +14,19 @@ export const metadata: Metadata = {
     "Hardware and software projects built and shipped by Intel IoT Club members at Amrita Coimbatore.",
 };
 
-const PROJECTS: RuleItem[] = (
-  projectsData as Array<{
-    id: string;
-    title: string;
-    tagline: string;
-    description: string;
-    status: string;
-    github: string;
-  }>
-).map((p) => ({
+type RawProject = {
+  id: string;
+  title: string;
+  tagline: string;
+  description: string;
+  stack: string[];
+  status: string;
+  github: string;
+};
+
+const raw = projectsData as RawProject[];
+
+const PROJECTS: RuleItem[] = raw.map((p) => ({
   id: p.id,
   title: p.title,
   summary: p.tagline,
@@ -28,6 +34,14 @@ const PROJECTS: RuleItem[] = (
   href: p.github,
   hrefLabel: "GitHub",
   detail: p.description,
+}));
+
+const SEARCHABLE: SearchableProject[] = raw.map((p) => ({
+  id: p.id,
+  title: p.title,
+  tagline: p.tagline,
+  description: p.description,
+  stack: p.stack,
 }));
 
 export default function ProjectsPage() {
@@ -50,10 +64,11 @@ export default function ProjectsPage() {
             read more.
           </p>
 
-          <ProjectsContent items={PROJECTS} />
+          <ProjectsContent items={PROJECTS} searchableData={SEARCHABLE} />
         </div>
       </main>
       <Footer />
     </>
   );
 }
+
