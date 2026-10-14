@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from "next";
 import { DM_Serif_Display, DM_Sans } from "next/font/google";
 import { ScrollToTop } from "@/src/components/ScrollToTop";
 import { StructuredData } from "@/src/components/StructuredData";
+import { KeyboardShortcutsModal } from "@/src/components/KeyboardShortcutsModal";
 
 /* --- Fonts ---------------------------------------------------------------- */
 const dmSerifDisplay = DM_Serif_Display({
@@ -58,6 +59,7 @@ export default function RootLayout({
       <body>
         {children}
         <ScrollToTop />
+        <KeyboardShortcutsModal />
       </body>
     </html>
   );
