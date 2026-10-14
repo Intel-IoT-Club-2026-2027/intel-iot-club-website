@@ -5,6 +5,7 @@ import { useReducedMotion } from "framer-motion";
 
 export interface TelemetryPacket {
   id: string;
+  seq: number;
   timestamp: string;
   nodeId: "node-01" | "node-02" | "node-03" | "node-04";
   level: "INFO" | "TELEMETRY" | "ACK";
@@ -17,6 +18,7 @@ interface NodeMeta {
   chip: string;
   role: string;
   metrics: string;
+  statusText: string;
 }
 
 const NODES: NodeMeta[] = [
@@ -25,63 +27,72 @@ const NODES: NodeMeta[] = [
     label: "Smart Grocery Basket",
     chip: "ESP32",
     role: "Barcode & Tare System",
-    metrics: "MQTT ping 45ms • Heap 184KB",
+    metrics: "45ms RTT • 184KB Heap",
+    statusText: "READY / ACTIVE",
   },
   {
     id: "node-02",
     label: "Bicycle Locker",
     chip: "ESP32",
     role: "Solenoid Lock & BLE",
-    metrics: "Battery 92% • Lock SECURED",
+    metrics: "92% Batt • 4180mV",
+    statusText: "LOCK SECURED",
   },
   {
     id: "node-03",
     label: "Environmental Lab",
     chip: "BME280",
     role: "Atmospheric Telemetry",
-    metrics: "24.1°C • 56% RH • 412ppm",
+    metrics: "24.1°C • 412ppm CO2",
+    statusText: "AIR NOMINAL",
   },
   {
     id: "node-04",
     label: "Edge Vision Rig",
     chip: "Jetson Orin Nano",
     role: "YOLOv8n TinyML Stream",
-    metrics: "28 FPS • Inference 35ms",
+    metrics: "28.2 FPS • 34.8ms Inf",
+    statusText: "TENSORRT ON",
   },
 ];
 
 const INITIAL_LOGS: TelemetryPacket[] = [
   {
     id: "pkt-init-1",
-    timestamp: "01:54:12.104",
+    seq: 101,
+    timestamp: "02:24:12.104",
     nodeId: "node-01",
     level: "INFO",
     payload: { state: "BOOT_OK", ip: "10.12.189.41", wifi_rssi: -58, heap_kb: 184 },
   },
   {
     id: "pkt-init-2",
-    timestamp: "01:54:14.382",
+    seq: 102,
+    timestamp: "02:24:14.382",
     nodeId: "node-03",
     level: "TELEMETRY",
-    payload: { sensor: "BME280", temp_c: 24.1, humidity_pct: 56, co2_ppm: 412, pressure_hpa: 1013.2 },
+    payload: { sensor: "BME280", temp_c: 24.1, humidity_pct: 56.2, co2_ppm: 412, pressure_hpa: 1013.2 },
   },
   {
     id: "pkt-init-3",
-    timestamp: "01:54:16.891",
+    seq: 103,
+    timestamp: "02:24:16.891",
     nodeId: "node-02",
     level: "TELEMETRY",
     payload: { solenoid: "ENGAGED", battery_pct: 92, v_bat_mv: 4180, ble_session: "0x8F2A" },
   },
   {
     id: "pkt-init-4",
-    timestamp: "01:54:19.450",
+    seq: 104,
+    timestamp: "02:24:19.450",
     nodeId: "node-04",
     level: "TELEMETRY",
     payload: { model: "yolov8n", stream: "csi://0", fps: 28.1, inference_ms: 35.0, target_conf: 0.94 },
   },
   {
     id: "pkt-init-5",
-    timestamp: "01:54:21.912",
+    seq: 105,
+    timestamp: "02:24:21.912",
     nodeId: "node-01",
     level: "ACK",
     payload: { topic: "campus/grocery/cart-04", qos: 1, mqtt_rtt_ms: 45, status: "DISPATCHED" },
@@ -97,7 +108,7 @@ function formatTimestamp(): string {
   return `${hrs}:${mins}:${secs}.${ms}`;
 }
 
-function generateRandomPacket(): TelemetryPacket {
+function generateRandomPacket(seq: number): TelemetryPacket {
   const nodeIds: NodeMeta["id"][] = ["node-01", "node-02", "node-03", "node-04"];
   const selectedNode = nodeIds[Math.floor(Math.random() * nodeIds.length)];
   const timestamp = formatTimestamp();
@@ -109,19 +120,21 @@ function generateRandomPacket(): TelemetryPacket {
       if (isAck) {
         return {
           id: pktId,
+          seq,
           timestamp,
           nodeId: "node-01",
           level: "ACK",
           payload: {
             cart_id: "cart-04",
             mqtt_ping_ms: Math.floor(42 + Math.random() * 8),
-            status: "ACK_RECEIVED",
+            status: "ITEM_REGISTERED",
             heap_kb: 184,
           },
         };
       }
       return {
         id: pktId,
+        seq,
         timestamp,
         nodeId: "node-01",
         level: "TELEMETRY",
@@ -139,6 +152,7 @@ function generateRandomPacket(): TelemetryPacket {
       if (isAck) {
         return {
           id: pktId,
+          seq,
           timestamp,
           nodeId: "node-02",
           level: "ACK",
@@ -152,11 +166,12 @@ function generateRandomPacket(): TelemetryPacket {
       }
       return {
         id: pktId,
+        seq,
         timestamp,
         nodeId: "node-02",
         level: "TELEMETRY",
         payload: {
-          solenoid_state: "CLOSED",
+          solenoid_state: "SECURED",
           battery_pct: 92,
           bus_voltage_mv: 4180,
           tamper_switch: "NORMAL",
@@ -169,6 +184,7 @@ function generateRandomPacket(): TelemetryPacket {
       if (isTelemetry) {
         return {
           id: pktId,
+          seq,
           timestamp,
           nodeId: "node-03",
           level: "TELEMETRY",
@@ -185,6 +201,7 @@ function generateRandomPacket(): TelemetryPacket {
       }
       return {
         id: pktId,
+        seq,
         timestamp,
         nodeId: "node-03",
         level: "INFO",
@@ -201,6 +218,7 @@ function generateRandomPacket(): TelemetryPacket {
       if (isAck) {
         return {
           id: pktId,
+          seq,
           timestamp,
           nodeId: "node-04",
           level: "ACK",
@@ -214,6 +232,7 @@ function generateRandomPacket(): TelemetryPacket {
       }
       return {
         id: pktId,
+        seq,
         timestamp,
         nodeId: "node-04",
         level: "TELEMETRY",
@@ -222,8 +241,8 @@ function generateRandomPacket(): TelemetryPacket {
           fps: Number((27.8 + Math.random() * 0.6).toFixed(1)),
           inference_ms: Number((34.8 + Math.random() * 0.7).toFixed(1)),
           detections: [
-            { label: "person", conf: 0.94 },
-            { label: "bicycle", conf: 0.88 },
+            { class: "person", conf: 0.94 },
+            { class: "bicycle", conf: 0.88 },
           ],
           gpu_temp_c: 46.1,
         },
@@ -238,10 +257,12 @@ export function LiveTelemetryStream() {
   const [logs, setLogs] = useState<TelemetryPacket[]>(INITIAL_LOGS);
   const [selectedFilter, setSelectedFilter] = useState<string>("all");
   const [autoScroll, setAutoScroll] = useState<boolean>(true);
-  const [packetCount, setPacketCount] = useState<number>(INITIAL_LOGS.length);
+  const [seqCounter, setSeqCounter] = useState<number>(106);
+  const [rxBlink, setRxBlink] = useState<boolean>(false);
+  const [txBlink, setTxBlink] = useState<boolean>(false);
   const scrollRef = useRef<HTMLDivElement>(null);
 
-  // If user hasn't explicitly toggled, pause if reduced motion is preferred
+  // If user hasn't explicitly toggled, default to paused when reduced motion is preferred
   const isPlaying = userOverridePlaying !== null ? userOverridePlaying : !prefersReduced;
 
   const togglePlaying = () => {
@@ -253,9 +274,11 @@ export function LiveTelemetryStream() {
     if (!isPlaying) return;
 
     let timeoutId: NodeJS.Timeout;
+    let rxTimeout: NodeJS.Timeout;
+    let txTimeout: NodeJS.Timeout;
 
     const scheduleNext = () => {
-      // Interval between 2000ms and 3600ms
+      // Cadence: 2000ms to 3600ms
       const delay = Math.floor(2000 + Math.random() * 1600);
       timeoutId = setTimeout(() => {
         // Pause if document tab is hidden
@@ -264,13 +287,24 @@ export function LiveTelemetryStream() {
           return;
         }
 
-        const newPacket = generateRandomPacket();
+        const newSeq = seqCounter;
+        const newPacket = generateRandomPacket(newSeq);
+        setSeqCounter((s) => s + 1);
+
+        // Trigger hardware RX LED flash
+        setRxBlink(true);
+        rxTimeout = setTimeout(() => setRxBlink(false), 260);
+
+        if (newPacket.level === "ACK") {
+          setTxBlink(true);
+          txTimeout = setTimeout(() => setTxBlink(false), 260);
+        }
+
         setLogs((prev) => {
           const updated = [...prev, newPacket];
-          // Keep max 60 packets in memory to prevent memory leaks
+          // Limit to max 60 packets in memory
           return updated.length > 60 ? updated.slice(updated.length - 60) : updated;
         });
-        setPacketCount((c) => c + 1);
 
         scheduleNext();
       }, delay);
@@ -280,8 +314,10 @@ export function LiveTelemetryStream() {
 
     return () => {
       clearTimeout(timeoutId);
+      clearTimeout(rxTimeout);
+      clearTimeout(txTimeout);
     };
-  }, [isPlaying]);
+  }, [isPlaying, seqCounter]);
 
   // Auto-scroll log feed
   useEffect(() => {
@@ -309,49 +345,96 @@ export function LiveTelemetryStream() {
     <section
       role="region"
       aria-label="Simulated IoT telemetry terminal"
-      className="bg-surface border border-border rounded-[var(--radius-panel)] p-4 md:p-6 w-full shadow-none overflow-hidden"
+      className="bg-surface border border-border rounded-[var(--radius-panel)] p-4 sm:p-5 w-full shadow-[0_4px_24px_rgba(0,0,0,0.5)] overflow-hidden"
     >
-      {/* Terminal Title & Global Bar */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between pb-4 border-b border-border gap-4">
+      {/* Tactical Instrument Top Header */}
+      <div className="flex flex-col md:flex-row md:items-center justify-between pb-4 border-b border-border/80 gap-4">
+        {/* Left: Terminal Identification & Live Hardware LEDs */}
         <div className="flex items-center gap-3">
-          {/* Status pulsing dot */}
-          <div className="relative flex items-center justify-center w-3 h-3">
+          {/* Main Pulsing Status Indicator */}
+          <div className="relative flex items-center justify-center w-3 h-3 shrink-0">
             {isPlaying && (
               <span
                 aria-hidden="true"
-                className="absolute inline-flex w-full h-full rounded-full bg-accent opacity-60 animate-ping"
+                className="absolute inline-flex w-full h-full rounded-full bg-accent opacity-75 animate-ping"
               />
             )}
             <span
-              className={`relative inline-flex w-2.5 h-2.5 rounded-full ${
-                isPlaying ? "bg-accent" : "bg-muted"
+              className={`relative inline-flex w-2.5 h-2.5 rounded-full transition-colors duration-150 ${
+                isPlaying
+                  ? "bg-accent shadow-[0_0_8px_var(--accent)]"
+                  : "bg-muted/40"
               }`}
             />
           </div>
 
           <div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 flex-wrap">
               <span className="font-mono text-xs font-semibold uppercase tracking-wider text-ink">
                 Edge Telemetry Console
               </span>
-              <span className="font-mono text-[10px] text-muted border border-border px-1.5 py-0.5 rounded-[var(--radius-control)]">
-                MQTT / TLS
+              <span className="font-mono text-[10px] text-muted border border-border px-1.5 py-0.5 rounded-[var(--radius-control)] bg-bg/60">
+                MQTT v3.1.1 {"//"} TLS 1.3
               </span>
             </div>
-            <p className="font-mono text-[11px] text-muted mt-0.5">
-              Simulated campus mesh • {packetCount} packets streamed
-            </p>
+            <div className="flex items-center gap-3 mt-1 font-mono text-[11px] text-muted">
+              <span>Cluster: 4 Nodes</span>
+              <span className="text-border">|</span>
+              {/* Backlit Instrument Hardware Pips */}
+              <div className="flex items-center gap-2 select-none">
+                <span className="flex items-center gap-1 text-[10px]">
+                  <span
+                    className={`inline-block w-1.5 h-1.5 rounded-full transition-all duration-150 ${
+                      isPlaying
+                        ? "bg-accent shadow-[0_0_6px_var(--accent)]"
+                        : "bg-muted/30"
+                    }`}
+                  />
+                  <span>PWR</span>
+                </span>
+
+                <span className="flex items-center gap-1 text-[10px]">
+                  <span
+                    className={`inline-block w-1.5 h-1.5 rounded-full transition-all duration-100 ${
+                      rxBlink
+                        ? "bg-accent shadow-[0_0_8px_var(--accent)] scale-125"
+                        : "bg-muted/20"
+                    }`}
+                  />
+                  <span>RX</span>
+                </span>
+
+                <span className="flex items-center gap-1 text-[10px]">
+                  <span
+                    className={`inline-block w-1.5 h-1.5 rounded-full transition-all duration-100 ${
+                      txBlink
+                        ? "bg-accent shadow-[0_0_8px_var(--accent)] scale-125"
+                        : "bg-muted/20"
+                    }`}
+                  />
+                  <span>TX</span>
+                </span>
+              </div>
+            </div>
           </div>
         </div>
 
-        {/* Action Controls */}
+        {/* Right: Tactile Physical Buttons with Hardware Backlight */}
         <div className="flex items-center gap-2 flex-wrap">
+          {/* Pause / Resume Button with Backlit LED Pip */}
           <button
             type="button"
             onClick={togglePlaying}
             aria-label={isPlaying ? "Pause telemetry stream" : "Resume telemetry stream"}
-            className="font-mono text-xs px-3 py-1.5 border border-border rounded-[var(--radius-control)] bg-bg hover:bg-surface text-ink hover:text-accent transition-colors duration-[var(--dur-fast)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:translate-y-px flex items-center gap-1.5"
+            className="font-mono text-xs px-3.5 py-1.5 rounded-[var(--radius-control)] border transition-all duration-[var(--dur-fast)] active:translate-y-px focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent flex items-center gap-2 bg-surface/90 border-border text-ink hover:text-accent hover:border-accent/60 shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_1px_3px_rgba(0,0,0,0.4)]"
           >
+            <span
+              className={`w-1.5 h-1.5 rounded-full shrink-0 transition-all duration-150 ${
+                isPlaying
+                  ? "bg-accent shadow-[0_0_6px_var(--accent)]"
+                  : "bg-muted/40"
+              }`}
+            />
             {isPlaying ? (
               <>
                 <svg
@@ -388,11 +471,12 @@ export function LiveTelemetryStream() {
             )}
           </button>
 
+          {/* Clear Buffer Button */}
           <button
             type="button"
             onClick={handleClear}
             aria-label="Clear telemetry log"
-            className="font-mono text-xs px-3 py-1.5 border border-border rounded-[var(--radius-control)] bg-bg hover:bg-surface text-muted hover:text-ink transition-colors duration-[var(--dur-fast)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:translate-y-px flex items-center gap-1.5"
+            className="font-mono text-xs px-3 py-1.5 rounded-[var(--radius-control)] border transition-all duration-[var(--dur-fast)] active:translate-y-px focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent flex items-center gap-1.5 bg-surface/90 border-border text-muted hover:text-ink hover:border-border/90 shadow-[inset_0_1px_0_rgba(255,255,255,0.04),0_1px_3px_rgba(0,0,0,0.4)]"
           >
             <svg
               aria-hidden="true"
@@ -413,8 +497,8 @@ export function LiveTelemetryStream() {
         </div>
       </div>
 
-      {/* Node Hardware Overview Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 my-4">
+      {/* Modular Hardware Channel Cartridges (4 Nodes) */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 my-4">
         {NODES.map((node) => {
           const isSelected = selectedFilter === node.id;
           return (
@@ -423,93 +507,134 @@ export function LiveTelemetryStream() {
               type="button"
               onClick={() => setSelectedFilter(isSelected ? "all" : node.id)}
               aria-pressed={isSelected}
-              className={`text-left p-2.5 border rounded-[var(--radius-control)] transition-all duration-[var(--dur-fast)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+              className={`text-left p-3 rounded-[var(--radius-control)] border transition-all duration-[var(--dur-fast)] active:translate-y-px focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent relative ${
                 isSelected
-                  ? "border-accent bg-accent-dim text-ink"
-                  : "border-border bg-bg/50 hover:bg-bg text-muted hover:text-ink"
+                  ? "border-accent bg-accent-dim/40 shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_0_16px_rgba(74,158,191,0.2)] text-ink"
+                  : "border-border bg-bg/60 hover:bg-bg hover:border-border/90 shadow-[inset_0_1px_0_rgba(255,255,255,0.03),0_1px_3px_rgba(0,0,0,0.4)] text-muted hover:text-ink"
               }`}
             >
-              <div className="flex items-center justify-between font-mono text-[11px] mb-1">
-                <span className="text-accent font-semibold">{node.id}</span>
-                <span className="text-muted/80 text-[10px] uppercase">{node.chip}</span>
+              {/* Channel Header with Backlit Status LED */}
+              <div className="flex items-center justify-between font-mono text-[10px] mb-1.5">
+                <div className="flex items-center gap-1.5">
+                  <span
+                    className={`inline-block w-1.5 h-1.5 rounded-full transition-all duration-150 ${
+                      isSelected
+                        ? "bg-accent shadow-[0_0_6px_var(--accent)]"
+                        : "bg-accent/40"
+                    }`}
+                  />
+                  <span className="font-semibold text-accent">{node.id}</span>
+                </div>
+                <span className="text-muted/70 uppercase tracking-wider">{node.chip}</span>
               </div>
+
+              {/* Node Title & Description */}
               <p className="font-mono text-xs text-ink font-medium truncate">
                 {node.label}
               </p>
               <p className="font-mono text-[10px] text-muted mt-1 truncate">
                 {node.metrics}
               </p>
+
+              {/* Status footer pill */}
+              <div className="mt-2.5 pt-2 border-t border-border/50 flex items-center justify-between text-[10px] font-mono">
+                <span className="text-muted/80">{node.statusText}</span>
+                <span className={`text-[9px] uppercase tracking-wider ${isSelected ? "text-accent font-semibold" : "text-muted/60"}`}>
+                  {isSelected ? "[ FILTERED ]" : "SELECT"}
+                </span>
+              </div>
             </button>
           );
         })}
       </div>
 
-      {/* Filter Tabs Header */}
-      <div className="flex items-center justify-between pb-2 border-b border-border/60">
+      {/* Filter Segmented Buttons with Tactical Hardware Styling */}
+      <div className="flex items-center justify-between pb-2.5 border-b border-border/70">
         <div
           role="tablist"
           aria-label="Filter telemetry logs by node"
           className="flex items-center gap-1.5 flex-wrap font-mono text-xs"
         >
-          <span className="text-muted text-[11px] mr-1 hidden sm:inline">Filter:</span>
+          <span className="text-muted text-[11px] mr-1 hidden sm:inline select-none">
+            Channel:
+          </span>
+
           <button
             type="button"
             role="tab"
             aria-selected={selectedFilter === "all"}
             onClick={() => setSelectedFilter("all")}
-            className={`px-2 py-1 rounded-[var(--radius-control)] border text-[11px] transition-colors duration-[var(--dur-fast)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+            className={`px-2.5 py-1 rounded-[var(--radius-control)] border text-[11px] font-mono transition-all duration-[var(--dur-fast)] active:translate-y-px focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent flex items-center gap-1.5 ${
               selectedFilter === "all"
-                ? "border-accent bg-accent-dim text-accent font-medium"
-                : "border-transparent text-muted hover:text-ink hover:border-border"
+                ? "border-accent bg-accent-dim text-accent font-semibold shadow-[0_0_10px_rgba(74,158,191,0.25)]"
+                : "border-border/60 bg-surface text-muted hover:text-ink hover:border-border shadow-[0_1px_2px_rgba(0,0,0,0.3)]"
             }`}
           >
-            All Nodes ({logs.length})
-          </button>
-          {NODES.map((n) => (
-            <button
-              key={n.id}
-              type="button"
-              role="tab"
-              aria-selected={selectedFilter === n.id}
-              onClick={() => setSelectedFilter(n.id)}
-              className={`px-2 py-1 rounded-[var(--radius-control)] border text-[11px] transition-colors duration-[var(--dur-fast)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
-                selectedFilter === n.id
-                  ? "border-accent bg-accent-dim text-accent font-medium"
-                  : "border-transparent text-muted hover:text-ink hover:border-border"
+            <span
+              className={`w-1 h-1 rounded-full ${
+                selectedFilter === "all" ? "bg-accent" : "bg-muted/40"
               }`}
-            >
-              {n.id}
-            </button>
-          ))}
+            />
+            <span>All Channels ({logs.length})</span>
+          </button>
+
+          {NODES.map((n) => {
+            const isActive = selectedFilter === n.id;
+            return (
+              <button
+                key={n.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setSelectedFilter(n.id)}
+                className={`px-2 py-1 rounded-[var(--radius-control)] border text-[11px] font-mono transition-all duration-[var(--dur-fast)] active:translate-y-px focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent flex items-center gap-1.5 ${
+                  isActive
+                    ? "border-accent bg-accent-dim text-accent font-semibold shadow-[0_0_10px_rgba(74,158,191,0.25)]"
+                    : "border-border/60 bg-surface text-muted hover:text-ink hover:border-border shadow-[0_1px_2px_rgba(0,0,0,0.3)]"
+                }`}
+              >
+                <span
+                  className={`w-1 h-1 rounded-full ${
+                    isActive ? "bg-accent" : "bg-muted/40"
+                  }`}
+                />
+                <span>{n.id}</span>
+              </button>
+            );
+          })}
         </div>
 
-        <span className="font-mono text-[11px] text-muted shrink-0 hidden md:inline">
-          {isPlaying ? "LIVE STREAM ACTIVE" : "STREAM PAUSED"}
+        <span className="font-mono text-[10px] text-muted shrink-0 hidden md:inline tracking-wider uppercase">
+          {isPlaying ? "STATUS: STREAMING (MQTT 45ms)" : "STATUS: HALTED"}
         </span>
       </div>
 
-      {/* Terminal Log Console */}
+      {/* Recessed High-Density Instrumentation Console Display */}
       <div
         ref={scrollRef}
         onScroll={handleScroll}
         tabIndex={0}
         aria-live="polite"
         aria-label="Telemetry packet log feed"
-        className="mt-3 bg-bg border border-border rounded-[var(--radius-control)] p-3 h-64 overflow-y-auto terminal-scroll font-mono text-xs select-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        className="mt-3 bg-[#090C10] border border-border/80 rounded-[var(--radius-control)] p-3 h-64 overflow-y-auto terminal-scroll font-mono text-xs select-text shadow-[inset_0_2px_8px_rgba(0,0,0,0.7)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       >
         {filteredLogs.length === 0 ? (
-          <div className="h-full flex items-center justify-center text-muted text-xs">
-            No telemetry packets in buffer. Click &quot;Resume&quot; or select &quot;All Nodes&quot;.
+          <div className="h-full flex items-center justify-center text-muted text-xs font-mono">
+            {"//"} Buffer flushed. Select &quot;Resume&quot; or switch channels.
           </div>
         ) : (
           <div className="flex flex-col gap-1">
             {filteredLogs.map((pkt) => {
-              const payloadStr = JSON.stringify(pkt.payload);
               return (
                 <div
                   key={pkt.id}
-                  className="flex items-baseline flex-wrap gap-x-2 gap-y-0.5 leading-relaxed hover:bg-surface/70 px-2 py-0.5 rounded-[var(--radius-control)] transition-colors duration-[var(--dur-fast)]"
+                  className="flex items-baseline flex-wrap gap-x-2 gap-y-0.5 leading-relaxed hover:bg-surface/60 px-2 py-0.5 rounded-[var(--radius-control)] transition-colors duration-[var(--dur-fast)]"
                 >
+                  {/* Sequence number */}
+                  <span className="text-muted/40 text-[10px] select-none shrink-0">
+                    #{String(pkt.seq).padStart(4, "0")}
+                  </span>
+
                   {/* Timestamp */}
                   <span className="text-muted/80 text-[11px] shrink-0 select-none">
                     [{pkt.timestamp}]
@@ -520,22 +645,47 @@ export function LiveTelemetryStream() {
                     {pkt.nodeId}
                   </span>
 
-                  {/* Level tag */}
+                  {/* Level tag with subtle backlit glow */}
                   <span
-                    className={`text-[10px] px-1.5 py-0.2 rounded-[var(--radius-control)] shrink-0 font-medium ${
+                    className={`text-[9px] uppercase px-1.5 py-0.2 rounded-[var(--radius-control)] shrink-0 font-medium ${
                       pkt.level === "ACK"
-                        ? "text-accent bg-accent-dim"
+                        ? "text-accent bg-accent-dim border border-accent/40 shadow-[0_0_6px_rgba(74,158,191,0.2)]"
                         : pkt.level === "TELEMETRY"
-                        ? "text-ink bg-surface border border-border/60"
+                        ? "text-ink bg-surface border border-border/70"
                         : "text-muted bg-surface/50 border border-border/40"
                     }`}
                   >
                     {pkt.level}
                   </span>
 
-                  {/* JSON Payload */}
-                  <span className="text-ink text-[11px] break-all">
-                    {payloadStr}
+                  {/* Structured Payload Rendering (Keys in text-muted, Values in text-ink) */}
+                  <span className="font-mono text-[11px] leading-relaxed break-all">
+                    {Object.entries(pkt.payload).map(([k, v], idx, arr) => {
+                      const valStr = typeof v === "object" ? JSON.stringify(v) : String(v);
+                      const isLast = idx === arr.length - 1;
+                      const isKeyMetric =
+                        k.includes("status") ||
+                        k.includes("state") ||
+                        k.includes("fps") ||
+                        k.includes("auth") ||
+                        k.includes("solenoid");
+
+                      return (
+                        <span key={k} className="inline-block mr-2">
+                          <span className="text-muted/70">{k}:</span>
+                          <span
+                            className={
+                              isKeyMetric
+                                ? "text-accent font-medium ml-1"
+                                : "text-ink ml-1"
+                            }
+                          >
+                            {valStr}
+                          </span>
+                          {!isLast && <span className="text-muted/30 ml-1">,</span>}
+                        </span>
+                      );
+                    })}
                   </span>
                 </div>
               );
@@ -544,15 +694,15 @@ export function LiveTelemetryStream() {
         )}
       </div>
 
-      {/* Console Footer Status */}
+      {/* Instrumentation Console Footer Status */}
       <footer className="mt-3 flex items-center justify-between text-muted text-[11px] font-mono">
         <div className="flex items-center gap-2">
-          <span>Buffer: {filteredLogs.length} shown</span>
-          <span>•</span>
-          <span>Auto-scroll: {autoScroll ? "ON" : "OFF"}</span>
+          <span>Buffer: {filteredLogs.length} frames</span>
+          <span className="text-border">•</span>
+          <span>Auto-scroll: {autoScroll ? "LOCKED" : "MANUAL"}</span>
         </div>
-        <div className="text-[10px] hidden sm:inline">
-          Tip: Click node buttons above to filter telemetry packets
+        <div className="text-[10px] hidden sm:inline text-muted/70">
+          Intel IoT Club Embedded Mesh {"//"} Physical AI &amp; Software Wings
         </div>
       </footer>
     </section>
