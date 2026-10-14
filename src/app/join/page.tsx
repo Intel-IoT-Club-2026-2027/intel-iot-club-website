@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Header } from "@/src/components/Header";
 import { Footer } from "@/src/components/Footer";
-import { Button } from "@/src/components/Button";
+import { RecruitmentTimeline } from "@/src/components/RecruitmentTimeline";
 import { FaqAccordion } from "@/src/components/FaqAccordion";
 
 export const metadata: Metadata = {
@@ -25,25 +25,12 @@ export default function JoinPage() {
             Coimbatore.
           </p>
 
-          {/* TODO(content): Add joining criteria, application link, and contact for queries */}
-          <div className="border border-border rounded-[var(--radius-panel)] px-6 py-8 max-w-[var(--measure)] mb-16">
-            <p className="text-sm text-muted mb-6">
-              <strong className="text-ink">TODO(content)</strong> — joining
-              details, criteria, and the application link will be added here
-              before the next recruitment cycle.
-            </p>
-            <Button href="/contact" variant="ghost">
-              Ask us a question
-            </Button>
-          </div>
+          <RecruitmentTimeline />
 
-          <section
-            aria-labelledby="faq-heading"
-            className="max-w-[var(--measure)]"
-          >
+          <section aria-labelledby="faq-heading" className="mt-16 pt-16 border-t border-border">
             <h2
               id="faq-heading"
-              className="font-display text-ink leading-tight mb-6 text-[length:var(--text-h2)]"
+              className="font-display text-ink text-[length:var(--text-h2)] leading-tight mb-8"
             >
               Frequently asked questions
             </h2>
