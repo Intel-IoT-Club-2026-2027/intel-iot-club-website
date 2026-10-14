@@ -89,3 +89,9 @@ a {
 .animation-delay-200 { opacity: 0; animation-delay: 200ms; }
 .animation-delay-300 { opacity: 0; animation-delay: 300ms; }
 .animation-delay-400 { opacity: 0; animation-delay: 400ms; }
+
+/* --- Duplicate header safeguard ------------------------------------------ */
+main header,
+main > header:first-of-type + header {
+  display: none !important;
+}
