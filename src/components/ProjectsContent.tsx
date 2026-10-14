@@ -1,9 +1,13 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useCallback } from "react";
 import { RuleList, type RuleItem } from "@/src/components/RuleList";
 import { ProjectFilter } from "@/src/components/ProjectFilter";
 import { ProjectSearch } from "@/src/components/ProjectSearch";
+import {
+  ProjectDetailDrawer,
+  type DetailProject,
+} from "@/src/components/ProjectDetailDrawer";
 
 /** Raw project fields needed for full-text search. */
 export interface SearchableProject {
@@ -18,11 +22,20 @@ interface ProjectsContentProps {
   items: RuleItem[];
   /** Raw project data used for searching across all fields including stack. */
   searchableData?: SearchableProject[];
+  /** Full project specifications for detail drawer. */
+  projects?: DetailProject[];
 }
 
-export function ProjectsContent({ items, searchableData = [] }: ProjectsContentProps) {
+export function ProjectsContent({
+  items,
+  searchableData = [],
+  projects = [],
+}: ProjectsContentProps) {
   const [activeFilter, setActiveFilter] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
+  const [selectedProject, setSelectedProject] = useState<DetailProject | null>(
+    null
+  );
 
   const filterOptions = useMemo(() => {
     const predefined = ["all", "shipped", "active"];
@@ -61,6 +74,28 @@ export function ProjectsContent({ items, searchableData = [] }: ProjectsContentP
     return result;
   }, [items, searchableData, activeFilter, searchQuery]);
 
+  const handleSelectProject = useCallback(
+    (projectId: string) => {
+      const found = projects.find((p) => p.id === projectId);
+      if (found) {
+        setSelectedProject(found);
+      }
+    },
+    [projects]
+  );
+
+  const handleCloseDrawer = useCallback(() => {
+    setSelectedProject(null);
+  }, []);
+
+  const itemsWithAction = useMemo(() => {
+    return filteredItems.map((item) => ({
+      ...item,
+      actionLabel: item.actionLabel ?? "View specs",
+      onAction: () => handleSelectProject(item.id),
+    }));
+  }, [filteredItems, handleSelectProject]);
+
   const trimmedQuery = searchQuery.trim();
 
   return (
@@ -81,7 +116,10 @@ export function ProjectsContent({ items, searchableData = [] }: ProjectsContentP
       </p>
 
       {filteredItems.length > 0 ? (
-        <RuleList items={filteredItems} />
+        <RuleList
+          items={itemsWithAction}
+          onItemSelect={(item) => handleSelectProject(item.id)}
+        />
       ) : trimmedQuery.length > 0 ? (
         <p className="text-muted text-sm py-8 border-y border-border">
           {`No projects matching "${trimmedQuery}" found.`}
@@ -91,7 +129,11 @@ export function ProjectsContent({ items, searchableData = [] }: ProjectsContentP
           No {activeFilter} projects at the moment.
         </p>
       )}
+
+      <ProjectDetailDrawer
+        project={selectedProject}
+        onClose={handleCloseDrawer}
+      />
     </>
   );
 }
-
