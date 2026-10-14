@@ -34,12 +34,12 @@ jobs:
         run: |
           node <<'NODE'
           const title = process.env.PR_TITLE ?? "";
-          const validTitle = /^(?:(?:feat|fix|docs|ci|chore)(?:\([^)]+\))?: .+|refactor: .+)$/.test(title);
+          const validTitle = /^(?:feat|fix|docs|ci|chore|refactor)(?:\([^)]+\))?: .+$/.test(title);
 
           if (!validTitle) {
             console.error(`Invalid pull request title: '${title}'`);
             console.error("Expected: feat:, fix:, docs:, ci:, chore:, or refactor:, with a non-empty description.");
-            console.error("Scopes are allowed for feat, fix, docs, ci, and chore (for example: feat(ui): add dashboard).");
+            console.error("Scopes are allowed for all accepted types (for example: refactor(ui): simplify dashboard).");
             process.exit(1);
           }
           NODE
