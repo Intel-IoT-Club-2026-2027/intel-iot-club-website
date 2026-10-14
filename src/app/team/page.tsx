@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Header } from "@/src/components/Header";
 import { Footer } from "@/src/components/Footer";
 import teamData from "@/content/team.json";
+import { Breadcrumbs } from "@/src/components/Breadcrumbs";
 
 export const metadata: Metadata = {
   title: "Team",
@@ -34,6 +35,7 @@ export default function TeamPage() {
           aria-label="Team introduction"
           className="mx-auto px-6 pt-16 pb-12 max-w-[var(--container-max)]"
         >
+          <Breadcrumbs />
           <div className="flex items-center gap-2 mb-3">
             <span className="font-mono text-xs text-accent">04 leadership positions</span>
             <span className="font-mono text-xs text-muted">/ club direction</span>

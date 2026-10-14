@@ -3,6 +3,7 @@ import { Header } from "@/src/components/Header";
 import { Footer } from "@/src/components/Footer";
 import { ContactForm } from "@/src/components/ContactForm";
 import { CopyButton } from "@/src/components/CopyButton";
+import { Breadcrumbs } from "@/src/components/Breadcrumbs";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -20,6 +21,7 @@ export default function ContactPage() {
         <div
           className="mx-auto px-6 pt-16 pb-24 max-w-[var(--container-max)]"
         >
+          <Breadcrumbs />
           <h1
             className="font-display text-ink leading-tight mb-3 text-[length:var(--text-h1)]"
           >

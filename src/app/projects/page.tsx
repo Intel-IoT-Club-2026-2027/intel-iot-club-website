@@ -6,6 +6,7 @@ import {
   ProjectsContent,
   type SearchableProject,
 } from "@/src/components/ProjectsContent";
+import { Breadcrumbs } from "@/src/components/Breadcrumbs";
 import projectsData from "@/content/projects.json";
 
 export const metadata: Metadata = {
@@ -52,6 +53,7 @@ export default function ProjectsPage() {
         <div
           className="mx-auto px-6 pt-16 pb-24 max-w-[var(--container-max)]"
         >
+          <Breadcrumbs />
           <h1
             className="font-display text-ink leading-tight mb-3 text-[length:var(--text-h1)] font-display"
           >
