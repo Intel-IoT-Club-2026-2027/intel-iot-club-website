@@ -38,27 +38,9 @@ export function RuleList({ items, className = "" }: RuleListProps) {
         return (
           <li key={item.id} className="group">
             <div
-              role={hasDetail ? "button" : undefined}
-              tabIndex={hasDetail ? 0 : undefined}
-              aria-expanded={hasDetail ? isOpen : undefined}
-              aria-controls={hasDetail ? `detail-${item.id}` : undefined}
-              onClick={hasDetail ? () => toggle(item.id) : undefined}
-              onKeyDown={
-                hasDetail
-                  ? (e) => {
-                      if (e.key === "Enter" || e.key === " ") {
-                        e.preventDefault();
-                        toggle(item.id);
-                      }
-                    }
-                  : undefined
-              }
               className={[
                 "flex flex-col sm:flex-row sm:items-baseline gap-x-6 gap-y-1",
                 "py-4 px-0",
-                hasDetail
-                  ? "cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-[var(--radius-control)]"
-                  : "",
                 "transition-colors duration-[var(--dur-fast)]",
                 isOpen ? "text-accent" : "",
               ].join(" ")}
@@ -72,7 +54,17 @@ export function RuleList({ items, className = "" }: RuleListProps) {
                   isOpen ? "text-accent" : "text-ink",
                 ].join(" ")}
               >
-                {item.title}
+                {hasDetail ? (
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={`detail-${item.id}`}
+                    onClick={() => toggle(item.id)}
+                    className="text-left cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-[var(--radius-control)]"
+                  >
+                    {item.title}
+                  </button>
+                ) : item.title}
               </span>
 
               {/* Summary + meta row */}

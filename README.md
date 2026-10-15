@@ -230,3 +230,33 @@ Stuck on setup? Not sure where a change should go? Open a [GitHub Discussion](ht
 ---
 
 <sub>Intel IoT Club is a student community at Amrita Vishwa Vidyapeetham. Not affiliated with Intel Corporation.</sub>
+
+## End-to-end and accessibility tests
+
+Install dependencies and Chromium, then build the production app before testing:
+
+```bash
+pnpm install
+pnpm exec playwright install --with-deps chromium
+pnpm build
+pnpm test:e2e
+```
+
+Playwright starts and stops `next start` on port 3000 automatically; leave that
+port free. Rebuild after app changes so tests use the latest production code.
+Tests cover the seven primary routes, internal header/footer navigation, mobile
+overflow at 360px, and Axe accessibility audits in desktop and mobile Chromium.
+Mobile checks also open the navigation drawer. External services and email links
+are not requested by the internal navigation tests.
+
+Accessibility tests block serious and critical violations, including WCAG 2.1
+A/AA and Axe best-practice rules. Full audit results are attached to the report;
+automated checks do not replace manual keyboard and screen-reader testing.
+
+CI runs this suite after the production build on pull requests to `main`.
+Reports, failure screenshots, and traces are uploaded as the `playwright-report`
+artifact. To inspect a local HTML report:
+
+```bash
+pnpm exec playwright show-report
+```

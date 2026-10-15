@@ -16,6 +16,8 @@ const SKIP_DIRS = new Set([
   "out",
   "dist",
   ".vercel",
+  "playwright-report",
+  "test-results",
 ]);
 
 const TYPOS = {

@@ -62,7 +62,7 @@ export default function ProjectsPage() {
           <p
             className="text-muted mb-12 text-[length:var(--text-body)] leading-[var(--leading-body)] max-w-[var(--measure)]"
           >
-            Hardware and software we&apos;ve built and shipped. Click a row to
+            Hardware and software we&apos;ve built and shipped. Select a project title to
             read more.
           </p>
 
