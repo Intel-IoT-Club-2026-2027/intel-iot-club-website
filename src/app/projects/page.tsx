@@ -6,6 +6,8 @@ import {
   ProjectsContent,
   type SearchableProject,
 } from "@/src/components/ProjectsContent";
+import { type DetailProject } from "@/src/components/ProjectDetailDrawer";
+import { Breadcrumbs } from "@/src/components/Breadcrumbs";
 import projectsData from "@/content/projects.json";
 
 export const metadata: Metadata = {
@@ -14,17 +16,7 @@ export const metadata: Metadata = {
     "Hardware and software projects built and shipped by Intel IoT Club members at Amrita Coimbatore.",
 };
 
-type RawProject = {
-  id: string;
-  title: string;
-  tagline: string;
-  description: string;
-  stack: string[];
-  status: string;
-  github: string;
-};
-
-const raw = projectsData as RawProject[];
+const raw = projectsData as DetailProject[];
 
 const PROJECTS: RuleItem[] = raw.map((p) => ({
   id: p.id,
@@ -34,6 +26,7 @@ const PROJECTS: RuleItem[] = raw.map((p) => ({
   href: p.github,
   hrefLabel: "GitHub",
   detail: p.description,
+  actionLabel: "View specs",
 }));
 
 const SEARCHABLE: SearchableProject[] = raw.map((p) => ({
@@ -52,23 +45,26 @@ export default function ProjectsPage() {
         <div
           className="mx-auto px-6 pt-16 pb-24 max-w-[var(--container-max)]"
         >
+          <Breadcrumbs />
           <h1
-            className="font-display text-ink leading-tight mb-3 text-[length:var(--text-h1)] font-display"
+            className="font-display text-ink leading-tight mb-3 text-[length:var(--text-h1)]"
           >
             Projects
           </h1>
           <p
             className="text-muted mb-12 text-[length:var(--text-body)] leading-[var(--leading-body)] max-w-[var(--measure)]"
           >
-            Hardware and software we&apos;ve built and shipped. Click a row to
-            read more.
+            Hardware and software we&apos;ve built and shipped. Click a row or &quot;View specs&quot; to inspect architecture, pinouts, and hardware specifications.
           </p>
 
-          <ProjectsContent items={PROJECTS} searchableData={SEARCHABLE} />
+          <ProjectsContent
+            items={PROJECTS}
+            searchableData={SEARCHABLE}
+            projects={raw}
+          />
         </div>
       </main>
       <Footer />
     </>
   );
 }
-

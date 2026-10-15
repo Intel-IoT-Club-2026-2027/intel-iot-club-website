@@ -32,7 +32,7 @@ export function ProjectFilter({
               "transition-colors duration-[var(--dur-fast)]",
               "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
               isActive
-                ? "border-accent text-accent bg-accent-dim"
+                ? "border-accent text-ink bg-accent-dim"
                 : "border-border text-muted hover:text-ink hover:border-accent",
             ].join(" ")}
           >

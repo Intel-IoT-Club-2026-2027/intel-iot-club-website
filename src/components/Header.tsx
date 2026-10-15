@@ -7,6 +7,7 @@ import Image from "next/image";
 const NAV_LINKS = [
   { href: "/projects", label: "Projects" },
   { href: "/wings", label: "Wings" },
+  { href: "/lab", label: "Lab" },
   { href: "/programme", label: "Programme" },
   { href: "/notes", label: "Notes" },
   { href: "/team", label: "Team" },
@@ -47,6 +48,7 @@ export function Header() {
             width={120}
             height={40}
             className="h-10 w-auto"
+            style={{ width: "auto" }}
             priority
           />
         </Link>

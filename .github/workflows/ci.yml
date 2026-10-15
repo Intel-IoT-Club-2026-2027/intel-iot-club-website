@@ -27,6 +27,23 @@ jobs:
       - name: Install dependencies
         run: pnpm install
 
+      - name: Validate pull request title
+        if: github.event_name == 'pull_request'
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          node <<'NODE'
+          const title = process.env.PR_TITLE ?? "";
+          const validTitle = /^(?:feat|fix|docs|ci|chore|refactor)(?:\([^)]+\))?: .+$/.test(title);
+
+          if (!validTitle) {
+            console.error(`Invalid pull request title: '${title}'`);
+            console.error("Expected: feat:, fix:, docs:, ci:, chore:, or refactor:, with a non-empty description.");
+            console.error("Scopes are allowed for all accepted types (for example: refactor(ui): simplify dashboard).");
+            process.exit(1);
+          }
+          NODE
+
       - name: Run Linter
         run: pnpm lint
 
@@ -38,3 +55,20 @@ jobs:
 
       - name: Build Next.js
         run: pnpm build
+
+      - name: Install Playwright Chromium
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Run end-to-end and accessibility tests
+        run: pnpm test:e2e
+
+      - name: Upload Playwright reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14
+          if-no-files-found: ignore
