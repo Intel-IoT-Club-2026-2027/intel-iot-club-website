@@ -115,6 +115,7 @@ intel-iot-club-website/
 │   │   ├── page.tsx      Homepage
 │   │   ├── projects/     /projects page
 │   │   ├── wings/        /wings page
+│   │   ├── lab/          /lab page
 │   │   ├── team/         /team page
 │   │   ├── programme/    /programme page
 │   │   ├── join/         /join page
@@ -123,6 +124,7 @@ intel-iot-club-website/
 │   └── styles/
 │       └── tokens.css    All design tokens (colours, fonts, spacing)
 ├── content/
+│   ├── hardware.json     Hardware lab & equipment data
 │   ├── projects.json     Project data
 │   └── wings.json        Wing data
 ├── public/               Static assets (logo, images)

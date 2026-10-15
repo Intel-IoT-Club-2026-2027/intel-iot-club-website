@@ -36,7 +36,7 @@ export function RuleList({ items, className = "" }: RuleListProps) {
         const hasDetail = Boolean(item.detail);
 
         return (
-          <li key={item.id} className="group">
+          <li key={item.id} id={item.id} className="group">
             <div
               role={hasDetail ? "button" : undefined}
               tabIndex={hasDetail ? 0 : undefined}
