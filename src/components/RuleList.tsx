@@ -46,42 +46,9 @@ export function RuleList({
         return (
           <li key={item.id} id={item.id} className="group">
             <div
-              role={isClickable ? "button" : undefined}
-              tabIndex={isClickable ? 0 : undefined}
-              aria-expanded={onItemSelect ? undefined : hasDetail ? isOpen : undefined}
-              aria-controls={onItemSelect ? undefined : hasDetail ? `detail-${item.id}` : undefined}
-              aria-haspopup={onItemSelect ? "dialog" : undefined}
-              onClick={
-                isClickable
-                  ? () => {
-                      if (onItemSelect) {
-                        onItemSelect(item);
-                      } else if (hasDetail) {
-                        toggle(item.id);
-                      }
-                    }
-                  : undefined
-              }
-              onKeyDown={
-                isClickable
-                  ? (e) => {
-                      if (e.key === "Enter" || e.key === " ") {
-                        e.preventDefault();
-                        if (onItemSelect) {
-                          onItemSelect(item);
-                        } else if (hasDetail) {
-                          toggle(item.id);
-                        }
-                      }
-                    }
-                  : undefined
-              }
               className={[
                 "flex flex-col sm:flex-row sm:items-baseline gap-x-6 gap-y-1",
                 "py-4 px-0",
-                isClickable
-                  ? "cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-[var(--radius-control)]"
-                  : "",
                 "transition-colors duration-[var(--dur-fast)]",
                 isOpen ? "text-accent" : "",
               ].join(" ")}
@@ -95,7 +62,26 @@ export function RuleList({
                   isOpen ? "text-accent" : "text-ink",
                 ].join(" ")}
               >
-                {item.title}
+                {isClickable ? (
+                  <button
+                    type="button"
+                    aria-expanded={onItemSelect ? undefined : hasDetail ? isOpen : undefined}
+                    aria-controls={onItemSelect ? undefined : hasDetail ? `detail-${item.id}` : undefined}
+                    aria-haspopup={onItemSelect ? "dialog" : undefined}
+                    onClick={() => {
+                      if (onItemSelect) {
+                        onItemSelect(item);
+                      } else if (hasDetail) {
+                        toggle(item.id);
+                      }
+                    }}
+                    className="text-left cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-[var(--radius-control)]"
+                  >
+                    {item.title}
+                  </button>
+                ) : (
+                  item.title
+                )}
               </span>
 
               {/* Summary + meta row */}

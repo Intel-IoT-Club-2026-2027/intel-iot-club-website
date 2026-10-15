@@ -46,9 +46,11 @@ p {
   max-width: var(--measure);
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+@layer base {
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
 }
 
 /* --- Focus ring ------------------------------------------------------------ */
