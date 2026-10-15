@@ -19,6 +19,7 @@ const SHORTCUT_GROUPS: { category: string; shortcuts: ShortcutItem[] }[] = [
       { keys: ["g", "h"], description: "Navigate to Home (/)" },
       { keys: ["g", "p"], description: "Navigate to Projects (/projects)" },
       { keys: ["g", "w"], description: "Navigate to Wings (/wings)" },
+      { keys: ["g", "l"], description: "Navigate to Lab (/lab)" },
       { keys: ["g", "t"], description: "Navigate to Team (/team)" },
       { keys: ["g", "j"], description: "Navigate to Join (/join)" },
       { keys: ["g", "c"], description: "Navigate to Contact (/contact)" },
@@ -95,6 +96,9 @@ export function KeyboardShortcutsModal() {
             break;
           case "w":
             destination = "/wings";
+            break;
+          case "l":
+            destination = "/lab";
             break;
           case "t":
             destination = "/team";

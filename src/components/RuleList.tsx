@@ -44,7 +44,7 @@ export function RuleList({
         const isClickable = Boolean(onItemSelect) || hasDetail;
 
         return (
-          <li key={item.id} className="group">
+          <li key={item.id} id={item.id} className="group">
             <div
               role={isClickable ? "button" : undefined}
               tabIndex={isClickable ? 0 : undefined}

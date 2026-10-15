@@ -1,0 +1,214 @@
+[
+  {
+    "id": "nvidia-jetson-orin-nano",
+    "name": "NVIDIA Jetson Orin Nano",
+    "category": "Edge Compute & Single Board Computers",
+    "specs": {
+      "Compute Architecture": "6-core ARM Cortex-A78AE v8.2 64-bit CPU",
+      "GPU & AI": "1024-core Ampere architecture with 32 Tensor Cores",
+      "AI Throughput": "40 TOPS (INT8)",
+      "Memory": "8GB 128-bit LPDDR5 @ 68 GB/s",
+      "Storage": "M.2 Key M NVMe PCIe Gen4 slot",
+      "Power Modes": "7W to 15W configurable operating modes"
+    },
+    "protocols": ["PCIe Gen4", "Gigabit Ethernet", "USB 3.2 Gen2", "I2C", "SPI", "UART", "MIPI-CSI-2"],
+    "availability": "Available in Lab",
+    "projectsUsing": []
+  },
+  {
+    "id": "intel-neural-compute-stick-2",
+    "name": "Intel Neural Compute Stick 2",
+    "category": "Edge Compute & Single Board Computers",
+    "specs": {
+      "Vision Processing Unit": "Intel Movidius Myriad X VPU",
+      "Compute Cores": "16 programmable SHAVE Cores & dedicated Neural Compute Engine",
+      "Framework Compatibility": "OpenVINO Toolkit, ONNX, TensorFlow, Caffe",
+      "Host Interface": "USB 3.1 Gen 1 Type-A plug-and-play",
+      "Power": "USB bus powered (< 2.5W typical)"
+    },
+    "protocols": ["USB 3.1 Gen 1", "USB 2.0"],
+    "availability": "Available in Lab",
+    "projectsUsing": []
+  },
+  {
+    "id": "raspberry-pi-4-model-b",
+    "name": "Raspberry Pi 4 Model B",
+    "category": "Edge Compute & Single Board Computers",
+    "specs": {
+      "Processor": "Broadcom BCM2711, Quad-core Cortex-A72 64-bit @ 1.5GHz",
+      "Memory": "8GB LPDDR4-3200 SDRAM",
+      "Networking": "Gigabit Ethernet, 2.4/5.0 GHz 802.11ac Wi-Fi, BLE 5.0",
+      "Display Outputs": "2 × micro-HDMI ports up to 4kp60",
+      "Expansion": "Standard 40-pin GPIO header"
+    },
+    "protocols": ["Gigabit Ethernet", "USB 3.0", "I2C", "SPI", "UART", "PWM"],
+    "availability": "In Deployment",
+    "projectsUsing": ["smart-grocery-basket"]
+  },
+  {
+    "id": "esp32-s3-devkit",
+    "name": "ESP32-S3 DevKit",
+    "category": "Microcontrollers & SOCs",
+    "specs": {
+      "Processor": "Xtensa 32-bit LX7 dual-core up to 240 MHz",
+      "Memory": "512 KB SRAM, 384 KB ROM, 8MB Flash, 8MB Octal PSRAM",
+      "Wireless Subsystem": "2.4 GHz Wi-Fi (802.11 b/g/n) and Bluetooth 5 (LE)",
+      "Hardware Acceleration": "Vector instructions for on-chip ML & DSP routines",
+      "GPIO Matrix": "45 programmable GPIOs with capacitive touch sensing"
+    },
+    "protocols": ["I2C", "SPI", "UART", "CAN (TWAI)", "I2S", "PWM", "ADC", "USB OTG"],
+    "availability": "In Deployment",
+    "projectsUsing": ["smart-grocery-basket", "bicycle-stand-locker"]
+  },
+  {
+    "id": "stm32-nucleo-f446re",
+    "name": "STM32 Nucleo-64 (F446RE)",
+    "category": "Microcontrollers & SOCs",
+    "specs": {
+      "Core": "ARM 32-bit Cortex-M4 with FPU & adaptive real-time accelerator @ 180 MHz",
+      "On-chip Memory": "512 KB Flash memory, 128 KB SRAM",
+      "Onboard Tools": "Integrated ST-LINK/V2-1 debugger & virtual COM port",
+      "Header Support": "Arduino Uno V3 connectivity & ST morpho extension pinout",
+      "Analog / Timers": "3 × 12-bit ADCs (up to 2.4 MSPS), 2 × DACs, 17 timers"
+    },
+    "protocols": ["CAN 2.0B", "SPI", "I2C", "USART", "UART", "I2S", "SAI", "USB 2.0 OTG FS"],
+    "availability": "Available in Lab",
+    "projectsUsing": []
+  },
+  {
+    "id": "raspberry-pi-pico-w",
+    "name": "Raspberry Pi Pico W",
+    "category": "Microcontrollers & SOCs",
+    "specs": {
+      "Microcontroller": "RP2040 dual-core ARM Cortex-M0+ up to 133 MHz",
+      "Memory": "264 KB on-chip SRAM, 2MB onboard QSPI Flash",
+      "Wireless Connectivity": "Infineon CYW43439 2.4GHz Wi-Fi 4 (802.11n) & BLE 5.2",
+      "Programmable I/O": "8 × PIO state machines for custom peripheral protocol synthesis",
+      "Form Factor": "Castellated module allowing direct soldering to carrier boards"
+    },
+    "protocols": ["SPI", "I2C", "UART", "PWM", "ADC", "PIO"],
+    "availability": "Available in Lab",
+    "projectsUsing": []
+  },
+  {
+    "id": "rplidar-a1m8-laser-scanner",
+    "name": "RPLiDAR A1M8 360° Laser Range Scanner",
+    "category": "Sensors & Actuators",
+    "specs": {
+      "Measuring Distance": "0.15m to 12m radius coverage",
+      "Scan Frequency": "5.5 Hz to 10 Hz adaptive rotational speed",
+      "Sample Rate": "8,000 samples per second (OPM high-speed core)",
+      "Angular Resolution": "≤ 1° resolution at 5.5 Hz scan rate",
+      "Laser Safety": "Class 1 FDA eye-safety compliance standard"
+    },
+    "protocols": ["UART (115200 bps)", "PWM Motor Control"],
+    "availability": "Available in Lab",
+    "projectsUsing": []
+  },
+  {
+    "id": "bosch-bno055-imu",
+    "name": "Bosch BNO055 9-DOF Absolute Orientation Sensor",
+    "category": "Sensors & Actuators",
+    "specs": {
+      "Triaxial Elements": "14-bit accelerometer, 16-bit gyroscope, geomagnetic field sensor",
+      "Onboard Fusion": "32-bit Cortex M0+ running BSX3.0 FusionLib coprocessor algorithms",
+      "Computed Outputs": "Quaternions, Euler angles, rotation matrix, linear acceleration, gravity",
+      "Operating Voltage": "2.4V to 3.6V power rails with onboard logic level shifter",
+      "Calibration": "Automatic continuous dynamic sensor offset calibration"
+    },
+    "protocols": ["I2C (Standard / Fast)", "UART", "HID-I2C"],
+    "availability": "Available in Lab",
+    "projectsUsing": []
+  },
+  {
+    "id": "mlx90640-thermal-camera",
+    "name": "Melexis MLX90640 32x24 IR Array Thermal Camera",
+    "category": "Sensors & Actuators",
+    "specs": {
+      "Pixel Resolution": "32 × 24 pixels (768 infrared pixels total matrix)",
+      "Field of View": "55° × 35° narrow standard lens",
+      "Measurement Range": "-40°C to 300°C target temperature measurement",
+      "Accuracy": "±1.0°C typical accuracy in ambient operating conditions",
+      "Programmable Refresh": "0.5 Hz to 64 Hz selectable frame capture rates"
+    },
+    "protocols": ["I2C (Fast Mode+ up to 1MHz)"],
+    "availability": "Available in Lab",
+    "projectsUsing": []
+  },
+  {
+    "id": "solenoid-relay-actuator-kit",
+    "name": "Industrial Solenoid Lock & Isolated Relay Module",
+    "category": "Sensors & Actuators",
+    "specs": {
+      "Electromagnetic Latch": "12V DC 0.8A High-Torque steel solenoid tongue",
+      "Switching Circuit": "Optocoupler-isolated 5V/10A Songle relay channel with flyback diode",
+      "Holding Strength": "≥ 150 kg pull resistance rating for physical access security",
+      "State Sensing": "Integrated micro-switch feedback line for deadbolt position detection",
+      "Duty Cycle": "Continuous intermittent pulse excitation (< 10s per cycle)"
+    },
+    "protocols": ["GPIO", "Relay Control", "Contact Sensing"],
+    "availability": "In Deployment",
+    "projectsUsing": ["bicycle-stand-locker"]
+  },
+  {
+    "id": "digital-oscilloscope-100mhz",
+    "name": "Digital Storage Oscilloscope 100MHz (2-Channel)",
+    "category": "Lab Test & Prototyping Gear",
+    "specs": {
+      "Analog Bandwidth": "100 MHz analog input bandwidth",
+      "Input Channels": "2 analog channels + external trigger input",
+      "Real-time Sample Rate": "1 GSa/s maximum sample rate",
+      "Memory Depth": "28 Mpts standard deep acquisition memory",
+      "Waveform Capture Rate": "Up to 50,000 wfms/s real-time capture rate",
+      "Protocol Triggers & Decode": "Hardware I2C, SPI, RS232, and UART decoding triggers"
+    },
+    "protocols": ["USB-TMC", "LAN (LXI Core)", "RS-232", "Protocol Decode (I2C/SPI/UART)"],
+    "availability": "Available in Lab",
+    "projectsUsing": []
+  },
+  {
+    "id": "logic-analyzer-24mhz",
+    "name": "USB Logic Analyzer 24MHz 8-Channel",
+    "category": "Lab Test & Prototyping Gear",
+    "specs": {
+      "Channels": "8 digital logic channels with synchronous streaming",
+      "Sampling Speed": "Up to 24 MHz per channel continuous real-time streaming",
+      "Voltage Levels": "-0.5V to 5.25V logic tolerance (3.3V and 5V TTL/CMOS)",
+      "Host Software": "Sigrok / PulseView open-source waveform capture and analysis",
+      "Protocol Decoders": "100+ protocol decoders including I2C, SPI, UART, CAN, 1-Wire, JTAG"
+    },
+    "protocols": ["USB 2.0 High-Speed", "I2C", "SPI", "UART", "CAN", "1-Wire", "JTAG"],
+    "availability": "Available in Lab",
+    "projectsUsing": []
+  },
+  {
+    "id": "soldering-station-temperature-controlled",
+    "name": "Soldering & Desoldering Rework Station (ESD-Safe)",
+    "category": "Lab Test & Prototyping Gear",
+    "specs": {
+      "Heating Elements": "75W rapid ceramic element soldering iron + 650W hot air rework gun",
+      "Temperature Range": "100°C to 480°C microcomputer PID temperature control",
+      "Airflow Volume": "Up to 120 L/min brushless vortex fan airflow delivery",
+      "Chassis Safety": "ESD-Safe grounded tip chassis with auto-sleep thermal standby",
+      "Nozzle Attachments": "Quick-swap 3mm, 5mm, 8mm, and 10mm focused hot-air nozzles"
+    },
+    "protocols": ["Manual Workbench Calibration", "ESD Ground"],
+    "availability": "Available in Lab",
+    "projectsUsing": []
+  },
+  {
+    "id": "benchtop-dc-power-supply",
+    "name": "Benchtop DC Linear Power Supply (30V / 5A)",
+    "category": "Lab Test & Prototyping Gear",
+    "specs": {
+      "Voltage Range": "0 to 30.00 V continuously adjustable",
+      "Current Range": "0 to 5.000 A continuously adjustable",
+      "Resolution": "4-digit high-resolution dual LED voltage and current readouts",
+      "Operating Modes": "Constant Voltage (CV) and Constant Current (CC) automatic crossover",
+      "Protection Architecture": "Over-Voltage (OVP), Over-Current (OCP), and Over-Temperature (OTP)"
+    },
+    "protocols": ["Banana Jack Outputs", "Sense Terminals", "Earth Ground"],
+    "availability": "Available in Lab",
+    "projectsUsing": []
+  }
+]
