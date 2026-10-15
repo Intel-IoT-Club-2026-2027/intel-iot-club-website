@@ -6,6 +6,7 @@ import {
   type HardwareItem,
   type ProjectReference,
 } from "@/src/components/LabInventoryGrid";
+import { PinoutVisualizer } from "@/src/components/PinoutVisualizer";
 import { Breadcrumbs } from "@/src/components/Breadcrumbs";
 import hardwareData from "@/content/hardware.json";
 import projectsData from "@/content/projects.json";
@@ -94,8 +95,22 @@ export default function LabPage() {
           </div>
         </section>
 
+        {/* Interactive Pinout & Multiplexer Workbench Section */}
+        <div className="mx-auto px-6 pb-16 max-w-[var(--container-max)]">
+          <PinoutVisualizer />
+        </div>
+
         {/* Hardware Directory Grid Section */}
-        <div className="mx-auto px-6 pb-24 max-w-[var(--container-max)]">
+        <div className="mx-auto px-6 pb-24 max-w-[var(--container-max)] border-t border-border pt-16">
+          <div className="mb-8">
+            <span className="font-mono text-xs text-accent">equipment inventory</span>
+            <h2 className="font-display text-ink text-[length:var(--text-h2)] mt-1">
+              Lab Hardware Directory
+            </h2>
+            <p className="text-sm text-muted mt-1 max-w-xl">
+              Browse microcontrollers, development kits, sensor packages, and test bench gear available for checkout and prototyping.
+            </p>
+          </div>
           <LabInventoryGrid items={inventory} projects={projectsList} />
         </div>
       </main>
