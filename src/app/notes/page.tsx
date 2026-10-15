@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import notesData from "@/content/notes.json";
 import { Header } from "@/src/components/Header";
 import { Footer } from "@/src/components/Footer";
+import { Breadcrumbs } from "@/src/components/Breadcrumbs";
 import { NotesList, type NoteItem } from "@/src/components/NotesList";
 
 export const metadata: Metadata = {
-  title: "Engineering Notes & Technical Teardowns | Intel IoT Club",
+  title: "Engineering Notes",
   description:
-    "Deep dives, PCB teardowns, and firmware notes from the lab authored by Intel IoT Club members.",
+    "Deep dives, PCB teardowns, and firmware notes from the lab authored by Intel IoT Club members at Amrita Coimbatore.",
 };
 
 export default function NotesPage() {
@@ -18,16 +19,18 @@ export default function NotesPage() {
       <Header />
       <main
         id="main-content"
-        className="mx-auto px-6 py-12 md:py-16 max-w-[var(--container-max)] min-h-[calc(100vh-16rem)]"
+        className="mx-auto px-6 pt-16 pb-24 max-w-[var(--container-max)] min-h-[calc(100vh-16rem)]"
       >
-        <header className="border-b border-border pb-8">
-          <p className="text-xs uppercase tracking-widest font-mono text-accent mb-2">
-            Publications
-          </p>
-          <h1 className="text-3xl md:text-4xl font-serif text-ink tracking-tight mb-4">
+        <Breadcrumbs />
+        <header className="border-b border-border pb-8 mb-8">
+          <div className="flex items-center gap-2 mb-3">
+            <span className="font-mono text-xs text-accent">03 publications</span>
+            <span className="font-mono text-xs text-muted">/ technical teardowns</span>
+          </div>
+          <h1 className="font-display text-ink text-[length:var(--text-h1)] leading-tight mb-4">
             Engineering Notes
           </h1>
-          <p className="text-base text-muted max-w-[66ch] leading-relaxed">
+          <p className="text-muted text-[length:var(--text-body)] leading-[var(--leading-body)] max-w-[var(--measure)]">
             Deep dives, PCB teardowns, and firmware notes from the lab. Technical writeups, circuit
             reverse engineering teardowns, and engineering reports authored by club members.
           </p>

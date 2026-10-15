@@ -55,25 +55,24 @@ export function NotesList({ notes, initialNotes }: NotesListProps) {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search titles, abstracts, or tags (e.g. TinyML, RFID, MOSFET)..."
-          className="w-full rounded-md border border-border/40 bg-background/50 px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+          className="w-full rounded-[var(--radius-control)] border border-border bg-surface px-4 py-2.5 text-sm text-ink placeholder:text-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         />
       </div>
 
-      {/* Wing Filter Tabs */}
-      <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter notes by wing">
+      {/* Wing Filter Controls */}
+      <div className="flex flex-wrap gap-2" role="group" aria-label="Filter notes by wing">
         {WINGS.map((wing) => {
           const isActive = selectedWing === wing;
           return (
             <button
               key={wing}
               type="button"
-              role="tab"
-              aria-selected={isActive}
+              aria-pressed={isActive}
               onClick={() => setSelectedWing(wing)}
-              className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
+              className={`rounded-[var(--radius-control)] px-3 py-1.5 text-xs font-mono transition-colors duration-[var(--dur-fast)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                 isActive
-                  ? "bg-primary text-primary-foreground"
-                  : "bg-muted/40 text-muted-foreground hover:bg-muted hover:text-foreground"
+                  ? "bg-accent-dim text-accent border border-accent/40 font-medium"
+                  : "bg-surface text-muted border border-border hover:text-ink hover:border-border"
               }`}
             >
               {wing}
@@ -82,60 +81,65 @@ export function NotesList({ notes, initialNotes }: NotesListProps) {
         })}
       </div>
 
+      {/* Results Count */}
+      <p aria-live="polite" className="text-xs font-mono text-muted">
+        Showing {filteredNotes.length} of {items.length} notes
+      </p>
+
       {/* Notes Feed */}
       {filteredNotes.length === 0 ? (
-        <div className="py-12 text-center">
-          <p className="text-sm text-muted-foreground">
+        <div className="py-12 text-center border-y border-border">
+          <p className="text-sm text-muted">
             No engineering notes found matching your criteria.
           </p>
         </div>
       ) : (
-        <div className="divide-y divide-border/20 border-t border-border/20">
+        <div className="divide-y divide-border border-y border-border">
           {filteredNotes.map((note) => {
             const timeToRead = note.readingTime ?? note.readTime;
             return (
               <article key={note.slug} className="py-8 space-y-3">
                 {/* Metadata row with subtle slash separators */}
-                <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-                  <span className="font-semibold text-primary uppercase tracking-wider">
+                <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-muted">
+                  <span className="text-accent font-medium">
                     {note.wing}
                   </span>
                   {timeToRead && (
                     <>
-                      <span className="text-muted/60 font-mono" aria-hidden="true">
+                      <span className="text-border" aria-hidden="true">
                         /
                       </span>
                       <span>{timeToRead}</span>
                     </>
                   )}
-                  <span className="text-muted/60 font-mono" aria-hidden="true">
+                  <span className="text-border" aria-hidden="true">
                     /
                   </span>
                   <span>{note.date}</span>
-                  <span className="text-muted/60 font-mono" aria-hidden="true">
+                  <span className="text-border" aria-hidden="true">
                     /
                   </span>
                   <span>By {note.author}</span>
                 </div>
 
                 {/* Title */}
-                <h2 className="text-xl md:text-2xl font-bold tracking-tight text-foreground font-serif">
+                <h2 className="text-xl md:text-2xl font-display text-ink font-normal leading-snug">
                   {note.title}
                 </h2>
 
                 {/* Abstract */}
-                <p className="text-sm md:text-base text-muted-foreground leading-relaxed max-w-3xl">
+                <p className="text-sm md:text-base text-muted leading-relaxed max-w-[var(--measure)]">
                   {note.abstract}
                 </p>
 
                 {/* Tags */}
-                <div className="flex flex-wrap gap-1.5 pt-1">
+                <div className="flex flex-wrap gap-1.5 pt-1" aria-label="Tags">
                   {note.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded bg-muted/30 px-2 py-0.5 text-xs font-mono text-muted-foreground"
+                      className="rounded-[var(--radius-control)] bg-surface border border-border px-2 py-0.5 text-xs font-mono text-muted"
                     >
-                      #{tag}
+                      {tag}
                     </span>
                   ))}
                 </div>
