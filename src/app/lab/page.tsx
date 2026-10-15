@@ -1,19 +1,18 @@
 import type { Metadata } from "next";
 import { Header } from "@/src/components/Header";
 import { Footer } from "@/src/components/Footer";
-import {
-  LabInventoryGrid,
-  type HardwareItem,
-  type ProjectReference,
-} from "@/src/components/LabInventoryGrid";
 import { Breadcrumbs } from "@/src/components/Breadcrumbs";
+import {
+  LabWorkbenchView,
+} from "@/src/components/LabWorkbenchView";
+import { type HardwareItem, type ProjectReference } from "@/src/components/LabInventoryGrid";
 import hardwareData from "@/content/hardware.json";
 import projectsData from "@/content/projects.json";
 
 export const metadata: Metadata = {
-  title: "Hardware Lab & Equipment",
+  title: "Hardware Lab & Workbenches",
   description:
-    "Physical microcontrollers, edge compute nodes, sensors, and workbench test instruments available in the Intel IoT Club lab at Amrita Coimbatore.",
+    "Physical microcontrollers, edge compute nodes, sensors, interactive power budget calculators, and workbench instruments at the Intel IoT Club lab.",
 };
 
 const inventory = hardwareData as unknown as HardwareItem[];
@@ -25,12 +24,6 @@ const projectsList: ProjectReference[] = (
 }));
 
 export default function LabPage() {
-  const totalUnits = inventory.length;
-  const inDeploymentCount = inventory.filter(
-    (item) => item.availability === "In Deployment"
-  ).length;
-  const availableCount = totalUnits - inDeploymentCount;
-
   return (
     <>
       <Header />
@@ -38,65 +31,29 @@ export default function LabPage() {
         {/* Lab Introduction Hero */}
         <section
           aria-label="Hardware lab overview"
-          className="mx-auto px-6 pt-16 pb-12 max-w-[var(--container-max)]"
+          className="mx-auto px-6 pt-16 pb-8 max-w-[var(--container-max)]"
         >
           <Breadcrumbs />
           <div className="flex items-center gap-2 mb-3">
             <span className="font-mono text-xs text-accent">04 lab</span>
-            <span className="font-mono text-xs text-muted">/ workbench inventory</span>
+            <span className="font-mono text-xs text-muted">/ engineering workbenches</span>
           </div>
 
           <h1 className="font-display text-ink leading-tight mb-4 text-[length:var(--text-h1)]">
-            Hardware lab &amp; equipment
+            Hardware lab &amp; workbenches
           </h1>
 
           <p className="text-muted text-[length:var(--text-body)] leading-[var(--leading-body)] max-w-[var(--measure)]">
             The club operates a dedicated physical hardware workbench at Amrita
             Coimbatore. Members prototype with high-density edge compute nodes,
             real-time microcontrollers, multi-modal sensor arrays, and precision
-            test bench instruments.
+            power profiling engines.
           </p>
-
-          {/* Workbench Status Telemetry Strip */}
-          <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-4 p-4 bg-surface border border-border rounded-[var(--radius-panel)] max-w-3xl">
-            <div>
-              <span className="block font-mono text-[11px] text-muted uppercase">
-                Cataloged Units
-              </span>
-              <span className="font-mono text-lg font-medium text-ink">
-                {totalUnits}
-              </span>
-            </div>
-            <div>
-              <span className="block font-mono text-[11px] text-muted uppercase">
-                Available for Builds
-              </span>
-              <span className="font-mono text-lg font-medium text-accent">
-                {availableCount}
-              </span>
-            </div>
-            <div>
-              <span className="block font-mono text-[11px] text-muted uppercase">
-                Active in Field
-              </span>
-              <span className="font-mono text-lg font-medium text-ink">
-                {inDeploymentCount}
-              </span>
-            </div>
-            <div>
-              <span className="block font-mono text-[11px] text-muted uppercase">
-                Categories
-              </span>
-              <span className="font-mono text-lg font-medium text-ink">
-                04
-              </span>
-            </div>
-          </div>
         </section>
 
-        {/* Hardware Directory Grid Section */}
+        {/* Lab Workbench Navigation & Interactive Modules */}
         <div className="mx-auto px-6 pb-24 max-w-[var(--container-max)]">
-          <LabInventoryGrid items={inventory} projects={projectsList} />
+          <LabWorkbenchView inventory={inventory} projectsList={projectsList} />
         </div>
       </main>
       <Footer />
