@@ -68,7 +68,7 @@ const RING_CONFIG: Record<
     label: "Hold",
     description: "Legacy or phased out in favor of modern alternatives",
     dotClass: "bg-muted/40",
-    badgeClass: "text-muted/60 border-border/60 bg-surface/50 line-through decoration-border",
+    badgeClass: "text-muted border-border bg-surface line-through decoration-border",
   },
 };
 
@@ -372,7 +372,7 @@ export function TechRadar() {
                             >
                               {tech.ring}
                             </span>
-                            <span className="truncate text-[11px] text-muted/80">
+                            <span className="truncate text-[11px] text-muted">
                               {tech.wing}
                             </span>
                           </div>

@@ -131,7 +131,7 @@ export function TeamDirectory({ members }: TeamDirectoryProps) {
                 onKeyDown={(e) => handleKeyDown(e, idx)}
                 className={`relative inline-flex items-center gap-2 px-3 py-1.5 text-xs font-mono rounded-[var(--radius-control)] transition-colors duration-[var(--dur-fast)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:translate-y-[1px] ${
                   isSelected
-                    ? "text-accent font-medium"
+                    ? "text-ink font-medium"
                     : "text-muted hover:text-ink hover:bg-bg/40"
                 }`}
               >
@@ -154,7 +154,7 @@ export function TeamDirectory({ members }: TeamDirectoryProps) {
                 <span
                   className={`relative z-10 text-[11px] px-1.5 py-0.2 rounded-[var(--radius-control)] transition-colors duration-[var(--dur-fast)] ${
                     isSelected
-                      ? "bg-accent/20 text-accent font-semibold"
+                      ? "bg-accent/20 text-ink font-semibold"
                       : "bg-bg text-muted border border-border"
                   }`}
                 >
@@ -200,7 +200,7 @@ export function TeamDirectory({ members }: TeamDirectoryProps) {
                         {member.name}
                       </h2>
                       <div className="mt-2">
-                        <span className="inline-block bg-accent-dim text-accent rounded-[var(--radius-control)] px-2 py-0.5 text-xs font-mono">
+                        <span className="inline-block bg-accent-dim text-ink border border-accent/40 rounded-[var(--radius-control)] px-2 py-0.5 text-xs font-mono">
                           {member.role}
                         </span>
                       </div>

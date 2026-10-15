@@ -357,7 +357,7 @@ export function LiveTelemetryStream() {
               className={`relative inline-flex w-2.5 h-2.5 rounded-full transition-colors duration-150 ${
                 isPlaying
                   ? "bg-accent"
-                  : "bg-muted/40"
+                  : "bg-muted"
               }`}
             />
           </div>
@@ -381,7 +381,7 @@ export function LiveTelemetryStream() {
                     className={`inline-block w-1.5 h-1.5 rounded-full transition-all duration-150 ${
                       isPlaying
                         ? "bg-accent"
-                        : "bg-muted/30"
+                        : "bg-muted"
                     }`}
                   />
                   <span>PWR</span>
@@ -392,7 +392,7 @@ export function LiveTelemetryStream() {
                     className={`inline-block w-1.5 h-1.5 rounded-full transition-all duration-100 ${
                       rxBlink
                         ? "bg-accent"
-                        : "bg-muted/20"
+                        : "bg-muted"
                     }`}
                   />
                   <span>RX</span>
@@ -403,7 +403,7 @@ export function LiveTelemetryStream() {
                     className={`inline-block w-1.5 h-1.5 rounded-full transition-all duration-100 ${
                       txBlink
                         ? "bg-accent"
-                        : "bg-muted/20"
+                        : "bg-muted"
                     }`}
                   />
                   <span>TX</span>
@@ -420,13 +420,13 @@ export function LiveTelemetryStream() {
             type="button"
             onClick={togglePlaying}
             aria-label={isPlaying ? "Pause telemetry stream" : "Resume telemetry stream"}
-            className="font-mono text-xs px-3.5 py-1.5 rounded-[var(--radius-control)] border transition-all duration-[var(--dur-fast)] active:translate-y-px focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent flex items-center gap-2 bg-surface/90 border-border text-ink hover:text-accent hover:border-accent/60"
+            className="font-mono text-xs px-3.5 py-1.5 rounded-[var(--radius-control)] border transition-all duration-[var(--dur-fast)] active:translate-y-px focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent flex items-center gap-2 bg-surface border-border text-ink hover:text-accent hover:border-accent"
           >
             <span
               className={`w-1.5 h-1.5 rounded-full shrink-0 transition-all duration-150 ${
                 isPlaying
                   ? "bg-accent"
-                  : "bg-muted/40"
+                  : "bg-muted"
               }`}
             />
             {isPlaying ? (
@@ -470,7 +470,7 @@ export function LiveTelemetryStream() {
             type="button"
             onClick={handleClear}
             aria-label="Clear telemetry log"
-            className="font-mono text-xs px-3 py-1.5 rounded-[var(--radius-control)] border transition-all duration-[var(--dur-fast)] active:translate-y-px focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent flex items-center gap-1.5 bg-surface/90 border-border text-muted hover:text-ink hover:border-border/90"
+            className="font-mono text-xs px-3 py-1.5 rounded-[var(--radius-control)] border transition-all duration-[var(--dur-fast)] active:translate-y-px focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent flex items-center gap-1.5 bg-surface border-border text-muted hover:text-ink hover:border-border"
           >
             <svg
               aria-hidden="true"
@@ -503,8 +503,8 @@ export function LiveTelemetryStream() {
               aria-pressed={isSelected}
               className={`text-left p-3 rounded-[var(--radius-control)] border transition-all duration-[var(--dur-fast)] active:translate-y-px focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent relative ${
                 isSelected
-                  ? "border-accent bg-accent-dim/40 text-ink"
-                  : "border-border bg-bg/60 hover:bg-bg hover:border-border/90 text-muted hover:text-ink"
+                  ? "border-accent bg-accent-dim text-ink"
+                  : "border-border bg-surface hover:border-accent text-muted hover:text-ink"
               }`}
             >
               {/* Channel Header with Status LED */}
@@ -514,12 +514,12 @@ export function LiveTelemetryStream() {
                     className={`inline-block w-1.5 h-1.5 rounded-full transition-all duration-150 ${
                       isSelected
                         ? "bg-accent"
-                        : "bg-accent/40"
+                        : "bg-muted"
                     }`}
                   />
                   <span className="font-semibold text-accent">{node.id}</span>
                 </div>
-                <span className="text-muted/70 uppercase tracking-wider">{node.chip}</span>
+                <span className="text-muted uppercase tracking-wider">{node.chip}</span>
               </div>
 
               {/* Node Title & Description */}
@@ -532,8 +532,8 @@ export function LiveTelemetryStream() {
 
               {/* Status footer pill */}
               <div className="mt-2.5 pt-2 border-t border-border/50 flex items-center justify-between text-[10px] font-mono">
-                <span className="text-muted/80">{node.statusText}</span>
-                <span className={`text-[9px] uppercase tracking-wider ${isSelected ? "text-accent font-semibold" : "text-muted/60"}`}>
+                <span className="text-muted">{node.statusText}</span>
+                <span className={`text-[9px] uppercase tracking-wider ${isSelected ? "text-accent font-semibold" : "text-muted"}`}>
                   {isSelected ? "[ FILTERED ]" : "SELECT"}
                 </span>
               </div>
@@ -560,13 +560,13 @@ export function LiveTelemetryStream() {
             onClick={() => setSelectedFilter("all")}
             className={`px-2.5 py-1 rounded-[var(--radius-control)] border text-[11px] font-mono transition-all duration-[var(--dur-fast)] active:translate-y-px focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent flex items-center gap-1.5 ${
               selectedFilter === "all"
-                ? "border-accent bg-accent-dim text-accent font-semibold"
-                : "border-border/60 bg-surface text-muted hover:text-ink hover:border-border"
+                ? "border-accent bg-accent-dim text-ink font-semibold"
+                : "border-border bg-surface text-muted hover:text-ink hover:border-border"
             }`}
           >
             <span
               className={`w-1 h-1 rounded-full ${
-                selectedFilter === "all" ? "bg-accent" : "bg-muted/40"
+                selectedFilter === "all" ? "bg-accent" : "bg-muted"
               }`}
             />
             <span>All Channels ({logs.length})</span>
@@ -583,13 +583,13 @@ export function LiveTelemetryStream() {
                 onClick={() => setSelectedFilter(n.id)}
                 className={`px-2 py-1 rounded-[var(--radius-control)] border text-[11px] font-mono transition-all duration-[var(--dur-fast)] active:translate-y-px focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent flex items-center gap-1.5 ${
                   isActive
-                    ? "border-accent bg-accent-dim text-accent font-semibold"
-                    : "border-border/60 bg-surface text-muted hover:text-ink hover:border-border"
+                    ? "border-accent bg-accent-dim text-ink font-semibold"
+                    : "border-border bg-surface text-muted hover:text-ink hover:border-border"
                 }`}
               >
                 <span
                   className={`w-1 h-1 rounded-full ${
-                    isActive ? "bg-accent" : "bg-muted/40"
+                    isActive ? "bg-accent" : "bg-muted"
                   }`}
                 />
                 <span>{n.id}</span>
@@ -622,15 +622,15 @@ export function LiveTelemetryStream() {
               return (
                 <div
                   key={pkt.id}
-                  className="flex items-baseline flex-wrap gap-x-2 gap-y-0.5 leading-relaxed hover:bg-surface/60 px-2 py-0.5 rounded-[var(--radius-control)] transition-colors duration-[var(--dur-fast)]"
+                  className="flex items-baseline flex-wrap gap-x-2 gap-y-0.5 leading-relaxed hover:bg-surface px-2 py-0.5 rounded-[var(--radius-control)] transition-colors duration-[var(--dur-fast)]"
                 >
                   {/* Sequence number */}
-                  <span className="text-muted/40 text-[10px] select-none shrink-0">
+                  <span className="text-muted text-[10px] select-none shrink-0">
                     #{String(pkt.seq).padStart(4, "0")}
                   </span>
 
                   {/* Timestamp */}
-                  <span className="text-muted/80 text-[11px] shrink-0 select-none">
+                  <span className="text-muted text-[11px] shrink-0 select-none">
                     [{pkt.timestamp}]
                   </span>
 
@@ -643,10 +643,10 @@ export function LiveTelemetryStream() {
                   <span
                     className={`text-[9px] uppercase px-1.5 py-0.2 rounded-[var(--radius-control)] shrink-0 font-medium ${
                       pkt.level === "ACK"
-                        ? "text-accent bg-accent-dim border border-accent/40"
+                        ? "text-ink bg-accent-dim border border-accent/40"
                         : pkt.level === "TELEMETRY"
-                        ? "text-ink bg-surface border border-border/70"
-                        : "text-muted bg-surface/50 border border-border/40"
+                        ? "text-ink bg-surface border border-border"
+                        : "text-muted bg-surface border border-border"
                     }`}
                   >
                     {pkt.level}
@@ -666,7 +666,7 @@ export function LiveTelemetryStream() {
 
                       return (
                         <span key={k} className="inline-block mr-2">
-                          <span className="text-muted/70">{k}:</span>
+                          <span className="text-muted">{k}:</span>
                           <span
                             className={
                               isKeyMetric
@@ -676,7 +676,7 @@ export function LiveTelemetryStream() {
                           >
                             {valStr}
                           </span>
-                          {!isLast && <span className="text-muted/30 ml-1">,</span>}
+                          {!isLast && <span className="text-muted ml-1">,</span>}
                         </span>
                       );
                     })}
@@ -695,7 +695,7 @@ export function LiveTelemetryStream() {
           <span className="text-border">/</span>
           <span>Auto-scroll: {autoScroll ? "LOCKED" : "MANUAL"}</span>
         </div>
-        <div className="text-[10px] hidden sm:inline text-muted/70">
+        <div className="text-[10px] hidden sm:inline text-muted">
           Intel IoT Club Embedded Mesh {"//"} Physical AI &amp; Software Wings
         </div>
       </footer>
