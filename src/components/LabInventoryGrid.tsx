@@ -96,7 +96,7 @@ export function LabInventoryGrid({ items, projects = [] }: LabInventoryGridProps
                 <span
                   className={[
                     "ml-1.5 text-[11px]",
-                    isSelected ? "text-accent/80" : "text-muted/60",
+                    isSelected ? "text-accent font-medium" : "text-muted",
                   ].join(" ")}
                 >
                   ({count})
@@ -119,7 +119,7 @@ export function LabInventoryGrid({ items, projects = [] }: LabInventoryGridProps
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className={[
-                "w-full bg-surface border border-border px-3 py-1.5 text-xs font-mono text-ink placeholder:text-muted/60 rounded-[var(--radius-control)]",
+                "w-full bg-surface border border-border px-3 py-1.5 text-xs font-mono text-ink placeholder:text-muted rounded-[var(--radius-control)]",
                 "focus:border-accent focus:outline-none transition-colors duration-[var(--dur-fast)]",
               ].join(" ")}
             />
@@ -182,7 +182,7 @@ export function LabInventoryGrid({ items, projects = [] }: LabInventoryGridProps
                       className={[
                         "inline-flex items-center gap-1.5 text-xs font-mono px-2 py-0.5 rounded-[var(--radius-control)] border",
                         isAvailable
-                          ? "text-accent bg-accent-dim border-accent/40"
+                          ? "text-ink bg-accent-dim border-accent/40 font-medium"
                           : "text-muted bg-surface border-border",
                       ].join(" ")}
                     >

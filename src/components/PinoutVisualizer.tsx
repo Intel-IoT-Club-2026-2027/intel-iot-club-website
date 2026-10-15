@@ -515,7 +515,7 @@ export function PinoutVisualizer() {
                               }));
                             }
                           }}
-                          className="px-2 py-0.5 text-[11px] bg-accent-dim text-accent border border-accent/40 rounded-[var(--radius-control)] hover:bg-accent hover:text-bg transition-colors cursor-pointer"
+                          className="px-2 py-0.5 text-[11px] bg-accent-dim text-ink border border-accent/40 rounded-[var(--radius-control)] hover:bg-accent hover:text-bg transition-colors cursor-pointer"
                         >
                           Assign to {alt}
                         </button>
@@ -570,7 +570,7 @@ export function PinoutVisualizer() {
                 <span
                   className={[
                     "text-[10px] px-1 py-0.2 rounded-[var(--radius-control)]",
-                    isSelected ? "bg-bg/20 text-bg" : "bg-bg text-muted",
+                    isSelected ? "bg-bg text-ink" : "bg-bg text-muted",
                   ].join(" ")}
                 >
                   {count}
@@ -671,7 +671,7 @@ export function PinoutVisualizer() {
                             CONFLICT
                           </span>
                         ) : isAssigned ? (
-                          <span className="text-[9px] px-1 py-0.2 bg-accent-dim text-accent border border-accent/30 rounded-[var(--radius-control)] truncate max-w-[80px]">
+                          <span className="text-[9px] px-1 py-0.2 bg-accent-dim text-ink border border-accent/40 rounded-[var(--radius-control)] truncate max-w-[80px]">
                             {assignments[0].signalName}
                           </span>
                         ) : (
@@ -764,7 +764,7 @@ export function PinoutVisualizer() {
                             CONFLICT
                           </span>
                         ) : isAssigned ? (
-                          <span className="text-[9px] px-1 py-0.2 bg-accent-dim text-accent border border-accent/30 rounded-[var(--radius-control)] truncate max-w-[80px]">
+                          <span className="text-[9px] px-1 py-0.2 bg-accent-dim text-ink border border-accent/40 rounded-[var(--radius-control)] truncate max-w-[80px]">
                             {assignments[0].signalName}
                           </span>
                         ) : (
@@ -934,7 +934,7 @@ export function PinoutVisualizer() {
                   {activePin.subsystems.map((sub) => (
                     <span
                       key={sub}
-                      className="px-2 py-0.5 text-[11px] font-mono bg-accent-dim text-accent border border-accent/40 rounded-[var(--radius-control)]"
+                      className="px-2 py-0.5 text-[11px] font-mono bg-accent-dim text-ink border border-accent/40 rounded-[var(--radius-control)]"
                     >
                       {sub}
                     </span>
@@ -967,7 +967,7 @@ export function PinoutVisualizer() {
                             <span className="text-ink font-semibold">{cl.peripheralName}</span>
                             <span className="text-muted block text-[11px]">Signal: {cl.signalName} ({cl.subsystem})</span>
                           </div>
-                          <span className="text-accent text-[11px] px-2 py-0.5 bg-accent-dim rounded-[var(--radius-control)]">
+                          <span className="text-ink text-[11px] px-2 py-0.5 bg-accent-dim border border-accent/40 rounded-[var(--radius-control)]">
                             Assigned
                           </span>
                         </div>

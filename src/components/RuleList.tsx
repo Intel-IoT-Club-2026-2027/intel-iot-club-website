@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 
 export interface RuleItem {
   id: string;
@@ -65,14 +64,13 @@ export function RuleList({
                 {isClickable ? (
                   <button
                     type="button"
-                    aria-expanded={onItemSelect ? undefined : hasDetail ? isOpen : undefined}
-                    aria-controls={onItemSelect ? undefined : hasDetail ? `detail-${item.id}` : undefined}
-                    aria-haspopup={onItemSelect ? "dialog" : undefined}
+                    aria-expanded={hasDetail ? isOpen : undefined}
+                    aria-controls={hasDetail ? `detail-${item.id}` : undefined}
                     onClick={() => {
-                      if (onItemSelect) {
-                        onItemSelect(item);
-                      } else if (hasDetail) {
+                      if (hasDetail) {
                         toggle(item.id);
+                      } else if (onItemSelect) {
+                        onItemSelect(item);
                       }
                     }}
                     className="text-left cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-[var(--radius-control)]"
@@ -148,28 +146,17 @@ export function RuleList({
               </span>
             </div>
 
-            {/* Expandable detail panel (used when onItemSelect is not active) */}
-            {!onItemSelect && hasDetail && (
-              <AnimatePresence initial={false}>
-                {isOpen && (
-                  <motion.div
-                    id={`detail-${item.id}`}
-                    key="detail"
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: "auto", opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{
-                      duration: 0.22,
-                      ease: [0.2, 0.7, 0.2, 1],
-                    }}
-                    className="overflow-hidden"
-                  >
-                    <p className="pb-4 text-sm text-muted leading-relaxed max-w-[var(--measure)]">
-                      {item.detail}
-                    </p>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+            {/* Expandable detail panel */}
+            {hasDetail && (
+              <div
+                id={`detail-${item.id}`}
+                hidden={!isOpen}
+                className="overflow-hidden"
+              >
+                <p className="pb-4 text-sm text-muted leading-relaxed max-w-[var(--measure)]">
+                  {item.detail}
+                </p>
+              </div>
             )}
           </li>
         );
