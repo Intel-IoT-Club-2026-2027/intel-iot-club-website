@@ -36,6 +36,14 @@ export function Footer() {
               </li>
               <li>
                 <Link
+                  href="/events"
+                  className="text-xs text-muted hover:text-accent transition-colors duration-[var(--dur-fast)] underline decoration-transparent hover:decoration-accent decoration-1 underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-[var(--radius-control)]"
+                >
+                  Events
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/wings"
                   className="text-xs text-muted hover:text-accent transition-colors duration-[var(--dur-fast)] underline decoration-transparent hover:decoration-accent decoration-1 underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-[var(--radius-control)]"
                 >
