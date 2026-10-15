@@ -27,7 +27,7 @@ const NODES: NodeMeta[] = [
     label: "Smart Grocery Basket",
     chip: "ESP32",
     role: "Barcode & Tare System",
-    metrics: "45ms RTT • 184KB Heap",
+    metrics: "45ms RTT / 184KB Heap",
     statusText: "READY / ACTIVE",
   },
   {
@@ -35,7 +35,7 @@ const NODES: NodeMeta[] = [
     label: "Bicycle Locker",
     chip: "ESP32",
     role: "Solenoid Lock & BLE",
-    metrics: "92% Batt • 4180mV",
+    metrics: "92% Batt / 4180mV",
     statusText: "LOCK SECURED",
   },
   {
@@ -43,7 +43,7 @@ const NODES: NodeMeta[] = [
     label: "Environmental Lab",
     chip: "BME280",
     role: "Atmospheric Telemetry",
-    metrics: "24.1°C • 412ppm CO2",
+    metrics: "24.1°C / 412ppm CO2",
     statusText: "AIR NOMINAL",
   },
   {
@@ -51,7 +51,7 @@ const NODES: NodeMeta[] = [
     label: "Edge Vision Rig",
     chip: "Jetson Orin Nano",
     role: "YOLOv8n TinyML Stream",
-    metrics: "28.2 FPS • 34.8ms Inf",
+    metrics: "28.2 FPS / 34.8ms Inf",
     statusText: "TENSORRT ON",
   },
 ];
@@ -345,24 +345,18 @@ export function LiveTelemetryStream() {
     <section
       role="region"
       aria-label="Simulated IoT telemetry terminal"
-      className="bg-surface border border-border rounded-[var(--radius-panel)] p-4 sm:p-5 w-full shadow-[0_4px_24px_rgba(0,0,0,0.5)] overflow-hidden"
+      className="bg-surface border border-border rounded-[var(--radius-panel)] p-4 sm:p-5 w-full overflow-hidden"
     >
       {/* Tactical Instrument Top Header */}
       <div className="flex flex-col md:flex-row md:items-center justify-between pb-4 border-b border-border/80 gap-4">
         {/* Left: Terminal Identification & Live Hardware LEDs */}
         <div className="flex items-center gap-3">
-          {/* Main Pulsing Status Indicator */}
+          {/* Main Status Indicator */}
           <div className="relative flex items-center justify-center w-3 h-3 shrink-0">
-            {isPlaying && (
-              <span
-                aria-hidden="true"
-                className="absolute inline-flex w-full h-full rounded-full bg-accent opacity-75 animate-ping"
-              />
-            )}
             <span
               className={`relative inline-flex w-2.5 h-2.5 rounded-full transition-colors duration-150 ${
                 isPlaying
-                  ? "bg-accent shadow-[0_0_8px_var(--accent)]"
+                  ? "bg-accent"
                   : "bg-muted/40"
               }`}
             />
@@ -386,7 +380,7 @@ export function LiveTelemetryStream() {
                   <span
                     className={`inline-block w-1.5 h-1.5 rounded-full transition-all duration-150 ${
                       isPlaying
-                        ? "bg-accent shadow-[0_0_6px_var(--accent)]"
+                        ? "bg-accent"
                         : "bg-muted/30"
                     }`}
                   />
@@ -397,7 +391,7 @@ export function LiveTelemetryStream() {
                   <span
                     className={`inline-block w-1.5 h-1.5 rounded-full transition-all duration-100 ${
                       rxBlink
-                        ? "bg-accent shadow-[0_0_8px_var(--accent)] scale-125"
+                        ? "bg-accent"
                         : "bg-muted/20"
                     }`}
                   />
@@ -408,7 +402,7 @@ export function LiveTelemetryStream() {
                   <span
                     className={`inline-block w-1.5 h-1.5 rounded-full transition-all duration-100 ${
                       txBlink
-                        ? "bg-accent shadow-[0_0_8px_var(--accent)] scale-125"
+                        ? "bg-accent"
                         : "bg-muted/20"
                     }`}
                   />
@@ -419,19 +413,19 @@ export function LiveTelemetryStream() {
           </div>
         </div>
 
-        {/* Right: Tactile Physical Buttons with Hardware Backlight */}
+        {/* Right: Tactile Physical Buttons with Hardware Styling */}
         <div className="flex items-center gap-2 flex-wrap">
           {/* Pause / Resume Button with Backlit LED Pip */}
           <button
             type="button"
             onClick={togglePlaying}
             aria-label={isPlaying ? "Pause telemetry stream" : "Resume telemetry stream"}
-            className="font-mono text-xs px-3.5 py-1.5 rounded-[var(--radius-control)] border transition-all duration-[var(--dur-fast)] active:translate-y-px focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent flex items-center gap-2 bg-surface/90 border-border text-ink hover:text-accent hover:border-accent/60 shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_1px_3px_rgba(0,0,0,0.4)]"
+            className="font-mono text-xs px-3.5 py-1.5 rounded-[var(--radius-control)] border transition-all duration-[var(--dur-fast)] active:translate-y-px focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent flex items-center gap-2 bg-surface/90 border-border text-ink hover:text-accent hover:border-accent/60"
           >
             <span
               className={`w-1.5 h-1.5 rounded-full shrink-0 transition-all duration-150 ${
                 isPlaying
-                  ? "bg-accent shadow-[0_0_6px_var(--accent)]"
+                  ? "bg-accent"
                   : "bg-muted/40"
               }`}
             />
@@ -476,7 +470,7 @@ export function LiveTelemetryStream() {
             type="button"
             onClick={handleClear}
             aria-label="Clear telemetry log"
-            className="font-mono text-xs px-3 py-1.5 rounded-[var(--radius-control)] border transition-all duration-[var(--dur-fast)] active:translate-y-px focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent flex items-center gap-1.5 bg-surface/90 border-border text-muted hover:text-ink hover:border-border/90 shadow-[inset_0_1px_0_rgba(255,255,255,0.04),0_1px_3px_rgba(0,0,0,0.4)]"
+            className="font-mono text-xs px-3 py-1.5 rounded-[var(--radius-control)] border transition-all duration-[var(--dur-fast)] active:translate-y-px focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent flex items-center gap-1.5 bg-surface/90 border-border text-muted hover:text-ink hover:border-border/90"
           >
             <svg
               aria-hidden="true"
@@ -509,17 +503,17 @@ export function LiveTelemetryStream() {
               aria-pressed={isSelected}
               className={`text-left p-3 rounded-[var(--radius-control)] border transition-all duration-[var(--dur-fast)] active:translate-y-px focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent relative ${
                 isSelected
-                  ? "border-accent bg-accent-dim/40 shadow-[inset_0_1px_0_rgba(255,255,255,0.1),0_0_16px_rgba(74,158,191,0.2)] text-ink"
-                  : "border-border bg-bg/60 hover:bg-bg hover:border-border/90 shadow-[inset_0_1px_0_rgba(255,255,255,0.03),0_1px_3px_rgba(0,0,0,0.4)] text-muted hover:text-ink"
+                  ? "border-accent bg-accent-dim/40 text-ink"
+                  : "border-border bg-bg/60 hover:bg-bg hover:border-border/90 text-muted hover:text-ink"
               }`}
             >
-              {/* Channel Header with Backlit Status LED */}
+              {/* Channel Header with Status LED */}
               <div className="flex items-center justify-between font-mono text-[10px] mb-1.5">
                 <div className="flex items-center gap-1.5">
                   <span
                     className={`inline-block w-1.5 h-1.5 rounded-full transition-all duration-150 ${
                       isSelected
-                        ? "bg-accent shadow-[0_0_6px_var(--accent)]"
+                        ? "bg-accent"
                         : "bg-accent/40"
                     }`}
                   />
@@ -566,8 +560,8 @@ export function LiveTelemetryStream() {
             onClick={() => setSelectedFilter("all")}
             className={`px-2.5 py-1 rounded-[var(--radius-control)] border text-[11px] font-mono transition-all duration-[var(--dur-fast)] active:translate-y-px focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent flex items-center gap-1.5 ${
               selectedFilter === "all"
-                ? "border-accent bg-accent-dim text-accent font-semibold shadow-[0_0_10px_rgba(74,158,191,0.25)]"
-                : "border-border/60 bg-surface text-muted hover:text-ink hover:border-border shadow-[0_1px_2px_rgba(0,0,0,0.3)]"
+                ? "border-accent bg-accent-dim text-accent font-semibold"
+                : "border-border/60 bg-surface text-muted hover:text-ink hover:border-border"
             }`}
           >
             <span
@@ -589,8 +583,8 @@ export function LiveTelemetryStream() {
                 onClick={() => setSelectedFilter(n.id)}
                 className={`px-2 py-1 rounded-[var(--radius-control)] border text-[11px] font-mono transition-all duration-[var(--dur-fast)] active:translate-y-px focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent flex items-center gap-1.5 ${
                   isActive
-                    ? "border-accent bg-accent-dim text-accent font-semibold shadow-[0_0_10px_rgba(74,158,191,0.25)]"
-                    : "border-border/60 bg-surface text-muted hover:text-ink hover:border-border shadow-[0_1px_2px_rgba(0,0,0,0.3)]"
+                    ? "border-accent bg-accent-dim text-accent font-semibold"
+                    : "border-border/60 bg-surface text-muted hover:text-ink hover:border-border"
                 }`}
               >
                 <span
@@ -616,7 +610,7 @@ export function LiveTelemetryStream() {
         tabIndex={0}
         aria-live="polite"
         aria-label="Telemetry packet log feed"
-        className="mt-3 bg-[#090C10] border border-border/80 rounded-[var(--radius-control)] p-3 h-64 overflow-y-auto terminal-scroll font-mono text-xs select-text shadow-[inset_0_2px_8px_rgba(0,0,0,0.7)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        className="mt-3 bg-bg border border-border/80 rounded-[var(--radius-control)] p-3 h-64 overflow-y-auto terminal-scroll font-mono text-xs select-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       >
         {filteredLogs.length === 0 ? (
           <div className="h-full flex items-center justify-center text-muted text-xs font-mono">
@@ -645,11 +639,11 @@ export function LiveTelemetryStream() {
                     {pkt.nodeId}
                   </span>
 
-                  {/* Level tag with subtle backlit glow */}
+                  {/* Level tag */}
                   <span
                     className={`text-[9px] uppercase px-1.5 py-0.2 rounded-[var(--radius-control)] shrink-0 font-medium ${
                       pkt.level === "ACK"
-                        ? "text-accent bg-accent-dim border border-accent/40 shadow-[0_0_6px_rgba(74,158,191,0.2)]"
+                        ? "text-accent bg-accent-dim border border-accent/40"
                         : pkt.level === "TELEMETRY"
                         ? "text-ink bg-surface border border-border/70"
                         : "text-muted bg-surface/50 border border-border/40"
@@ -698,7 +692,7 @@ export function LiveTelemetryStream() {
       <footer className="mt-3 flex items-center justify-between text-muted text-[11px] font-mono">
         <div className="flex items-center gap-2">
           <span>Buffer: {filteredLogs.length} frames</span>
-          <span className="text-border">•</span>
+          <span className="text-border">/</span>
           <span>Auto-scroll: {autoScroll ? "LOCKED" : "MANUAL"}</span>
         </div>
         <div className="text-[10px] hidden sm:inline text-muted/70">

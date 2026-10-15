@@ -181,7 +181,7 @@ export default function HomePage() {
             <RuleList items={PROJECTS} />
             <footer className="mt-6 flex flex-wrap items-center justify-between gap-4">
               <p className="text-xs text-muted">
-                Click a row to read more about the project.
+                Select a project title to read more about the project.
               </p>
               <Link
                 href="/projects"

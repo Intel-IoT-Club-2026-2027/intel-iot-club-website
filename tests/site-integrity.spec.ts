@@ -1,0 +1,70 @@
+import { expect, test } from "@playwright/test";
+import { routes } from "./routes";
+
+test("project details expand and collapse from the keyboard", async ({ page }) => {
+  await page.goto("/projects");
+  const toggle = page.locator('button[aria-controls^="detail-"]').first();
+  await expect(toggle).toBeVisible();
+  const panelId = await toggle.getAttribute("aria-controls");
+  const panel = page.locator(`[id="${panelId}"]`);
+  await toggle.focus();
+  await page.keyboard.press("Enter");
+  await expect(toggle).toHaveAttribute("aria-expanded", "true");
+  await expect(panel).toBeVisible();
+  await page.keyboard.press("Space");
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(panel).toBeHidden();
+});
+
+for (const route of routes) {
+  test(`${route} loads with a main landmark`, async ({ page }) => {
+    const response = await page.goto(route);
+    expect(response?.status()).toBe(200);
+    await expect(page.getByRole("main")).toHaveCount(1);
+    await expect(page.getByRole("main")).toBeVisible();
+    await expect(page.getByRole("main").getByRole("heading", { level: 1 })).toBeVisible();
+  });
+
+  test(`${route} fits a 360px viewport`, async ({ page, isMobile }) => {
+    test.skip(!isMobile, "The mobile project checks the required 360px width.");
+    await page.goto(route);
+    await page.evaluate(() => document.fonts.ready);
+    const assertNoOverflow = async () => {
+      await expect.poll(() => page.evaluate(() =>
+        document.documentElement.scrollWidth <= window.innerWidth,
+      )).toBe(true);
+    };
+    await assertNoOverflow();
+    await page.getByRole("button", { name: "Open navigation menu" }).click();
+    await expect(page.getByRole("navigation", { name: "Mobile navigation" })).toBeVisible();
+    await assertNoOverflow();
+  });
+}
+
+for (const region of ["banner", "contentinfo"] as const) {
+  test(`${region} internal links reach valid destinations`, async ({ page, request, isMobile, baseURL }) => {
+    await page.goto("/");
+    const openMenu = async () => {
+      if (region === "banner" && isMobile) {
+        await page.getByRole("button", { name: "Open navigation menu" }).click();
+      }
+    };
+    await openMenu();
+    const links = page.getByRole(region).locator('a[href^="/"]:visible');
+    await expect(links.first()).toBeVisible();
+    const destinations = await links.evaluateAll(elements =>
+      [...new Set(elements.map(element => element.getAttribute("href")!))],
+    );
+    expect(destinations.length).toBeGreaterThan(0);
+    for (const href of destinations) {
+      await page.goto("/");
+      await openMenu();
+      await page.getByRole(region).locator(`a[href="${href}"]:visible`).first().click();
+      await expect(page).toHaveURL(new URL(href, baseURL).href);
+      await expect(page.getByRole("main")).toBeVisible();
+      // Client navigation can succeed even when the destination serves a 404.
+      const response = await request.get(href);
+      expect(response.status(), href).toBe(200);
+    }
+  });
+}

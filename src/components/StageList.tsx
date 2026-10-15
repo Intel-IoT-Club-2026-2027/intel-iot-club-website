@@ -43,13 +43,7 @@ function StageItem({ stage, isVisible, reducedMotion }: StageItemProps) {
 
   return (
     <div
-      className={[
-        "relative pl-8 pb-8 last:pb-0",
-        "transition-opacity",
-        active ? "opacity-100" : "opacity-40",
-        !reducedMotion ? "duration-[400ms]" : "",
-        "ease-[var(--ease-out)]",
-      ].join(" ")}
+      className="relative pl-8 pb-8 last:pb-0"
     >
       {/* Vertical spine */}
       <span
