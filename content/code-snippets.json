@@ -1,0 +1,110 @@
+[
+  {
+    "id": "esp-idf-c",
+    "name": "C / ESP-IDF (FreeRTOS)",
+    "ecosystem": "ESP32 ESP-IDF v5.x",
+    "description": "Hardware timer ISR dispatching sensory frames via FreeRTOS queue synchronization without blocking the kernel scheduler.",
+    "code": "#include <stdio.h>\n#include \"freertos/FreeRTOS.h\"\n#include \"freertos/task.h\"\n#include \"freertos/queue.h\"\n#include \"driver/gptimer.h\"\n#include \"esp_attr.h\"\n\nstatic QueueHandle_t s_sensor_queue = NULL;\n\ntypedef struct {\n    uint32_t timestamp_us;\n    uint16_t raw_adc;\n} telemetry_event_t;\n\nstatic bool IRAM_ATTR timer_on_alarm_cb(gptimer_handle_t timer, const gptimer_alarm_event_data_t *edata, void *user_ctx) {\n    BaseType_t high_task_awoken = pdFALSE;\n    telemetry_event_t event = {\n        .timestamp_us = (uint32_t)edata->alarm_value,\n        .raw_adc = 0x02A4\n    };\n    \n    // Direct queue send from ISR context with context-switch request\n    xQueueSendFromISR(s_sensor_queue, &event, &high_task_awoken);\n    return high_task_awoken == pdTRUE;\n}\n\nvoid app_main(void) {\n    s_sensor_queue = xQueueCreate(16, sizeof(telemetry_event_t));\n    \n    gptimer_handle_t gptimer = NULL;\n    gptimer_config_t timer_config = {\n        .clk_src = GPTIMER_CLK_SRC_DEFAULT,\n        .direction = GPTIMER_COUNT_UP,\n        .resolution_hz = 1000000, // 1 MHz, 1 tick = 1 us\n    };\n    gptimer_new_timer(&timer_config, &gptimer);\n    \n    gptimer_event_callbacks_t cbs = {\n        .on_alarm = timer_on_alarm_cb,\n    };\n    gptimer_register_event_callbacks(gptimer, &cbs, NULL);\n    gptimer_enable(gptimer);\n    \n    gptimer_alarm_config_t alarm_config = {\n        .reload_count = 0,\n        .alarm_count = 10000, // Trigger every 10 ms\n        .flags.auto_reload = true,\n    };\n    gptimer_set_alarm_action(gptimer, &alarm_config);\n    gptimer_start(gptimer);\n}",
+    "annotations": [
+      {
+        "line": 14,
+        "type": "Memory Safety",
+        "title": "IRAM_ATTR Placement Constraint",
+        "detail": "Placing the interrupt handler in internal SRAM (IRAM) ensures predictable sub-microsecond latency. If the flash cache is suspended during write/erase operations, executing ISR code from SPI flash triggers a fatal Cache Disabled interrupt panic."
+      },
+      {
+        "line": 22,
+        "type": "Hardware Register Effect",
+        "title": "Queue Dispatch & Context Switching",
+        "detail": "xQueueSendFromISR manipulates the queue control block atomics and marks high_task_awoken. Returning true triggers portYIELD_FROM_ISR(), context-switching execution to the consumer task immediately upon interrupt exit."
+      },
+      {
+        "line": 34,
+        "type": "Power Efficiency",
+        "title": "APB Clock Prescaler & Timer Frequency",
+        "detail": "Clocking the hardware general-purpose timer from APB at 1 MHz allows the SoC dynamic frequency scaling (DFS) to throttle CPU core clock speeds down to 10 MHz during idle intervals without skewing timer alarms."
+      }
+    ]
+  },
+  {
+    "id": "micropython",
+    "name": "MicroPython",
+    "ecosystem": "RP2040 / ESP32 Port",
+    "description": "Non-blocking telemetry acquisition over hardware I2C bus coordinated by the uasyncio cooperative task scheduler.",
+    "code": "import uasyncio as asyncio\nfrom machine import Pin, I2C\nimport ustruct\n\nI2C_ADDR = 0x68\nPWR_MGMT_1 = 0x6B\nACCEL_XOUT_H = 0x3B\n\nclass SensorNode:\n    def __init__(self, i2c_bus: I2C):\n        self.i2c = i2c_bus\n        # Wake peripheral: write 0x00 to PWR_MGMT_1 register\n        self.i2c.writeto_mem(I2C_ADDR, PWR_MGMT_1, b'\\x00')\n        self._buf = bytearray(6)\n\n    async def read_telemetry_loop(self, interval_ms: int = 50):\n        while True:\n            # Zero-allocation buffer reuse for I2C DMA burst read\n            self.i2c.readfrom_mem_into(I2C_ADDR, ACCEL_XOUT_H, self._buf)\n            raw_x, raw_y, raw_z = ustruct.unpack('>hhh', self._buf)\n            \n            # Yield execution back to cooperative event loop\n            await asyncio.sleep_ms(interval_ms)\n\nasync def main():\n    i2c = I2C(0, scl=Pin(21), sda=Pin(20), freq=400000)\n    node = SensorNode(i2c)\n    asyncio.create_task(node.read_telemetry_loop(20))\n    while True:\n        await asyncio.sleep(1)\n\nasyncio.run(main())",
+    "annotations": [
+      {
+        "line": 13,
+        "type": "Hardware Register Effect",
+        "title": "Hardware Sleep Register Wakeup",
+        "detail": "Clearing the bit 6 (SLEEP) flag in the peripheral power control register resets internal clock gating, powering on the internal 8 MHz RC oscillator and MEMS transducers."
+      },
+      {
+        "line": 14,
+        "type": "Memory Safety",
+        "title": "Zero-Allocation Buffer Preallocation",
+        "detail": "Instantiating a reusable bytearray(6) in __init__ prevents heap churn. Repeated allocations inside asynchronous loops cause MicroPython garbage collector (GC) pauses that lead to I2C FIFO overflow errors."
+      },
+      {
+        "line": 23,
+        "type": "Power Efficiency",
+        "title": "Cooperative Yield & Sleep Mode",
+        "detail": "asyncio.sleep_ms hands CPU execution back to the scheduler. When all coroutines are awaiting deadlines, the MicroPython VM executes machine.idle(), executing the ARM WFI (Wait For Interrupt) instruction to conserve milliwatts."
+      }
+    ]
+  },
+  {
+    "id": "arduino-cpp",
+    "name": "Arduino C++",
+    "ecosystem": "AVR / SAMD21 Hardware",
+    "description": "Hardware pin change interrupts with atomic register state capture and synchronized SPI transaction isolation.",
+    "code": "#include <Arduino.h>\n#include <SPI.h>\n\nconst uint8_t PIN_SYNC_INT = 2;\nconst uint8_t PIN_CS = 10;\n\nvolatile bool s_edge_detected = false;\nvolatile uint32_t s_last_timestamp = 0;\n\nvoid IRAM_ATTR on_edge_interrupt() {\n    s_edge_detected = true;\n    s_last_timestamp = micros();\n}\n\nvoid setup() {\n    pinMode(PIN_CS, OUTPUT);\n    digitalWrite(PIN_CS, HIGH);\n    \n    pinMode(PIN_SYNC_INT, INPUT_PULLUP);\n    attachInterrupt(digitalPinToInterrupt(PIN_SYNC_INT), on_edge_interrupt, FALLING);\n    \n    SPI.begin();\n}\n\nvoid loop() {\n    if (s_edge_detected) {\n        // Enter atomic critical section to prevent data race\n        noInterrupts();\n        s_edge_detected = false;\n        uint32_t captured_time = s_last_timestamp;\n        interrupts();\n        \n        // Isolated high-speed hardware SPI transaction\n        SPI.beginTransaction(SPISettings(8000000, MSBFIRST, SPI_MODE0));\n        digitalWrite(PIN_CS, LOW);\n        uint8_t status = SPI.transfer(0x9F); // Read JEDEC ID\n        digitalWrite(PIN_CS, HIGH);\n        SPI.endTransaction();\n    }\n}",
+    "annotations": [
+      {
+        "line": 10,
+        "type": "Hardware Register Effect",
+        "title": "EIC External Interrupt Flag Clearance",
+        "detail": "Attaching the ISR programs the External Interrupt Controller (EIC) sense configuration bits. Upon a falling edge, hardware flags the interrupt and asserts the NVIC/AVR vector jump automatically."
+      },
+      {
+        "line": 28,
+        "type": "Memory Safety",
+        "title": "Atomic Read on Volatile Variables",
+        "detail": "On 8-bit AVR platforms, reading a 32-bit uint32_t takes 4 CPU cycles. Disabling interrupts prevents torn reads where the ISR interrupts halfway through copying the timestamp."
+      },
+      {
+        "line": 34,
+        "type": "Power Efficiency",
+        "title": "SPI Bus Clock Synchronization",
+        "detail": "Restricting SPI clock assertion to short transaction frames via SPI.beginTransaction allows the peripheral SPI bus clock to remain completely halted between events."
+      }
+    ]
+  },
+  {
+    "id": "embedded-rust",
+    "name": "Embedded Rust (no_std)",
+    "ecosystem": "Cortex-M / Embassy Async",
+    "description": "Zero-cost type-state register abstractions enforcing compile-time peripheral ownership and thread-safe async DMA telemetry.",
+    "code": "#![no_std]\n#![no_main]\n\nuse embassy_executor::Spawner;\nuse embassy_time::{Duration, Timer};\nuse embassy_nrf::gpio::{Level, Output, OutputDrive};\nuse embassy_nrf::pac;\nuse panic_halt as _;\n\n#[embassy_executor::main]\nasync fn main(_spawner: Spawner) {\n    let p = embassy_nrf::init(Default::default());\n    let mut led = Output::new(p.P0_13, Level::Low, OutputDrive::Standard);\n    \n    // Direct PAC register manipulation using type-state safety\n    let pac_periph = pac::P0;\n    pac_periph.outset.write(|w| unsafe { w.bits(1 << 13) });\n    \n    loop {\n        led.set_high();\n        Timer::after(Duration::from_millis(250)).await;\n        \n        led.set_low();\n        Timer::after(Duration::from_millis(750)).await;\n    }\n}",
+    "annotations": [
+      {
+        "line": 15,
+        "type": "Hardware Register Effect",
+        "title": "Atomic GPIO OUTSET Register",
+        "detail": "Writing bit 13 to OUTSET performs an atomic hardware-level bit-set in the GPIO controller, circumventing read-modify-write race conditions without disabling CPU core interrupts."
+      },
+      {
+        "line": 16,
+        "type": "Memory Safety",
+        "title": "Type-State Single Ownership Guarantee",
+        "detail": "The Peripheral Access Crate (PAC) consumes singleton handles. Rust's affine type system prevents aliasing, making it impossible at compile time to concurrently mutate peripheral registers from conflicting threads."
+      },
+      {
+        "line": 20,
+        "type": "Power Efficiency",
+        "title": "Low-Power RTC Async Executor",
+        "detail": "Timer::after registers a wakeup event on the internal 32.768 kHz Real-Time Counter (RTC). The executor puts the Cortex-M core directly into System ON sleep (WFE mode), dropping consumption to below 2 uA."
+      }
+    ]
+  }
+]
