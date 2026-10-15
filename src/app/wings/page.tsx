@@ -5,6 +5,7 @@ import { WingCard, type WingData } from "@/src/components/WingCard";
 import { WingSideNav } from "@/src/components/WingSideNav";
 import { WingIcon } from "@/src/components/WingIcon";
 import { Breadcrumbs } from "@/src/components/Breadcrumbs";
+import { TechRadar } from "@/src/components/TechRadar";
 import wingsData from "@/content/wings.json";
 
 export const metadata: Metadata = {
@@ -60,16 +61,28 @@ export default function WingsPage() {
                 <span>{wing.name}</span>
               </a>
             ))}
+            <a
+              href="#tech-radar"
+              className="inline-flex items-center gap-2 text-xs font-mono text-muted bg-surface border border-border px-3 py-1.5 rounded-[var(--radius-control)] hover:text-ink hover:border-accent transition-colors duration-[var(--dur-fast)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              <span className="w-2 h-2 rounded-full bg-accent" aria-hidden="true" />
+              <span>Technology radar</span>
+            </a>
           </nav>
         </section>
 
         {/* Wings List with Asymmetric Layout */}
-        <div className="mx-auto px-6 pb-24 max-w-[var(--container-max)]">
+        <div className="mx-auto px-6 max-w-[var(--container-max)]">
           <div className="divide-y divide-border border-y border-border">
             {wings.map((wing, index) => (
               <WingCard key={wing.id} wing={wing} index={index + 1} />
             ))}
           </div>
+        </div>
+
+        {/* Club Technology Radar & Architecture Stack Explorer */}
+        <div className="mx-auto px-6 pb-24 max-w-[var(--container-max)]">
+          <TechRadar />
         </div>
       </main>
       <Footer />
