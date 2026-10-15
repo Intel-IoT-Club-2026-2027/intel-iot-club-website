@@ -50,6 +50,14 @@ export function Footer() {
               </li>
               <li>
                 <Link
+                  href="/lab"
+                  className="text-xs text-muted hover:text-accent transition-colors duration-[var(--dur-fast)] underline decoration-transparent hover:decoration-accent decoration-1 underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-[var(--radius-control)]"
+                >
+                  Lab
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/team"
                   className="text-xs text-muted hover:text-accent transition-colors duration-[var(--dur-fast)] underline decoration-transparent hover:decoration-accent decoration-1 underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-[var(--radius-control)]"
                 >
