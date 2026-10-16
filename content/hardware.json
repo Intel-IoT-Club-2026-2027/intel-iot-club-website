@@ -12,7 +12,7 @@
       "Power Modes": "7W to 15W configurable operating modes"
     },
     "protocols": ["PCIe Gen4", "Gigabit Ethernet", "USB 3.2 Gen2", "I2C", "SPI", "UART", "MIPI-CSI-2"],
-    "availability": "Available in Lab",
+    "availability": "In High Demand",
     "projectsUsing": []
   },
   {
@@ -57,7 +57,7 @@
       "GPIO Matrix": "45 programmable GPIOs with capacitive touch sensing"
     },
     "protocols": ["I2C", "SPI", "UART", "CAN (TWAI)", "I2S", "PWM", "ADC", "USB OTG"],
-    "availability": "In Deployment",
+    "availability": "Available in Lab",
     "projectsUsing": ["smart-grocery-basket", "bicycle-stand-locker"]
   },
   {
@@ -88,6 +88,36 @@
     },
     "protocols": ["SPI", "I2C", "UART", "PWM", "ADC", "PIO"],
     "availability": "Available in Lab",
+    "projectsUsing": []
+  },
+  {
+    "id": "heltec-lorawan-node-sx1262",
+    "name": "Heltec WiFi LoRa 32 V3 (SX1262 Node)",
+    "category": "Microcontrollers & SOCs",
+    "specs": {
+      "Processor & Transceiver": "ESP32-S3FN8 dual-core + Semtech SX1262 LoRa module",
+      "Frequency Bands": "863-928 MHz (IN865 / EU868 / US915 regional support)",
+      "RF Output Power": "+21 dBm maximum transmit power",
+      "Display & Interface": "0.96-inch 128x64 Blue Dot Matrix OLED screen",
+      "Power Architecture": "SH1.25-2 lithium battery interface with integrated charging circuit"
+    },
+    "protocols": ["LoRaWAN 1.0.4", "SPI", "I2C", "UART", "BLE 5.0", "Wi-Fi 802.11 b/g/n"],
+    "availability": "Available in Lab",
+    "projectsUsing": []
+  },
+  {
+    "id": "esp32-s3-eye-vision",
+    "name": "ESP32-S3-EYE AI Vision DevKit",
+    "category": "Microcontrollers & SOCs",
+    "specs": {
+      "Processor Subsystem": "ESP32-S3 dual-core 240MHz with AI vector instructions",
+      "Memory": "8MB Octal PSRAM + 8MB Flash memory",
+      "Camera Sensor": "2-Megapixel OV2640 camera sensor module",
+      "Audio Hardware": "Digital I2S microphone + audio playback speaker interface",
+      "Software Support": "ESP-WHO face detection, gesture recognition & TinyML pipelines"
+    },
+    "protocols": ["MIPI / DVP", "I2S", "SPI", "I2C", "UART", "Wi-Fi", "BLE"],
+    "availability": "In High Demand",
     "projectsUsing": []
   },
   {
@@ -136,6 +166,51 @@
     "projectsUsing": []
   },
   {
+    "id": "subghz-868mhz-sma-antenna",
+    "name": "Sub-GHz 868MHz 5dBi High-Gain SMA Antenna",
+    "category": "Sensors & Actuators",
+    "specs": {
+      "Tuned Frequency": "868 MHz ISM band (850 - 890 MHz operational spectrum)",
+      "Peak Gain": "5.0 dBi omnidirectional radiation pattern",
+      "Impedance & VSWR": "50 Ohm nominal impedance, VSWR ≤ 1.5",
+      "Connector Type": "SMA Male (standard brass gold-plated center pin)",
+      "Radiation Geometry": "Collinear dipole array with tilt-and-swivel hinge"
+    },
+    "protocols": ["RF Sub-GHz", "SMA 50-Ohm"],
+    "availability": "Available in Lab",
+    "projectsUsing": []
+  },
+  {
+    "id": "bldc-motor-driver-pack",
+    "name": "Dual FOC 50A High-Torque BLDC Motor & Driver",
+    "category": "Sensors & Actuators",
+    "specs": {
+      "Motor Type": "Sensored 3-Phase Brushless DC motor with integrated AS5047P encoder",
+      "Peak Continuous Power": "24V / 50A peak current per motor channel",
+      "Control Topology": "Field-Oriented Control (FOC) with space vector PWM switching",
+      "Protection Circuitry": "Under-voltage, over-current, and motor thermal throttle safeguard",
+      "Feedback Loop": "14-bit magnetic position sensing with SPI / ABI quadrature decoding"
+    },
+    "protocols": ["CAN 2.0B", "UART", "PWM", "Step / Direction", "SPI"],
+    "availability": "In High Demand",
+    "projectsUsing": []
+  },
+  {
+    "id": "isolated-can-transceiver-module",
+    "name": "Isolated SN65HVD230 CAN Bus 2.0B Transceiver",
+    "category": "Sensors & Actuators",
+    "specs": {
+      "Physical Layer": "ISO 11898-2 standard compliant CAN transceiver",
+      "Signaling Rate": "High-speed transmission up to 1 Mbps",
+      "Galvanic Isolation": "2.5 kV RMS isolation barrier protecting host microcontroller",
+      "Operating Voltage": "3.3V logic compatibility with 5V tolerant bus lines",
+      "Termination": "Onboard 120-Ohm differential termination resistor with jumper switch"
+    },
+    "protocols": ["CAN 2.0B", "Differential Bus"],
+    "availability": "Available in Lab",
+    "projectsUsing": []
+  },
+  {
     "id": "solenoid-relay-actuator-kit",
     "name": "Industrial Solenoid Lock & Isolated Relay Module",
     "category": "Sensors & Actuators",
@@ -163,7 +238,7 @@
       "Protocol Triggers & Decode": "Hardware I2C, SPI, RS232, and UART decoding triggers"
     },
     "protocols": ["USB-TMC", "LAN (LXI Core)", "RS-232", "Protocol Decode (I2C/SPI/UART)"],
-    "availability": "Available in Lab",
+    "availability": "Lab Use Only",
     "projectsUsing": []
   },
   {
@@ -193,7 +268,7 @@
       "Nozzle Attachments": "Quick-swap 3mm, 5mm, 8mm, and 10mm focused hot-air nozzles"
     },
     "protocols": ["Manual Workbench Calibration", "ESD Ground"],
-    "availability": "Available in Lab",
+    "availability": "Lab Use Only",
     "projectsUsing": []
   },
   {
@@ -208,6 +283,51 @@
       "Protection Architecture": "Over-Voltage (OVP), Over-Current (OCP), and Over-Temperature (OTP)"
     },
     "protocols": ["Banana Jack Outputs", "Sense Terminals", "Earth Ground"],
+    "availability": "Lab Use Only",
+    "projectsUsing": []
+  },
+  {
+    "id": "digital-multimeter-autoranging",
+    "name": "Precision True-RMS Auto-Ranging Digital Multimeter",
+    "category": "Lab Test & Prototyping Gear",
+    "specs": {
+      "Count Resolution": "6,000-count high-contrast backlit LCD with bargraph",
+      "Measurement Functions": "AC/DC Voltage, AC/DC Current (10A max), Resistance, Capacitance, Frequency",
+      "Continuity & Diode": "Fast acoustic continuity buzzer (< 30ms latency) and diode test mode",
+      "Safety Category": "CAT III 600V / CAT II 1000V over-voltage protection standard",
+      "Probes": "Gold-plated silicone test leads with removable alligator safety clips"
+    },
+    "protocols": ["Manual Testing", "Continuity Beeper", "CAT III 600V"],
+    "availability": "Available in Lab",
+    "projectsUsing": []
+  },
+  {
+    "id": "breadboard-jumper-loom-pack",
+    "name": "830-Point Solderless Breadboard & Wire Loom Kit",
+    "category": "Lab Test & Prototyping Gear",
+    "specs": {
+      "Breadboard Matrix": "830 tie-points (630 terminal points + 200 distribution power bus rails)",
+      "Wire Loom Kit": "65-piece multi-color flexible male-to-male and female-to-female jumper leads",
+      "Contact Material": "Phosphor bronze nickel-plated spring clips rated for 50,000 insertion cycles",
+      "Power Distribution": "Dual dedicated +5V / +3.3V power rails with color-coded polarity markings",
+      "Carrier Backing": "High-adhesion peel-and-stick foam tape for rigid enclosure mounting"
+    },
+    "protocols": ["2.54mm Pitch", "Breadboard Bus"],
+    "availability": "Available in Lab",
+    "projectsUsing": []
+  },
+  {
+    "id": "usbc-hardware-isolator",
+    "name": "USB-C Galvanic 5kV High-Speed Data & Power Isolator",
+    "category": "Lab Test & Prototyping Gear",
+    "specs": {
+      "Isolation Barrier": "5,000 Vrms galvanic isolation between host computer and target board",
+      "Data Transfer Rate": "USB 2.0 High-Speed 480 Mbps and Full-Speed 12 Mbps transparent pass-through",
+      "Power Output": "Regulated 5V / 1.5A isolated DC-DC converter output",
+      "Ground Loop Prevention": "Eliminates high-voltage ground transients when debugging motor controllers",
+      "Indicator LEDs": "Dedicated visual power and bi-directional USB data line status indicators"
+    },
+    "protocols": ["USB 2.0 High-Speed", "Galvanic Isolation"],
     "availability": "Available in Lab",
     "projectsUsing": []
   }

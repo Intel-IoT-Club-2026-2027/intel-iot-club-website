@@ -9,7 +9,7 @@ export interface HardwareItem {
   category: string;
   specs: Record<string, string>;
   protocols: string[];
-  availability: "Available in Lab" | "In Deployment";
+  availability: "Available in Lab" | "In Deployment" | "In High Demand" | "Lab Use Only";
   projectsUsing: string[];
 }
 
@@ -21,9 +21,14 @@ export interface ProjectReference {
 interface LabInventoryGridProps {
   items: HardwareItem[];
   projects?: ProjectReference[];
+  onRequestLoan?: (item: HardwareItem) => void;
 }
 
-export function LabInventoryGrid({ items, projects = [] }: LabInventoryGridProps) {
+export function LabInventoryGrid({
+  items,
+  projects = [],
+  onRequestLoan,
+}: LabInventoryGridProps) {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [searchQuery, setSearchQuery] = useState<string>("");
 
@@ -88,7 +93,7 @@ export function LabInventoryGrid({ items, projects = [] }: LabInventoryGridProps
                   "text-xs font-mono px-3 py-1.5 rounded-[var(--radius-control)] border transition-colors duration-[var(--dur-fast)] cursor-pointer",
                   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
                   isSelected
-                    ? "bg-accent-dim text-accent border-accent"
+                    ? "bg-surface text-ink border-accent font-medium"
                     : "bg-surface text-muted border-border hover:text-ink hover:border-muted",
                 ].join(" ")}
               >
@@ -164,6 +169,8 @@ export function LabInventoryGrid({ items, projects = [] }: LabInventoryGridProps
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {filteredItems.map((item) => {
             const isAvailable = item.availability === "Available in Lab";
+            const isHighDemand = item.availability === "In High Demand";
+            const isLabOnly = item.availability === "Lab Use Only";
 
             return (
               <article
@@ -182,14 +189,23 @@ export function LabInventoryGrid({ items, projects = [] }: LabInventoryGridProps
                       className={[
                         "inline-flex items-center gap-1.5 text-xs font-mono px-2 py-0.5 rounded-[var(--radius-control)] border",
                         isAvailable
+                          isAvailable
                           ? "text-ink bg-accent-dim border-accent/40 font-medium"
+                          : isHighDemand
+                          ? "text-ink bg-surface border-border"
+                          : isLabOnly
+                          ? "text-muted bg-surface border-border"
                           : "text-muted bg-surface border-border",
                       ].join(" ")}
                     >
                       <span
                         className={[
                           "w-1.5 h-1.5 rounded-full",
-                          isAvailable ? "bg-accent" : "bg-muted",
+                          isAvailable
+                            ? "bg-accent"
+                            : isHighDemand
+                            ? "bg-ink"
+                            : "bg-muted",
                         ].join(" ")}
                         aria-hidden="true"
                       />
@@ -233,7 +249,7 @@ export function LabInventoryGrid({ items, projects = [] }: LabInventoryGridProps
                       {item.protocols.map((protocol) => (
                         <span
                           key={protocol}
-                          className="bg-bg border border-border text-ink/80 text-xs font-mono px-2 py-0.5 rounded-[var(--radius-control)]"
+                          className="bg-bg border border-border text-ink text-xs font-mono px-2 py-0.5 rounded-[var(--radius-control)]"
                         >
                           {protocol}
                         </span>
@@ -258,7 +274,7 @@ export function LabInventoryGrid({ items, projects = [] }: LabInventoryGridProps
                               href={`/projects#${projectId}`}
                               className={[
                                 "inline-flex items-center gap-1.5 text-xs font-mono px-2.5 py-1 rounded-[var(--radius-control)]",
-                                "bg-surface border border-accent/40 text-accent hover:bg-accent-dim hover:border-accent",
+                                "bg-surface border border-accent text-accent hover:border-accent",
                                 "transition-colors duration-[var(--dur-fast)]",
                                 "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
                               ].join(" ")}
@@ -271,6 +287,26 @@ export function LabInventoryGrid({ items, projects = [] }: LabInventoryGridProps
                           );
                         })}
                       </div>
+                    </div>
+                  )}
+
+                  {/* Equipment Loan Trigger Action */}
+                  {onRequestLoan && (
+                    <div className="mt-3 pt-3 border-t border-border flex items-center justify-between">
+                      <span className="text-[11px] font-mono text-muted">
+                        {isLabOnly ? "Workbench Reservation" : "Equipment Checkout"}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => onRequestLoan(item)}
+                        className="px-3 py-1.5 text-xs font-mono text-ink bg-bg border border-border hover:border-accent hover:text-accent rounded-[var(--radius-control)] transition-colors duration-[var(--dur-fast)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent cursor-pointer"
+                      >
+                        {isLabOnly
+                          ? "Reserve Bench Slot"
+                          : item.availability === "In Deployment"
+                          ? "Request Waitlist"
+                          : "Request Loan"}
+                      </button>
                     </div>
                   )}
                 </div>

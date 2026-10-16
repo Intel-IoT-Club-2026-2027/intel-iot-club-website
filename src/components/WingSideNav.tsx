@@ -102,7 +102,7 @@ export function WingSideNav({ wings }: WingSideNavProps) {
                 "transition-all duration-[var(--dur-fast)]",
                 "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
                 isActive
-                  ? "bg-accent-dim text-accent border border-accent/40"
+                  ? "bg-accent-dim text-ink border border-accent/40"
                   : "text-muted hover:text-ink hover:bg-surface/80 border border-transparent",
               ].join(" ")}
             >

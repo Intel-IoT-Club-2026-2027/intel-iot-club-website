@@ -1,6 +1,14 @@
 import type { Metadata } from "next";
 import { Header } from "@/src/components/Header";
 import { Footer } from "@/src/components/Footer";
+<<<<<<< HEAD
+=======
+import { LabWorkbenchView } from "@/src/components/LabWorkbenchView";
+import type {
+  HardwareItem,
+  ProjectReference,
+} from "@/src/components/LabInventoryGrid";
+>>>>>>> origin/feat/issue-79-lab-loans-and-kit-configurator
 import { Breadcrumbs } from "@/src/components/Breadcrumbs";
 import { TelemetryWaveformInspector } from "@/src/components/TelemetryWaveformInspector";
 import { PinoutVisualizer } from "@/src/components/PinoutVisualizer";
@@ -14,7 +22,11 @@ import projectsData from "@/content/projects.json";
 export const metadata: Metadata = {
   title: "Hardware Lab & Workbenches",
   description:
+<<<<<<< HEAD
     "Physical microcontrollers, edge compute nodes, sensors, interactive power budget calculators, and workbench instruments at the Intel IoT Club lab.",
+=======
+    "Physical microcontrollers, edge compute nodes, sensors, workbench test instruments, guided starter kits, and equipment loan system in the Intel IoT Club lab at Amrita Coimbatore.",
+>>>>>>> origin/feat/issue-79-lab-loans-and-kit-configurator
 };
 
 const inventory = hardwareData as unknown as HardwareItem[];
@@ -38,7 +50,11 @@ export default function LabPage() {
           <Breadcrumbs />
           <div className="flex items-center gap-2 mb-3">
             <span className="font-mono text-xs text-accent">04 lab</span>
+<<<<<<< HEAD
             <span className="font-mono text-xs text-muted">/ engineering workbenches</span>
+=======
+            <span className="font-mono text-xs text-muted">/ workbench inventory &amp; loans</span>
+>>>>>>> origin/feat/issue-79-lab-loans-and-kit-configurator
           </div>
 
           <h1 className="font-display text-ink leading-tight mb-4 text-[length:var(--text-h1)]">
@@ -49,6 +65,7 @@ export default function LabPage() {
             The club operates a dedicated physical hardware workbench at Amrita
             Coimbatore. Members prototype with high-density edge compute nodes,
             real-time microcontrollers, multi-modal sensor arrays, and precision
+<<<<<<< HEAD
             power profiling engines.
           </p>
         </section>
@@ -79,6 +96,15 @@ export default function LabPage() {
         {/* Lab Workbench Navigation & Interactive Modules */}
         <div className="mx-auto px-6 pb-24 max-w-[var(--container-max)]">
           <LabWorkbenchView inventory={inventory} projectsList={projectsList} />
+=======
+            test bench instruments. Configure specialized hardware kits or request equipment checkout for your builds.
+          </p>
+        </section>
+
+        {/* Interactive Workbench, Starter Kits, Active Loans, and Inventory Directory */}
+        <div className="mx-auto px-6 pb-24 max-w-[var(--container-max)]">
+          <LabWorkbenchView items={inventory} projects={projectsList} />
+>>>>>>> origin/feat/issue-79-lab-loans-and-kit-configurator
         </div>
       </main>
       <Footer />
