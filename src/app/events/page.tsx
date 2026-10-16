@@ -1,62 +1,84 @@
-'use client';
+"use client";
 
-import React, { useState } from 'react';
-import EventCard, { EventItem } from '../../components/EventCard';
-import eventsData from '../../../content/events.json';
+import React, { useState } from "react";
+import { Header } from "@/src/components/Header";
+import { Footer } from "@/src/components/Footer";
+import { Breadcrumbs } from "@/src/components/Breadcrumbs";
+import EventCard, { type EventItem } from "@/src/components/EventCard";
+import eventsData from "@/content/events.json";
 
 export default function EventsPage() {
-  const [activeTab, setActiveTab] = useState<'upcoming' | 'concluded'>('upcoming');
+  const [activeTab, setActiveTab] = useState<"upcoming" | "concluded">("upcoming");
 
   const events = eventsData as EventItem[];
   const filteredEvents = events.filter((e) => e.status === activeTab);
 
   return (
-    <main id="main" tabIndex={-1} className="max-w-6xl mx-auto px-4 py-12">
-      <div className="mb-8 text-center sm:text-left">
-        <h1 className="text-3xl font-bold mb-2">Technical Events & Workshops</h1>
-        <p className="text-[var(--ink-muted)] max-w-2xl">
-          Explore upcoming interactive hackathons, hands-on IoT workshops, and guest lectures hosted by the Intel IoT Club.
-        </p>
-      </div>
+    <>
+      <Header />
+      <main id="main" tabIndex={-1}>
+        <div className="mx-auto px-6 pt-16 pb-24 max-w-[var(--container-max)]">
+          <Breadcrumbs />
+          <div className="flex items-center gap-2 mb-3">
+            <span className="font-mono text-xs text-accent">05 events</span>
+            <span className="font-mono text-xs text-muted">/ workshops &amp; hackathons</span>
+          </div>
 
-      {/* Tabs */}
-      <div className="flex border-b border-[var(--border)] mb-8 gap-6">
-        <button
-          onClick={() => setActiveTab('upcoming')}
-          className={`pb-3 text-sm font-semibold font-mono border-b-2 transition-colors ${
-            activeTab === 'upcoming'
-              ? 'border-[var(--accent)] text-[var(--accent)]'
-              : 'border-transparent text-[var(--ink-muted)] hover:text-[var(--ink)]'
-          }`}
-        >
-          Upcoming Events ({events.filter((e) => e.status === 'upcoming').length})
-        </button>
-        <button
-          onClick={() => setActiveTab('concluded')}
-          className={`pb-3 text-sm font-semibold font-mono border-b-2 transition-colors ${
-            activeTab === 'concluded'
-              ? 'border-[var(--accent)] text-[var(--accent)]'
-              : 'border-transparent text-[var(--ink-muted)] hover:text-[var(--ink)]'
-          }`}
-        >
-          Past Archive ({events.filter((e) => e.status === 'concluded').length})
-        </button>
-      </div>
+          <h1 className="font-display text-ink leading-tight mb-4 text-[length:var(--text-h1)]">
+            Technical events &amp; workshops
+          </h1>
 
-      {/* Grid or Empty State */}
-      {filteredEvents.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredEvents.map((event) => (
-            <EventCard key={event.id} event={event} />
-          ))}
-        </div>
-      ) : (
-        <div className="text-center py-16 border border-dashed border-[var(--border)] rounded-[var(--radius-card)]">
-          <p className="text-[var(--ink-muted)] font-mono text-sm">
-            No {activeTab} events found at this time. Check back soon!
+          <p className="text-muted text-[length:var(--text-body)] leading-[var(--leading-body)] max-w-[var(--measure)] mb-8">
+            Explore upcoming interactive hackathons, hands-on IoT workshops, and guest lectures hosted by the Intel IoT Club at Amrita Coimbatore.
           </p>
+
+          {/* Tabs */}
+          <div className="flex border-b border-border mb-8 gap-6" role="tablist" aria-label="Event filter tabs">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === "upcoming"}
+              onClick={() => setActiveTab("upcoming")}
+              className={`pb-3 text-xs font-semibold font-mono border-b-2 transition-colors cursor-pointer ${
+                activeTab === "upcoming"
+                  ? "border-accent text-accent"
+                  : "border-transparent text-muted hover:text-ink"
+              }`}
+            >
+              Upcoming Events ({events.filter((e) => e.status === "upcoming").length})
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === "concluded"}
+              onClick={() => setActiveTab("concluded")}
+              className={`pb-3 text-xs font-semibold font-mono border-b-2 transition-colors cursor-pointer ${
+                activeTab === "concluded"
+                  ? "border-accent text-accent"
+                  : "border-transparent text-muted hover:text-ink"
+              }`}
+            >
+              Past Archive ({events.filter((e) => e.status === "concluded").length})
+            </button>
+          </div>
+
+          {/* Grid or Empty State */}
+          {filteredEvents.length > 0 ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {filteredEvents.map((event) => (
+                <EventCard key={event.id} event={event} />
+              ))}
+            </div>
+          ) : (
+            <div className="text-center py-16 border border-dashed border-border rounded-[var(--radius-panel)]">
+              <p className="text-muted font-mono text-sm">
+                No {activeTab} events found at this time. Check back soon!
+              </p>
+            </div>
+          )}
         </div>
-      )}
-    </main>
+      </main>
+      <Footer />
+    </>
   );
 }
