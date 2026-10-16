@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { routes } from "./routes";
 
 test("project details expand and collapse from the keyboard", async ({ page }) => {
-  await page.goto("/projects");
+  await page.goto("/");
   const toggle = page.locator('button[aria-controls^="detail-"]').first();
   await expect(toggle).toBeVisible();
   const panelId = await toggle.getAttribute("aria-controls");

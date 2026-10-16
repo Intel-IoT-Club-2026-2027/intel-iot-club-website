@@ -124,7 +124,12 @@ export default function OfflinePage() {
               </p>
             </div>
 
-            <div className="overflow-x-auto">
+            <div
+              tabIndex={0}
+              role="region"
+              aria-label="I2C peripheral addresses table"
+              className="overflow-x-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-[var(--radius-panel)]"
+            >
               <table className="w-full text-left text-xs border border-border">
                 <thead className="bg-surface border-b border-border">
                   <tr>
@@ -169,7 +174,12 @@ export default function OfflinePage() {
               </div>
             </div>
 
-            <div className="overflow-x-auto">
+            <div
+              tabIndex={0}
+              role="region"
+              aria-label="Resistor color codes table"
+              className="overflow-x-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-[var(--radius-panel)]"
+            >
               <table className="w-full text-left text-xs border border-border">
                 <thead className="bg-surface border-b border-border">
                   <tr>
@@ -212,7 +222,12 @@ export default function OfflinePage() {
               </p>
             </div>
 
-            <div className="overflow-x-auto">
+            <div
+              tabIndex={0}
+              role="region"
+              aria-label="Logic voltage levels table"
+              className="overflow-x-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-[var(--radius-panel)]"
+            >
               <table className="w-full text-left text-xs border border-border">
                 <thead className="bg-surface border-b border-border">
                   <tr>
@@ -268,7 +283,12 @@ export default function OfflinePage() {
               </div>
             </div>
 
-            <div className="overflow-x-auto">
+            <div
+              tabIndex={0}
+              role="region"
+              aria-label="UART standard baud rates table"
+              className="overflow-x-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-[var(--radius-panel)]"
+            >
               <table className="w-full text-left text-xs border border-border">
                 <thead className="bg-surface border-b border-border">
                   <tr>

@@ -372,7 +372,7 @@ export function TechRadar() {
                             >
                               {tech.ring}
                             </span>
-                            <span className="truncate text-[11px] text-muted/80">
+                            <span className="truncate text-[11px] text-muted">
                               {tech.wing}
                             </span>
                           </div>
