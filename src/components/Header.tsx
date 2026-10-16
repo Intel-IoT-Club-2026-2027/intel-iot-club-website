@@ -9,6 +9,7 @@ const NAV_LINKS = [
   { href: "/wings", label: "Wings" },
   { href: "/lab", label: "Lab" },
   { href: "/programme", label: "Programme" },
+  { href: "/notes", label: "Notes" },
   { href: "/team", label: "Team" },
   { href: "/join", label: "Join" },
 ] as const;
@@ -30,12 +31,8 @@ export function Header() {
   }, [menuOpen]);
 
   return (
-    <header
-      className="sticky top-0 z-50 bg-surface border-b border-border backdrop-blur-none"
-    >
-      <div
-        className="mx-auto flex items-center justify-between px-6 py-4 max-w-[var(--container-max)]"
-      >
+    <header className="sticky top-0 z-50 bg-surface border-b border-border backdrop-blur-none">
+      <div className="mx-auto flex items-center justify-between px-6 py-4 max-w-[var(--container-max)]">
         {/* Logo */}
         <Link
           href="/"
