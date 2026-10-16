@@ -1,0 +1,57 @@
+[
+  {
+    "id": "edge-ai-ros2-hackathon-2026",
+    "title": "Edge AI & ROS2 Autonomous Systems Hackathon 2026",
+    "tagline": "Build real-time autonomous robotics algorithms powered by Intel OpenVINO and ROS2.",
+    "category": "Hackathon",
+    "date": "2026-11-15T09:00:00Z",
+    "time": "09:00 AM - 06:00 PM IST",
+    "venue": "Intel IoT Lab, AB-3, Amrita Coimbatore",
+    "status": "upcoming",
+    "wing": "AI & Software",
+    "registrationUrl": "https://forms.gle/sample-hackathon-reg",
+    "agenda": [
+      { "time": "09:00 AM", "title": "Opening Keynote & Problem Statement Release" },
+      { "time": "10:00 AM", "title": "Hacking Phase 1: Model Optimization with OpenVINO" },
+      { "time": "01:00 PM", "title": "Networking Lunch" },
+      { "time": "02:00 PM", "title": "Hacking Phase 2 & Hardware Testing" },
+      { "time": "05:00 PM", "title": "Project Demos & Winner Announcement" }
+    ],
+    "prerequisites": ["Basic Python/C++", "Fundamentals of ROS2", "Laptop with Linux or WSL2"]
+  },
+  {
+    "id": "tinyml-esp32-hands-on-lab",
+    "title": "TinyML on ESP32 Hands-on Lab",
+    "tagline": "Deploy low-power edge neural networks onto microcontroller hardware.",
+    "category": "Workshop",
+    "date": "2026-11-28T10:00:00Z",
+    "time": "10:00 AM - 01:00 PM IST",
+    "venue": "Intel IoT Lab, AB-3, Amrita Coimbatore",
+    "status": "upcoming",
+    "wing": "Physical AI",
+    "registrationUrl": "https://forms.gle/sample-tinyml-reg",
+    "agenda": [
+      { "time": "10:00 AM", "title": "Introduction to TinyML & Quantization" },
+      { "time": "11:00 AM", "title": "Flash Models to ESP32 Microcontrollers" },
+      { "time": "12:15 PM", "title": "Live Sensor Data Inference Demo" }
+    ],
+    "prerequisites": ["Basic C/C++ knowledge", "Arduino IDE installed"]
+  },
+  {
+    "id": "industry-keynote-industrial-iot-at-scale",
+    "title": "Industry Keynote: Industrial IoT at Scale",
+    "tagline": "Explore architectural insights on industrial edge telemetry from industry leaders.",
+    "category": "Tech Talk",
+    "date": "2026-09-10T14:00:00Z",
+    "time": "02:00 PM - 04:00 PM IST",
+    "venue": "Main Auditorium, AB-1, Amrita Coimbatore",
+    "status": "concluded",
+    "wing": "PR",
+    "registrationUrl": "",
+    "agenda": [
+      { "time": "02:00 PM", "title": "Keynote Address: Scaling IIoT Platforms" },
+      { "time": "03:15 PM", "title": "Interactive Q&A Session" }
+    ],
+    "prerequisites": ["Open to all students"]
+  }
+]
