@@ -118,7 +118,6 @@ export function ProjectsContent({
       {filteredItems.length > 0 ? (
         <RuleList
           items={itemsWithAction}
-          onItemSelect={(item) => handleSelectProject(item.id)}
         />
       ) : trimmedQuery.length > 0 ? (
         <p className="text-muted text-sm py-8 border-y border-border">
