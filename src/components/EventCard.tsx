@@ -39,7 +39,7 @@ export default function EventCard({ event }: { event: EventItem }) {
       <div>
         {/* Category & Wing Badges */}
         <div className="flex items-center justify-between gap-2 mb-3 flex-wrap">
-          <span className="bg-[var(--accent-dim)] text-[var(--accent)] rounded-[var(--radius-control)] px-2 py-0.5 text-xs font-mono">
+          <span className="bg-surface text-accent border border-border rounded-[var(--radius-control)] px-2 py-0.5 text-xs font-mono">
             {event.category}
           </span>
           <span className="text-xs font-mono text-muted">

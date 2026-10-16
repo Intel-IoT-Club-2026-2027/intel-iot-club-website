@@ -1053,15 +1053,15 @@ export function TelemetryWaveformInspector() {
                     }`}
                   >
                     <td className="py-2 px-3 font-semibold text-ink">#{pkt.seq}</td>
-                    <td className="py-2 px-3 text-muted">{pkt.timestamp}</td>
+                    <td className={`py-2 px-3 ${isSelected ? "text-ink" : "text-muted"}`}>{pkt.timestamp}</td>
                     <td className="py-2 px-3 text-ink font-medium">{pkt.nodeName}</td>
-                    <td className="py-2 px-3 text-muted">{pkt.protocol}</td>
+                    <td className={`py-2 px-3 ${isSelected ? "text-ink" : "text-muted"}`}>{pkt.protocol}</td>
                     <td className="py-2 px-3">
                       <span className="text-ink font-semibold tracking-wider">
                         {pkt.rawBytes.join(" ")}
                       </span>
                     </td>
-                    <td className="py-2 px-3 text-muted truncate max-w-xs">{pkt.summary}</td>
+                    <td className={`py-2 px-3 truncate max-w-xs ${isSelected ? "text-ink" : "text-muted"}`}>{pkt.summary}</td>
                     <td className="py-2 px-3 text-right">
                       <span className="text-[10px] uppercase font-semibold text-accent border border-accent/40 bg-bg px-1.5 py-0.5 rounded-[var(--radius-control)]">
                         PASS
@@ -1107,7 +1107,7 @@ export function TelemetryWaveformInspector() {
                       : "border-border bg-surface text-muted hover:text-ink hover:border-border"
                   }`}
                 >
-                  <span className="block text-[9px] text-muted font-normal">
+                  <span className={`block text-[9px] ${isSelectedByte ? "text-ink font-medium" : "text-muted font-normal"}`}>
                     0x{idx.toString(16).padStart(2, "0").toUpperCase()}
                   </span>
                   <span>{byte}</span>

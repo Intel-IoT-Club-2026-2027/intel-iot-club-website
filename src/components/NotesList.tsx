@@ -71,7 +71,7 @@ export function NotesList({ notes, initialNotes }: NotesListProps) {
               onClick={() => setSelectedWing(wing)}
               className={`rounded-[var(--radius-control)] px-3 py-1.5 text-xs font-mono transition-colors duration-[var(--dur-fast)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                 isActive
-                  ? "bg-accent-dim text-accent border border-accent/40 font-medium"
+                  ? "bg-accent-dim text-ink border border-accent/40 font-medium"
                   : "bg-surface text-muted border border-border hover:text-ink hover:border-border"
               }`}
             >
