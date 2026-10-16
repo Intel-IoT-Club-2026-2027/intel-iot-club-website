@@ -200,7 +200,7 @@ export function TeamDirectory({ members }: TeamDirectoryProps) {
                         {member.name}
                       </h2>
                       <div className="mt-2">
-                        <span className="inline-block bg-accent-dim text-ink rounded-[var(--radius-control)] px-2 py-0.5 text-xs font-mono">
+                        <span className="inline-block bg-accent-dim text-ink border border-accent/40 rounded-[var(--radius-control)] px-2 py-0.5 text-xs font-mono">
                           {member.role}
                         </span>
                       </div>

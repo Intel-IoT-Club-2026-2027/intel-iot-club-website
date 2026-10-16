@@ -98,6 +98,30 @@ main > header:first-of-type + header {
   display: none !important;
 }
 
+/* --- Terminal scrollbar --------------------------------------------------- */
+.terminal-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) var(--surface);
+}
+
+.terminal-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.terminal-scroll::-webkit-scrollbar-track {
+  background: var(--surface);
+}
+
+.terminal-scroll::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: var(--radius-control);
+}
+
+.terminal-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+
 /* --- Drawer slide-in animation --------------------------------------------- */
 @keyframes drawer-enter {
   from {
@@ -117,4 +141,4 @@ main > header:first-of-type + header {
     animation: none;
     transform: none;
   }
-}
+}

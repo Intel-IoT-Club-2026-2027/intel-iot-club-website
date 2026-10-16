@@ -65,14 +65,14 @@ export function RuleList({
                 {isClickable ? (
                   <button
                     type="button"
-                    aria-expanded={onItemSelect ? undefined : hasDetail ? isOpen : undefined}
-                    aria-controls={onItemSelect ? undefined : hasDetail ? `detail-${item.id}` : undefined}
-                    aria-haspopup={onItemSelect ? "dialog" : undefined}
+                    aria-expanded={hasDetail ? isOpen : undefined}
+                    aria-controls={hasDetail ? `detail-${item.id}` : undefined}
+                    aria-haspopup={onItemSelect && !hasDetail ? "dialog" : undefined}
                     onClick={() => {
-                      if (onItemSelect) {
-                        onItemSelect(item);
-                      } else if (hasDetail) {
+                      if (hasDetail) {
                         toggle(item.id);
+                      } else if (onItemSelect) {
+                        onItemSelect(item);
                       }
                     }}
                     className="text-left cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-[var(--radius-control)]"
@@ -148,8 +148,8 @@ export function RuleList({
               </span>
             </div>
 
-            {/* Expandable detail panel (used when onItemSelect is not active) */}
-            {!onItemSelect && hasDetail && (
+            {/* Expandable detail panel */}
+            {hasDetail && (
               <AnimatePresence initial={false}>
                 {isOpen && (
                   <motion.div
