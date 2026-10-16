@@ -127,7 +127,7 @@ pnpm build        # Production Next.js build (12+ routes prerendered)
 
 ## 8. Day 4 Tasks (High-Impact Technical Upgrades)
 
-### Day 4 Merged PRs
+### Day 4 Merged PRs (All Day 4 PRs Merged)
 - **PR #51 (Issue #47):** PR title convention check in CI workflow (`@pramitm1910-droid`)
 - **PR #67 (Issue #60):** Interactive `TechRadar.tsx` and `content/tech-radar.json` on `/wings` (`@ithyaash3090`)
 - **PR #68 (Issue #56):** Interactive `ProjectDetailDrawer.tsx` with hardware architecture, pinouts, and BOM specs (`@AnonymoushackDwrks`)
@@ -135,28 +135,27 @@ pnpm build        # Production Next.js build (12+ routes prerendered)
 - **PR #74 (Issue #57):** Modernized `/team` directory with `TeamDirectory.tsx` and wing filters (`@bavanvrmk`)
 - **PR #76 (Issue #58):** Dedicated `/lab` Hardware Lab & Equipment workbench page and `content/hardware.json` (`@sujan28-rgb`)
 - **PR #75 (Issue #63):** Automated Playwright E2E and Axe accessibility testing suite in CI (`@pramitm1910-droid`)
-
-### Day 4 PRs with Changes Requested
-- **PR #69 (Issue #62):** `feature/issue-62-engineering-notes` by `@S-Trishala` — Changes requested: remove middle-dot `&bull;` delimiters in metadata.
-- **PR #70 (Issue #61):** `feat/live-telemetry-stream` by `@pranavprasad25` — Changes requested: replace `bg-[#090C10]` with `bg-bg`, remove glow box shadows, and remove middle dots.
-- **PR #73 (Issue #64):** `feat/events-portal` by `@kiruthika-dsa` — Changes requested: remove emojis (📅, 📍), fix undefined tokens (`var(--ink-muted)` and `var(--radius-card)`).
-- **PR #52 (Issue #48):** `feat/scroll-progress-bar` by `@kiruthika-dsa` — Changes requested: add `aria-label="Reading progress"`, adjust styling to `h-[2px] z-50`, and add `motion-reduce:transition-none`.
+- **PR #69 (Issue #62):** Engineering Notes & Technical Teardowns publication section on `/notes` (`@S-Trishala`)
+- **PR #70 (Issue #61):** Simulated live telemetry stream console (`@pranavprasad25`)
+- **PR #73 (Issue #64):** Technical events, hackathons & workshops portal on `/events` (`@kiruthika-dsa`)
+- **PR #52 (Issue #48):** Accessible reading scroll progress indicator in root layout (`@kiruthika-dsa`)
 
 ---
 
 ## 9. Day 5 Tasks (High-Impact Interactive Engineering & Tooling)
 
-| Issue | Assignee | Component / Feature | Scope |
-| :--- | :--- | :--- | :--- |
-| **#77** | `@AnonymoushackDwrks` | PinoutVisualizer | Interactive Microcontroller Pinout and GPIO Multiplexing Visualizer with peripheral conflict detector on `/lab` |
-| **#78** | `@bavanvrmk` | PowerBudgetCalculator | Multi-state IoT battery longevity and power budget calculator workbench with stacked energy chart on `/lab` |
-| **#79** | `@sujan28-rgb` | LabLoanModal and LabKitConfigurator | Lab equipment loan management modal with localStorage queue and guided hardware starter kit configurator on `/lab` |
-| **#80** | `@inigar23` | StageDiagnosticQuiz | Interactive trainee technical stage diagnostic evaluator and readiness quiz with scorecard on `/programme` |
-| **#81** | `@ithyaash3090` | PWA Offline Engine | Progressive Web App offline architecture, custom service worker caching, and emergency lab cheat sheet |
-| **#82** | `@pranavprasad25` | TelemetryWaveformInspector | Multi-channel digital oscilloscope waveform canvas (60fps requestAnimationFrame) and protocol hex packet inspector |
-| **#83** | `@S-Trishala` | CodeWorkbench | Firmware code workbench with multi-language tabs (C, MicroPython, Rust) and interactive 32-bit register bitmask calculator on `/notes` |
-| **#84** | `@pramitm1910-droid` | Bundle Budget & Dead-Link CI | Automated bundle size budget enforcement gate and internal dead-link crawler in GitHub Actions |
-| **#85** | `@kiruthika-dsa` | EventRegistrationModal & AttendeeBadge | Interactive event registration wizard, RSVP persistence, and digital attendee pass generator with QR code on `/events` |
+### Day 5 Merged PRs
+- **PR #89 (Issue #77):** Interactive Microcontroller Pinout & GPIO Multiplexer Visualizer (`PinoutVisualizer.tsx`) with peripheral conflict detector on `/lab` (`@AnonymoushackDwrks`)
+- **PR #87 (Issue #78):** Multi-state IoT battery longevity & power budget calculator workbench (`PowerBudgetCalculator.tsx`) with stacked energy chart on `/lab` (`@bavanvrmk`)
+- **PR #92 (Issue #79):** Lab equipment loan management modal (`LabLoanModal.tsx`) with `localStorage` queue and starter kit configurator (`LabKitConfigurator.tsx`) on `/lab` (`@sujan28-rgb`)
+- **PR #86 (Issue #80):** Interactive trainee technical stage diagnostic evaluator and readiness quiz (`StageDiagnosticQuiz.tsx`) with scorecard on `/programme` (`@inigar23`)
+- **PR #91 (Issue #81):** Progressive Web App (PWA) offline architecture (`public/sw.js`), offline emergency reference (`/offline`), and status banner (`OfflineIndicator.tsx`) (`@ithyaash3090`)
+- **PR #88 (Issue #82):** Multi-channel 60fps digital oscilloscope waveform canvas and protocol hex packet inspector (`TelemetryWaveformInspector.tsx`) on `/lab` and homepage (`@pranavprasad25`)
+- **PR #90 (Issue #83):** Multi-language firmware code workbench (C, MicroPython, Rust) and interactive 32-bit register bitmask calculator (`CodeWorkbench.tsx`) on `/notes` (`@S-Trishala`)
+
+### Day 5 In-Progress Tasks
+- **Issue #84:** Automated bundle size budget enforcement gate & internal dead-link verification workflow (`@pramitm1910-droid`)
+- **Issue #85:** Event registration wizard modal & digital attendee pass generator with QR code on `/events` (`@kiruthika-dsa`)
 
 ---
 
