@@ -189,7 +189,6 @@ export function LabInventoryGrid({
                       className={[
                         "inline-flex items-center gap-1.5 text-xs font-mono px-2 py-0.5 rounded-[var(--radius-control)] border",
                         isAvailable
-                          isAvailable
                           ? "text-ink bg-accent-dim border-accent/40 font-medium"
                           : isHighDemand
                           ? "text-ink bg-surface border-border"
