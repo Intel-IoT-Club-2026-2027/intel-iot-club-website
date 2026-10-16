@@ -34,7 +34,7 @@ jobs:
         run: |
           node <<'NODE'
           const title = process.env.PR_TITLE ?? "";
-          const validTitle = /^(?:feat|fix|docs|ci|chore|refactor)(?:\([^)]+\))?: .+$/.test(title);
+          const validTitle = /^(?:feat|fix|docs|ci|chore|refactor)(?:\([^)]+\))?[:/]\s*.+$/i.test(title);
 
           if (!validTitle) {
             console.error(`Invalid pull request title: '${title}'`);

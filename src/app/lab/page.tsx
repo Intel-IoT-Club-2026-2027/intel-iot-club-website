@@ -7,6 +7,7 @@ import {
   type ProjectReference,
 } from "@/src/components/LabInventoryGrid";
 import { Breadcrumbs } from "@/src/components/Breadcrumbs";
+import { TelemetryWaveformInspector } from "@/src/components/TelemetryWaveformInspector";
 import hardwareData from "@/content/hardware.json";
 import projectsData from "@/content/projects.json";
 
@@ -92,6 +93,24 @@ export default function LabPage() {
               </span>
             </div>
           </div>
+        </section>
+
+        {/* Workbench Signal Oscilloscope & Logic Analyzer */}
+        <section
+          aria-label="Workbench signal oscilloscope & logic analyzer"
+          className="mx-auto px-6 pb-12 max-w-[var(--container-max)]"
+        >
+          <div className="flex items-center gap-2 mb-3">
+            <span className="font-mono text-xs text-accent">02 signal inspection</span>
+            <span className="font-mono text-xs text-muted">/ live dso waveform rig</span>
+          </div>
+          <h2 className="font-display text-ink text-2xl font-normal mb-2">
+            Workbench logic analyzer &amp; oscilloscope
+          </h2>
+          <p className="text-muted text-sm max-w-[var(--measure)] mb-6">
+            Live multi-channel hardware trace testing simulated analog accelerometer vibration, motor driver PWM duty cycles, and 2-wire I2C protocol frames from lab workbench testbeds.
+          </p>
+          <TelemetryWaveformInspector />
         </section>
 
         {/* Hardware Directory Grid Section */}

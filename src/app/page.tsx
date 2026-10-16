@@ -6,6 +6,7 @@ import { Button } from "@/src/components/Button";
 import { RuleList, type RuleItem } from "@/src/components/RuleList";
 import { SignalTrace } from "@/src/components/SignalTrace";
 import { StageList } from "@/src/components/StageList";
+import { HomepageTelemetrySuite } from "@/src/components/HomepageTelemetrySuite";
 import projectsData from "@/content/projects.json";
 import wingsData from "@/content/wings.json";
 
@@ -160,6 +161,11 @@ export default function HomePage() {
               <Button href="/join" variant="ghost">
                 Join the club
               </Button>
+            </div>
+
+            {/* Live IoT Edge Telemetry & Hardware Signal Instrumentation Suite */}
+            <div className="mt-14">
+              <HomepageTelemetrySuite />
             </div>
           </div>
 
