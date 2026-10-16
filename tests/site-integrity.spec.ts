@@ -23,6 +23,13 @@ for (const route of routes) {
     await expect(page.getByRole("main")).toHaveCount(1);
     await expect(page.getByRole("main")).toBeVisible();
     await expect(page.getByRole("main").getByRole("heading", { level: 1 })).toBeVisible();
+    if (route !== "/") {
+      const breadcrumbs = page.getByRole("navigation", { name: "Breadcrumbs" });
+      await expect(breadcrumbs.locator('[aria-current="page"]')).toHaveText(
+        route[1].toUpperCase() + route.slice(2),
+      );
+      await expect(breadcrumbs.getByRole("link", { name: "Home" })).toHaveAttribute("href", "/");
+    }
   });
 
   test(`${route} fits a 360px viewport`, async ({ page, isMobile }) => {

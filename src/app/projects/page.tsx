@@ -46,7 +46,7 @@ export default function ProjectsPage() {
         <div
           className="mx-auto px-6 pt-16 pb-24 max-w-[var(--container-max)]"
         >
-          <Breadcrumbs />
+          <Breadcrumbs pathname="/projects" />
           <h1
             className="font-display text-ink leading-tight mb-3 text-[length:var(--text-h1)]"
           >

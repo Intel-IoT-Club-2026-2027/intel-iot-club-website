@@ -17,7 +17,7 @@ export default function JoinPage() {
       <Header />
       <main>
         <div className="mx-auto px-6 pt-16 pb-24 max-w-[var(--container-max)]">
-          <Breadcrumbs />
+          <Breadcrumbs pathname="/join" />
           <h1 className="font-display text-ink leading-tight mb-3 text-[length:var(--text-h1)]">
             Join the club
           </h1>

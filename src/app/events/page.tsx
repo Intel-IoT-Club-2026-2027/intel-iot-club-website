@@ -18,7 +18,7 @@ export default function EventsPage() {
       <Header />
       <main id="main" tabIndex={-1}>
         <div className="mx-auto px-6 pt-16 pb-24 max-w-[var(--container-max)]">
-          <Breadcrumbs />
+          <Breadcrumbs pathname="/events" />
           <div className="flex items-center gap-2 mb-3">
             <span className="font-mono text-xs text-accent">05 events</span>
             <span className="font-mono text-xs text-muted">/ workshops &amp; hackathons</span>

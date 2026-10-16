@@ -2,7 +2,7 @@
 
 Welcome! 👋 This is the public marketing and information website for **Intel IoT Club** at Amrita Vishwa Vidyapeetham, Coimbatore.
 
-Built with **Next.js 16**, **Tailwind CSS v4**, **Framer Motion**, and **pnpm**.
+Built with **Next.js 16**, **Tailwind CSS v4**, native CSS animations, and **pnpm**.
 
 Whether you're a first-time contributor or a returning member, this guide will walk you through getting the project running on your machine in just a few minutes.
 
@@ -220,7 +220,6 @@ pnpm verify:docs  # markdown, local links, and spelling
 
 - [Next.js docs](https://nextjs.org/docs)
 - [Tailwind CSS v4 docs](https://tailwindcss.com/docs)
-- [Framer Motion docs](https://motion.dev)
 - [pnpm docs](https://pnpm.io)
 
 ---
@@ -262,3 +261,47 @@ artifact. To inspect a local HTML report:
 ```bash
 pnpm exec playwright show-report
 ```
+
+## JavaScript budgets and internal links
+
+After a production build, enforce the JavaScript limits with:
+
+```bash
+pnpm build
+pnpm test:budget
+pnpm test:budget:unit
+pnpm test:e2e
+```
+
+The analyzer uses only Node standard libraries. Limits are **200 kB shared**, **250 kB total first-load JavaScript per route**,
+and **50 kB page-specific initial JavaScript per route**. All three use
+`gzipSync(fileBuffer).length` with Node’s default compression settings and
+1 kB = 1,024 bytes, following the task owner’s convention (technically KiB).
+These measure compressed JavaScript payload size, not raw disk size or HTTP headers.
+Total first load includes shared and page-specific chunks once each. Each chunk is compressed separately (matching separate HTTP
+resources), deduplicated per page, and counted once. Shared means the intersection
+of initial scripts across every public page. A chunk used by only some pages is
+charged to each of those pages. Legacy `nomodule` scripts, deferred chunks, CSS,
+source maps, and server code are not part of this modern-browser initial-JS budget.
+This does not measure Core Web Vitals or total JavaScript loaded after interaction.
+
+For this Next.js App Router/Turbopack build, the analyzer validates the root build
+manifest against script references in prerendered HTML and discovers pages from
+the app-paths manifest. Missing chunks, malformed manifests, empty page sets, and
+unsupported non-prerendered/dynamic pages fail explicitly rather than passing with
+zero sizes. Future dynamic routes require extending this accounting first.
+
+The terminal displays a summary table (coloured when attached to a terminal).
+GitHub Actions receives the same table in its step summary. Exceeding any limit
+returns exit code 1; limits are not automatically raised for the existing build.
+`pnpm test:budget:unit` uses isolated fixtures and needs no browser or server.
+
+The `performance-budget` CI job downloads the production-build artifact from
+`quality-checks` and runs the analyzer without additional dependencies. The build
+artifact includes only manifests, rendered HTML, and browser static assets.
+
+The browser suite also checks all internal anchors rendered on the pages in
+`tests/routes.ts`, including mobile navigation and expanded project details.
+It resolves relative links, checks HTTP 200 destinations, and validates decoded
+fragment IDs on their destination pages. External websites, email, and telephone
+links are excluded. Reports identify both the source page and broken destination.

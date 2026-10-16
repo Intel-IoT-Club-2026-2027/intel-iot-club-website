@@ -644,7 +644,7 @@ export function PinoutVisualizer() {
                     >
                       {/* Left: Physical Pin Number & Square Pad */}
                       <div className="flex items-center gap-2 min-w-0">
-                        <span className="w-4 text-[10px] text-muted shrink-0 text-right">
+                        <span className={`w-4 text-[10px] shrink-0 text-right ${isSelected ? "text-ink" : "text-muted"}`}>
                           {pin.pin}
                         </span>
                         <span
@@ -675,7 +675,7 @@ export function PinoutVisualizer() {
                             {assignments[0].signalName}
                           </span>
                         ) : (
-                          <span className="text-[10px] text-muted hidden sm:inline">
+                          <span className={`text-[10px] hidden sm:inline ${isSelected ? "text-ink" : "text-muted"}`}>
                             {pin.adcChannel ? "ADC" : pin.subsystems[1] || pin.subsystems[0]}
                           </span>
                         )}
@@ -768,7 +768,7 @@ export function PinoutVisualizer() {
                             {assignments[0].signalName}
                           </span>
                         ) : (
-                          <span className="text-[10px] text-muted hidden sm:inline">
+                          <span className={`text-[10px] hidden sm:inline ${isSelected ? "text-ink" : "text-muted"}`}>
                             {pin.adcChannel ? "ADC" : pin.subsystems[1] || pin.subsystems[0]}
                           </span>
                         )}
