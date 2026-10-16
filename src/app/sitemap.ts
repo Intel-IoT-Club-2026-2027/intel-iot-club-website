@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/team",
     "/join",
     "/contact",
+    "/offline",
   ] as const;
 
   const now = new Date();

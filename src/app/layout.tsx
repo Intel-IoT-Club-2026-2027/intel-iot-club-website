@@ -4,6 +4,8 @@ import { DM_Serif_Display, DM_Sans } from "next/font/google";
 import { ScrollToTop } from "@/src/components/ScrollToTop";
 import { StructuredData } from "@/src/components/StructuredData";
 import { KeyboardShortcutsModal } from "@/src/components/KeyboardShortcutsModal";
+import { SwRegister } from "@/src/components/SwRegister";
+import { OfflineIndicator } from "@/src/components/OfflineIndicator";
 
 /* --- Fonts ---------------------------------------------------------------- */
 const dmSerifDisplay = DM_Serif_Display({
@@ -60,6 +62,8 @@ export default function RootLayout({
         {children}
         <ScrollToTop />
         <KeyboardShortcutsModal />
+        <OfflineIndicator />
+        <SwRegister />
       </body>
     </html>
   );
