@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Header } from "@/src/components/Header";
 import { Footer } from "@/src/components/Footer";
 import { type RuleItem } from "@/src/components/RuleList";
@@ -52,10 +53,23 @@ export default function ProjectsPage() {
             Projects
           </h1>
           <p
-            className="text-muted mb-12 text-[length:var(--text-body)] leading-[var(--leading-body)] max-w-[var(--measure)]"
+            className="text-muted mb-4 text-[length:var(--text-body)] leading-[var(--leading-body)] max-w-[var(--measure)]"
           >
             Hardware and software we&apos;ve built and shipped. Click a row or &quot;View specs&quot; to inspect architecture, pinouts, and hardware specifications.
           </p>
+          <div className="mb-12">
+            <Link
+              href="/lab#pinout-workbench"
+              className={[
+                "inline-flex items-center gap-1.5 text-xs text-accent underline",
+                "decoration-1 underline-offset-4 hover:decoration-2",
+                "transition-all duration-[var(--dur-fast)]",
+                "focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-[var(--radius-control)]",
+              ].join(" ")}
+            >
+              <span>Verify microcontroller multiplexing in Lab Pinout Visualizer</span>
+            </Link>
+          </div>
 
           <ProjectsContent
             items={PROJECTS}

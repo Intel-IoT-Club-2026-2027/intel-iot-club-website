@@ -3,6 +3,7 @@ import { Header } from "@/src/components/Header";
 import { Footer } from "@/src/components/Footer";
 import { Breadcrumbs } from "@/src/components/Breadcrumbs";
 import { TelemetryWaveformInspector } from "@/src/components/TelemetryWaveformInspector";
+import { PinoutVisualizer } from "@/src/components/PinoutVisualizer";
 import {
   LabWorkbenchView,
 } from "@/src/components/LabWorkbenchView";
@@ -69,6 +70,11 @@ export default function LabPage() {
           </p>
           <TelemetryWaveformInspector />
         </section>
+
+        {/* Interactive Pinout & Multiplexer Workbench Section */}
+        <div className="mx-auto px-6 pb-16 max-w-[var(--container-max)]">
+          <PinoutVisualizer />
+        </div>
 
         {/* Lab Workbench Navigation & Interactive Modules */}
         <div className="mx-auto px-6 pb-24 max-w-[var(--container-max)]">
