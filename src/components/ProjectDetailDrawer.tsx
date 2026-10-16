@@ -261,7 +261,7 @@ export function ProjectDetailDrawer({
               {project.stack.map((tech) => (
                 <span
                   key={tech}
-                  className="text-xs bg-accent-dim text-accent px-2 py-0.5 rounded-[var(--radius-control)] border border-border"
+                  className="text-xs bg-surface text-accent px-2 py-0.5 rounded-[var(--radius-control)] border border-border"
                 >
                   {tech}
                 </span>

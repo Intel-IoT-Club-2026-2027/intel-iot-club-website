@@ -1,19 +1,17 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useSyncExternalStore, useRef, useCallback } from "react";
 import { PowerBudgetCalculator } from "@/src/components/PowerBudgetCalculator";
 import {
   LabInventoryGrid,
   type HardwareItem,
   type ProjectReference,
-} from "@/src/components/LabInventoryGrid";
+} from "./LabInventoryGrid";
+import { LabKitConfigurator } from "./LabKitConfigurator";
+import { LabActiveLoans } from "./LabActiveLoans";
+import { LabLoanModal, type LabLoanRecord, LAB_LOANS_STORAGE_KEY } from "./LabLoanModal";
 
-export type LabTabId =
-  | "power-budget"
-  | "inventory"
-  | "pinout-visualizer"
-  | "hardware-kits"
-  | "waveform-inspector";
+export type LabTabId = "inventory" | "power-budget" | "kits";
 
 interface LabTab {
   id: LabTabId;
@@ -24,63 +22,225 @@ interface LabTab {
 
 const LAB_TABS: LabTab[] = [
   {
+    id: "inventory",
+    label: "Equipment Inventory",
+    badge: "Catalog",
+    description: "Physical microcontrollers, compute modules, sensor packages, and test instruments.",
+  },
+  {
     id: "power-budget",
     label: "Power Budget & Battery Life",
     badge: "Interactive",
     description: "Multi-state power profiling engine and battery longevity workbench for edge IoT nodes.",
   },
   {
-    id: "inventory",
-    label: "Equipment & Hardware Inventory",
-    badge: "Catalog",
-    description: "Physical microcontrollers, compute modules, sensor packages, and test instruments.",
-  },
-  {
-    id: "pinout-visualizer",
-    label: "MCU Pinout & GPIO",
-    badge: "Planned",
-    description: "Interactive microcontroller pinout diagram and alternate function multiplexing explorer.",
-  },
-  {
-    id: "hardware-kits",
-    label: "Equipment Loan & Kits",
-    badge: "Planned",
+    id: "kits",
+    label: "Starter Kits & Loans",
+    badge: "Operations",
     description: "Hardware inventory tracking, lab bench checkout workflow, and starter component kit configurator.",
-  },
-  {
-    id: "waveform-inspector",
-    label: "Oscilloscope & Waveforms",
-    badge: "Planned",
-    description: "Digital logic capture, simulated multi-channel oscilloscope canvas, and SPI/I2C/UART packet parser.",
   },
 ];
 
-interface LabWorkbenchViewProps {
-  inventory: HardwareItem[];
-  projectsList: ProjectReference[];
-  initialTab?: LabTabId;
+export interface LabWorkbenchViewProps {
+  inventory?: HardwareItem[];
+  items?: HardwareItem[];
+  projectsList?: ProjectReference[];
+  projects?: ProjectReference[];
+}
+
+// External store subscription for localStorage under LAB_LOANS_STORAGE_KEY
+const listeners = new Set<() => void>();
+let cachedRaw: string | null = null;
+let cachedLoans: LabLoanRecord[] = [];
+const EMPTY_LOANS: LabLoanRecord[] = [];
+
+function emitChange() {
+  for (const listener of listeners) {
+    listener();
+  }
+}
+
+function parseLoans(raw: string | null): LabLoanRecord[] {
+  if (!raw) return EMPTY_LOANS;
+  try {
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : EMPTY_LOANS;
+  } catch {
+    return EMPTY_LOANS;
+  }
+}
+
+function subscribe(callback: () => void) {
+  listeners.add(callback);
+  const handleStorage = (event: StorageEvent) => {
+    if (event.key === LAB_LOANS_STORAGE_KEY) {
+      cachedRaw = event.newValue;
+      cachedLoans = parseLoans(cachedRaw);
+      callback();
+    }
+  };
+  window.addEventListener("storage", handleStorage);
+  return () => {
+    listeners.delete(callback);
+    window.removeEventListener("storage", handleStorage);
+  };
+}
+
+function getSnapshot(): LabLoanRecord[] {
+  if (typeof window === "undefined") {
+    return EMPTY_LOANS;
+  }
+  try {
+    const currentRaw = window.localStorage.getItem(LAB_LOANS_STORAGE_KEY);
+    if (currentRaw !== cachedRaw) {
+      cachedRaw = currentRaw;
+      cachedLoans = parseLoans(currentRaw);
+    }
+  } catch {
+    return cachedLoans;
+  }
+  return cachedLoans;
+}
+
+function getServerSnapshot(): LabLoanRecord[] {
+  return EMPTY_LOANS;
+}
+
+function persistLoans(updated: LabLoanRecord[]) {
+  cachedLoans = updated;
+  try {
+    cachedRaw = JSON.stringify(updated);
+    window.localStorage.setItem(LAB_LOANS_STORAGE_KEY, cachedRaw);
+  } catch {
+    // LocalStorage write error fallback
+  }
+  emitChange();
 }
 
 export function LabWorkbenchView({
   inventory,
+  items,
   projectsList,
-  initialTab = "power-budget",
+  projects,
 }: LabWorkbenchViewProps) {
-  const [activeTab, setActiveTab] = useState<LabTabId>(initialTab);
+  const hardwareItems = inventory ?? items ?? [];
+  const projectsData = projectsList ?? projects ?? [];
 
-  const totalUnits = inventory.length;
-  const inDeploymentCount = inventory.filter(
-    (item) => item.availability === "In Deployment"
+  const [activeTab, setActiveTab] = useState<LabTabId>("inventory");
+
+  // Synchronized loans queue state from localStorage via useSyncExternalStore
+  const loans = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+
+  // Modal State
+  const [isLoanModalOpen, setIsLoanModalOpen] = useState(false);
+  const [modalPreselectedItems, setModalPreselectedItems] = useState<HardwareItem[]>([]);
+  const triggerElementRef = useRef<HTMLElement | null>(null);
+
+  const handleLoanCreated = useCallback((newLoan: LabLoanRecord) => {
+    const current = getSnapshot();
+    const updated = [newLoan, ...current.filter((l) => l.id !== newLoan.id)];
+    persistLoans(updated);
+  }, []);
+
+  const handleMarkReturned = useCallback((loanId: string) => {
+    const current = getSnapshot();
+    const updated = current.map((loan) => {
+      if (loan.id === loanId) {
+        return {
+          ...loan,
+          status: "Returned" as const,
+          returnedAt: new Date().toISOString(),
+        };
+      }
+      return loan;
+    });
+    persistLoans(updated);
+  }, []);
+
+  const handleClearReturned = useCallback(() => {
+    const current = getSnapshot();
+    const remaining = current.filter((l) => l.status !== "Returned");
+    persistLoans(remaining);
+  }, []);
+
+  const handleOpenLoanForSingleItem = useCallback((item: HardwareItem) => {
+    triggerElementRef.current = document.activeElement as HTMLElement | null;
+    setModalPreselectedItems([item]);
+    setIsLoanModalOpen(true);
+  }, []);
+
+  const handleOpenLoanForKit = useCallback((kitItems: HardwareItem[]) => {
+    triggerElementRef.current = document.activeElement as HTMLElement | null;
+    setModalPreselectedItems(kitItems);
+    setIsLoanModalOpen(true);
+  }, []);
+
+  const handleOpenEmptyLoanModal = useCallback(() => {
+    triggerElementRef.current = document.activeElement as HTMLElement | null;
+    setModalPreselectedItems([]);
+    setIsLoanModalOpen(true);
+  }, []);
+
+  const handleCloseModal = useCallback(() => {
+    setIsLoanModalOpen(false);
+    if (triggerElementRef.current) {
+      triggerElementRef.current.focus();
+      triggerElementRef.current = null;
+    }
+  }, []);
+
+  // Telemetry Metrics
+  const totalUnits = hardwareItems.length;
+  const inDeploymentCount = hardwareItems.filter((i) => i.availability === "In Deployment").length;
+  const availableCount = hardwareItems.filter((i) => i.availability === "Available in Lab").length;
+  const activeLoansCount = loans.filter(
+    (l) => l.status === "Active Loan" || l.status === "Pending Approval"
   ).length;
-  const availableCount = totalUnits - inDeploymentCount;
 
   return (
-    <div className="space-y-8">
-      {/* Navigation Tabs */}
-      <nav aria-label="Lab Workbenches" className="border-b border-border">
+    <div className="space-y-10">
+      {/* Workbench Status Telemetry Strip */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-4 bg-surface border border-border rounded-[var(--radius-panel)] max-w-3xl">
+        <div>
+          <span className="block font-mono text-[11px] text-muted">
+            Cataloged units
+          </span>
+          <span className="font-mono text-lg font-medium text-ink">
+            {totalUnits}
+          </span>
+        </div>
+        <div>
+          <span className="block font-mono text-[11px] text-muted">
+            Available for builds
+          </span>
+          <span className="font-mono text-lg font-medium text-accent">
+            {availableCount}
+          </span>
+        </div>
+        <div>
+          <span className="block font-mono text-[11px] text-muted">
+            Active in field
+          </span>
+          <span className="font-mono text-lg font-medium text-ink">
+            {inDeploymentCount}
+          </span>
+        </div>
+        <div>
+          <span className="block font-mono text-[11px] text-muted">
+            My active loans
+          </span>
+          <span className="font-mono text-lg font-medium text-accent">
+            {activeLoansCount}
+          </span>
+        </div>
+      </div>
+
+      {/* Lab Module Navigation Tabs */}
+      <div>
         <div
           role="tablist"
-          className="flex items-center gap-x-2 overflow-x-auto pb-px scrollbar-none"
+          aria-label="Lab workbenches and modules"
+          className="flex flex-wrap gap-2 p-1.5 bg-surface border border-border rounded-[var(--radius-panel)]"
         >
           {LAB_TABS.map((tab) => {
             const isSelected = activeTab === tab.id;
@@ -88,27 +248,26 @@ export function LabWorkbenchView({
               <button
                 key={tab.id}
                 role="tab"
-                id={`tab-${tab.id}`}
+                id={`lab-tab-${tab.id}`}
                 aria-selected={isSelected}
-                aria-controls={`panel-${tab.id}`}
+                aria-controls={`lab-panel-${tab.id}`}
                 onClick={() => setActiveTab(tab.id)}
                 className={[
-                  "shrink-0 px-4 py-3 text-sm font-medium transition-all duration-[var(--dur-fast)]",
-                  "border-b-2 flex items-center gap-2 cursor-pointer",
-                  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-t-[var(--radius-control)]",
+                  "flex items-center gap-2 text-xs font-mono px-3.5 py-2 rounded-[var(--radius-control)] border transition-all duration-[var(--dur-fast)] cursor-pointer",
+                  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
                   isSelected
-                    ? "border-accent text-ink bg-surface/50"
-                    : "border-transparent text-muted hover:text-ink hover:border-border",
+                    ? "bg-bg text-ink border-accent font-medium shadow-sm"
+                    : "bg-transparent text-muted border-transparent hover:text-ink hover:bg-surface/60",
                 ].join(" ")}
               >
                 <span>{tab.label}</span>
                 {tab.badge && (
                   <span
                     className={[
-                      "text-[10px] uppercase font-mono px-1.5 py-0.5 rounded-[var(--radius-control)] border",
+                      "text-[10px] px-1.5 py-0.2 rounded border font-mono",
                       isSelected
-                        ? "border-accent/40 text-accent bg-accent-dim/30"
-                        : "border-border text-muted bg-surface",
+                        ? "bg-accent-dim text-accent border-accent/40"
+                        : "bg-surface text-muted border-border",
                     ].join(" ")}
                   >
                     {tab.badge}
@@ -118,154 +277,86 @@ export function LabWorkbenchView({
             );
           })}
         </div>
-      </nav>
+      </div>
 
       {/* Tab Panels */}
       <div>
-        {/* Tab 1: IoT Power Budget Workbench */}
-        {activeTab === "power-budget" && (
+        {/* Tab 1: Equipment Inventory */}
+        {activeTab === "inventory" && (
           <section
-            id="panel-power-budget"
             role="tabpanel"
-            aria-labelledby="tab-power-budget"
-            className="transition-opacity duration-[var(--dur-base)] ease-[var(--ease-out)] focus-visible:outline-none"
+            id="lab-panel-inventory"
+            aria-labelledby="lab-tab-inventory"
+            className="space-y-6"
           >
-            <div className="mb-8">
-              <h2 className="text-xl font-display text-ink tracking-tight mb-2">
-                IoT Power Budget &amp; Battery Lifetime Workbench
-              </h2>
-              <p className="text-sm text-muted max-w-[var(--measure)] leading-relaxed">
-                Profile active, sensing, transmission, and quiescent sleep cycles to predict realistic battery longevity, identify power bottlenecks, and export hardware reports.
-              </p>
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+              <div>
+                <div className="flex items-center gap-2 mb-1">
+                  <span className="font-mono text-xs text-accent">04.1 inventory</span>
+                  <span className="font-mono text-xs text-muted">/ equipment catalog</span>
+                </div>
+                <h2 className="font-display text-2xl text-ink">
+                  Hardware directory &amp; checkout
+                </h2>
+              </div>
+              <span className="text-xs font-mono text-muted">
+                Click &ldquo;Request Loan&rdquo; on any unit to initiate reservation
+              </span>
             </div>
 
+            <LabInventoryGrid
+              items={hardwareItems}
+              projects={projectsData}
+              onRequestLoan={handleOpenLoanForSingleItem}
+            />
+          </section>
+        )}
+
+        {/* Tab 2: Power Budget Calculator */}
+        {activeTab === "power-budget" && (
+          <section
+            role="tabpanel"
+            id="lab-panel-power-budget"
+            aria-labelledby="lab-tab-power-budget"
+          >
             <PowerBudgetCalculator />
           </section>
         )}
 
-        {/* Tab 2: Hardware Inventory Catalog */}
-        {activeTab === "inventory" && (
+        {/* Tab 3: Starter Kits & Loans */}
+        {activeTab === "kits" && (
           <section
-            id="panel-inventory"
             role="tabpanel"
-            aria-labelledby="tab-inventory"
-            className="transition-opacity duration-[var(--dur-base)] ease-[var(--ease-out)] focus-visible:outline-none space-y-8"
+            id="lab-panel-kits"
+            aria-labelledby="lab-tab-kits"
+            className="space-y-10"
           >
-            {/* Workbench Status Telemetry Strip */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-4 bg-surface border border-border rounded-[var(--radius-panel)] max-w-3xl">
-              <div>
-                <span className="block font-mono text-[11px] text-muted uppercase">
-                  Cataloged Units
-                </span>
-                <span className="font-mono text-lg font-medium text-ink">
-                  {totalUnits}
-                </span>
-              </div>
-              <div>
-                <span className="block font-mono text-[11px] text-muted uppercase">
-                  Available for Builds
-                </span>
-                <span className="font-mono text-lg font-medium text-accent">
-                  {availableCount}
-                </span>
-              </div>
-              <div>
-                <span className="block font-mono text-[11px] text-muted uppercase">
-                  Active in Field
-                </span>
-                <span className="font-mono text-lg font-medium text-ink">
-                  {inDeploymentCount}
-                </span>
-              </div>
-              <div>
-                <span className="block font-mono text-[11px] text-muted uppercase">
-                  Categories
-                </span>
-                <span className="font-mono text-lg font-medium text-ink">
-                  04
-                </span>
-              </div>
-            </div>
+            {/* Guided Starter Kit Configurator */}
+            <LabKitConfigurator
+              inventory={hardwareItems}
+              onRequestKitLoan={handleOpenLoanForKit}
+              onRequestSingleLoan={handleOpenLoanForSingleItem}
+            />
 
-            <LabInventoryGrid items={inventory} projects={projectsList} />
-          </section>
-        )}
-
-        {/* Tab 3: Pinout Visualizer */}
-        {activeTab === "pinout-visualizer" && (
-          <section
-            id="panel-pinout-visualizer"
-            role="tabpanel"
-            aria-labelledby="tab-pinout-visualizer"
-            className="transition-opacity duration-[var(--dur-base)] ease-[var(--ease-out)] p-8 rounded-[var(--radius-panel)] border border-border bg-surface focus-visible:outline-none"
-          >
-            <div className="max-w-[var(--measure)]">
-              <span className="text-xs font-mono uppercase text-accent tracking-wider">
-                Module in development
-              </span>
-              <h2 className="text-xl font-display text-ink mt-2 mb-3">
-                Microcontroller Pinout &amp; GPIO Multiplexing Visualizer
-              </h2>
-              <p className="text-sm text-muted leading-relaxed mb-6">
-                Visual pinout diagram for ESP32-S3, RP2040, and STM32 embedded boards. Enables pin function allocation, bus conflict resolution, and peripheral mapping (I2C, SPI, UART, PWM, ADC).
-              </p>
-              <div className="p-4 rounded-[var(--radius-control)] border border-border bg-bg text-xs font-mono text-muted">
-                Status: Scheduled for integration in Lab Module Phase II (#77).
-              </div>
-            </div>
-          </section>
-        )}
-
-        {/* Tab 4: Hardware Loan & Kits */}
-        {activeTab === "hardware-kits" && (
-          <section
-            id="panel-hardware-kits"
-            role="tabpanel"
-            aria-labelledby="tab-hardware-kits"
-            className="transition-opacity duration-[var(--dur-base)] ease-[var(--ease-out)] p-8 rounded-[var(--radius-panel)] border border-border bg-surface focus-visible:outline-none"
-          >
-            <div className="max-w-[var(--measure)]">
-              <span className="text-xs font-mono uppercase text-accent tracking-wider">
-                Module in development
-              </span>
-              <h2 className="text-xl font-display text-ink mt-2 mb-3">
-                Equipment Loan Management &amp; Starter Hardware Kits
-              </h2>
-              <p className="text-sm text-muted leading-relaxed mb-6">
-                Club inventory management system for borrowing oscilloscopes, logic analyzers, soldering stations, and standard IoT breadboard sensor development bundles.
-              </p>
-              <div className="p-4 rounded-[var(--radius-control)] border border-border bg-bg text-xs font-mono text-muted">
-                Status: Scheduled for integration in Lab Module Phase II (#79).
-              </div>
-            </div>
-          </section>
-        )}
-
-        {/* Tab 5: Waveform & Packet Inspector */}
-        {activeTab === "waveform-inspector" && (
-          <section
-            id="panel-waveform-inspector"
-            role="tabpanel"
-            aria-labelledby="tab-waveform-inspector"
-            className="transition-opacity duration-[var(--dur-base)] ease-[var(--ease-out)] p-8 rounded-[var(--radius-panel)] border border-border bg-surface focus-visible:outline-none"
-          >
-            <div className="max-w-[var(--measure)]">
-              <span className="text-xs font-mono uppercase text-accent tracking-wider">
-                Module in development
-              </span>
-              <h2 className="text-xl font-display text-ink mt-2 mb-3">
-                Digital Oscilloscope Waveform &amp; Hex Packet Inspector
-              </h2>
-              <p className="text-sm text-muted leading-relaxed mb-6">
-                Browser-based logic trace visualizer and protocol packet decoder for UART frame inspection, I2C ACK/NACK verification, and SPI transaction analysis.
-              </p>
-              <div className="p-4 rounded-[var(--radius-control)] border border-border bg-bg text-xs font-mono text-muted">
-                Status: Scheduled for integration in Lab Module Phase II (#82).
-              </div>
-            </div>
+            {/* Local Active Loans Status Queue */}
+            <LabActiveLoans
+              loans={loans}
+              onMarkReturned={handleMarkReturned}
+              onClearReturned={handleClearReturned}
+              onOpenNewLoanModal={handleOpenEmptyLoanModal}
+            />
           </section>
         )}
       </div>
+
+      {/* Equipment Loan Modal Dialog */}
+      <LabLoanModal
+        isOpen={isLoanModalOpen}
+        onClose={handleCloseModal}
+        preselectedItems={modalPreselectedItems}
+        availableInventory={hardwareItems}
+        onLoanCreated={handleLoanCreated}
+      />
     </div>
   );
 }
