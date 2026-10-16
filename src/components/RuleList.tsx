@@ -12,14 +12,21 @@ export interface RuleItem {
   href?: string;
   hrefLabel?: string;
   detail?: string;      /* expanded content, shown on click */
+  actionLabel?: string; /* e.g. "View specs" */
+  onAction?: (item: RuleItem) => void;
 }
 
 interface RuleListProps {
   items: RuleItem[];
   className?: string;
+  onItemSelect?: (item: RuleItem) => void;
 }
 
-export function RuleList({ items, className = "" }: RuleListProps) {
+export function RuleList({
+  items,
+  className = "",
+  onItemSelect,
+}: RuleListProps) {
   const [openId, setOpenId] = useState<string | null>(null);
 
   function toggle(id: string) {
@@ -34,31 +41,14 @@ export function RuleList({ items, className = "" }: RuleListProps) {
       {items.map((item) => {
         const isOpen = openId === item.id;
         const hasDetail = Boolean(item.detail);
+        const isClickable = Boolean(onItemSelect) || hasDetail;
 
         return (
-          <li key={item.id} className="group">
+          <li key={item.id} id={item.id} className="group">
             <div
-              role={hasDetail ? "button" : undefined}
-              tabIndex={hasDetail ? 0 : undefined}
-              aria-expanded={hasDetail ? isOpen : undefined}
-              aria-controls={hasDetail ? `detail-${item.id}` : undefined}
-              onClick={hasDetail ? () => toggle(item.id) : undefined}
-              onKeyDown={
-                hasDetail
-                  ? (e) => {
-                      if (e.key === "Enter" || e.key === " ") {
-                        e.preventDefault();
-                        toggle(item.id);
-                      }
-                    }
-                  : undefined
-              }
               className={[
                 "flex flex-col sm:flex-row sm:items-baseline gap-x-6 gap-y-1",
                 "py-4 px-0",
-                hasDetail
-                  ? "cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-[var(--radius-control)]"
-                  : "",
                 "transition-colors duration-[var(--dur-fast)]",
                 isOpen ? "text-accent" : "",
               ].join(" ")}
@@ -72,7 +62,26 @@ export function RuleList({ items, className = "" }: RuleListProps) {
                   isOpen ? "text-accent" : "text-ink",
                 ].join(" ")}
               >
-                {item.title}
+                {isClickable ? (
+                  <button
+                    type="button"
+                    aria-expanded={onItemSelect ? undefined : hasDetail ? isOpen : undefined}
+                    aria-controls={onItemSelect ? undefined : hasDetail ? `detail-${item.id}` : undefined}
+                    aria-haspopup={onItemSelect ? "dialog" : undefined}
+                    onClick={() => {
+                      if (onItemSelect) {
+                        onItemSelect(item);
+                      } else if (hasDetail) {
+                        toggle(item.id);
+                      }
+                    }}
+                    className="text-left cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-[var(--radius-control)]"
+                  >
+                    {item.title}
+                  </button>
+                ) : (
+                  item.title
+                )}
               </span>
 
               {/* Summary + meta row */}
@@ -87,7 +96,7 @@ export function RuleList({ items, className = "" }: RuleListProps) {
                 )}
               </span>
 
-              {/* Status + link row */}
+              {/* Status + link + action row */}
               <span className="flex items-center gap-x-4 shrink-0">
                 {item.status && (
                   <span
@@ -96,6 +105,28 @@ export function RuleList({ items, className = "" }: RuleListProps) {
                   >
                     {item.status}
                   </span>
+                )}
+                {item.actionLabel && (
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      if (item.onAction) {
+                        item.onAction(item);
+                      } else if (onItemSelect) {
+                        onItemSelect(item);
+                      }
+                    }}
+                    className={[
+                      "text-xs text-accent underline cursor-pointer",
+                      "decoration-1 underline-offset-2",
+                      "hover:decoration-2",
+                      "transition-all duration-[var(--dur-fast)]",
+                      "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-[var(--radius-control)]",
+                    ].join(" ")}
+                  >
+                    {item.actionLabel}
+                  </button>
                 )}
                 {item.href && (
                   <a
@@ -117,8 +148,8 @@ export function RuleList({ items, className = "" }: RuleListProps) {
               </span>
             </div>
 
-            {/* Expandable detail panel */}
-            {hasDetail && (
+            {/* Expandable detail panel (used when onItemSelect is not active) */}
+            {!onItemSelect && hasDetail && (
               <AnimatePresence initial={false}>
                 {isOpen && (
                   <motion.div

@@ -6,7 +6,37 @@
     "description": "A smart grocery cart built around an ESP32 microcontroller and a barcode scanner. Items are identified as they are scanned and added to a live bill tracked by a Node.js backend. A Next.js frontend displays the running total and allows cashier-less checkout. The system uses WebSockets for real-time communication between the cart and the server.",
     "stack": ["Node.js", "Next.js", "ESP32", "WebSockets", "SQLite"],
     "status": "shipped",
-    "github": "https://github.com/Intel-IoT-Club-2026-2027"
+    "github": "https://github.com/Intel-IoT-Club-2026-2027",
+    "specs": {
+      "architecture": "Barcode Scanner -> ESP32 (UART) -> WebSocket Client -> Node.js Server -> SQLite -> Next.js Dashboard",
+      "microcontroller": "ESP32-WROOM-32",
+      "sensorsAndICs": "GM65 1D/2D Barcode Scanner, SSD1306 0.96\" OLED Display",
+      "communicationProtocol": "UART (Scanner), I2C (Display), WebSockets / TCP/IP",
+      "operatingVoltage": "3.3 V (USB 5 V regulated)",
+      "sensorSamplingRate": "Barcode scan on interrupt",
+      "wirelessStack": "Wi-Fi 802.11 b/g/n",
+      "firmwareStack": ["Arduino Core for ESP32", "WebSocketsClient", "ArduinoJson"],
+      "bom": [
+        { "component": "ESP32-WROOM-32 Dev Board", "qty": 1, "interface": "USB / UART" },
+        { "component": "GM65 Barcode Scanner Module", "qty": 1, "interface": "UART (TX/RX)" },
+        { "component": "0.96\" OLED Display (SSD1306)", "qty": 1, "interface": "I2C (SDA/SCL)" },
+        { "component": "5 V 2 A USB Power Supply", "qty": 1, "interface": "USB" },
+        { "component": "Breadboard + Jumper Wires", "qty": 1, "interface": "N/A" }
+      ],
+      "pinout": [
+        { "pin": "GPIO16 (RX2)", "connection": "GM65 TX", "notes": "Barcode data in" },
+        { "pin": "GPIO17 (TX2)", "connection": "GM65 RX", "notes": "Commands to scanner" },
+        { "pin": "GPIO21 (SDA)", "connection": "SSD1306 SDA", "notes": "I2C data" },
+        { "pin": "GPIO22 (SCL)", "connection": "SSD1306 SCL", "notes": "I2C clock" },
+        { "pin": "3V3", "connection": "SSD1306 VCC", "notes": "Display power" },
+        { "pin": "VIN (5V)", "connection": "GM65 VCC", "notes": "Scanner power" }
+      ],
+      "links": {
+        "github": "https://github.com/Intel-IoT-Club-2026-2027",
+        "demo": null,
+        "schematic": null
+      }
+    }
   },
   {
     "id": "bicycle-stand-locker",
@@ -15,6 +45,35 @@
     "description": "An IoT smart bicycle lock that replaces physical keys with app-based authentication. An ESP32 drives a solenoid lock; a Node.js backend handles user sessions and lock commands; a JavaScript frontend lets students lock and unlock their bikes from their phones. Designed and deployed for the campus bicycle stand.",
     "stack": ["Node.js", "JavaScript", "ESP32", "MQTT", "REST API"],
     "status": "shipped",
-    "github": "https://github.com/Intel-IoT-Club-2026-2027"
+    "github": "https://github.com/Intel-IoT-Club-2026-2027",
+    "specs": {
+      "architecture": "Mobile App -> REST API -> Node.js Server -> MQTT Broker -> ESP32 -> Solenoid Lock",
+      "microcontroller": "ESP32-WROOM-32",
+      "sensorsAndICs": "12 V Solenoid Lock, IRLZ44N MOSFET, LM7805 Voltage Regulator",
+      "communicationProtocol": "MQTT over TCP, REST API over HTTP, GPIO switching",
+      "operatingVoltage": "3.3 V logic / 12 V solenoid",
+      "sensorSamplingRate": "Event-driven (MQTT subscribe)",
+      "wirelessStack": "Wi-Fi 802.11 b/g/n",
+      "firmwareStack": ["Arduino Core for ESP32", "PubSubClient (MQTT)", "ArduinoJson"],
+      "bom": [
+        { "component": "ESP32-WROOM-32 Dev Board", "qty": 1, "interface": "USB / UART" },
+        { "component": "12 V Solenoid Lock", "qty": 1, "interface": "GPIO via MOSFET" },
+        { "component": "IRLZ44N N-Channel MOSFET", "qty": 1, "interface": "GPIO25 (Gate)" },
+        { "component": "1N4007 Flyback Diode", "qty": 1, "interface": "Across solenoid" },
+        { "component": "12 V 2 A DC Adapter", "qty": 1, "interface": "Barrel jack" },
+        { "component": "LM7805 Voltage Regulator", "qty": 1, "interface": "12 V in / 5 V out" }
+      ],
+      "pinout": [
+        { "pin": "GPIO25", "connection": "IRLZ44N Gate", "notes": "Solenoid control" },
+        { "pin": "GPIO2", "connection": "Onboard LED", "notes": "Lock status indicator" },
+        { "pin": "GND", "connection": "Common ground", "notes": "Shared ESP32 + 12 V rail" },
+        { "pin": "VIN (5V)", "connection": "LM7805 output", "notes": "Regulated from 12 V" }
+      ],
+      "links": {
+        "github": "https://github.com/Intel-IoT-Club-2026-2027",
+        "demo": null,
+        "schematic": null
+      }
+    }
   }
 ]

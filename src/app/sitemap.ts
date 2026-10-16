@@ -8,10 +8,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/",
     "/projects",
     "/wings",
+    "/lab",
     "/programme",
     "/team",
     "/join",
     "/contact",
+    "/offline",
   ] as const;
 
   const now = new Date();

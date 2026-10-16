@@ -1,0 +1,466 @@
+[
+  {
+    "id": "s1-q1",
+    "stage": 1,
+    "stageTitle": "Hardware & Software Foundations",
+    "topic": "Volatile qualifiers in register mapping",
+    "question": "When declaring a pointer to a memory-mapped hardware status register that is updated by external hardware, why must the pointer target be qualified with 'volatile' (e.g., volatile uint32_t *reg)?",
+    "options": [
+      {
+        "id": "A",
+        "text": "To allocate the pointer variable inside the micro-controller's fast SRAM instead of Flash memory."
+      },
+      {
+        "id": "B",
+        "text": "To prevent the compiler optimizer from caching register reads in a CPU core register during polling loops."
+      },
+      {
+        "id": "C",
+        "text": "To guarantee atomic 64-bit access across non-aligned memory bus architectures."
+      },
+      {
+        "id": "D",
+        "text": "To enable write-combining and burst memory operations across the peripheral bridge."
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "Memory-mapped I/O registers change state outside the program's control (e.g., hardware flags). Without the volatile qualifier, an optimizing compiler may assume the value has not changed within a loop and cache it in a CPU register, resulting in an infinite polling loop.",
+    "commonPitfall": "Omitting volatile when polling peripheral flags (e.g., while(!(*UART_STATUS & TX_READY))), causing the compiler to emit an infinite loop at -O2 or -O3 optimization levels.",
+    "takeaway": "Always mark memory-mapped I/O pointers as volatile to force a fresh bus read/write on every access."
+  },
+  {
+    "id": "s1-q2",
+    "stage": 1,
+    "stageTitle": "Hardware & Software Foundations",
+    "topic": "Interrupt service routine (ISR) concurrency bugs",
+    "question": "A main loop checks a 32-bit counter incremented inside an ISR on an 8-bit or 16-bit architecture. What bug can occur if access is not made atomic?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The CPU triggers an immediate invalid instruction fault when reading memory."
+      },
+      {
+        "id": "B",
+        "text": "The main loop may read a corrupted word where only half the bytes reflect the incremented value."
+      },
+      {
+        "id": "C",
+        "text": "The ISR stack overflows into the heap because interrupts are automatically queued."
+      },
+      {
+        "id": "D",
+        "text": "The compiler refuses to emit assembly instructions due to an alignment mismatch."
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "On architectures where the native bus width is narrower than the variable (e.g., reading a 32-bit integer on a 16-bit or 8-bit CPU), the read requires multiple instructions. An interrupt firing between these instructions causes a torn read with corrupt data.",
+    "commonPitfall": "Assuming that simple variable reads are always atomic. Multi-byte variables shared between an ISR and normal code must be protected with critical sections or atomic operations.",
+    "takeaway": "Protect non-atomic shared variables accessed in ISRs using critical sections or hardware atomics."
+  },
+  {
+    "id": "s1-q3",
+    "stage": 1,
+    "stageTitle": "Hardware & Software Foundations",
+    "topic": "Basic register manipulation",
+    "question": "To clear bit 5 of an 8-bit control register REG without altering any other bits, which bitwise operation must be executed?",
+    "options": [
+      {
+        "id": "A",
+        "text": "REG |= (1 << 5);"
+      },
+      {
+        "id": "B",
+        "text": "REG ^= (1 << 5);"
+      },
+      {
+        "id": "C",
+        "text": "REG &= ~(1 << 5);"
+      },
+      {
+        "id": "D",
+        "text": "REG = ~(1 << 5);"
+      }
+    ],
+    "correctOptionId": "C",
+    "explanation": "The bitwise NOT (~) creates a mask with all 1s except bit 5, which is 0. Performing a bitwise AND (&) with this mask preserves all other bits while forcing bit 5 to 0.",
+    "commonPitfall": "Using REG = ~(1 << 5) or REG &= (1 << 5), which either clobbers all other configuration bits or zeros out the entire register.",
+    "takeaway": "Use REG &= ~(MASK) to clear bits and REG |= MASK to set bits safely."
+  },
+  {
+    "id": "s1-q4",
+    "stage": 1,
+    "stageTitle": "Hardware & Software Foundations",
+    "topic": "Embedded C/C++ concepts",
+    "question": "In an embedded system with limited SRAM, what is the primary risk of using dynamic memory allocation (malloc/free or new/delete) in long-running firmware?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Dynamic memory allocation forces the compiler to switch from thumb mode to arm mode."
+      },
+      {
+        "id": "B",
+        "text": "Heap fragmentation can cause allocation failures even when total free memory exceeds the requested size."
+      },
+      {
+        "id": "C",
+        "text": "Pointers allocated dynamically cannot be passed to peripheral DMA channels."
+      },
+      {
+        "id": "D",
+        "text": "Dynamic allocations automatically corrupt the interrupt vector table located at address 0x00."
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "Repeated allocations and deallocations of varying sizes create fragmented free blocks. Eventually, a contiguous block of the requested size cannot be found, resulting in runtime failure and system crash.",
+    "commonPitfall": "Using std::string or dynamic buffers in continuous microcontroller loops, leading to intermittent hard faults hours or days into deployment.",
+    "takeaway": "Prefer static allocation, pool allocators, or fixed-size buffers in deterministic embedded firmware."
+  },
+  {
+    "id": "s2-q1",
+    "stage": 2,
+    "stageTitle": "Connected Embedded Systems",
+    "topic": "I²C pull-up resistor calculations",
+    "question": "When designing an I²C bus running at 400 kHz (Fast-mode) with high bus capacitance (e.g., 300 pF), why would choosing a 10 kΩ pull-up resistor cause communication failures?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The low resistor value draws excessive sink current exceeding the master's pin ratings."
+      },
+      {
+        "id": "B",
+        "text": "The RC time constant is too high, causing signal rise times to exceed the 300 ns specification."
+      },
+      {
+        "id": "C",
+        "text": "The resistor value forces the clock line into a permanent low condition due to bus reflection."
+      },
+      {
+        "id": "D",
+        "text": "I²C Fast-mode strictly mandates pull-down active drivers rather than open-drain pull-ups."
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "I²C lines are open-drain and rely on pull-up resistors to pull lines high. The rise time tr is approximately 0.8473 * Rp * Cb. With Rp = 10 kΩ and Cb = 300 pF, tr ≈ 2.54 µs, which is well above the 300 ns maximum allowed for 400 kHz Fast-mode.",
+    "commonPitfall": "Defaulting to 10 kΩ pull-ups for all I²C designs without calculating bus capacitance and line length, resulting in rounded edges and NACK errors.",
+    "takeaway": "Calculate pull-up values using target rise times and bus capacitance (typically 2.2 kΩ to 4.7 kΩ for Fast-mode)."
+  },
+  {
+    "id": "s2-q2",
+    "stage": 2,
+    "stageTitle": "Connected Embedded Systems",
+    "topic": "Bus capacitance",
+    "question": "Which physical condition contributes most significantly to exceeding the maximum allowable bus capacitance on an open-drain communication bus like I²C?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Long PCB trace lengths, multiple slave devices, and cabling connected to external sensors."
+      },
+      {
+        "id": "B",
+        "text": "Operating the master at a lower supply voltage (3.3V vs 5V)."
+      },
+      {
+        "id": "C",
+        "text": "Using hardware SPI on adjacent pins with differing baud rates."
+      },
+      {
+        "id": "D",
+        "text": "Configuring GPIO slew rate to maximum in the pin multiplexer."
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "Every connected device adds 10–20 pF of pin input capacitance, and ribbon cables or PCB traces add parasitic capacitance (~1–2 pF per cm). Exceeding 400 pF causes severe signal edge degradation.",
+    "commonPitfall": "Running long ribbon cables to external display and sensor modules without an I²C bus buffer or dedicated transceiver.",
+    "takeaway": "Keep bus traces short, limit connected slaves per segment, or add active bus buffers for long lines."
+  },
+  {
+    "id": "s2-q3",
+    "stage": 2,
+    "stageTitle": "Connected Embedded Systems",
+    "topic": "SPI clock polarity and phase (CPOL/CPHA) timing diagrams",
+    "question": "If an SPI sensor datasheet specifies CPOL = 0 and CPHA = 1, what are the bus idle state and data sampling characteristics?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Clock idles low, and data is captured on the leading (rising) clock edge."
+      },
+      {
+        "id": "B",
+        "text": "Clock idles high, and data is captured on the trailing (rising) clock edge."
+      },
+      {
+        "id": "C",
+        "text": "Clock idles low, and data is captured on the trailing (falling) clock edge."
+      },
+      {
+        "id": "D",
+        "text": "Clock idles high, and data is captured on the leading (falling) clock edge."
+      }
+    ],
+    "correctOptionId": "C",
+    "explanation": "CPOL = 0 means the SCLK signal idles in the low state. CPHA = 1 means data is toggled on the first (leading/rising) edge and sampled on the second (trailing/falling) clock edge.",
+    "commonPitfall": "Assuming all SPI peripherals use Mode 0 (CPOL=0, CPHA=0), leading to bit-shifted data or missed transactions on sensors requiring Mode 1 or Mode 3.",
+    "takeaway": "Always verify both CPOL and CPHA modes from the target peripheral datasheet before configuring the SPI bus controller."
+  },
+  {
+    "id": "s2-q4",
+    "stage": 2,
+    "stageTitle": "Connected Embedded Systems",
+    "topic": "UART baud-rate mismatch framing errors",
+    "question": "What is the direct consequence of an asynchronous UART receiver and transmitter clock mismatch greater than ±3% to 5%?",
+    "options": [
+      {
+        "id": "A",
+        "text": "The receiver samples bits at shifting intervals, failing to detect the stop bit and generating a framing error."
+      },
+      {
+        "id": "B",
+        "text": "The transmitter line voltage drops below the TTL threshold due to clock jitter."
+      },
+      {
+        "id": "C",
+        "text": "The receiver triggers an automatic parity bit regeneration interrupt."
+      },
+      {
+        "id": "D",
+        "text": "The baud rate generator triggers an internal thermal shutdown exception."
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "UART relies on matched independent clocks synchronized by the start bit. Over a 10-bit frame (1 start, 8 data, 1 stop), a cumulative timing error of >3-5% shifts the sample point outside the valid bit window, missing the high stop bit and triggering a framing error.",
+    "commonPitfall": "Deriving high baud rates (e.g., 115200) from an internal RC oscillator without fractional dividers or an accurate external crystal.",
+    "takeaway": "Ensure clock prescalers produce less than 2% error tolerance for reliable asynchronous serial communication."
+  },
+  {
+    "id": "s3-q1",
+    "stage": 3,
+    "stageTitle": "Edge AI & Cyber-Physical Systems",
+    "topic": "FreeRTOS priority inversion",
+    "question": "In a real-time system, how does priority inheritance mitigate the classic priority inversion problem?",
+    "options": [
+      {
+        "id": "A",
+        "text": "It permanently demotes the medium-priority task to the idle task priority level."
+      },
+      {
+        "id": "B",
+        "text": "It temporarily elevates the priority of the mutex-holding low-priority task to match that of the blocked high-priority task."
+      },
+      {
+        "id": "C",
+        "text": "It executes both the low-priority and high-priority tasks simultaneously using time-slicing."
+      },
+      {
+        "id": "D",
+        "text": "It replaces standard mutexes with binary semaphores that disable context switches."
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "If a low-priority task holds a mutex required by a high-priority task, a medium-priority task could preempt the low-priority task, indefinitely delaying the high-priority task. Priority inheritance raises the low-priority task's priority until it releases the mutex.",
+    "commonPitfall": "Using binary semaphores instead of mutexes for mutual exclusion; FreeRTOS binary semaphores do NOT support priority inheritance.",
+    "takeaway": "Use FreeRTOS mutexes (xSemaphoreCreateMutex) rather than binary semaphores for resource locking to enable priority inheritance."
+  },
+  {
+    "id": "s3-q2",
+    "stage": 3,
+    "stageTitle": "Edge AI & Cyber-Physical Systems",
+    "topic": "Mutex deadlocks",
+    "question": "Which design practice is the most reliable method for preventing deadlocks when two FreeRTOS tasks must acquire two shared mutexes (Mutex A and Mutex B)?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Strictly enforce a global lock acquisition hierarchy (both tasks must acquire Mutex A before Mutex B)."
+      },
+      {
+        "id": "B",
+        "text": "Increase the task priority of both tasks to the maximum scheduler priority level."
+      },
+      {
+        "id": "C",
+        "text": "Disable context switching entirely whenever any mutex is requested."
+      },
+      {
+        "id": "D",
+        "text": "Replace the mutexes with volatile global boolean variables."
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "A deadlock occurs when Task 1 holds A and waits for B, while Task 2 holds B and waits for A (circular wait). Enforcing a strict lock hierarchy eliminates the circular wait condition.",
+    "commonPitfall": "Acquiring locks in arbitrary order across different functions, leading to deadlocks that appear only under specific timing conditions.",
+    "takeaway": "Always acquire multiple mutexes in the same globally defined order across all tasks."
+  },
+  {
+    "id": "s3-q3",
+    "stage": 3,
+    "stageTitle": "Edge AI & Cyber-Physical Systems",
+    "topic": "Task stack overflow detection",
+    "question": "How does FreeRTOS Stack Overflow Detection Method 2 detect stack corruption?",
+    "options": [
+      {
+        "id": "A",
+        "text": "It uses an internal hardware watchpoint to trap every write outside the memory segment."
+      },
+      {
+        "id": "B",
+        "text": "It fills the stack with a known pattern (0xa5) on creation and checks if the last 16-20 bytes have been overwritten."
+      },
+      {
+        "id": "C",
+        "text": "It reallocates memory to double the stack size whenever the top of the stack is reached."
+      },
+      {
+        "id": "D",
+        "text": "It monitors CPU temperature spikes associated with excessive stack operations."
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "FreeRTOS configCHECK_FOR_STACK_OVERFLOW = 2 paints the task stack with 0xa5 on creation. During context switches, it checks the last bytes of the allocated stack area to verify the pattern is intact.",
+    "commonPitfall": "Allocating large local arrays inside an RTOS task function, overflowing the default 2048-byte stack silently if detection hook is disabled.",
+    "takeaway": "Enable stack overflow checking during development and size stacks using uxTaskGetStackHighWaterMark()."
+  },
+  {
+    "id": "s3-q4",
+    "stage": 3,
+    "stageTitle": "Edge AI & Cyber-Physical Systems",
+    "topic": "MQTT QoS 0/1/2 delivery guarantees & Wi-Fi reconnection state machines",
+    "question": "In an IoT telemetry application running on an intermittent Wi-Fi connection, why is MQTT QoS 1 usually preferred over QoS 2?",
+    "options": [
+      {
+        "id": "A",
+        "text": "QoS 1 guarantees messages are delivered without requiring any network acknowledgment packet."
+      },
+      {
+        "id": "B",
+        "text": "QoS 1 requires only a two-packet handshake (PUBLISH/PUBACK), offering higher throughput and lower battery/retransmission overhead than QoS 2's four-packet exchange."
+      },
+      {
+        "id": "C",
+        "text": "QoS 2 automatically disconnects the Wi-Fi modem if a packet is lost in transit."
+      },
+      {
+        "id": "D",
+        "text": "QoS 1 encrypts payload data using hardware TLS accelerators while QoS 2 transmits plain text."
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "QoS 1 guarantees delivery 'at least once' with a simple PUBLISH/PUBACK exchange. QoS 2 ('exactly once') involves a 4-step handshake (PUBLISH, PUBREC, PUBREL, PUBCOMP), which adds network latency and connection state overhead on unstable connections.",
+    "commonPitfall": "Using QoS 2 for high-frequency sensor streams, causing message queue exhaustion when network drops occur.",
+    "takeaway": "Use QoS 1 with idempotent backend ingestion handlers for resilient and efficient telemetry."
+  },
+  {
+    "id": "s4-q1",
+    "stage": 4,
+    "stageTitle": "Production Engineering & Capstone",
+    "topic": "INT8 quantization loss in TinyML",
+    "question": "When quantizing a floating-point (FP32) neural network to 8-bit integer (INT8) for microcontroller deployment, what technique minimizes accuracy degradation for weights with wide dynamic ranges?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Applying per-channel (symmetric) quantization instead of per-tensor quantization on convolutional layers."
+      },
+      {
+        "id": "B",
+        "text": "Truncating all negative weight values to zero prior to export."
+      },
+      {
+        "id": "C",
+        "text": "Disabling ReLU activation functions across all intermediate hidden layers."
+      },
+      {
+        "id": "D",
+        "text": "Replacing all matrix multiplications with 8-bit lookup tables."
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "Per-channel quantization calculates independent scale and zero-point parameters for each filter/output channel, preventing a single high-magnitude weight from distorting resolution across the rest of the layer.",
+    "commonPitfall": "Applying naive post-training per-tensor quantization without a representative calibration dataset, leading to severe accuracy drops.",
+    "takeaway": "Use per-channel quantization and representative calibration data when optimizing models in TensorFlow Lite for Microcontrollers."
+  },
+  {
+    "id": "s4-q2",
+    "stage": 4,
+    "stageTitle": "Production Engineering & Capstone",
+    "topic": "PCB ground-loop prevention",
+    "question": "On a mixed-signal 4-layer PCB with high-speed digital switching and sensitive analog sensor traces, what is the best practice for ground plane layout?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Route ground as narrow serpentine traces connecting each IC sequentially."
+      },
+      {
+        "id": "B",
+        "text": "Maintain an unbroken solid ground plane layer, and physically isolate digital and analog components into distinct board zones."
+      },
+      {
+        "id": "C",
+        "text": "Create multiple split ground planes connected through ferrite beads under every digital trace."
+      },
+      {
+        "id": "D",
+        "text": "Remove copper ground planes underneath all microcontrollers to eliminate capacitive coupling."
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "High-frequency return currents follow the path of least inductance directly beneath signal traces. A continuous ground plane with smart component zoning prevents digital return currents from flowing across sensitive analog sections, avoiding ground loops without split-plane slot radiation.",
+    "commonPitfall": "Routing high-speed digital traces across splits in ground planes, creating massive loop areas that radiate electromagnetic interference (EMI).",
+    "takeaway": "Use a continuous ground plane and partition by physical board placement rather than making arbitrary cuts in the ground plane."
+  },
+  {
+    "id": "s4-q3",
+    "stage": 4,
+    "stageTitle": "Production Engineering & Capstone",
+    "topic": "Power-rail decoupling",
+    "question": "Why should high-frequency ceramic decoupling capacitors (e.g., 100 nF) be placed as physically close as possible to the IC power and ground pins?",
+    "options": [
+      {
+        "id": "A",
+        "text": "To increase trace resistance and dampen power spikes through thermal dissipation."
+      },
+      {
+        "id": "B",
+        "text": "To minimize the parasitic loop inductance between the capacitor and the IC, maintaining low impedance at high frequencies."
+      },
+      {
+        "id": "C",
+        "text": "To prevent the capacitor from overheating due to airflow obstruction."
+      },
+      {
+        "id": "D",
+        "text": "To ensure the reset line voltage remains locked to VCC during boot."
+      }
+    ],
+    "correctOptionId": "B",
+    "explanation": "Every millimeter of PCB trace adds ~1 nH of parasitic inductance ($V = L \\cdot di/dt$). When transistors switch in nanoseconds, this inductance produces high-frequency voltage drops. Placing decoupling capacitors close minimizes loop inductance.",
+    "commonPitfall": "Placing decoupling capacitors clustered together far away from the microcontroller or routing long traces through vias before reaching the pin.",
+    "takeaway": "Place 100 nF ceramic capacitors immediately adjacent to IC power pins, with direct, low-inductance connections to the ground plane."
+  },
+  {
+    "id": "s4-q4",
+    "stage": 4,
+    "stageTitle": "Production Engineering & Capstone",
+    "topic": "Thermal & EMI considerations",
+    "question": "When designing an enclosure and PCB for a microcontroller device transmitting via Wi-Fi/BLE, what critical antenna layout rule must be followed?",
+    "options": [
+      {
+        "id": "A",
+        "text": "Keep all copper ground planes and metal components completely clear of the PCB trace antenna keepout zone."
+      },
+      {
+        "id": "B",
+        "text": "Surround the PCB antenna with solid copper pours on all layers to shield it from ambient light."
+      },
+      {
+        "id": "C",
+        "text": "Run high-speed SPI traces directly under the antenna to synchronize RF packets."
+      },
+      {
+        "id": "D",
+        "text": "Mount the battery directly against the antenna radiation trace to absorb surplus RF energy."
+      }
+    ],
+    "correctOptionId": "A",
+    "explanation": "RF antennas (like PCB meander antennas on ESP32 or nRF52 modules) require a strict keepout area free of copper ground pours, traces, and metal objects. Metallic shielding or copper planes underneath detune the resonant frequency and ruin range.",
+    "commonPitfall": "Enclosing the antenna inside a metallic enclosure or pouring ground copper beneath the antenna area, reducing range from tens of meters to inches.",
+    "takeaway": "Strictly follow the manufacturer's antenna keepout zone and hang the antenna edge over the board border."
+  }
+]

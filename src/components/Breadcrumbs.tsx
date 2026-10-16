@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 const ROUTE_LABELS: Record<string, string> = {
   projects: "Projects",
   wings: "Wings",
+  lab: "Lab",
   programme: "Programme",
   team: "Team",
   join: "Join",

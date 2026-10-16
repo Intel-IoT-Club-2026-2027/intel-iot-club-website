@@ -290,6 +290,7 @@ export function StageChecklist() {
         {/* Accessible Progress Bar */}
         <div
           role="progressbar"
+          aria-label="Overall programme progress"
           aria-valuenow={totalCompleted}
           aria-valuemin={0}
           aria-valuemax={TOTAL_MILESTONES}
