@@ -116,10 +116,7 @@ export function ProjectsContent({
       </p>
 
       {filteredItems.length > 0 ? (
-        <RuleList
-          items={itemsWithAction}
-          onItemSelect={(item) => handleSelectProject(item.id)}
-        />
+        <RuleList items={itemsWithAction} />
       ) : trimmedQuery.length > 0 ? (
         <p className="text-muted text-sm py-8 border-y border-border">
           {`No projects matching "${trimmedQuery}" found.`}
