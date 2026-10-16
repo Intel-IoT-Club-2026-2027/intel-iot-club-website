@@ -86,7 +86,7 @@ export function WingCard({ wing, index }: WingCardProps) {
                 Wing leadership
               </span>
               {wing.head.confirmed ? (
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-mono text-accent border border-accent/40 bg-accent-dim/40 px-2 py-0.5 rounded-[var(--radius-control)]">
+                <span className="inline-flex items-center gap-1.5 text-xs font-mono text-accent border border-accent/40 bg-accent-dim/40 px-2 py-0.5 rounded-[var(--radius-control)]">
                   <span
                     className="w-1.5 h-1.5 rounded-full bg-accent"
                     aria-hidden="true"
@@ -94,7 +94,7 @@ export function WingCard({ wing, index }: WingCardProps) {
                   Confirmed
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-1.5 text-[11px] font-mono text-muted border border-border px-2 py-0.5 rounded-[var(--radius-control)]">
+                <span className="inline-flex items-center gap-1.5 text-xs font-mono text-muted border border-border px-2 py-0.5 rounded-[var(--radius-control)]">
                   <span
                     className="w-1.5 h-1.5 rounded-full border border-muted"
                     aria-hidden="true"
@@ -217,7 +217,7 @@ export function WingCard({ wing, index }: WingCardProps) {
                     >
                       —
                     </span>
-                    <span className="text-ink/90 group-hover:text-accent transition-colors duration-[var(--dur-fast)] leading-relaxed font-body">
+                    <span className="text-ink group-hover:text-accent transition-colors duration-[var(--dur-fast)] leading-relaxed font-body">
                       {proj}
                     </span>
                   </li>
