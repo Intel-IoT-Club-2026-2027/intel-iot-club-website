@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useCallback } from "react";
+import Link from "next/link";
 
 /* ── Types ─────────────────────────────────────────────────────────── */
 
@@ -327,6 +328,20 @@ export function ProjectDetailDrawer({
                   ))}
                 </tbody>
               </table>
+            </div>
+            <div className="mt-3">
+              <Link
+                href="/lab#pinout-workbench"
+                onClick={onClose}
+                className={[
+                  "inline-flex items-center gap-1.5 text-xs text-accent underline",
+                  "decoration-1 underline-offset-2 hover:decoration-2",
+                  "transition-all duration-[var(--dur-fast)]",
+                  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-[var(--radius-control)]",
+                ].join(" ")}
+              >
+                Inspect alternate pins in Pinout Visualizer
+              </Link>
             </div>
           </DrawerSection>
 

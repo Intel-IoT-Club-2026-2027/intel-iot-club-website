@@ -1,0 +1,256 @@
+{
+  "boards": [
+    {
+      "id": "esp32-s3-devkitc-1",
+      "name": "ESP32-S3-DevKitC-1",
+      "chip": "Xtensa 32-bit LX7 Dual-Core @ 240MHz",
+      "package": "Dual-row 44-pin Header (2x22)",
+      "operatingVoltage": "3.3V Logic (Not 5V tolerant)",
+      "description": "Espressif dual-core flagship IoT module with vector ML acceleration, 2.4GHz Wi-Fi + Bluetooth 5 (LE), flexible GPIO matrix multiplexing, and dual ADC SAR converters.",
+      "pins": [
+        { "pin": 1, "side": "left", "gridRow": 1, "label": "3V3", "voltage": "3.3V", "pull": "Power Rail", "adcChannel": null, "subsystems": ["Power"], "functions": ["3.3V Power Out / In"], "notes": "Main 3.3V LDO power rail" },
+        { "pin": 2, "side": "left", "gridRow": 2, "label": "3V3", "voltage": "3.3V", "pull": "Power Rail", "adcChannel": null, "subsystems": ["Power"], "functions": ["3.3V Power Out / In"], "notes": "Tied to Pin 1 3V3 rail" },
+        { "pin": 3, "side": "left", "gridRow": 3, "label": "EN", "voltage": "3.3V", "pull": "Pull-up", "adcChannel": null, "subsystems": ["Power"], "functions": ["CHIP_PU", "RESET"], "notes": "Active-low system enable / reset" },
+        { "pin": 4, "side": "left", "gridRow": 4, "label": "GPIO4", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": "ADC1_CH3", "subsystems": ["GPIO", "ADC", "Touch", "PWM"], "functions": ["GPIO4", "ADC1_CH3", "TOUCH4", "PWM"], "notes": "RTC GPIO 4" },
+        { "pin": 5, "side": "left", "gridRow": 5, "label": "GPIO5", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": "ADC1_CH4", "subsystems": ["GPIO", "ADC", "Touch", "PWM"], "functions": ["GPIO5", "ADC1_CH4", "TOUCH5", "PWM"], "notes": "RTC GPIO 5" },
+        { "pin": 6, "side": "left", "gridRow": 6, "label": "GPIO6", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": "ADC1_CH5", "subsystems": ["GPIO", "ADC", "Touch", "PWM"], "functions": ["GPIO6", "ADC1_CH5", "TOUCH6", "PWM"], "notes": "RTC GPIO 6" },
+        { "pin": 7, "side": "left", "gridRow": 7, "label": "GPIO7", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": "ADC1_CH6", "subsystems": ["GPIO", "ADC", "Touch", "PWM"], "functions": ["GPIO7", "ADC1_CH6", "TOUCH7", "PWM"], "notes": "RTC GPIO 7" },
+        { "pin": 8, "side": "left", "gridRow": 8, "label": "GPIO15", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": "ADC2_CH4", "subsystems": ["GPIO", "ADC", "Touch", "PWM", "UART"], "functions": ["GPIO15", "ADC2_CH4", "TOUCH15", "U0RTS", "PWM"], "notes": "RTC GPIO 15, Wi-Fi usage restricts ADC2" },
+        { "pin": 9, "side": "left", "gridRow": 9, "label": "GPIO16", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": "ADC2_CH5", "subsystems": ["GPIO", "ADC", "PWM", "UART"], "functions": ["GPIO16", "ADC2_CH5", "U0CTS", "PWM"], "notes": "RTC GPIO 16" },
+        { "pin": 10, "side": "left", "gridRow": 10, "label": "GPIO17", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": "ADC2_CH6", "subsystems": ["GPIO", "ADC", "PWM", "UART"], "functions": ["GPIO17", "ADC2_CH6", "U1TXD", "PWM"], "notes": "Default UART1 TX" },
+        { "pin": 11, "side": "left", "gridRow": 11, "label": "GPIO18", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": "ADC2_CH7", "subsystems": ["GPIO", "ADC", "PWM", "UART"], "functions": ["GPIO18", "ADC2_CH7", "U1RXD", "PWM"], "notes": "Default UART1 RX" },
+        { "pin": 12, "side": "left", "gridRow": 12, "label": "GPIO8", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": "ADC1_CH7", "subsystems": ["GPIO", "ADC", "Touch", "PWM", "I2C"], "functions": ["GPIO8", "ADC1_CH7", "TOUCH8", "I2C0_SDA", "PWM"], "notes": "Default I2C0 SDA" },
+        { "pin": 13, "side": "left", "gridRow": 13, "label": "GPIO19", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": null, "subsystems": ["GPIO", "JTAG", "PWM"], "functions": ["GPIO19", "USB_D-", "JTAG_TCK", "PWM"], "notes": "Native USB D- differential line" },
+        { "pin": 14, "side": "left", "gridRow": 14, "label": "GPIO20", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": null, "subsystems": ["GPIO", "JTAG", "PWM"], "functions": ["GPIO20", "USB_D+", "JTAG_TMS", "PWM"], "notes": "Native USB D+ differential line" },
+        { "pin": 15, "side": "left", "gridRow": 15, "label": "GPIO3", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": "ADC1_CH2", "subsystems": ["GPIO", "ADC", "Touch", "PWM"], "functions": ["GPIO3", "ADC1_CH2", "TOUCH3", "PWM"], "notes": "RTC GPIO 3" },
+        { "pin": 16, "side": "left", "gridRow": 16, "label": "GPIO46", "voltage": "3.3V", "pull": "Pull-down", "adcChannel": null, "subsystems": ["GPIO"], "functions": ["GPIO46", "BOOT_LOG"], "notes": "Input-only strapping pin (ROM boot log)" },
+        { "pin": 17, "side": "left", "gridRow": 17, "label": "GPIO9", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": "ADC1_CH8", "subsystems": ["GPIO", "ADC", "Touch", "PWM", "I2C"], "functions": ["GPIO9", "ADC1_CH8", "TOUCH9", "I2C0_SCL", "PWM"], "notes": "Default I2C0 SCL" },
+        { "pin": 18, "side": "left", "gridRow": 18, "label": "GPIO10", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": "ADC1_CH9", "subsystems": ["GPIO", "ADC", "Touch", "PWM", "SPI"], "functions": ["GPIO10", "ADC1_CH9", "TOUCH10", "FSPICS0", "PWM"], "notes": "Default FSPI Chip Select (CS)" },
+        { "pin": 19, "side": "left", "gridRow": 19, "label": "GPIO11", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": "ADC2_CH0", "subsystems": ["GPIO", "ADC", "PWM", "SPI"], "functions": ["GPIO11", "ADC2_CH0", "FSPID_MOSI", "PWM"], "notes": "Default FSPI MOSI" },
+        { "pin": 20, "side": "left", "gridRow": 20, "label": "GPIO12", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": "ADC2_CH1", "subsystems": ["GPIO", "ADC", "PWM", "SPI"], "functions": ["GPIO12", "ADC2_CH1", "FSPICLK_SCK", "PWM"], "notes": "Default FSPI Clock (SCK)" },
+        { "pin": 21, "side": "left", "gridRow": 21, "label": "GPIO13", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": "ADC2_CH2", "subsystems": ["GPIO", "ADC", "PWM", "SPI"], "functions": ["GPIO13", "ADC2_CH2", "FSPIQ_MISO", "PWM"], "notes": "Default FSPI MISO" },
+        { "pin": 22, "side": "left", "gridRow": 22, "label": "GPIO14", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": "ADC2_CH3", "subsystems": ["GPIO", "ADC", "Touch", "PWM", "SPI"], "functions": ["GPIO14", "ADC2_CH3", "TOUCH14", "FSPIWP", "PWM"], "notes": "FSPI Write Protect / General GPIO" },
+
+        { "pin": 23, "side": "right", "gridRow": 1, "label": "GND", "voltage": "0V", "pull": "Ground", "adcChannel": null, "subsystems": ["Power"], "functions": ["Ground 0V"], "notes": "Common ground rail" },
+        { "pin": 24, "side": "right", "gridRow": 2, "label": "GPIO43", "voltage": "3.3V", "pull": "Pull-up", "adcChannel": null, "subsystems": ["GPIO", "UART", "PWM"], "functions": ["GPIO43", "U0TXD", "PWM"], "notes": "Primary UART0 Console TX" },
+        { "pin": 25, "side": "right", "gridRow": 3, "label": "GPIO44", "voltage": "3.3V", "pull": "Pull-up", "adcChannel": null, "subsystems": ["GPIO", "UART", "PWM"], "functions": ["GPIO44", "U0RXD", "PWM"], "notes": "Primary UART0 Console RX" },
+        { "pin": 26, "side": "right", "gridRow": 4, "label": "GPIO1", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": "ADC1_CH0", "subsystems": ["GPIO", "ADC", "Touch", "PWM"], "functions": ["GPIO1", "ADC1_CH0", "TOUCH1", "PWM"], "notes": "RTC GPIO 1" },
+        { "pin": 27, "side": "right", "gridRow": 5, "label": "GPIO2", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": "ADC1_CH1", "subsystems": ["GPIO", "ADC", "Touch", "PWM"], "functions": ["GPIO2", "ADC1_CH1", "TOUCH2", "PWM"], "notes": "RTC GPIO 2" },
+        { "pin": 28, "side": "right", "gridRow": 6, "label": "GPIO42", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": null, "subsystems": ["GPIO", "JTAG", "PWM"], "functions": ["GPIO42", "MTMS", "JTAG_MTMS", "PWM"], "notes": "Hardware JTAG MTMS" },
+        { "pin": 29, "side": "right", "gridRow": 7, "label": "GPIO41", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": null, "subsystems": ["GPIO", "JTAG", "PWM"], "functions": ["GPIO41", "MTDI", "JTAG_MTDI", "PWM"], "notes": "Hardware JTAG MTDI" },
+        { "pin": 30, "side": "right", "gridRow": 8, "label": "GPIO40", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": null, "subsystems": ["GPIO", "JTAG", "PWM"], "functions": ["GPIO40", "MTDO", "JTAG_MTDO", "PWM"], "notes": "Hardware JTAG MTDO" },
+        { "pin": 31, "side": "right", "gridRow": 9, "label": "GPIO39", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": null, "subsystems": ["GPIO", "JTAG", "PWM"], "functions": ["GPIO39", "MTCK", "JTAG_MTCK", "PWM"], "notes": "Hardware JTAG MTCK" },
+        { "pin": 32, "side": "right", "gridRow": 10, "label": "GPIO38", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": null, "subsystems": ["GPIO", "PWM"], "functions": ["GPIO38", "FSPIIO4", "PWM"], "notes": "General purpose I/O" },
+        { "pin": 33, "side": "right", "gridRow": 11, "label": "GPIO37", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": null, "subsystems": ["GPIO", "PWM"], "functions": ["GPIO37", "FSPIIO5", "PWM"], "notes": "General purpose I/O" },
+        { "pin": 34, "side": "right", "gridRow": 12, "label": "GPIO36", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": null, "subsystems": ["GPIO", "PWM"], "functions": ["GPIO36", "FSPIIO6", "PWM"], "notes": "General purpose I/O" },
+        { "pin": 35, "side": "right", "gridRow": 13, "label": "GPIO35", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": null, "subsystems": ["GPIO", "PWM"], "functions": ["GPIO35", "FSPIIO7", "PWM"], "notes": "General purpose I/O" },
+        { "pin": 36, "side": "right", "gridRow": 14, "label": "GPIO0", "voltage": "3.3V", "pull": "Pull-up", "adcChannel": null, "subsystems": ["GPIO", "Touch", "PWM"], "functions": ["GPIO0", "BOOT_BUTTON", "TOUCH0", "PWM"], "notes": "Onboard BOOT switch (active-low)" },
+        { "pin": 37, "side": "right", "gridRow": 15, "label": "GPIO45", "voltage": "3.3V", "pull": "Pull-down", "adcChannel": null, "subsystems": ["GPIO", "PWM"], "functions": ["GPIO45", "VDD_SPI", "PWM"], "notes": "Strapping pin for VDD_SPI power rail" },
+        { "pin": 38, "side": "right", "gridRow": 16, "label": "GPIO48", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": null, "subsystems": ["GPIO", "PWM"], "functions": ["GPIO48", "WS2812_RGB", "PWM"], "notes": "Drives onboard WS2812 NeoPixel LED" },
+        { "pin": 39, "side": "right", "gridRow": 17, "label": "GPIO47", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": null, "subsystems": ["GPIO", "PWM"], "functions": ["GPIO47", "SPICLK_P", "PWM"], "notes": "General purpose I/O" },
+        { "pin": 40, "side": "right", "gridRow": 18, "label": "GPIO21", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": null, "subsystems": ["GPIO", "PWM", "I2C"], "functions": ["GPIO21", "I2C1_SDA", "PWM"], "notes": "Default I2C1 SDA" },
+        { "pin": 41, "side": "right", "gridRow": 19, "label": "GPIO26", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": null, "subsystems": ["GPIO", "PWM", "I2C"], "functions": ["GPIO26", "I2C1_SCL", "PWM"], "notes": "Default I2C1 SCL" },
+        { "pin": 42, "side": "right", "gridRow": 20, "label": "GND", "voltage": "0V", "pull": "Ground", "adcChannel": null, "subsystems": ["Power"], "functions": ["Ground 0V"], "notes": "Common ground rail" },
+        { "pin": 43, "side": "right", "gridRow": 21, "label": "5V", "voltage": "5.0V", "pull": "Power Rail", "adcChannel": null, "subsystems": ["Power"], "functions": ["5.0V VBUS Power In / Out"], "notes": "Directly connected to USB 5V VBUS rail" },
+        { "pin": 44, "side": "right", "gridRow": 22, "label": "GND", "voltage": "0V", "pull": "Ground", "adcChannel": null, "subsystems": ["Power"], "functions": ["Ground 0V"], "notes": "Common ground rail" }
+      ]
+    },
+    {
+      "id": "raspberry-pi-pico-2",
+      "name": "Raspberry Pi Pico 2 / RP2350",
+      "chip": "Dual Hazard3 RISC-V or Dual Cortex-M33 @ 150MHz",
+      "package": "40-pin DIP Layout (2x20)",
+      "operatingVoltage": "3.3V Logic (Not 5V tolerant)",
+      "description": "Next-generation RP2350 microcontroller board featuring dual-architecture selectable cores, 12 PIO state machines, dual I2C, dual SPI, dual UART, and 500ksps ADC channels.",
+      "pins": [
+        { "pin": 1, "side": "left", "gridRow": 1, "label": "GP0", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": null, "subsystems": ["GPIO", "UART", "I2C", "SPI", "PWM"], "functions": ["GP0", "UART0_TX", "I2C0_SDA", "SPI0_RX", "PWM0_A"], "notes": "Default UART0 TX / I2C0 SDA" },
+        { "pin": 2, "side": "left", "gridRow": 2, "label": "GP1", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": null, "subsystems": ["GPIO", "UART", "I2C", "SPI", "PWM"], "functions": ["GP1", "UART0_RX", "I2C0_SCL", "SPI0_CS", "PWM0_B"], "notes": "Default UART0 RX / I2C0 SCL" },
+        { "pin": 3, "side": "left", "gridRow": 3, "label": "GND", "voltage": "0V", "pull": "Ground", "adcChannel": null, "subsystems": ["Power"], "functions": ["Ground 0V"], "notes": "Digital ground rail" },
+        { "pin": 4, "side": "left", "gridRow": 4, "label": "GP2", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": null, "subsystems": ["GPIO", "UART", "I2C", "SPI", "PWM"], "functions": ["GP2", "UART0_CTS", "I2C1_SDA", "SPI0_SCK", "PWM1_A"], "notes": "Default SPI0 SCK / I2C1 SDA" },
+        { "pin": 5, "side": "left", "gridRow": 5, "label": "GP3", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": null, "subsystems": ["GPIO", "UART", "I2C", "SPI", "PWM"], "functions": ["GP3", "UART0_RTS", "I2C1_SCL", "SPI0_TX", "PWM1_B"], "notes": "Default SPI0 MOSI (TX) / I2C1 SCL" },
+        { "pin": 6, "side": "left", "gridRow": 6, "label": "GP4", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": null, "subsystems": ["GPIO", "UART", "I2C", "SPI", "PWM"], "functions": ["GP4", "UART1_TX", "I2C0_SDA", "SPI0_RX", "PWM2_A"], "notes": "Default UART1 TX" },
+        { "pin": 7, "side": "left", "gridRow": 7, "label": "GP5", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": null, "subsystems": ["GPIO", "UART", "I2C", "SPI", "PWM"], "functions": ["GP5", "UART1_RX", "I2C0_SCL", "SPI0_CS", "PWM2_B"], "notes": "Default UART1 RX" },
+        { "pin": 8, "side": "left", "gridRow": 8, "label": "GND", "voltage": "0V", "pull": "Ground", "adcChannel": null, "subsystems": ["Power"], "functions": ["Ground 0V"], "notes": "Digital ground rail" },
+        { "pin": 9, "side": "left", "gridRow": 9, "label": "GP6", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": null, "subsystems": ["GPIO", "UART", "I2C", "SPI", "PWM"], "functions": ["GP6", "UART1_CTS", "I2C1_SDA", "SPI0_SCK", "PWM3_A"], "notes": "Secondary SPI0 SCK" },
+        { "pin": 10, "side": "left", "gridRow": 10, "label": "GP7", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": null, "subsystems": ["GPIO", "UART", "I2C", "SPI", "PWM"], "functions": ["GP7", "UART1_RTS", "I2C1_SCL", "SPI0_TX", "PWM3_B"], "notes": "Secondary SPI0 TX (MOSI)" },
+        { "pin": 11, "side": "left", "gridRow": 11, "label": "GP8", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": null, "subsystems": ["GPIO", "UART", "I2C", "SPI", "PWM"], "functions": ["GP8", "UART1_TX", "I2C0_SDA", "SPI1_RX", "PWM4_A"], "notes": "Secondary SPI1 RX (MISO)" },
+        { "pin": 12, "side": "left", "gridRow": 12, "label": "GP9", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": null, "subsystems": ["GPIO", "UART", "I2C", "SPI", "PWM"], "functions": ["GP9", "UART1_RX", "I2C0_SCL", "SPI1_CS", "PWM4_B"], "notes": "Secondary SPI1 CS" },
+        { "pin": 13, "side": "left", "gridRow": 13, "label": "GND", "voltage": "0V", "pull": "Ground", "adcChannel": null, "subsystems": ["Power"], "functions": ["Ground 0V"], "notes": "Digital ground rail" },
+        { "pin": 14, "side": "left", "gridRow": 14, "label": "GP10", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": null, "subsystems": ["GPIO", "UART", "I2C", "SPI", "PWM"], "functions": ["GP10", "UART1_CTS", "I2C1_SDA", "SPI1_SCK", "PWM5_A"], "notes": "Default SPI1 SCK" },
+        { "pin": 15, "side": "left", "gridRow": 15, "label": "GP11", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": null, "subsystems": ["GPIO", "UART", "I2C", "SPI", "PWM"], "functions": ["GP11", "UART1_RTS", "I2C1_SCL", "SPI1_TX", "PWM5_B"], "notes": "Default SPI1 TX (MOSI)" },
+        { "pin": 16, "side": "left", "gridRow": 16, "label": "GP12", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": null, "subsystems": ["GPIO", "UART", "I2C", "SPI", "PWM"], "functions": ["GP12", "UART0_TX", "I2C0_SDA", "SPI1_RX", "PWM6_A"], "notes": "Default SPI1 RX (MISO)" },
+        { "pin": 17, "side": "left", "gridRow": 17, "label": "GP13", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": null, "subsystems": ["GPIO", "UART", "I2C", "SPI", "PWM"], "functions": ["GP13", "UART0_RX", "I2C0_SCL", "SPI1_CS", "PWM6_B"], "notes": "Default SPI1 CS" },
+        { "pin": 18, "side": "left", "gridRow": 18, "label": "GND", "voltage": "0V", "pull": "Ground", "adcChannel": null, "subsystems": ["Power"], "functions": ["Ground 0V"], "notes": "Digital ground rail" },
+        { "pin": 19, "side": "left", "gridRow": 19, "label": "GP14", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": null, "subsystems": ["GPIO", "UART", "I2C", "SPI", "PWM"], "functions": ["GP14", "UART0_CTS", "I2C1_SDA", "SPI1_SCK", "PWM7_A"], "notes": "PWM Slice 7 Channel A" },
+        { "pin": 20, "side": "left", "gridRow": 20, "label": "GP15", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": null, "subsystems": ["GPIO", "UART", "I2C", "SPI", "PWM"], "functions": ["GP15", "UART0_RTS", "I2C1_SCL", "SPI1_TX", "PWM7_B"], "notes": "PWM Slice 7 Channel B" },
+
+        { "pin": 21, "side": "right", "gridRow": 20, "label": "GP16", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": null, "subsystems": ["GPIO", "UART", "I2C", "SPI", "PWM"], "functions": ["GP16", "UART0_TX", "I2C0_SDA", "SPI0_RX", "PWM0_A"], "notes": "Default SPI0 MISO (RX)" },
+        { "pin": 22, "side": "right", "gridRow": 19, "label": "GP17", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": null, "subsystems": ["GPIO", "UART", "I2C", "SPI", "PWM"], "functions": ["GP17", "UART0_RX", "I2C0_SCL", "SPI0_CS", "PWM0_B"], "notes": "Default SPI0 Chip Select (CS)" },
+        { "pin": 23, "side": "right", "gridRow": 18, "label": "GND", "voltage": "0V", "pull": "Ground", "adcChannel": null, "subsystems": ["Power"], "functions": ["Ground 0V"], "notes": "Digital ground rail" },
+        { "pin": 24, "side": "right", "gridRow": 17, "label": "GP18", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": null, "subsystems": ["GPIO", "UART", "I2C", "SPI", "PWM"], "functions": ["GP18", "UART0_TX", "I2C1_SDA", "SPI0_SCK", "PWM1_A"], "notes": "Secondary SPI0 Clock" },
+        { "pin": 25, "side": "right", "gridRow": 16, "label": "GP19", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": null, "subsystems": ["GPIO", "UART", "I2C", "SPI", "PWM"], "functions": ["GP19", "UART0_CTS", "I2C1_SCL", "SPI0_TX", "PWM1_B"], "notes": "Secondary SPI0 MOSI" },
+        { "pin": 26, "side": "right", "gridRow": 15, "label": "GP20", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": null, "subsystems": ["GPIO", "UART", "I2C", "PWM"], "functions": ["GP20", "UART1_TX", "I2C0_SDA", "PWM2_A"], "notes": "Alternate UART1 TX / I2C0 SDA" },
+        { "pin": 27, "side": "right", "gridRow": 14, "label": "GP21", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": null, "subsystems": ["GPIO", "UART", "I2C", "PWM"], "functions": ["GP21", "UART1_CTS", "I2C0_SCL", "PWM2_B"], "notes": "Alternate I2C0 SCL" },
+        { "pin": 28, "side": "right", "gridRow": 13, "label": "GND", "voltage": "0V", "pull": "Ground", "adcChannel": null, "subsystems": ["Power"], "functions": ["Ground 0V"], "notes": "Digital ground rail" },
+        { "pin": 29, "side": "right", "gridRow": 12, "label": "GP22", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": null, "subsystems": ["GPIO", "SPI", "PWM"], "functions": ["GP22", "SPI0_SCK", "PWM3_A"], "notes": "General purpose digital I/O" },
+        { "pin": 30, "side": "right", "gridRow": 11, "label": "RUN", "voltage": "3.3V", "pull": "Pull-up", "adcChannel": null, "subsystems": ["Power"], "functions": ["RUN", "RESET"], "notes": "Active-low processor reset pin" },
+        { "pin": 31, "side": "right", "gridRow": 10, "label": "GP26_ADC0", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": "ADC0", "subsystems": ["GPIO", "ADC", "I2C", "SPI", "PWM"], "functions": ["GP26", "ADC0", "I2C1_SDA", "SPI1_SCK", "PWM5_A"], "notes": "Primary ADC Input Channel 0" },
+        { "pin": 32, "side": "right", "gridRow": 9, "label": "GP27_ADC1", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": "ADC1", "subsystems": ["GPIO", "ADC", "I2C", "SPI", "PWM"], "functions": ["GP27", "ADC1", "I2C1_SCL", "SPI1_TX", "PWM5_B"], "notes": "Primary ADC Input Channel 1" },
+        { "pin": 33, "side": "right", "gridRow": 8, "label": "AGND", "voltage": "0V", "pull": "Ground", "adcChannel": null, "subsystems": ["Power"], "functions": ["Analog Ground 0V"], "notes": "Low-noise quiet analog reference ground" },
+        { "pin": 34, "side": "right", "gridRow": 7, "label": "GP28_ADC2", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": "ADC2", "subsystems": ["GPIO", "ADC", "I2C", "SPI", "PWM"], "functions": ["GP28", "ADC2", "I2C0_SDA", "SPI1_RX", "PWM6_A"], "notes": "Primary ADC Input Channel 2" },
+        { "pin": 35, "side": "right", "gridRow": 6, "label": "ADC_VREF", "voltage": "3.3V", "pull": "Power Rail", "adcChannel": null, "subsystems": ["Power"], "functions": ["ADC_VREF (3.0V - 3.3V)"], "notes": "Filtered ADC reference voltage" },
+        { "pin": 36, "side": "right", "gridRow": 5, "label": "3V3_OUT", "voltage": "3.3V", "pull": "Power Rail", "adcChannel": null, "subsystems": ["Power"], "functions": ["3.3V Power Out (Max 300mA)"], "notes": "Onboard buck-boost SMPS output" },
+        { "pin": 37, "side": "right", "gridRow": 4, "label": "3V3_EN", "voltage": "3.3V", "pull": "Pull-up", "adcChannel": null, "subsystems": ["Power"], "functions": ["SMPS Enable"], "notes": "Tie low to turn off onboard 3.3V SMPS" },
+        { "pin": 38, "side": "right", "gridRow": 3, "label": "GND", "voltage": "0V", "pull": "Ground", "adcChannel": null, "subsystems": ["Power"], "functions": ["Ground 0V"], "notes": "Digital ground rail" },
+        { "pin": 39, "side": "right", "gridRow": 2, "label": "VSYS", "voltage": "1.8V - 5.5V", "pull": "Power Rail", "adcChannel": null, "subsystems": ["Power"], "functions": ["VSYS System Input Voltage"], "notes": "Direct power supply feed into SMPS" },
+        { "pin": 40, "side": "right", "gridRow": 1, "label": "VBUS", "voltage": "5.0V", "pull": "Power Rail", "adcChannel": null, "subsystems": ["Power"], "functions": ["VBUS Micro-USB 5V Supply"], "notes": "Micro-USB 5V bus power output" }
+      ]
+    },
+    {
+      "id": "stm32f401-blackpill",
+      "name": "STM32F401 BlackPill",
+      "chip": "ARM Cortex-M4 with FPU @ 84MHz",
+      "package": "40-pin Header (2x20)",
+      "operatingVoltage": "3.3V Logic (5V Tolerant on majority I/Os)",
+      "description": "WeAct Studio STM32F401CCU6 development board with 256KB Flash, 64KB SRAM, hardware floating point unit, 5V-tolerant GPIOs, USB-C FS interface, and 16-channel 12-bit ADC.",
+      "pins": [
+        { "pin": 1, "side": "left", "gridRow": 1, "label": "PB12", "voltage": "3.3V (5V tolerant)", "pull": "Pull-up / Pull-down", "adcChannel": null, "subsystems": ["GPIO", "SPI", "I2C", "PWM"], "functions": ["PB12", "SPI2_NSS", "I2C2_SMBA", "TIM1_BKIN"], "notes": "5V tolerant, SPI2 Slave Select" },
+        { "pin": 2, "side": "left", "gridRow": 2, "label": "PB13", "voltage": "3.3V (5V tolerant)", "pull": "Pull-up / Pull-down", "adcChannel": null, "subsystems": ["GPIO", "SPI", "PWM"], "functions": ["PB13", "SPI2_SCK", "TIM1_CH1N"], "notes": "5V tolerant, SPI2 Serial Clock" },
+        { "pin": 3, "side": "left", "gridRow": 3, "label": "PB14", "voltage": "3.3V (5V tolerant)", "pull": "Pull-up / Pull-down", "adcChannel": null, "subsystems": ["GPIO", "SPI", "PWM"], "functions": ["PB14", "SPI2_MISO", "TIM1_CH2N"], "notes": "5V tolerant, SPI2 MISO" },
+        { "pin": 4, "side": "left", "gridRow": 4, "label": "PB15", "voltage": "3.3V (5V tolerant)", "pull": "Pull-up / Pull-down", "adcChannel": null, "subsystems": ["GPIO", "SPI", "PWM"], "functions": ["PB15", "SPI2_MOSI", "TIM1_CH3N"], "notes": "5V tolerant, SPI2 MOSI" },
+        { "pin": 5, "side": "left", "gridRow": 5, "label": "PA8", "voltage": "3.3V (5V tolerant)", "pull": "Pull-up / Pull-down", "adcChannel": null, "subsystems": ["GPIO", "PWM", "I2C", "UART"], "functions": ["PA8", "TIM1_CH1", "I2C3_SCL", "USART1_CK", "MCO1"], "notes": "5V tolerant, Timer 1 Channel 1 PWM" },
+        { "pin": 6, "side": "left", "gridRow": 6, "label": "PA9", "voltage": "3.3V (5V tolerant)", "pull": "Pull-up / Pull-down", "adcChannel": null, "subsystems": ["GPIO", "UART", "PWM", "I2C"], "functions": ["PA9", "USART1_TX", "TIM1_CH2", "I2C3_SMBA"], "notes": "5V tolerant, Default USART1 TX" },
+        { "pin": 7, "side": "left", "gridRow": 7, "label": "PA10", "voltage": "3.3V (5V tolerant)", "pull": "Pull-up / Pull-down", "adcChannel": null, "subsystems": ["GPIO", "UART", "PWM"], "functions": ["PA10", "USART1_RX", "TIM1_CH3", "USB_FS_ID"], "notes": "5V tolerant, Default USART1 RX" },
+        { "pin": 8, "side": "left", "gridRow": 8, "label": "PA11", "voltage": "3.3V (5V tolerant)", "pull": "Pull-up / Pull-down", "adcChannel": null, "subsystems": ["GPIO", "UART", "PWM"], "functions": ["PA11", "TIM1_CH4", "USART1_CTS", "USB_DM"], "notes": "5V tolerant, USB-C Data Minus" },
+        { "pin": 9, "side": "left", "gridRow": 9, "label": "PA12", "voltage": "3.3V (5V tolerant)", "pull": "Pull-up / Pull-down", "adcChannel": null, "subsystems": ["GPIO", "UART", "PWM"], "functions": ["PA12", "TIM1_ETR", "USART1_RTS", "USB_DP"], "notes": "5V tolerant, USB-C Data Plus" },
+        { "pin": 10, "side": "left", "gridRow": 10, "label": "PA15", "voltage": "3.3V (5V tolerant)", "pull": "Pull-up / Pull-down", "adcChannel": null, "subsystems": ["GPIO", "JTAG", "PWM", "SPI"], "functions": ["PA15", "JTDI", "TIM2_CH1", "SPI1_NSS", "SPI3_NSS"], "notes": "5V tolerant, JTAG TDI / SPI1 NSS" },
+        { "pin": 11, "side": "left", "gridRow": 11, "label": "PB3", "voltage": "3.3V (5V tolerant)", "pull": "Pull-up / Pull-down", "adcChannel": null, "subsystems": ["GPIO", "JTAG", "PWM", "SPI"], "functions": ["PB3", "JTDO", "TIM2_CH2", "SPI1_SCK", "SPI3_SCK"], "notes": "5V tolerant, SPI1 SCK / SPI3 SCK" },
+        { "pin": 12, "side": "left", "gridRow": 12, "label": "PB4", "voltage": "3.3V (5V tolerant)", "pull": "Pull-up / Pull-down", "adcChannel": null, "subsystems": ["GPIO", "JTAG", "PWM", "SPI"], "functions": ["PB4", "JTRST", "TIM3_CH1", "SPI1_MISO", "SPI3_MISO"], "notes": "5V tolerant, SPI1 MISO / SPI3 MISO" },
+        { "pin": 13, "side": "left", "gridRow": 13, "label": "PB5", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": null, "subsystems": ["GPIO", "PWM", "SPI", "I2C"], "functions": ["PB5", "TIM3_CH2", "I2C1_SMBA", "SPI1_MOSI", "SPI3_MOSI"], "notes": "SPI1 MOSI / SPI3 MOSI" },
+        { "pin": 14, "side": "left", "gridRow": 14, "label": "PB6", "voltage": "3.3V (5V tolerant)", "pull": "Pull-up / Pull-down", "adcChannel": null, "subsystems": ["GPIO", "I2C", "PWM", "UART"], "functions": ["PB6", "I2C1_SCL", "TIM4_CH1", "USART1_TX"], "notes": "5V tolerant, Default I2C1 SCL" },
+        { "pin": 15, "side": "left", "gridRow": 15, "label": "PB7", "voltage": "3.3V (5V tolerant)", "pull": "Pull-up / Pull-down", "adcChannel": null, "subsystems": ["GPIO", "I2C", "PWM", "UART"], "functions": ["PB7", "I2C1_SDA", "TIM4_CH2", "USART1_RX"], "notes": "5V tolerant, Default I2C1 SDA" },
+        { "pin": 16, "side": "left", "gridRow": 16, "label": "PB8", "voltage": "3.3V (5V tolerant)", "pull": "Pull-up / Pull-down", "adcChannel": null, "subsystems": ["GPIO", "I2C", "PWM"], "functions": ["PB8", "I2C1_SCL", "TIM4_CH3", "TIM10_CH1"], "notes": "5V tolerant, Secondary I2C1 SCL" },
+        { "pin": 17, "side": "left", "gridRow": 17, "label": "PB9", "voltage": "3.3V (5V tolerant)", "pull": "Pull-up / Pull-down", "adcChannel": null, "subsystems": ["GPIO", "I2C", "PWM"], "functions": ["PB9", "I2C1_SDA", "TIM4_CH4", "TIM11_CH1"], "notes": "5V tolerant, Secondary I2C1 SDA" },
+        { "pin": 18, "side": "left", "gridRow": 18, "label": "5V", "voltage": "5.0V", "pull": "Power Rail", "adcChannel": null, "subsystems": ["Power"], "functions": ["5.0V Power In / Out"], "notes": "5V input rail or USB 5V out" },
+        { "pin": 19, "side": "left", "gridRow": 19, "label": "GND", "voltage": "0V", "pull": "Ground", "adcChannel": null, "subsystems": ["Power"], "functions": ["Ground 0V"], "notes": "Common ground rail" },
+        { "pin": 20, "side": "left", "gridRow": 20, "label": "3V3", "voltage": "3.3V", "pull": "Power Rail", "adcChannel": null, "subsystems": ["Power"], "functions": ["3.3V Regulated Output"], "notes": "Onboard 3.3V LDO regulator output" },
+
+        { "pin": 21, "side": "right", "gridRow": 1, "label": "VBAT", "voltage": "1.65V - 3.6V", "pull": "Power Rail", "adcChannel": null, "subsystems": ["Power"], "functions": ["Battery Backup Supply"], "notes": "RTC battery backup rail" },
+        { "pin": 22, "side": "right", "gridRow": 2, "label": "PC13", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": null, "subsystems": ["GPIO"], "functions": ["PC13", "USER_LED", "TAMPER_RTC"], "notes": "Onboard User Blue LED (Active-Low)" },
+        { "pin": 23, "side": "right", "gridRow": 3, "label": "PC14", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": null, "subsystems": ["GPIO"], "functions": ["PC14", "OSC32_IN"], "notes": "32.768kHz low speed RTC crystal in" },
+        { "pin": 24, "side": "right", "gridRow": 4, "label": "PC15", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": null, "subsystems": ["GPIO"], "functions": ["PC15", "OSC32_OUT"], "notes": "32.768kHz low speed RTC crystal out" },
+        { "pin": 25, "side": "right", "gridRow": 5, "label": "PA0", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": "ADC1_IN0", "subsystems": ["GPIO", "ADC", "PWM", "UART"], "functions": ["PA0", "ADC1_IN0", "TIM2_CH1", "TIM5_CH1", "USART2_CTS", "WKUP"], "notes": "ADC Channel 0, Wakeup Pin 1" },
+        { "pin": 26, "side": "right", "gridRow": 6, "label": "PA1", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": "ADC1_IN1", "subsystems": ["GPIO", "ADC", "PWM", "UART"], "functions": ["PA1", "ADC1_IN1", "TIM2_CH2", "TIM5_CH2", "USART2_RTS"], "notes": "ADC Channel 1, Timer 2/5 CH2" },
+        { "pin": 27, "side": "right", "gridRow": 7, "label": "PA2", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": "ADC1_IN2", "subsystems": ["GPIO", "ADC", "PWM", "UART"], "functions": ["PA2", "ADC1_IN2", "TIM2_CH3", "TIM5_CH3", "USART2_TX"], "notes": "ADC Channel 2, Default USART2 TX" },
+        { "pin": 28, "side": "right", "gridRow": 8, "label": "PA3", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": "ADC1_IN3", "subsystems": ["GPIO", "ADC", "PWM", "UART"], "functions": ["PA3", "ADC1_IN3", "TIM2_CH4", "TIM5_CH4", "USART2_RX"], "notes": "ADC Channel 3, Default USART2 RX" },
+        { "pin": 29, "side": "right", "gridRow": 9, "label": "PA4", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": "ADC1_IN4", "subsystems": ["GPIO", "ADC", "SPI", "UART"], "functions": ["PA4", "ADC1_IN4", "SPI1_NSS", "USART2_CK"], "notes": "ADC Channel 4, SPI1 Slave Select" },
+        { "pin": 30, "side": "right", "gridRow": 10, "label": "PA5", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": "ADC1_IN5", "subsystems": ["GPIO", "ADC", "SPI", "PWM"], "functions": ["PA5", "ADC1_IN5", "SPI1_SCK", "TIM2_CH1"], "notes": "ADC Channel 5, SPI1 SCK Clock" },
+        { "pin": 31, "side": "right", "gridRow": 11, "label": "PA6", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": "ADC1_IN6", "subsystems": ["GPIO", "ADC", "SPI", "PWM"], "functions": ["PA6", "ADC1_IN6", "SPI1_MISO", "TIM3_CH1"], "notes": "ADC Channel 6, SPI1 MISO" },
+        { "pin": 32, "side": "right", "gridRow": 12, "label": "PA7", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": "ADC1_IN7", "subsystems": ["GPIO", "ADC", "SPI", "PWM"], "functions": ["PA7", "ADC1_IN7", "SPI1_MOSI", "TIM3_CH2"], "notes": "ADC Channel 7, SPI1 MOSI" },
+        { "pin": 33, "side": "right", "gridRow": 13, "label": "PB0", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": "ADC1_IN8", "subsystems": ["GPIO", "ADC", "PWM"], "functions": ["PB0", "ADC1_IN8", "TIM3_CH3", "TIM1_CH2N"], "notes": "ADC Channel 8, Timer 3 CH3" },
+        { "pin": 34, "side": "right", "gridRow": 14, "label": "PB1", "voltage": "3.3V", "pull": "Pull-up / Pull-down", "adcChannel": "ADC1_IN9", "subsystems": ["GPIO", "ADC", "PWM"], "functions": ["PB1", "ADC1_IN9", "TIM3_CH4", "TIM1_CH3N"], "notes": "ADC Channel 9, Timer 3 CH4" },
+        { "pin": 35, "side": "right", "gridRow": 15, "label": "PB10", "voltage": "3.3V (5V tolerant)", "pull": "Pull-up / Pull-down", "adcChannel": null, "subsystems": ["GPIO", "I2C", "PWM"], "functions": ["PB10", "I2C2_SCL", "TIM2_CH3"], "notes": "5V tolerant, Default I2C2 SCL" },
+        { "pin": 36, "side": "right", "gridRow": 16, "label": "PB2", "voltage": "3.3V", "pull": "Pull-down", "adcChannel": null, "subsystems": ["GPIO"], "functions": ["PB2", "BOOT1"], "notes": "Boot option 1 select pin" },
+        { "pin": 37, "side": "right", "gridRow": 17, "label": "BOOT0", "voltage": "3.3V", "pull": "Pull-down", "adcChannel": null, "subsystems": ["Power"], "functions": ["BOOT0"], "notes": "High = System Memory / DFU Bootloader" },
+        { "pin": 38, "side": "right", "gridRow": 18, "label": "NRST", "voltage": "3.3V", "pull": "Pull-up", "adcChannel": null, "subsystems": ["Power"], "functions": ["NRST", "RESET"], "notes": "Active-low master hardware reset" },
+        { "pin": 39, "side": "right", "gridRow": 19, "label": "3V3", "voltage": "3.3V", "pull": "Power Rail", "adcChannel": null, "subsystems": ["Power"], "functions": ["3.3V Regulated Output"], "notes": "Auxiliary 3.3V power tie" },
+        { "pin": 40, "side": "right", "gridRow": 20, "label": "GND", "voltage": "0V", "pull": "Ground", "adcChannel": null, "subsystems": ["Power"], "functions": ["Ground 0V"], "notes": "Common ground rail" }
+      ]
+    }
+  ],
+  "peripheralsCatalog": [
+    {
+      "id": "oled-ssd1306",
+      "name": "OLED Display (SSD1306 / SH1106)",
+      "category": "Display",
+      "busType": "I2C",
+      "description": "0.96 inch 128x64 monochrome graphical OLED display over 2-wire I2C bus.",
+      "signals": [
+        { "name": "SDA", "subsystem": "I2C", "label": "Serial Data", "defaultPins": { "esp32-s3-devkitc-1": "GPIO8", "raspberry-pi-pico-2": "GP0", "stm32f401-blackpill": "PB7" } },
+        { "name": "SCL", "subsystem": "I2C", "label": "Serial Clock", "defaultPins": { "esp32-s3-devkitc-1": "GPIO9", "raspberry-pi-pico-2": "GP1", "stm32f401-blackpill": "PB6" } }
+      ]
+    },
+    {
+      "id": "microsd-spi",
+      "name": "MicroSD Card Module",
+      "category": "Storage",
+      "busType": "SPI",
+      "description": "High-throughput SPI flash storage interface for local datalogging and telemetry buffering.",
+      "signals": [
+        { "name": "SCK", "subsystem": "SPI", "label": "Serial Clock", "defaultPins": { "esp32-s3-devkitc-1": "GPIO12", "raspberry-pi-pico-2": "GP2", "stm32f401-blackpill": "PB3" } },
+        { "name": "MOSI", "subsystem": "SPI", "label": "Master Out Slave In", "defaultPins": { "esp32-s3-devkitc-1": "GPIO11", "raspberry-pi-pico-2": "GP3", "stm32f401-blackpill": "PB5" } },
+        { "name": "MISO", "subsystem": "SPI", "label": "Master In Slave Out", "defaultPins": { "esp32-s3-devkitc-1": "GPIO13", "raspberry-pi-pico-2": "GP0", "stm32f401-blackpill": "PB4" } },
+        { "name": "CS", "subsystem": "SPI", "label": "Chip Select", "defaultPins": { "esp32-s3-devkitc-1": "GPIO10", "raspberry-pi-pico-2": "GP1", "stm32f401-blackpill": "PA15" } }
+      ]
+    },
+    {
+      "id": "gps-neo6m",
+      "name": "GPS Module (u-blox NEO-6M)",
+      "category": "Navigation",
+      "busType": "UART",
+      "description": "GNSS location positioning receiver streaming NMEA sentences at 9600 / 115200 baud.",
+      "signals": [
+        { "name": "TX", "subsystem": "UART", "label": "GPS TX -> MCU RX", "defaultPins": { "esp32-s3-devkitc-1": "GPIO18", "raspberry-pi-pico-2": "GP5", "stm32f401-blackpill": "PA3" } },
+        { "name": "RX", "subsystem": "UART", "label": "GPS RX <- MCU TX", "defaultPins": { "esp32-s3-devkitc-1": "GPIO17", "raspberry-pi-pico-2": "GP4", "stm32f401-blackpill": "PA2" } }
+      ]
+    },
+    {
+      "id": "dual-motor-pwm",
+      "name": "Dual DC Motors (4x PWM H-Bridge)",
+      "category": "Actuator",
+      "busType": "PWM",
+      "description": "H-Bridge motor driver (L298N / TB6612FNG) requiring 4 independent hardware PWM channels.",
+      "signals": [
+        { "name": "IN1", "subsystem": "PWM", "label": "Motor A Forward", "defaultPins": { "esp32-s3-devkitc-1": "GPIO4", "raspberry-pi-pico-2": "GP6", "stm32f401-blackpill": "PA8" } },
+        { "name": "IN2", "subsystem": "PWM", "label": "Motor A Reverse", "defaultPins": { "esp32-s3-devkitc-1": "GPIO5", "raspberry-pi-pico-2": "GP7", "stm32f401-blackpill": "PA9" } },
+        { "name": "IN3", "subsystem": "PWM", "label": "Motor B Forward", "defaultPins": { "esp32-s3-devkitc-1": "GPIO6", "raspberry-pi-pico-2": "GP8", "stm32f401-blackpill": "PA10" } },
+        { "name": "IN4", "subsystem": "PWM", "label": "Motor B Reverse", "defaultPins": { "esp32-s3-devkitc-1": "GPIO7", "raspberry-pi-pico-2": "GP9", "stm32f401-blackpill": "PA11" } }
+      ]
+    },
+    {
+      "id": "bme280-env",
+      "name": "BME280 Environmental Sensor",
+      "category": "Sensor",
+      "busType": "I2C",
+      "description": "Precision temperature, barometric atmospheric pressure, and relative humidity sensor.",
+      "signals": [
+        { "name": "SDA", "subsystem": "I2C", "label": "Serial Data", "defaultPins": { "esp32-s3-devkitc-1": "GPIO21", "raspberry-pi-pico-2": "GP6", "stm32f401-blackpill": "PB9" } },
+        { "name": "SCL", "subsystem": "I2C", "label": "Serial Clock", "defaultPins": { "esp32-s3-devkitc-1": "GPIO26", "raspberry-pi-pico-2": "GP7", "stm32f401-blackpill": "PB8" } }
+      ]
+    },
+    {
+      "id": "rc-servo",
+      "name": "RC Servo Motor (50Hz PWM)",
+      "category": "Actuator",
+      "busType": "PWM",
+      "description": "Standard positional angular servo (SG90 / MG996R) controlled by 1.0ms - 2.0ms pulse widths.",
+      "signals": [
+        { "name": "PWM", "subsystem": "PWM", "label": "PWM Control Pulse", "defaultPins": { "esp32-s3-devkitc-1": "GPIO38", "raspberry-pi-pico-2": "GP14", "stm32f401-blackpill": "PB0" } }
+      ]
+    },
+    {
+      "id": "analog-sensor",
+      "name": "Analog Gas / Light Sensor (MQ-135 / LDR)",
+      "category": "Sensor",
+      "busType": "ADC",
+      "description": "Resistive gas or optical sensor requiring SAR analog-to-digital converter input channel.",
+      "signals": [
+        { "name": "AOUT", "subsystem": "ADC", "label": "Analog Voltage Output", "defaultPins": { "esp32-s3-devkitc-1": "GPIO1", "raspberry-pi-pico-2": "GP26_ADC0", "stm32f401-blackpill": "PA0" } }
+      ]
+    },
+    {
+      "id": "lora-sx1276",
+      "name": "LoRa Transceiver (SX1276 / RFM95)",
+      "category": "Wireless",
+      "busType": "SPI",
+      "description": "Long-range 868/915 MHz sub-GHz telemetry radio communicating via SPI + digital interrupt lines.",
+      "signals": [
+        { "name": "SCK", "subsystem": "SPI", "label": "SPI Clock", "defaultPins": { "esp32-s3-devkitc-1": "GPIO12", "raspberry-pi-pico-2": "GP10", "stm32f401-blackpill": "PA5" } },
+        { "name": "MOSI", "subsystem": "SPI", "label": "SPI MOSI", "defaultPins": { "esp32-s3-devkitc-1": "GPIO11", "raspberry-pi-pico-2": "GP11", "stm32f401-blackpill": "PA7" } },
+        { "name": "MISO", "subsystem": "SPI", "label": "SPI MISO", "defaultPins": { "esp32-s3-devkitc-1": "GPIO13", "raspberry-pi-pico-2": "GP12", "stm32f401-blackpill": "PA6" } },
+        { "name": "NSS", "subsystem": "SPI", "label": "Slave Select", "defaultPins": { "esp32-s3-devkitc-1": "GPIO10", "raspberry-pi-pico-2": "GP13", "stm32f401-blackpill": "PA4" } },
+        { "name": "DIO0", "subsystem": "GPIO", "label": "Packet Interrupt (DIO0)", "defaultPins": { "esp32-s3-devkitc-1": "GPIO3", "raspberry-pi-pico-2": "GP15", "stm32f401-blackpill": "PB1" } }
+      ]
+    }
+  ]
+}
