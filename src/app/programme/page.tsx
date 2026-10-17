@@ -3,8 +3,7 @@ import { Header } from "@/src/components/Header";
 import { Footer } from "@/src/components/Footer";
 import { StageList } from "@/src/components/StageList";
 import { StageChecklist } from "@/src/components/StageChecklist";
-import { TraineeRoadmap } from "@/src/components/TraineeRoadmap";
-import { Breadcrumbs } from "@/src/components/Breadcrumbs";
+import { StageDiagnosticQuiz } from "@/src/components/StageDiagnosticQuiz";
 
 export const metadata: Metadata = {
   title: "Programme",
@@ -18,7 +17,6 @@ export default function ProgrammePage() {
       <Header />
       <main>
         <div className="mx-auto px-6 pt-16 pb-24 max-w-[var(--container-max)]">
-          <Breadcrumbs />
           <h1 className="font-display text-ink leading-tight mb-3 text-[length:var(--text-h1)]">
             Trainee programme
           </h1>
@@ -31,7 +29,7 @@ export default function ProgrammePage() {
 
           <StageChecklist />
 
-          <TraineeRoadmap />
+          <StageDiagnosticQuiz />
         </div>
       </main>
       <Footer />
