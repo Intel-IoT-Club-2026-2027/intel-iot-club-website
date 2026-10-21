@@ -266,7 +266,7 @@ export function LabWorkbenchView({
                     className={[
                       "text-[10px] px-1.5 py-0.2 rounded border font-mono",
                       isSelected
-                        ? "bg-accent-dim text-accent border-accent/40"
+                        ? "bg-accent-dim text-ink border-accent/40"
                         : "bg-surface text-muted border-border",
                     ].join(" ")}
                   >

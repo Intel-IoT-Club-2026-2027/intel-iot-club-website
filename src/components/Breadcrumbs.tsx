@@ -1,7 +1,4 @@
-"use client";
-
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 
 const ROUTE_LABELS: Record<string, string> = {
   projects: "Projects",
@@ -28,13 +25,12 @@ function formatSegment(segment: string, customLabels?: Record<string, string>): 
 }
 
 export interface BreadcrumbsProps {
+  pathname: string;
   className?: string;
   customLabels?: Record<string, string>;
 }
 
-export function Breadcrumbs({ className = "mb-5", customLabels }: BreadcrumbsProps) {
-  const pathname = usePathname();
-
+export function Breadcrumbs({ pathname, className = "mb-5", customLabels }: BreadcrumbsProps) {
   // If on homepage or pathname is empty, no breadcrumbs needed
   if (!pathname || pathname === "/") {
     return null;

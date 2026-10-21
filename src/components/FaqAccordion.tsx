@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { DisclosurePanel } from "./DisclosurePanel";
 
 export interface FaqItem {
   id: string;
@@ -44,7 +44,6 @@ export function FaqAccordion({
   items = FAQ_ITEMS,
 }: FaqAccordionProps) {
   const [openIds, setOpenIds] = useState<Set<string>>(new Set());
-  const shouldReduceMotion = useReducedMotion();
 
   const toggle = (id: string) => {
     setOpenIds((prev) => {
@@ -93,43 +92,11 @@ export function FaqAccordion({
               </button>
             </h3>
 
-            <AnimatePresence initial={false}>
-              {isOpen && (
-                <motion.div
-                  id={panelId}
-                  role="region"
-                  aria-labelledby={triggerId}
-                  initial={
-                    shouldReduceMotion
-                      ? { opacity: 0 }
-                      : { height: 0, opacity: 0 }
-                  }
-                  animate={
-                    shouldReduceMotion
-                      ? { opacity: 1 }
-                      : { height: "auto", opacity: 1 }
-                  }
-                  exit={
-                    shouldReduceMotion
-                      ? { opacity: 0 }
-                      : { height: 0, opacity: 0 }
-                  }
-                  transition={
-                    shouldReduceMotion
-                      ? { duration: 0 }
-                      : {
-                          ease: [0.2, 0.7, 0.2, 1],
-                          duration: 0.3,
-                        }
-                  }
-                  className="overflow-hidden"
-                >
-                  <p className="pb-4 pt-1 text-[length:var(--text-body)] leading-[var(--leading-body)] text-muted">
-                    {item.answer}
-                  </p>
-                </motion.div>
-              )}
-            </AnimatePresence>
+            <DisclosurePanel id={panelId} open={isOpen} labelledBy={triggerId}>
+              <p className="pb-4 pt-1 text-[length:var(--text-body)] leading-[var(--leading-body)] text-muted">
+                {item.answer}
+              </p>
+            </DisclosurePanel>
           </div>
         );
       })}

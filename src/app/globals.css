@@ -92,12 +92,6 @@ p {
 .animation-delay-300 { opacity: 0; animation-delay: 300ms; }
 .animation-delay-400 { opacity: 0; animation-delay: 400ms; }
 
-/* --- Duplicate header safeguard ------------------------------------------ */
-main header,
-main > header:first-of-type + header {
-  display: none !important;
-}
-
 /* --- Terminal scrollbar --------------------------------------------------- */
 .terminal-scroll {
   scrollbar-width: thin;
@@ -141,4 +135,38 @@ main > header:first-of-type + header {
     animation: none;
     transform: none;
   }
+}
+
+/* Lightweight disclosure and trace animations, using design-system timings. */
+.disclosure-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition: grid-template-rows var(--dur-base) var(--ease-out),
+    opacity var(--dur-base) var(--ease-out),
+    visibility 0s var(--dur-base);
+}
+
+.disclosure-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+@keyframes drawSignal {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+.signal-trace {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: drawSignal var(--dur-trace) var(--ease-out) var(--dur-base) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .disclosure-panel { transition: none; }
+  .signal-trace { animation: none; }
 }

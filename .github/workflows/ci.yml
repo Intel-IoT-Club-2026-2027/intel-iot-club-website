@@ -53,8 +53,26 @@ jobs:
       - name: Verify docs
         run: pnpm verify:docs
 
+      - name: Test bundle budget analyzer
+        run: pnpm test:budget:unit
+
       - name: Build Next.js
         run: pnpm build
+
+      - name: Upload build for budget analysis
+        uses: actions/upload-artifact@v4
+        with:
+          name: budget-build
+          path: |
+            .next/build-manifest.json
+            .next/prerender-manifest.json
+            .next/server/app-paths-manifest.json
+            .next/server/app/**/*.html
+            .next/server/app/*.html
+            .next/static/
+          include-hidden-files: true
+          retention-days: 1
+          if-no-files-found: error
 
       - name: Install Playwright Chromium
         run: pnpm exec playwright install --with-deps chromium
@@ -72,3 +90,24 @@ jobs:
             test-results/
           retention-days: 14
           if-no-files-found: ignore
+
+  performance-budget:
+    needs: quality-checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Download production build
+        uses: actions/download-artifact@v4
+        with:
+          name: budget-build
+          path: .next
+
+      - name: Enforce JavaScript budgets
+        run: node scripts/check-bundle-budget.mjs

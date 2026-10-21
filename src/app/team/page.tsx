@@ -24,7 +24,7 @@ export default function TeamPage() {
           aria-label="Team introduction"
           className="mx-auto px-6 pt-16 pb-12 max-w-[var(--container-max)]"
         >
-          <Breadcrumbs />
+          <Breadcrumbs pathname="/team" />
           <div className="flex items-center gap-2 mb-3">
             <span className="font-mono text-xs text-accent">06 leadership positions</span>
             <span className="font-mono text-xs text-muted">/ club direction</span>
