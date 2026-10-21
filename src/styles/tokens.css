@@ -13,6 +13,11 @@
   --muted:      #8A96A8; /* secondary text, metadata                          */
   --accent:     #4A9EBF; /* steel blue — links, CTA, focus rings              */
   --accent-dim: #1E3A4A; /* accent at low opacity for hover backgrounds       */
+
+  /* Status tones (subtle progress and alert indications) */
+  --status-safe:    #3FB950; /* subdued green for safe memory headroom         */
+  --status-warning: #D29922; /* amber for tight memory allocations            */
+  --status-danger:  #F85149; /* subdued coral for memory ceiling overflows     */
 }
 
 /* --- Typography ------------------------------------------------------------ */
@@ -79,6 +84,9 @@
   --color-muted:      var(--muted);
   --color-accent:     var(--accent);
   --color-accent-dim: var(--accent-dim);
+  --color-status-safe:    var(--status-safe);
+  --color-status-warning: var(--status-warning);
+  --color-status-danger:  var(--status-danger);
 
   /* Typography */
   --font-display: var(--font-display);

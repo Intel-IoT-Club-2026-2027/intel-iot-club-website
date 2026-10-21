@@ -4,6 +4,7 @@ import { Footer } from "@/src/components/Footer";
 import { Breadcrumbs } from "@/src/components/Breadcrumbs";
 import { TelemetryWaveformInspector } from "@/src/components/TelemetryWaveformInspector";
 import { PinoutVisualizer } from "@/src/components/PinoutVisualizer";
+import { EdgeModelEstimator } from "@/src/components/EdgeModelEstimator";
 import {
   LabWorkbenchView,
 } from "@/src/components/LabWorkbenchView";
@@ -14,7 +15,7 @@ import projectsData from "@/content/projects.json";
 export const metadata: Metadata = {
   title: "Hardware Lab & Workbenches",
   description:
-    "Physical microcontrollers, edge compute nodes, sensors, interactive power budget calculators, and workbench instruments at the Intel IoT Club lab.",
+    "Physical microcontrollers, edge compute nodes, sensors, interactive power budget calculators, TinyML memory footprint estimators, and workbench instruments at the Intel IoT Club lab.",
 };
 
 const inventory = hardwareData as unknown as HardwareItem[];
@@ -75,6 +76,15 @@ export default function LabPage() {
         <div className="mx-auto px-6 pb-16 max-w-[var(--container-max)]">
           <PinoutVisualizer />
         </div>
+
+        {/* Interactive Edge TinyML Deployment & Memory Footprint Estimator Section */}
+        <section
+          id="edge-ml-estimator"
+          aria-label="Interactive edge TinyML deployment and memory footprint estimator"
+          className="mx-auto px-6 pb-16 max-w-[var(--container-max)]"
+        >
+          <EdgeModelEstimator />
+        </section>
 
         {/* Lab Workbench Navigation & Interactive Modules */}
         <div className="mx-auto px-6 pb-24 max-w-[var(--container-max)]">
