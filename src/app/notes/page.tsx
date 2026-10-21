@@ -22,7 +22,7 @@ export default function NotesPage() {
         id="main-content"
         className="mx-auto px-6 pt-16 pb-24 max-w-[var(--container-max)] min-h-[calc(100vh-16rem)]"
       >
-        <Breadcrumbs />
+        <Breadcrumbs pathname="/notes" />
         <header className="border-b border-border pb-8 mb-8">
           <div className="flex items-center gap-2 mb-3">
             <span className="font-mono text-xs text-accent">03 publications</span>

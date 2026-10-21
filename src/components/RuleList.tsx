@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { DisclosurePanel } from "./DisclosurePanel";
 
 export interface RuleItem {
   id: string;
@@ -150,26 +150,11 @@ export function RuleList({
 
             {/* Expandable detail panel */}
             {hasDetail && (
-              <AnimatePresence initial={false}>
-                {isOpen && (
-                  <motion.div
-                    id={`detail-${item.id}`}
-                    key="detail"
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: "auto", opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{
-                      duration: 0.22,
-                      ease: [0.2, 0.7, 0.2, 1],
-                    }}
-                    className="overflow-hidden"
-                  >
-                    <p className="pb-4 text-sm text-muted leading-relaxed max-w-[var(--measure)]">
-                      {item.detail}
-                    </p>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+              <DisclosurePanel id={`detail-${item.id}`} open={isOpen}>
+                <p className="pb-4 text-sm text-muted leading-relaxed max-w-[var(--measure)]">
+                  {item.detail}
+                </p>
+              </DisclosurePanel>
             )}
           </li>
         );

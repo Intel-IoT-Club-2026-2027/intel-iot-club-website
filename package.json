@@ -9,7 +9,9 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "verify:docs": "node scripts/verify-docs.mjs",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test:budget": "node scripts/check-bundle-budget.mjs",
+    "test:budget:unit": "playwright test --config=playwright.budget.config.ts"
   },
   "dependencies": {
     "framer-motion": "^14.0.0",

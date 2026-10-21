@@ -32,7 +32,7 @@ export default function WingsPage() {
           aria-label="Wings introduction"
           className="mx-auto px-6 pt-16 pb-12 max-w-[var(--container-max)]"
         >
-          <Breadcrumbs />
+          <Breadcrumbs pathname="/wings" />
           <div className="flex items-center gap-2 mb-3">
             <span className="font-mono text-xs text-accent">03 divisions</span>
             <span className="font-mono text-xs text-muted">/ club structure</span>

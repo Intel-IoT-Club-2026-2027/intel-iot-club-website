@@ -60,7 +60,7 @@ export default function OfflinePage() {
           aria-label="Offline lab reference overview"
           className="mx-auto px-6 pt-16 pb-10 max-w-[var(--container-max)]"
         >
-          <Breadcrumbs />
+          <Breadcrumbs pathname="/offline" />
 
           <div className="flex items-center gap-2 mb-3">
             <span className="font-mono text-xs text-accent">00 offline</span>

@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { Header } from "@/src/components/Header";
 import { Footer } from "@/src/components/Footer";
+import { Breadcrumbs } from "@/src/components/Breadcrumbs";
 import { StageList } from "@/src/components/StageList";
 import { StageChecklist } from "@/src/components/StageChecklist";
+import { TraineeRoadmap } from "@/src/components/TraineeRoadmap";
 import { StageDiagnosticQuiz } from "@/src/components/StageDiagnosticQuiz";
 import { TraineeProgressDashboard } from "@/src/components/TraineeProgressDashboard";
 
@@ -18,6 +20,7 @@ export default function ProgrammePage() {
       <Header />
       <main>
         <div className="mx-auto px-6 pt-16 pb-24 max-w-[var(--container-max)]">
+          <Breadcrumbs pathname="/programme" />
           <h1 className="font-display text-ink leading-tight mb-3 text-[length:var(--text-h1)]">
             Trainee programme
           </h1>
@@ -29,6 +32,8 @@ export default function ProgrammePage() {
           <StageList />
 
           <StageChecklist />
+
+          <TraineeRoadmap />
 
           <StageDiagnosticQuiz />
 
