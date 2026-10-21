@@ -1,0 +1,104 @@
+[
+  {
+    "projectId": "smart-irrigation-node",
+    "projectTitle": "Solar-Powered LoRaWAN Smart Irrigation Node",
+    "currencyBase": "INR",
+    "components": [
+      {
+        "designator": "U1",
+        "name": "ESP32-WROOM-32E (4MB Flash)",
+        "category": "MCU / Wireless",
+        "footprint": "SMD Module",
+        "quantity": 1,
+        "unitPriceInr": 285.00,
+        "supplier": "LCSC / Robu.in",
+        "inStock": true,
+        "leadTimeDays": 3
+      },
+      {
+        "designator": "U2",
+        "name": "SX1276 LoRa Transceiver 868/915MHz",
+        "category": "RF / Wireless",
+        "footprint": "SMD-16",
+        "quantity": 1,
+        "unitPriceInr": 340.00,
+        "supplier": "Mouser Electronics",
+        "inStock": true,
+        "leadTimeDays": 7
+      },
+      {
+        "designator": "S1",
+        "name": "Capacitive Soil Moisture Sensor v1.2",
+        "category": "Sensor",
+        "footprint": "PCB Probe",
+        "quantity": 2,
+        "unitPriceInr": 110.00,
+        "supplier": "Robu.in",
+        "inStock": true,
+        "leadTimeDays": 2
+      },
+      {
+        "designator": "U3",
+        "name": "TP4056 Li-Ion Solar Battery Charger IC",
+        "category": "Power Management",
+        "footprint": "SOP-8",
+        "quantity": 1,
+        "unitPriceInr": 18.50,
+        "supplier": "LCSC",
+        "inStock": true,
+        "leadTimeDays": 10
+      },
+      {
+        "designator": "PCB1",
+        "name": "2-Layer FR4 Custom Enclosure PCB (100x80mm)",
+        "category": "Fabrication",
+        "footprint": "Custom PCB",
+        "quantity": 1,
+        "unitPriceInr": 150.00,
+        "supplier": "JLCPCB / PCBWay",
+        "inStock": true,
+        "leadTimeDays": 5
+      }
+    ]
+  },
+  {
+    "projectId": "industrial-vibration-monitor",
+    "projectTitle": "Edge-AI Industrial Vibration & Thermal Monitor",
+    "currencyBase": "INR",
+    "components": [
+      {
+        "designator": "U1",
+        "name": "Raspberry Pi Pico RP2040",
+        "category": "MCU / Wireless",
+        "footprint": "DIP-40 Module",
+        "quantity": 1,
+        "unitPriceInr": 380.00,
+        "supplier": "Robu.in",
+        "inStock": true,
+        "leadTimeDays": 2
+      },
+      {
+        "designator": "S1",
+        "name": "ADXL345 3-Axis Digital Accelerometer",
+        "category": "Sensor",
+        "footprint": "LGA-14 Module",
+        "quantity": 1,
+        "unitPriceInr": 195.00,
+        "supplier": "Robu.in",
+        "inStock": true,
+        "leadTimeDays": 2
+      },
+      {
+        "designator": "S2",
+        "name": "MLX90614 Contactless IR Temperature Sensor",
+        "category": "Sensor",
+        "footprint": "TO-39",
+        "quantity": 1,
+        "unitPriceInr": 550.00,
+        "supplier": "Mouser Electronics",
+        "inStock": true,
+        "leadTimeDays": 5
+      }
+    ]
+  }
+]

@@ -9,6 +9,7 @@ import {
 } from "@/src/components/ProjectsContent";
 import { type DetailProject } from "@/src/components/ProjectDetailDrawer";
 import { Breadcrumbs } from "@/src/components/Breadcrumbs";
+import { ProjectBomEstimator } from "@/src/components/ProjectBomEstimator";
 import projectsData from "@/content/projects.json";
 
 export const metadata: Metadata = {
@@ -57,7 +58,7 @@ export default function ProjectsPage() {
           >
             Hardware and software we&apos;ve built and shipped. Click a row or &quot;View specs&quot; to inspect architecture, pinouts, and hardware specifications.
           </p>
-          <div className="mb-12">
+          <div className="mb-12 flex flex-wrap items-center gap-x-6 gap-y-2">
             <Link
               href="/lab#pinout-workbench"
               className={[
@@ -69,6 +70,17 @@ export default function ProjectsPage() {
             >
               <span>Verify microcontroller multiplexing in Lab Pinout Visualizer</span>
             </Link>
+            <a
+              href="#bom-explorer"
+              className={[
+                "inline-flex items-center gap-1.5 text-xs text-accent underline",
+                "decoration-1 underline-offset-4 hover:decoration-2",
+                "transition-all duration-[var(--dur-fast)]",
+                "focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-[var(--radius-control)]",
+              ].join(" ")}
+            >
+              <span>Jump to Bill of Materials (BOM) &amp; Procurement Explorer</span>
+            </a>
           </div>
 
           <ProjectsContent
@@ -76,9 +88,14 @@ export default function ProjectsPage() {
             searchableData={SEARCHABLE}
             projects={raw}
           />
+
+          <section id="bom-explorer" className="mt-20 pt-12 border-t border-border">
+            <ProjectBomEstimator />
+          </section>
         </div>
       </main>
       <Footer />
     </>
   );
 }
+
