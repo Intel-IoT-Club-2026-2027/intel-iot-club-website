@@ -276,7 +276,12 @@ export function CodeWorkbench() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             {/* Code Listing with Line Number Annotations */}
-            <div className="lg:col-span-8 overflow-x-auto border border-border rounded-[var(--radius-control)] bg-surface p-4 font-mono text-xs leading-relaxed text-ink">
+            <div
+              tabIndex={0}
+              role="region"
+              aria-label="Code listing"
+              className="lg:col-span-8 overflow-x-auto border border-border rounded-[var(--radius-control)] bg-surface p-4 font-mono text-xs leading-relaxed text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
               <table className="w-full border-collapse">
                 <tbody>
                   {lines.map((lineText, idx) => {

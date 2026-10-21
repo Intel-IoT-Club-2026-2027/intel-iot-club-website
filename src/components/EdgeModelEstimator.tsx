@@ -895,7 +895,12 @@ void setup_tinyml() {
             </span>
           </div>
 
-          <pre className="p-4 text-xs font-mono text-ink overflow-x-auto terminal-scroll leading-relaxed">
+          <pre
+            tabIndex={0}
+            role="region"
+            aria-label="Generated C++ tensor arena code snippet"
+            className="p-4 text-xs font-mono text-ink overflow-x-auto terminal-scroll leading-relaxed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
             <code>{showFullSnippet ? fullCppSnippet : cppCode}</code>
           </pre>
         </div>
