@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useId } from "react";
+import React, { useState, useRef, useId, useMemo } from "react";
 import securityLabsData from "@/content/security-labs.json";
 
 export interface SecurityStep {
@@ -102,21 +102,21 @@ function formatPlaintextAsHexBytes(sample: string): string {
 export function CryptoPlayground() {
   const baseId = useId();
   const labs = securityLabsData as SecurityLab[];
-
-  const hmacLab =
-    labs.find((lab) => lab.id === "challenge-response-hmac") ?? labs[0];
-  const flashLab =
-    labs.find((lab) => lab.id === "flash-encryption-xts") ?? labs[1];
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const [activeLabId, setActiveLabId] = useState<string>(
-    hmacLab?.id ?? "challenge-response-hmac"
+    labs[0]?.id ?? "challenge-response-hmac"
   );
+
+  const activeLab = labs.find((lab) => lab.id === activeLabId) ?? labs[0];
 
   // Challenge-Response State
   const provisionedSecret =
-    hmacLab?.defaultSecretHex ?? "a4f891e23c7b415d89e211045b8e99aa";
+    labs.find((lab) => lab.id === "challenge-response-hmac")?.defaultSecretHex ??
+    "a4f891e23c7b415d89e211045b8e99aa";
   const [nonce, setNonce] = useState<string>(
-    hmacLab?.defaultNonce ?? "7f8b3c9a"
+    labs.find((lab) => lab.id === "challenge-response-hmac")?.defaultNonce ??
+    "7f8b3c9a"
   );
   const [tamperKeyBit, setTamperKeyBit] = useState<boolean>(false);
   const [tamperSignatureBit, setTamperSignatureBit] = useState<boolean>(false);
@@ -171,7 +171,23 @@ export function CryptoPlayground() {
     }));
   };
 
-  const readinessScore = React.useMemo(() => {
+  const handleTabKeyDown = (e: React.KeyboardEvent, currentIndex: number) => {
+    let nextIndex = currentIndex;
+    if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+      e.preventDefault();
+      nextIndex = (currentIndex + 1) % labs.length;
+    } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+      e.preventDefault();
+      nextIndex = (currentIndex - 1 + labs.length) % labs.length;
+    }
+
+    if (nextIndex !== currentIndex) {
+      setActiveLabId(labs[nextIndex].id);
+      tabRefs.current[nextIndex]?.focus();
+    }
+  };
+
+  const readinessScore = useMemo(() => {
     const total = HARDENING_CHECKLIST.length;
     if (total === 0) return 0;
     const count = HARDENING_CHECKLIST.filter(
@@ -183,25 +199,26 @@ export function CryptoPlayground() {
   return (
     <section
       aria-labelledby={`${baseId}-title`}
-      className="border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-6"
+      className="rounded-[var(--radius-panel)] border border-border bg-surface p-4 sm:p-6"
     >
       {/* Component Header */}
-      <div className="border-b border-[var(--border)] pb-5">
+      <div className="border-b border-border pb-5">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-          <span className="font-mono text-xs uppercase tracking-widest text-[var(--accent)]">
-            05 hardware security sandbox
-          </span>
-          <span className="border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1 font-mono text-xs text-[var(--muted)]">
-            ATECC608B · AES-XTS-256 · eFuse
+          <div className="flex items-center gap-2">
+            <span className="font-mono text-xs text-accent">04 security lab</span>
+            <span className="font-mono text-xs text-muted">/ cryptographic verification</span>
+          </div>
+          <span className="rounded-[var(--radius-control)] border border-border bg-bg px-2.5 py-1 font-mono text-xs text-muted">
+            ATECC608B / AES-XTS-256 / eFuse
           </span>
         </div>
         <h2
           id={`${baseId}-title`}
-          className="font-display text-xl sm:text-2xl text-[var(--ink)] leading-tight mb-2"
+          className="font-display text-xl sm:text-2xl text-ink leading-tight mb-2"
         >
-          IoT Hardware Security &amp; Cryptographic Verification Playground
+          IoT hardware security and cryptographic verification playground
         </h2>
-        <p className="text-sm text-[var(--muted)] max-w-[var(--measure)]">
+        <p className="text-sm text-muted max-w-[var(--measure)]">
           Walk through production IoT security protocols: zero-knowledge HMAC-SHA256
           challenge-response device authentication, SPI flash encryption inspection,
           and hardware eFuse hardening audits.
@@ -211,30 +228,39 @@ export function CryptoPlayground() {
       {/* Security Lab Selector */}
       <div
         role="tablist"
-        aria-label="Security Lab Selector"
+        aria-label="Security lab selector"
         className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-2"
       >
-        {labs.map((lab) => {
+        {labs.map((lab, tabIdx) => {
           const isSelected = activeLabId === lab.id;
           return (
             <button
               key={lab.id}
+              ref={(el) => {
+                tabRefs.current[tabIdx] = el;
+              }}
               id={`${baseId}-tab-${lab.id}`}
               role="tab"
               type="button"
               aria-selected={isSelected}
               aria-controls={`${baseId}-panel-${lab.id}`}
+              tabIndex={isSelected ? 0 : -1}
               onClick={() => setActiveLabId(lab.id)}
-              className={`border p-3.5 text-left transition-colors ${
+              onKeyDown={(e) => handleTabKeyDown(e, tabIdx)}
+              className={`rounded-[var(--radius-control)] border p-3.5 text-left transition-colors duration-[var(--dur-fast)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
                 isSelected
-                  ? "border-[var(--accent)] bg-[var(--accent-dim)] text-[var(--ink)]"
-                  : "border-[var(--border)] bg-[var(--bg)] text-[var(--muted)] hover:border-[var(--ink)] hover:text-[var(--ink)]"
+                  ? "border-accent bg-accent-dim text-ink"
+                  : "border-border bg-surface text-muted hover:border-ink hover:text-ink"
               }`}
             >
-              <span className="block font-mono text-xs font-semibold text-[var(--ink)]">
+              <span className="block font-mono text-xs font-semibold text-ink">
                 {lab.title}
               </span>
-              <span className="mt-1 block font-mono text-[11px] text-[var(--muted)]">
+              <span
+                className={`mt-1 block font-mono text-[11px] ${
+                  isSelected ? "text-ink" : "text-muted"
+                }`}
+              >
                 {lab.hardwareComponent}
               </span>
             </button>
@@ -243,38 +269,38 @@ export function CryptoPlayground() {
       </div>
 
       {/* Panel 1: HMAC-SHA256 Mutual Device Authentication */}
-      {hmacLab && (
+      {activeLab.id === "challenge-response-hmac" && (
         <div
-          id={`${baseId}-panel-${hmacLab.id}`}
+          id={`${baseId}-panel-${activeLab.id}`}
           role="tabpanel"
-          aria-labelledby={`${baseId}-tab-${hmacLab.id}`}
-          hidden={activeLabId !== hmacLab.id}
-          className="mt-6 space-y-6"
+          aria-labelledby={`${baseId}-tab-${activeLab.id}`}
+          tabIndex={0}
+          className="mt-6 space-y-6 focus-visible:outline-none"
         >
-          <div className="border border-[var(--border)] bg-[var(--bg)] p-4 sm:p-5">
-            <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border)] pb-4">
+          <div className="rounded-[var(--radius-panel)] border border-border bg-bg p-4 sm:p-5">
+            <div className="flex flex-wrap items-start justify-between gap-4 border-b border-border pb-4">
               <div>
-                <h3 className="font-mono text-sm font-semibold text-[var(--ink)]">
-                  {hmacLab.title}
+                <h3 className="font-mono text-sm font-semibold text-ink">
+                  HMAC-SHA256 mutual device authentication
                 </h3>
-                <p className="mt-1 text-xs text-[var(--muted)]">
-                  {hmacLab.description}
+                <p className="mt-1 text-xs text-muted">
+                  {activeLab.description}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={handleGenerateRandomNonce}
-                className="border border-[var(--accent)] bg-[var(--accent-dim)] px-3.5 py-2 font-mono text-xs font-semibold text-[var(--ink)] transition-colors hover:bg-[var(--surface)]"
+                className="rounded-[var(--radius-control)] border border-accent bg-accent-dim px-3.5 py-2 font-mono text-xs font-semibold text-ink transition-colors duration-[var(--dur-fast)] hover:bg-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:translate-y-px"
               >
-                Generate Random Cloud Nonce
+                Generate random cloud nonce
               </button>
             </div>
 
             {/* 3-Stage Interactive Handshake Pipeline */}
             <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-3">
               {/* Stage 1: Cloud Nonce */}
-              <div className="border border-[var(--border)] bg-[var(--surface)] p-4">
-                <div className="flex items-center gap-2 text-[var(--accent)]">
+              <div className="rounded-[var(--radius-control)] border border-border bg-surface p-4">
+                <div className="flex items-center gap-2 text-accent">
                   <svg
                     className="h-4 w-4 shrink-0"
                     viewBox="0 0 24 24"
@@ -289,34 +315,34 @@ export function CryptoPlayground() {
                       d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"
                     />
                   </svg>
-                  <span className="font-mono text-xs font-semibold uppercase">
-                    1. Cloud Generates Nonce
+                  <span className="font-mono text-xs font-semibold text-ink">
+                    1. Cloud generates nonce
                   </span>
                 </div>
-                <p className="mt-2 text-xs text-[var(--muted)]">
-                  Server generates an ephemeral challenge Nonce so old captured
+                <p className="mt-2 text-xs text-muted leading-relaxed">
+                  Server generates an ephemeral challenge nonce so previously captured
                   packets cannot be replayed.
                 </p>
                 <div className="mt-3">
                   <label
                     htmlFor={`${baseId}-nonce-field`}
-                    className="block font-mono text-[11px] uppercase text-[var(--muted)]"
+                    className="block font-mono text-[11px] uppercase text-muted"
                   >
-                    Challenge Nonce (Hex):
+                    Challenge nonce (hex):
                   </label>
                   <input
                     id={`${baseId}-nonce-field`}
                     type="text"
                     value={nonce}
                     onChange={(e) => setNonce(e.target.value)}
-                    className="mt-1 w-full border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1.5 font-mono text-xs text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none"
+                    className="mt-1 w-full rounded-[var(--radius-control)] border border-border bg-bg px-2.5 py-1.5 font-mono text-xs text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                   />
                 </div>
               </div>
 
               {/* Stage 2: Device Secure Element */}
-              <div className="border border-[var(--border)] bg-[var(--surface)] p-4">
-                <div className="flex items-center gap-2 text-[var(--accent)]">
+              <div className="rounded-[var(--radius-control)] border border-border bg-surface p-4">
+                <div className="flex items-center gap-2 text-accent">
                   <svg
                     className="h-4 w-4 shrink-0"
                     viewBox="0 0 24 24"
@@ -328,44 +354,44 @@ export function CryptoPlayground() {
                     <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
                     <path d="M7 11V7a5 5 0 0 1 10 0v4" />
                   </svg>
-                  <span className="font-mono text-xs font-semibold uppercase">
-                    2. Device Secure Element
+                  <span className="font-mono text-xs font-semibold text-ink">
+                    2. Device secure element
                   </span>
                 </div>
-                <p className="mt-2 text-xs text-[var(--muted)]">
-                  Isolated from main CPU, hardware signs the Nonce via{" "}
-                  <code className="font-mono text-[var(--ink)]">
+                <p className="mt-2 text-xs text-muted leading-relaxed">
+                  Isolated from main CPU, hardware signs the nonce via{" "}
+                  <code className="font-mono text-ink">
                     HMAC-SHA256(SecretKey, Nonce)
                   </code>
                   .
                 </p>
                 <div className="mt-3">
-                  <span className="block font-mono text-[11px] uppercase text-[var(--muted)]">
-                    Device Root Key (Hardware Slot 0):
+                  <span className="block font-mono text-[11px] uppercase text-muted">
+                    Device root key (hardware slot 0):
                   </span>
-                  <div className="mt-1 break-all border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1.5 font-mono text-xs text-[var(--ink)]">
+                  <div className="mt-1 break-all rounded-[var(--radius-control)] border border-border bg-bg px-2.5 py-1.5 font-mono text-xs text-ink">
                     0x{activeDeviceSecret}
                   </div>
                   <button
                     type="button"
                     aria-pressed={tamperKeyBit}
                     onClick={() => setTamperKeyBit((prev) => !prev)}
-                    className={`mt-2 w-full border px-2.5 py-1.5 font-mono text-xs transition-colors ${
+                    className={`mt-2 w-full rounded-[var(--radius-control)] border px-2.5 py-1.5 font-mono text-xs transition-colors duration-[var(--dur-fast)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:translate-y-px ${
                       tamperKeyBit
-                        ? "border-[var(--ink)] bg-[var(--bg)] font-semibold text-[var(--ink)]"
-                        : "border-[var(--border)] bg-[var(--bg)] text-[var(--muted)] hover:border-[var(--ink)] hover:text-[var(--ink)]"
+                        ? "border-accent bg-accent-dim font-semibold text-ink"
+                        : "border-border bg-bg text-muted hover:border-ink hover:text-ink"
                     }`}
                   >
                     {tamperKeyBit
-                      ? "Restore Original Device Key"
-                      : "Tamper 1 Bit in Secret Key"}
+                      ? "Restore original device key"
+                      : "Tamper 1 bit in secret key"}
                   </button>
                 </div>
               </div>
 
               {/* Stage 3: Verification Check */}
-              <div className="border border-[var(--border)] bg-[var(--surface)] p-4">
-                <div className="flex items-center gap-2 text-[var(--accent)]">
+              <div className="rounded-[var(--radius-control)] border border-border bg-surface p-4">
+                <div className="flex items-center gap-2 text-accent">
                   <svg
                     className="h-4 w-4 shrink-0"
                     viewBox="0 0 24 24"
@@ -380,34 +406,34 @@ export function CryptoPlayground() {
                       d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"
                     />
                   </svg>
-                  <span className="font-mono text-xs font-semibold uppercase">
-                    3. Verification Check
+                  <span className="font-mono text-xs font-semibold text-ink">
+                    3. Verification check
                   </span>
                 </div>
-                <p className="mt-2 text-xs text-[var(--muted)]">
+                <p className="mt-2 text-xs text-muted leading-relaxed">
                   Inspect the 256-bit signature returned to the cloud or inject a
                   single-bit fault on the bus:
                 </p>
                 <div className="mt-3">
-                  <span className="block font-mono text-[11px] uppercase text-[var(--muted)]">
-                    Transmitted Digest (SHA256 MAC):
+                  <span className="block font-mono text-[11px] uppercase text-muted">
+                    Transmitted digest (SHA256 MAC):
                   </span>
-                  <div className="mt-1 break-all border border-[var(--border)] bg-[var(--bg)] px-2.5 py-1.5 font-mono text-xs text-[var(--ink)]">
+                  <div className="mt-1 break-all rounded-[var(--radius-control)] border border-border bg-bg px-2.5 py-1.5 font-mono text-xs text-ink">
                     0x{wireSignature}
                   </div>
                   <button
                     type="button"
                     aria-pressed={tamperSignatureBit}
                     onClick={() => setTamperSignatureBit((prev) => !prev)}
-                    className={`mt-2 w-full border px-2.5 py-1.5 font-mono text-xs transition-colors ${
+                    className={`mt-2 w-full rounded-[var(--radius-control)] border px-2.5 py-1.5 font-mono text-xs transition-colors duration-[var(--dur-fast)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent active:translate-y-px ${
                       tamperSignatureBit
-                        ? "border-[var(--ink)] bg-[var(--bg)] font-semibold text-[var(--ink)]"
-                        : "border-[var(--border)] bg-[var(--bg)] text-[var(--muted)] hover:border-[var(--ink)] hover:text-[var(--ink)]"
+                        ? "border-accent bg-accent-dim font-semibold text-ink"
+                        : "border-border bg-bg text-muted hover:border-ink hover:text-ink"
                     }`}
                   >
                     {tamperSignatureBit
-                      ? "Restore Valid Signature Digest"
-                      : "Tamper 1 Bit in Signature"}
+                      ? "Restore valid signature digest"
+                      : "Tamper 1 bit in signature"}
                   </button>
                 </div>
               </div>
@@ -417,16 +443,18 @@ export function CryptoPlayground() {
             <div
               role="status"
               aria-live="polite"
-              className={`mt-5 border p-4 ${
+              className={`mt-5 rounded-[var(--radius-control)] border p-4 transition-colors duration-[var(--dur-fast)] ${
                 isHandshakeVerified
-                  ? "border-[var(--accent)] bg-[var(--accent-dim)]"
-                  : "border-[var(--border)] bg-[var(--surface)]"
+                  ? "border-accent bg-surface"
+                  : "border-border bg-surface"
               }`}
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5">
                   <svg
-                    className="h-5 w-5 shrink-0 text-[var(--ink)]"
+                    className={`h-5 w-5 shrink-0 ${
+                      isHandshakeVerified ? "text-accent" : "text-muted"
+                    }`}
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
@@ -447,33 +475,33 @@ export function CryptoPlayground() {
                       />
                     )}
                   </svg>
-                  <span className="font-mono text-sm font-bold text-[var(--ink)]">
+                  <span className="font-mono text-sm font-semibold text-ink">
                     {isHandshakeVerified
                       ? "VERIFIED: Handshake Accepted"
                       : "REJECTED: Signature Mismatch (Potential MITM Attack)"}
                   </span>
                 </div>
-                <span className="font-mono text-xs text-[var(--muted)]">
+                <span className="font-mono text-xs text-muted">
                   {isHandshakeVerified
-                    ? "HMAC-SHA256 Digest Match"
-                    : "Avalanche Verification Failure"}
+                    ? "HMAC-SHA256 digest match"
+                    : "Avalanche verification failure"}
                 </span>
               </div>
 
-              <div className="mt-3 grid grid-cols-1 gap-2 border-t border-[var(--border)] pt-3 font-mono text-xs sm:grid-cols-2">
+              <div className="mt-3 grid grid-cols-1 gap-2 border-t border-border pt-3 font-mono text-xs sm:grid-cols-2">
                 <div className="min-w-0">
-                  <span className="block text-[11px] text-[var(--muted)]">
-                    Server Expected Digest:
+                  <span className="block text-[11px] text-muted">
+                    Server expected digest:
                   </span>
-                  <span className="block break-all text-[var(--ink)]">
+                  <span className="block break-all text-ink">
                     0x{expectedServerSignature}
                   </span>
                 </div>
                 <div className="min-w-0">
-                  <span className="block text-[11px] text-[var(--muted)]">
-                    Received Wire Digest:
+                  <span className="block text-[11px] text-muted">
+                    Received wire digest:
                   </span>
-                  <span className="block break-all text-[var(--ink)]">
+                  <span className="block break-all text-ink">
                     0x{wireSignature}
                   </span>
                 </div>
@@ -481,17 +509,17 @@ export function CryptoPlayground() {
             </div>
 
             {/* Step-by-Step Protocol Flow */}
-            {hmacLab.steps && (
+            {activeLab.steps && (
               <ol className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
-                {hmacLab.steps.map((stepObj) => (
+                {activeLab.steps.map((stepObj) => (
                   <li
                     key={stepObj.step}
-                    className="border border-[var(--border)] bg-[var(--surface)] p-3"
+                    className="rounded-[var(--radius-control)] border border-border bg-surface p-3"
                   >
-                    <span className="font-mono text-[11px] text-[var(--accent)]">
-                      Step 0{stepObj.step} · {stepObj.actor}
+                    <span className="font-mono text-[11px] text-accent">
+                      Step 0{stepObj.step} / {stepObj.actor}
                     </span>
-                    <p className="mt-1 text-xs text-[var(--ink)]">
+                    <p className="mt-1 text-xs text-ink leading-relaxed">
                       {stepObj.title}
                     </p>
                   </li>
@@ -503,76 +531,76 @@ export function CryptoPlayground() {
       )}
 
       {/* Panel 2: Flash Plaintext vs Ciphertext Comparison & Hardening Checklist */}
-      {flashLab && (
+      {activeLab.id === "flash-encryption-xts" && (
         <div
-          id={`${baseId}-panel-${flashLab.id}`}
+          id={`${baseId}-panel-${activeLab.id}`}
           role="tabpanel"
-          aria-labelledby={`${baseId}-tab-${flashLab.id}`}
-          hidden={activeLabId !== flashLab.id}
-          className="mt-6 space-y-6"
+          aria-labelledby={`${baseId}-tab-${activeLab.id}`}
+          tabIndex={0}
+          className="mt-6 space-y-6 focus-visible:outline-none"
         >
           {/* Split-Screen Plaintext vs Ciphertext Comparison Inspector */}
-          <div className="border border-[var(--border)] bg-[var(--bg)] p-4 sm:p-5">
-            <h3 className="font-mono text-sm font-semibold text-[var(--ink)]">
-              {flashLab.title}
+          <div className="rounded-[var(--radius-panel)] border border-border bg-bg p-4 sm:p-5">
+            <h3 className="font-mono text-sm font-semibold text-ink">
+              Hardware flash encryption and memory probing defense
             </h3>
-            <p className="mt-1 text-xs text-[var(--muted)]">
-              {flashLab.description}
+            <p className="mt-1 text-xs text-muted">
+              {activeLab.description}
             </p>
 
             <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
               {/* Left: Plaintext Firmware */}
-              <div className="border border-[var(--border)] bg-[var(--surface)] p-4">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-2.5">
-                  <span className="font-mono text-xs font-semibold text-[var(--ink)]">
-                    Plaintext Firmware (Unencrypted SPI Flash)
+              <div className="rounded-[var(--radius-control)] border border-border bg-surface p-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-2.5">
+                  <span className="font-mono text-xs font-semibold text-ink">
+                    Plaintext firmware (unencrypted SPI flash)
                   </span>
-                  <span className="border border-[var(--border)] bg-[var(--bg)] px-2 py-0.5 font-mono text-[11px] text-[var(--muted)]">
-                    Vulnerable to SPI Clip-On Bus Analyzer
+                  <span className="rounded-[var(--radius-control)] border border-border bg-bg px-2 py-0.5 font-mono text-[11px] text-muted">
+                    Vulnerable to SPI bus analyzer
                   </span>
                 </div>
                 <div className="mt-3 space-y-3 font-mono text-xs">
                   <div>
-                    <span className="block text-[11px] text-[var(--muted)]">
-                      Extracted ASCII Symbols (0x40080000):
+                    <span className="block text-[11px] text-muted">
+                      Extracted ASCII symbols (0x40080000):
                     </span>
-                    <pre className="mt-1 overflow-x-auto border border-[var(--border)] bg-[var(--bg)] p-2.5 text-[var(--ink)]">
-                      {flashLab.plaintextSample}
+                    <pre className="mt-1 overflow-x-auto break-all rounded-[var(--radius-control)] border border-border bg-bg p-2.5 text-ink">
+                      {activeLab.plaintextSample}
                     </pre>
                   </div>
                   <div>
-                    <span className="block text-[11px] text-[var(--muted)]">
-                      Raw SPI Bus MISO Hex Dump:
+                    <span className="block text-[11px] text-muted">
+                      Raw SPI bus MISO hex dump:
                     </span>
-                    <pre className="mt-1 overflow-x-auto border border-[var(--border)] bg-[var(--bg)] p-2.5 text-[var(--muted)]">
-                      {formatPlaintextAsHexBytes(flashLab.plaintextSample ?? "")}
+                    <pre className="mt-1 overflow-x-auto break-all rounded-[var(--radius-control)] border border-border bg-bg p-2.5 text-muted">
+                      {formatPlaintextAsHexBytes(activeLab.plaintextSample ?? "")}
                     </pre>
                   </div>
                 </div>
               </div>
 
               {/* Right: AES-XTS 256 Ciphertext */}
-              <div className="border border-[var(--accent)] bg-[var(--surface)] p-4">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-2.5">
-                  <span className="font-mono text-xs font-semibold text-[var(--ink)]">
-                    AES-XTS 256 Ciphertext (Hardware Encrypted)
+              <div className="rounded-[var(--radius-control)] border border-accent bg-surface p-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-2.5">
+                  <span className="font-mono text-xs font-semibold text-ink">
+                    AES-XTS 256 ciphertext (hardware encrypted)
                   </span>
-                  <span className="border border-[var(--accent)] bg-[var(--accent-dim)] px-2 py-0.5 font-mono text-[11px] text-[var(--ink)]">
-                    Protected by Internal Hardware Engine
+                  <span className="rounded-[var(--radius-control)] border border-accent bg-accent-dim px-2 py-0.5 font-mono text-[11px] text-ink">
+                    Protected by hardware engine
                   </span>
                 </div>
                 <div className="mt-3 space-y-3 font-mono text-xs">
                   <div>
-                    <span className="block text-[11px] text-[var(--muted)]">
-                      External SPI Flash Sector Readout:
+                    <span className="block text-[11px] text-muted">
+                      External SPI flash sector readout:
                     </span>
-                    <pre className="mt-1 overflow-x-auto border border-[var(--border)] bg-[var(--bg)] p-2.5 text-[var(--ink)]">
-                      {flashLab.simulatedCiphertextHex}
+                    <pre className="mt-1 overflow-x-auto break-all rounded-[var(--radius-control)] border border-border bg-bg p-2.5 text-ink">
+                      {activeLab.simulatedCiphertextHex}
                     </pre>
                   </div>
-                  <div className="border border-[var(--border)] bg-[var(--bg)] p-3 font-sans text-xs text-[var(--muted)]">
-                    <strong className="font-mono text-[var(--ink)]">
-                      On-The-Fly Cache Decryption:
+                  <div className="rounded-[var(--radius-control)] border border-border bg-bg p-3 font-sans text-xs text-muted leading-relaxed">
+                    <strong className="font-mono text-ink">
+                      On-the-fly cache decryption:
                     </strong>{" "}
                     Hardware crypto engines decrypt flash blocks transparently inside
                     the CPU instruction cache (MMU/IRAM) during instruction fetch
@@ -585,22 +613,22 @@ export function CryptoPlayground() {
           </div>
 
           {/* Interactive Hardware Hardening Checklist */}
-          <div className="border border-[var(--border)] bg-[var(--bg)] p-4 sm:p-5">
-            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--border)] pb-4">
+          <div className="rounded-[var(--radius-panel)] border border-border bg-bg p-4 sm:p-5">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4">
               <div>
-                <h3 className="font-mono text-sm font-semibold text-[var(--ink)]">
-                  Interactive Hardware Hardening Checklist
+                <h3 className="font-mono text-sm font-semibold text-ink">
+                  Interactive hardware hardening checklist
                 </h3>
-                <p className="mt-1 text-xs text-[var(--muted)]">
+                <p className="mt-1 text-xs text-muted">
                   Toggle production deployment practices (eFuse burn, JTAG disable,
                   UART bootloader lock) to compute readiness.
                 </p>
               </div>
-              <div className="border border-[var(--accent)] bg-[var(--accent-dim)] px-3.5 py-2 text-right font-mono">
-                <span className="block text-[11px] uppercase text-[var(--muted)]">
-                  Hardware Security Readiness Score
+              <div className="rounded-[var(--radius-control)] border border-accent bg-surface px-3.5 py-2 text-right font-mono">
+                <span className="block text-[11px] uppercase text-muted">
+                  Hardware security readiness score
                 </span>
-                <span className="text-lg font-bold text-[var(--ink)]">
+                <span className="text-lg font-bold text-ink">
                   {readinessScore}%
                 </span>
               </div>
@@ -608,11 +636,11 @@ export function CryptoPlayground() {
 
             {/* Readiness Bar */}
             <div
-              className="mt-3 h-2 w-full border border-[var(--border)] bg-[var(--surface)]"
+              className="mt-3 h-2 w-full rounded-[var(--radius-control)] border border-border bg-surface overflow-hidden"
               aria-hidden="true"
             >
               <div
-                className="h-full bg-[var(--accent)] transition-all duration-200"
+                className="h-full bg-accent transition-all duration-[var(--dur-base)]"
                 style={{ width: `${readinessScore}%` }}
               />
             </div>
@@ -620,40 +648,59 @@ export function CryptoPlayground() {
             <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {HARDENING_CHECKLIST.map((item) => {
                 const checked = !!checkedItems[item.id];
+                const inputId = `${baseId}-check-${item.id}`;
+                const descId = `${baseId}-desc-${item.id}`;
                 return (
-                  <label
+                  <div
                     key={item.id}
-                    htmlFor={`${baseId}-check-${item.id}`}
-                    className={`flex cursor-pointer items-start gap-3 border p-3.5 transition-colors ${
+                    className={`rounded-[var(--radius-control)] border p-3.5 transition-colors duration-[var(--dur-fast)] ${
                       checked
-                        ? "border-[var(--accent)] bg-[var(--accent-dim)]"
-                        : "border-[var(--border)] bg-[var(--surface)] hover:border-[var(--ink)]"
+                        ? "border-accent bg-surface"
+                        : "border-border bg-surface hover:border-ink"
                     }`}
                   >
-                    <input
-                      id={`${baseId}-check-${item.id}`}
-                      type="checkbox"
-                      checked={checked}
-                      onChange={() => handleToggleChecklist(item.id)}
-                      className="mt-1 h-4 w-4 shrink-0 accent-[var(--accent)]"
-                    />
-                    <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center justify-between gap-1">
-                        <span className="font-mono text-xs font-semibold text-[var(--ink)]">
-                          {item.efuseFlag}
-                        </span>
-                        <span className="font-mono text-[11px] text-[var(--muted)]">
-                          {checked ? "BURNED" : "OPEN"}
-                        </span>
+                    <div className="flex items-start gap-3">
+                      <input
+                        id={inputId}
+                        type="checkbox"
+                        checked={checked}
+                        aria-describedby={descId}
+                        onChange={() => handleToggleChecklist(item.id)}
+                        className="mt-1 h-4 w-4 shrink-0 rounded-[var(--radius-control)] accent-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                      />
+                      <div className="min-w-0 flex-1">
+                        <label
+                          htmlFor={inputId}
+                          className="flex flex-wrap items-center justify-between gap-1 cursor-pointer"
+                        >
+                          <span className="font-mono text-xs font-semibold text-ink">
+                            {item.efuseFlag}
+                          </span>
+                          <span
+                            className={`rounded-[var(--radius-control)] px-1.5 py-0.5 font-mono text-[11px] ${
+                              checked
+                                ? "bg-accent-dim text-ink"
+                                : "bg-bg text-muted border border-border"
+                            }`}
+                          >
+                            {checked ? "BURNED" : "OPEN"}
+                          </span>
+                        </label>
+                        <label
+                          htmlFor={inputId}
+                          className="mt-1 block text-xs font-medium text-ink cursor-pointer leading-snug"
+                        >
+                          {item.title}
+                        </label>
+                        <p
+                          id={descId}
+                          className="mt-1 text-[11px] text-muted leading-relaxed"
+                        >
+                          {item.detail}
+                        </p>
                       </div>
-                      <p className="mt-1 text-xs font-medium text-[var(--ink)]">
-                        {item.title}
-                      </p>
-                      <p className="mt-0.5 text-[11px] text-[var(--muted)]">
-                        {item.detail}
-                      </p>
                     </div>
-                  </label>
+                  </div>
                 );
               })}
             </div>
