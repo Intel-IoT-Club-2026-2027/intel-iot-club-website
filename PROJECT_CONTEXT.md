@@ -159,7 +159,21 @@ pnpm build        # Production Next.js build (12+ routes prerendered)
 
 ---
 
-## 10. Review & Merge Protocol for New Chats
+## 10. Day 6 Tasks (Round 6 of 7 — Deep Technical Workbenches & Simulators)
+All 9 tasks are self-contained with complete JSON data schemas, algorithmic specifications, and acceptance gates:
+- **Issue #97:** Interactive sensor calibration studio and transfer function curve fitting playground (`SensorCalibrationStudio.tsx`) on `/lab` (`@AnonymoushackDwrks`)
+- **Issue #98:** Interactive edge TinyML deployment and memory footprint estimator (`EdgeModelEstimator.tsx`) on `/lab` (`@bavanvrmk`)
+- **Issue #99:** Interactive bill of materials (BOM) cost and component procurement explorer (`ProjectBomEstimator.tsx`) on `/projects` (`@sujan28-rgb`)
+- **Issue #100:** Interactive trainee milestone completion tracker and capstone submission dashboard (`TraineeProgressDashboard.tsx`) on `/programme` (`@inigar23`)
+- **Issue #101:** Interactive network protocol payload inspector and packet byte parser (`PacketInspector.tsx`) on `/lab` (`@ithyaash3090`)
+- **Issue #102:** Real-time RF mesh network topology and free-space path loss simulator (`MeshTopologyVisualizer.tsx`) on `/lab` (`@pranavprasad25`)
+- **Issue #103:** Interactive IoT hardware security sandbox and cryptographic key verification playground (`CryptoPlayground.tsx`) on `/notes` (`@S-Trishala`)
+- **Issue #104:** Automated WCAG AA accessibility audit CLI and static route contrast validator (`check-a11y-audit.mjs` & CI gate) (`@pramitm1910-droid`)
+- **Issue #105:** Attendee check-in verification portal and digital QR code scanner (`EventCheckinScanner.tsx`) on `/events/verify` (`@kiruthika-dsa`)
+
+---
+
+## 11. Review & Merge Protocol for New Chats
 When asked to check, review, or merge PRs:
 1. Fetch latest changes: `git fetch origin`.
 2. Inspect PR list: `& "C:\Program Files\GitHub CLI\gh.exe" pr list --state open`.
