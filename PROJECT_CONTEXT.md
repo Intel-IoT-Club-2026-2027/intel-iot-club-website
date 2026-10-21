@@ -152,10 +152,10 @@ pnpm build        # Production Next.js build (12+ routes prerendered)
 - **PR #91 (Issue #81):** Progressive Web App (PWA) offline architecture (`public/sw.js`), offline emergency reference (`/offline`), and status banner (`OfflineIndicator.tsx`) (`@ithyaash3090`)
 - **PR #88 (Issue #82):** Multi-channel 60fps digital oscilloscope waveform canvas and protocol hex packet inspector (`TelemetryWaveformInspector.tsx`) on `/lab` and homepage (`@pranavprasad25`)
 - **PR #90 (Issue #83):** Multi-language firmware code workbench (C, MicroPython, Rust) and interactive 32-bit register bitmask calculator (`CodeWorkbench.tsx`) on `/notes` (`@S-Trishala`)
+- **PR #95 (Issue #84):** Automated gzip bundle size budget enforcement gate & internal dead-link crawler workflow (`@pramitm1910-droid`)
 
 ### Day 5 In-Progress Tasks
-- **Issue #84:** Automated bundle size budget enforcement gate & internal dead-link verification workflow (`@pramitm1910-droid`)
-- **Issue #85:** Event registration wizard modal & digital attendee pass generator with QR code on `/events` (`@kiruthika-dsa`)
+- **PR #94 (Issue #85):** Event registration wizard modal & digital attendee pass generator with QR code on `/events` (`@kiruthika-dsa`) — *Reviewed, changes requested (merge conflicts, restore page header/footer/breadcrumbs layout, replace untokenized colors, eliminate browser alert)*.
 
 ---
 
