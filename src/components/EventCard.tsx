@@ -141,7 +141,7 @@ export default function EventCard({ event }: { event: EventItem }) {
           )}
         </div>
 
-        <h3 className="text-xl font-bold mb-2">{event.title}</h3>
+        <h2 className="text-xl font-bold mb-2">{event.title}</h2>
         <p className="text-sm text-muted mb-4">{event.tagline}</p>
 
         <div className="space-y-1 text-xs font-mono text-muted mb-4">

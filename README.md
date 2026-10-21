@@ -245,12 +245,12 @@ pnpm test:e2e
 
 Playwright starts and stops `next start` on port 3000 automatically; leave that
 port free. Rebuild after app changes so tests use the latest production code.
-Tests cover the seven primary routes, internal header/footer navigation, mobile
+Tests cover all 11 site routes, internal header/footer navigation, mobile
 overflow at 360px, and Axe accessibility audits in desktop and mobile Chromium.
 Mobile checks also open the navigation drawer. External services and email links
 are not requested by the internal navigation tests.
 
-Accessibility tests block serious and critical violations, including WCAG 2.1
+The existing mobile and desktop interaction tests block serious and critical violations, including WCAG 2.1
 A/AA and Axe best-practice rules. Full audit results are attached to the report;
 automated checks do not replace manual keyboard and screen-reader testing.
 
@@ -259,7 +259,7 @@ Reports, failure screenshots, and traces are uploaded as the `playwright-report`
 artifact. To inspect a local HTML report:
 
 ```bash
-pnpm exec playwright show-report
+pnpm exec playwright show-report playwright-report/e2e
 ```
 
 ## JavaScript budgets and internal links
@@ -305,3 +305,33 @@ The browser suite also checks all internal anchors rendered on the pages in
 It resolves relative links, checks HTTP 200 destinations, and validates decoded
 fragment IDs on their destination pages. External websites, email, and telephone
 links are excluded. Reports identify both the source page and broken destination.
+
+## Automated accessibility gate
+
+After `pnpm build`, run `pnpm test:a11y` or
+`node scripts/check-a11y-audit.mjs`. Both start a production server automatically
+and audit all 11 routes in `tests/routes.ts` with headless Chromium. To audit an
+already running development or production server, use:
+
+```bash
+node scripts/check-a11y-audit.mjs --base-url http://127.0.0.1:3000
+```
+
+The dedicated audit fails on **any** reported violation, including minor and
+moderate issues. It covers WCAG 2.1 A/AA and axe best practices, explicitly enables
+duplicate-ID detection, and requires 4.5:1 text contrast even for large text
+(stricter than WCAG AA). The existing desktop and mobile-menu checks also remain.
+The audit has a 45-second execution budget, uses two workers, and does not retry.
+
+The CLI prints a Markdown table with route-level severity counts, selectors, and
+rule help URLs. In CI it also appends to `GITHUB_STEP_SUMMARY`. A failed audit,
+missing page, browser/server error, or exceeded time budget returns a nonzero
+exit code. Full axe results, including checks requiring manual review, are
+attached to the Playwright report in `playwright-report/a11y` (the general suite
+uses `playwright-report/e2e`, so the CI steps preserve both reports). Automated checks cannot certify complete
+WCAG compliance; keyboard and screen-reader review is still needed.
+
+CI runs the dedicated accessibility step after building and installing Chromium,
+then runs the remaining browser tests. Regression fixtures verify that the audit
+actually detects the required rules, including duplicate IDs and large-text
+contrast failures.
