@@ -4,6 +4,7 @@ import { Footer } from "@/src/components/Footer";
 import { StageList } from "@/src/components/StageList";
 import { StageChecklist } from "@/src/components/StageChecklist";
 import { StageDiagnosticQuiz } from "@/src/components/StageDiagnosticQuiz";
+import { TraineeProgressDashboard } from "@/src/components/TraineeProgressDashboard";
 
 export const metadata: Metadata = {
   title: "Programme",
@@ -30,6 +31,8 @@ export default function ProgrammePage() {
           <StageChecklist />
 
           <StageDiagnosticQuiz />
+
+          <TraineeProgressDashboard />
         </div>
       </main>
       <Footer />
