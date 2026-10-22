@@ -313,8 +313,7 @@ function CurvePlot({ points, preset, regression }: CurvePlotProps) {
       <svg
         viewBox={`0 0 ${W} ${H}`}
         className="w-full h-auto"
-        role="img"
-        aria-label={`SVG calibration curve: ${preset.name}`}
+        aria-hidden="true"
       >
         {/* Grid background */}
         <rect
@@ -437,8 +436,6 @@ function CurvePlot({ points, preset, regression }: CurvePlotProps) {
                   setTooltip({ x: cx, y: cy, raw: pt.rawAdc, val: pt.measured })
                 }
                 onMouseLeave={() => setTooltip(null)}
-                role="img"
-                aria-label={`Data point: ADC ${pt.rawAdc}, ${pt.measured} ${preset.unit}`}
               />
               <circle cx={cx} cy={cy} r={2.5} fill="var(--accent)" />
             </g>
@@ -625,8 +622,7 @@ export function SensorCalibrationStudio() {
   };
 
   return (
-    <section
-      aria-label="Sensor calibration studio"
+    <div
       className="space-y-8"
     >
       {/* Header */}
@@ -683,12 +679,17 @@ export function SensorCalibrationStudio() {
                   <span
                     className={[
                       "inline-block mt-1 text-[10px] font-mono px-1.5 py-0.5 border rounded-[var(--radius-control)]",
-                      categoryColor[p.category] ?? "text-muted border-border",
+                      categoryColor[p.category] ?? "text-ink border-border",
                     ].join(" ")}
                   >
                     {p.category}
                   </span>
-                  <span className="block mt-1.5 text-[11px] text-muted font-sans leading-snug max-w-[18ch]">
+                  <span
+                    className={[
+                      "block mt-1.5 text-[11px] font-sans leading-snug max-w-[18ch]",
+                      isSelected ? "text-ink" : "text-muted",
+                    ].join(" ")}
+                  >
                     {p.description}
                   </span>
                 </div>
@@ -735,7 +736,7 @@ export function SensorCalibrationStudio() {
             </button>
           </div>
           <div className="overflow-x-auto terminal-scroll">
-            <table className="w-full text-sm border-collapse" role="grid">
+            <table className="w-full text-sm border-collapse">
               <thead>
                 <tr className="bg-bg">
                   <th className="text-left px-3 py-2 font-mono text-[11px] text-muted border-b border-border">
@@ -744,7 +745,9 @@ export function SensorCalibrationStudio() {
                   <th className="text-left px-3 py-2 font-mono text-[11px] text-muted border-b border-border">
                     {preset.unit}
                   </th>
-                  <th className="px-2 py-2 border-b border-border w-8" aria-label="Actions" />
+                  <th className="px-2 py-2 border-b border-border w-8">
+                    <span className="sr-only">Actions</span>
+                  </th>
                 </tr>
               </thead>
               <tbody>
@@ -883,6 +886,7 @@ export function SensorCalibrationStudio() {
         <div className="relative">
           <pre
             aria-label="Generated firmware C code"
+            tabIndex={0}
             className={[
               "overflow-x-auto terminal-scroll",
               "p-4 text-[12px] font-mono text-ink leading-relaxed",
@@ -893,6 +897,6 @@ export function SensorCalibrationStudio() {
           </pre>
         </div>
       </div>
-    </section>
+    </div>
   );
 }
