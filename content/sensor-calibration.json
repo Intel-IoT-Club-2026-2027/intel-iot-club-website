@@ -1,0 +1,55 @@
+[
+  {
+    "id": "ntc-10k-thermistor",
+    "name": "NTC 10kΩ Thermistor (B3950)",
+    "category": "Temperature",
+    "adcResolutionBits": 12,
+    "inputVoltage": 3.3,
+    "referenceResistorOhms": 10000,
+    "unit": "°C",
+    "defaultPoints": [
+      { "rawAdc": 3520, "measured": 0.0 },
+      { "rawAdc": 2780, "measured": 25.0 },
+      { "rawAdc": 1960, "measured": 50.0 },
+      { "rawAdc": 1180, "measured": 75.0 },
+      { "rawAdc": 640, "measured": 100.0 }
+    ],
+    "modelType": "steinhart-hart",
+    "description": "Standard 10k NTC thermistor in voltage divider configuration with a 10kΩ 1% pull-up."
+  },
+  {
+    "id": "hx711-load-cell",
+    "name": "5kg Micro Load Cell (HX711 24-bit)",
+    "category": "Force / Weight",
+    "adcResolutionBits": 24,
+    "inputVoltage": 5.0,
+    "referenceResistorOhms": 0,
+    "unit": "grams",
+    "defaultPoints": [
+      { "rawAdc": 84200, "measured": 0.0 },
+      { "rawAdc": 294500, "measured": 500.0 },
+      { "rawAdc": 504800, "measured": 1000.0 },
+      { "rawAdc": 925400, "measured": 2000.0 }
+    ],
+    "modelType": "linear",
+    "description": "Wheatstone bridge strain gauge load cell with 2-point zero-tare linear calibration."
+  },
+  {
+    "id": "ldr-photoresistor",
+    "name": "GL5528 Analog LDR Light Sensor",
+    "category": "Illuminance",
+    "adcResolutionBits": 12,
+    "inputVoltage": 3.3,
+    "referenceResistorOhms": 10000,
+    "unit": "Lux",
+    "defaultPoints": [
+      { "rawAdc": 4000, "measured": 1.0 },
+      { "rawAdc": 3200, "measured": 10.0 },
+      { "rawAdc": 1800, "measured": 100.0 },
+      { "rawAdc": 750, "measured": 500.0 },
+      { "rawAdc": 380, "measured": 1000.0 }
+    ],
+    "modelType": "polynomial",
+    "description": "Photoresistor with logarithmic illuminance transfer function."
+  }
+]

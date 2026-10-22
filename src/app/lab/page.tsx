@@ -4,6 +4,7 @@ import { Footer } from "@/src/components/Footer";
 import { Breadcrumbs } from "@/src/components/Breadcrumbs";
 import { TelemetryWaveformInspector } from "@/src/components/TelemetryWaveformInspector";
 import { PinoutVisualizer } from "@/src/components/PinoutVisualizer";
+import { SensorCalibrationStudio } from "@/src/components/SensorCalibrationStudio";
 import {
   LabWorkbenchView,
 } from "@/src/components/LabWorkbenchView";
@@ -75,6 +76,14 @@ export default function LabPage() {
         <div className="mx-auto px-6 pb-16 max-w-[var(--container-max)]">
           <PinoutVisualizer />
         </div>
+
+        {/* Sensor Calibration Studio */}
+        <section
+          aria-label="Sensor calibration studio"
+          className="mx-auto px-6 pb-16 max-w-[var(--container-max)]"
+        >
+          <SensorCalibrationStudio />
+        </section>
 
         {/* Lab Workbench Navigation & Interactive Modules */}
         <div className="mx-auto px-6 pb-24 max-w-[var(--container-max)]">
