@@ -290,7 +290,7 @@ export function PacketInspector() {
             onClick={() => setViewMode("inspector")}
             className={`px-3 py-1.5 text-xs font-mono rounded-sm transition-colors cursor-pointer focus-visible:outline-accent ${
               viewMode === "inspector"
-                ? "bg-accent-dim text-accent border border-accent"
+                ? "bg-accent-dim text-ink border border-accent font-medium"
                 : "border border-border text-muted hover:text-ink hover:border-accent"
             }`}
           >
@@ -301,7 +301,7 @@ export function PacketInspector() {
             onClick={() => setViewMode("bitmask")}
             className={`px-3 py-1.5 text-xs font-mono rounded-sm transition-colors cursor-pointer focus-visible:outline-accent ${
               viewMode === "bitmask"
-                ? "bg-accent-dim text-accent border border-accent"
+                ? "bg-accent-dim text-ink border border-accent font-medium"
                 : "border border-border text-muted hover:text-ink hover:border-accent"
             }`}
           >
@@ -312,7 +312,7 @@ export function PacketInspector() {
             onClick={() => setViewMode("export")}
             className={`px-3 py-1.5 text-xs font-mono rounded-sm transition-colors cursor-pointer focus-visible:outline-accent ${
               viewMode === "export"
-                ? "bg-accent-dim text-accent border border-accent"
+                ? "bg-accent-dim text-ink border border-accent font-medium"
                 : "border border-border text-muted hover:text-ink hover:border-accent"
             }`}
           >
@@ -345,11 +345,13 @@ export function PacketInspector() {
                 onClick={() => handleSelectPreset(preset.id)}
                 className={`px-3 py-2 text-xs font-mono rounded-sm border transition-colors cursor-pointer focus-visible:outline-accent ${
                   isSelected
-                    ? "border-accent bg-accent-dim text-accent font-medium"
+                    ? "border-accent bg-accent-dim text-ink font-medium"
                     : "border-border bg-bg text-muted hover:text-ink hover:border-muted"
                 }`}
               >
-                <span className="mr-1.5 font-bold text-accent">[{preset.protocol}]</span>
+                <span className={`mr-1.5 font-bold ${isSelected ? "text-ink" : "text-accent"}`}>
+                  [{preset.protocol}]
+                </span>
                 {preset.name}
               </button>
             );
@@ -369,7 +371,7 @@ export function PacketInspector() {
               {parsedBytes.length} bytes ({parsedBytes.length * 8} bits)
             </span>
             {isCustomMode && (
-              <span className="font-mono text-xs px-2 py-0.5 rounded-sm border border-accent text-accent bg-accent-dim">
+              <span className="font-mono text-xs px-2 py-0.5 rounded-sm border border-accent text-ink bg-accent-dim font-medium">
                 Custom Edit
               </span>
             )}
@@ -523,7 +525,7 @@ export function PacketInspector() {
                                         aria-label={`Byte offset ${byteIdx}: 0x${byte}`}
                                         className={`px-2 py-1 font-mono text-xs rounded-sm border transition-all cursor-pointer focus-visible:outline-accent ${
                                           isHighlighted
-                                            ? "border-accent bg-accent-dim text-accent font-bold"
+                                            ? "border-accent bg-accent-dim text-ink font-bold"
                                             : "border-border bg-surface text-ink hover:border-accent hover:text-accent"
                                         } ${
                                           isDirectlyHovered
@@ -622,7 +624,7 @@ export function PacketInspector() {
                     }
                     className={`border rounded-sm p-3.5 transition-all cursor-pointer focus-visible:outline-accent ${
                       isHighlighted
-                        ? "border-accent bg-accent-dim/60 shadow-sm"
+                        ? "border-accent bg-surface shadow-sm ring-1 ring-accent"
                         : "border-border bg-bg hover:border-muted"
                     }`}
                   >
@@ -630,7 +632,7 @@ export function PacketInspector() {
                       <span className="font-mono text-xs text-ink font-semibold leading-tight">
                         {field.name}
                       </span>
-                      <span className="font-mono text-[11px] px-1.5 py-0.5 rounded-sm border border-border bg-surface text-accent shrink-0">
+                      <span className="font-mono text-[11px] px-1.5 py-0.5 rounded-sm border border-border bg-bg text-ink shrink-0">
                         {field.byteRange[0] === field.byteRange[1]
                           ? `Byte ${field.byteRange[0]}`
                           : `Bytes ${field.byteRange[0]}..${field.byteRange[1]}`}
@@ -690,21 +692,21 @@ export function PacketInspector() {
           {bitRepresentation ? (
             <div className="space-y-4">
               <div className="border border-border bg-bg rounded-sm p-4">
-                <div className="grid grid-cols-8 gap-2 text-center font-mono">
+                <div className="grid grid-cols-4 sm:grid-cols-8 gap-2 text-center font-mono">
                   {bitRepresentation.map((bit) => (
                     <div
                       key={bit.bitIndex}
-                      className={`border rounded-sm p-3 transition-colors ${
+                      className={`border rounded-sm p-2 sm:p-3 transition-colors ${
                         bit.isSet
-                          ? "border-accent bg-accent-dim text-accent"
+                          ? "border-accent bg-accent-dim text-ink"
                           : "border-border bg-surface text-muted"
                       }`}
                     >
-                      <div className="text-[10px] text-muted mb-1">
+                      <div className={`text-[10px] mb-1 ${bit.isSet ? "text-ink/80" : "text-muted"}`}>
                         Bit {bit.bitIndex}
                       </div>
                       <div className="text-xl font-bold">{bit.value}</div>
-                      <div className="text-[9px] mt-1 text-muted">
+                      <div className={`text-[9px] mt-1 ${bit.isSet ? "text-ink/80" : "text-muted"}`}>
                         2^{bit.bitIndex} = {1 << bit.bitIndex}
                       </div>
                     </div>

@@ -55,8 +55,8 @@ test.describe("PacketInspector Workbench on /lab", () => {
     // Bitmask View
     await workbench.getByRole("button", { name: "Bitmask View" }).click();
     await expect(workbench.getByText("8-bit register analysis")).toBeVisible();
-    await expect(workbench.getByText("Bit 7")).toBeVisible();
-    await expect(workbench.getByText("Bit 0")).toBeVisible();
+    await expect(workbench.getByText("Bit 7", { exact: true })).toBeVisible();
+    await expect(workbench.getByText("Bit 0", { exact: true })).toBeVisible();
 
     // Firmware Export View
     await workbench.getByRole("button", { name: "Export Firmware" }).click();
