@@ -676,7 +676,12 @@ export function SensorTimeSeriesStudio({
             </div>
 
             {/* Time Domain SVG Canvas */}
-            <div className="w-full overflow-x-auto">
+            <div
+              tabIndex={0}
+              role="region"
+              aria-label="Time domain signal amplitude graph"
+              className="w-full overflow-x-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
               <svg
                 viewBox={`0 0 ${timeSvgWidth} ${timeSvgHeight}`}
                 className="w-full h-auto min-w-[600px] select-none block"
@@ -808,7 +813,12 @@ export function SensorTimeSeriesStudio({
             </div>
 
             {/* Frequency Domain SVG Spectrum */}
-            <div className="w-full overflow-x-auto">
+            <div
+              tabIndex={0}
+              role="region"
+              aria-label="Frequency domain FFT spectral magnitude plot"
+              className="w-full overflow-x-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
               <svg
                 viewBox={`0 0 ${freqSvgWidth} ${freqSvgHeight}`}
                 className="w-full h-auto min-w-[600px] select-none block"
@@ -973,7 +983,12 @@ export function SensorTimeSeriesStudio({
             />
           </div>
 
-          <pre className="p-4 rounded-[var(--radius-panel)] border border-border bg-bg text-ink font-mono text-xs overflow-x-auto leading-relaxed max-h-[460px]">
+          <pre
+            tabIndex={0}
+            role="region"
+            aria-label="CMSIS-DSP implementation code"
+            className="p-4 rounded-[var(--radius-panel)] border border-border bg-bg text-ink font-mono text-xs overflow-x-auto leading-relaxed max-h-[460px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
             <code>{generateCmsisDspCode(activePreset, activeFilter)}</code>
           </pre>
         </div>
@@ -991,7 +1006,12 @@ export function SensorTimeSeriesStudio({
             </p>
           </div>
 
-          <div className="overflow-x-auto">
+          <div
+            tabIndex={0}
+            role="region"
+            aria-label="Harmonic Structure and Fault Signatures table"
+            className="overflow-x-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
             <table className="w-full text-left font-mono text-xs border border-border rounded-[var(--radius-panel)]">
               <thead className="bg-bg border-b border-border text-muted">
                 <tr>
