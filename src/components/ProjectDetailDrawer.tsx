@@ -271,7 +271,12 @@ export function ProjectDetailDrawer({
 
           {/* Bill of materials */}
           <DrawerSection title="Bill of materials">
-            <div className="overflow-x-auto -mx-6 px-6">
+            <div
+              tabIndex={0}
+              role="region"
+              aria-label="Bill of materials"
+              className="overflow-x-auto -mx-6 px-6 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
               <table className="w-full text-sm border-collapse">
                 <thead>
                   <tr className="border-b border-border">
@@ -301,7 +306,12 @@ export function ProjectDetailDrawer({
 
           {/* Pinout connections */}
           <DrawerSection title="Pinout connections">
-            <div className="overflow-x-auto -mx-6 px-6">
+            <div
+              tabIndex={0}
+              role="region"
+              aria-label="Pinout connections"
+              className="overflow-x-auto -mx-6 px-6 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
               <table className="w-full text-sm border-collapse">
                 <thead>
                   <tr className="border-b border-border">

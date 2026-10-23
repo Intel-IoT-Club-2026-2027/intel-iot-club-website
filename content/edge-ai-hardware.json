@@ -1,0 +1,66 @@
+{
+  "hardware": [
+    {
+      "id": "esp32-s3",
+      "name": "Espressif ESP32-S3 (Xtensa Dual-Core)",
+      "flashKb": 8192,
+      "sramKb": 512,
+      "clockMhz": 240,
+      "simdSupport": "ESP-NN Vector Instructions"
+    },
+    {
+      "id": "stm32f401",
+      "name": "STMicroelectronics STM32F401 BlackPill (Cortex-M4)",
+      "flashKb": 512,
+      "sramKb": 96,
+      "clockMhz": 84,
+      "simdSupport": "ARM CMSIS-NN DSP"
+    },
+    {
+      "id": "rp2040",
+      "name": "Raspberry Pi Pico RP2040 (Dual Cortex-M0+)",
+      "flashKb": 2048,
+      "sramKb": 264,
+      "clockMhz": 133,
+      "simdSupport": "Software Emulation"
+    },
+    {
+      "id": "nano-33-ble",
+      "name": "Arduino Nano 33 BLE Sense (nRF52840 Cortex-M4F)",
+      "flashKb": 1024,
+      "sramKb": 256,
+      "clockMhz": 64,
+      "simdSupport": "ARM CMSIS-NN"
+    }
+  ],
+  "modelPresets": [
+    {
+      "id": "kws-cnn",
+      "name": "Voice Keyword Spotting (1D CNN)",
+      "baseParams": 38400,
+      "basePeakActivationBytes": 18432,
+      "description": "Recognizes 'Yes', 'No', and wake words from 16kHz microphone stream."
+    },
+    {
+      "id": "anomaly-autoencoder",
+      "name": "Vibration Anomaly Detector (Dense Autoencoder)",
+      "baseParams": 14200,
+      "basePeakActivationBytes": 8192,
+      "description": "3-axis accelerometer industrial motor bearing fault detector."
+    },
+    {
+      "id": "gesture-mlp",
+      "name": "IMU Hand Gesture Classifier (3-Layer MLP)",
+      "baseParams": 8600,
+      "basePeakActivationBytes": 4096,
+      "description": "Classifies wrist gestures from 6-DOF IMU data."
+    },
+    {
+      "id": "vww-mobilenet",
+      "name": "Visual Wake Words (MobileNetV1 0.25 α)",
+      "baseParams": 250000,
+      "basePeakActivationBytes": 65536,
+      "description": "Binary presence detector for 96x96 grayscale image sensor."
+    }
+  ]
+}
