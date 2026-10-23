@@ -6,6 +6,7 @@ import { WingSideNav } from "@/src/components/WingSideNav";
 import { WingIcon } from "@/src/components/WingIcon";
 import { Breadcrumbs } from "@/src/components/Breadcrumbs";
 import { TechRadar } from "@/src/components/TechRadar";
+import { WingCompetencyRadar } from "@/src/components/WingCompetencyRadar";
 import wingsData from "@/content/wings.json";
 
 export const metadata: Metadata = {
@@ -62,6 +63,13 @@ export default function WingsPage() {
               </a>
             ))}
             <a
+              href="#competency-radar"
+              className="inline-flex items-center gap-2 text-xs font-mono text-muted bg-surface border border-border px-3 py-1.5 rounded-[var(--radius-control)] hover:text-ink hover:border-accent transition-colors duration-[var(--dur-fast)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              <span className="w-2 h-2 rounded-full bg-accent" aria-hidden="true" />
+              <span>Competency radar</span>
+            </a>
+            <a
               href="#tech-radar"
               className="inline-flex items-center gap-2 text-xs font-mono text-muted bg-surface border border-border px-3 py-1.5 rounded-[var(--radius-control)] hover:text-ink hover:border-accent transition-colors duration-[var(--dur-fast)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
@@ -78,6 +86,11 @@ export default function WingsPage() {
               <WingCard key={wing.id} wing={wing} index={index + 1} />
             ))}
           </div>
+        </div>
+
+        {/* Wing Competency Radar & Self-Assessment Matrix */}
+        <div className="mx-auto px-6 max-w-[var(--container-max)]">
+          <WingCompetencyRadar />
         </div>
 
         {/* Club Technology Radar & Architecture Stack Explorer */}

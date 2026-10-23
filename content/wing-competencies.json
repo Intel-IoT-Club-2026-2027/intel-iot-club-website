@@ -1,0 +1,78 @@
+{
+  "axes": [
+    {
+      "id": "embedded-firmware",
+      "name": "Embedded C / RTOS",
+      "max": 5
+    },
+    {
+      "id": "edge-ai-tinynml",
+      "name": "Edge AI / DSP",
+      "max": 5
+    },
+    {
+      "id": "wireless-protocols",
+      "name": "IoT Protocols (MQTT/BLE)",
+      "max": 5
+    },
+    {
+      "id": "pcb-hardware",
+      "name": "Hardware Schematics & PCB",
+      "max": 5
+    },
+    {
+      "id": "cloud-backend",
+      "name": "Cloud & Data Pipeline",
+      "max": 5
+    },
+    {
+      "id": "technical-writing",
+      "name": "Documentation & PR",
+      "max": 5
+    }
+  ],
+  "wingBenchmarks": [
+    {
+      "wingId": "ai-software",
+      "wingName": "AI & Software Wing",
+      "color": "var(--accent)",
+      "targetScores": {
+        "embedded-firmware": 4,
+        "edge-ai-tinynml": 5,
+        "wireless-protocols": 5,
+        "pcb-hardware": 2,
+        "cloud-backend": 5,
+        "technical-writing": 3
+      },
+      "primaryFocus": "High-throughput backend architectures, edge neural networks, cloud telemetry, and agentic workflows."
+    },
+    {
+      "wingId": "physical-ai",
+      "wingName": "Physical AI Wing",
+      "color": "#2F9F75",
+      "targetScores": {
+        "embedded-firmware": 5,
+        "edge-ai-tinynml": 4,
+        "wireless-protocols": 4,
+        "pcb-hardware": 5,
+        "cloud-backend": 2,
+        "technical-writing": 3
+      },
+      "primaryFocus": "Sensors, motor dynamics, low-power battery design, custom 4-layer PCBs, and ROS2 microcontrollers."
+    },
+    {
+      "wingId": "pr",
+      "wingName": "PR Wing",
+      "color": "#D4A338",
+      "targetScores": {
+        "embedded-firmware": 2,
+        "edge-ai-tinynml": 2,
+        "wireless-protocols": 3,
+        "pcb-hardware": 2,
+        "cloud-backend": 3,
+        "technical-writing": 5
+      },
+      "primaryFocus": "Hackathon organization, industrial sponsorships, engineering teardowns, and community tech publications."
+    }
+  ]
+}
