@@ -6,6 +6,7 @@ import { TelemetryWaveformInspector } from "@/src/components/TelemetryWaveformIn
 import { PinoutVisualizer } from "@/src/components/PinoutVisualizer";
 import { SensorCalibrationStudio } from "@/src/components/SensorCalibrationStudio";
 import { EdgeModelEstimator } from "@/src/components/EdgeModelEstimator";
+import { PidTuningStudio } from "@/src/components/PidTuningStudio";
 import {
   LabWorkbenchView,
 } from "@/src/components/LabWorkbenchView";
@@ -93,6 +94,14 @@ export default function LabPage() {
           className="mx-auto px-6 pb-16 max-w-[var(--container-max)]"
         >
           <EdgeModelEstimator />
+        </section>
+
+        {/* PID Controller Tuning Studio */}
+        <section
+          aria-label="PID controller tuning studio"
+          className="mx-auto px-6 pb-16 max-w-[var(--container-max)]"
+        >
+          <PidTuningStudio />
         </section>
 
         {/* Lab Workbench Navigation & Interactive Modules */}
