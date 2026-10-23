@@ -271,7 +271,12 @@ export function ProjectDetailDrawer({
 
           {/* Bill of materials */}
           <DrawerSection title="Bill of materials">
-            <div className="overflow-x-auto -mx-6 px-6">
+            <div
+              tabIndex={0}
+              role="region"
+              aria-label="Bill of materials"
+              className="overflow-x-auto -mx-6 px-6 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
               <table className="w-full text-sm border-collapse">
                 <thead>
                   <tr className="border-b border-border">
@@ -297,11 +302,30 @@ export function ProjectDetailDrawer({
                 </tbody>
               </table>
             </div>
+            <div className="mt-3">
+              <a
+                href="#bom-explorer"
+                onClick={onClose}
+                className={[
+                  "inline-flex items-center gap-1.5 text-xs text-accent underline",
+                  "decoration-1 underline-offset-2 hover:decoration-2",
+                  "transition-all duration-[var(--dur-fast)]",
+                  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent rounded-[var(--radius-control)]",
+                ].join(" ")}
+              >
+                Explore batch procurement &amp; unit economics in BOM Explorer
+              </a>
+            </div>
           </DrawerSection>
 
           {/* Pinout connections */}
           <DrawerSection title="Pinout connections">
-            <div className="overflow-x-auto -mx-6 px-6">
+            <div
+              tabIndex={0}
+              role="region"
+              aria-label="Pinout connections"
+              className="overflow-x-auto -mx-6 px-6 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
               <table className="w-full text-sm border-collapse">
                 <thead>
                   <tr className="border-b border-border">

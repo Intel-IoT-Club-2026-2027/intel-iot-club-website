@@ -1,0 +1,29 @@
+[
+  {
+    "id": "challenge-response-hmac",
+    "title": "HMAC-SHA256 Mutual Device Authentication",
+    "hardwareComponent": "Microchip ATECC608B / ESP32-S3 eFuse Key",
+    "description": "Simulates cloud-to-device authentication where the device proves identity without exposing its private root secret.",
+    "defaultSecretHex": "a4f891e23c7b415d89e211045b8e99aa",
+    "defaultNonce": "7f8b3c9a",
+    "steps": [
+      { "step": 1, "title": "Server issues random challenge Nonce (Number Used Once)", "actor": "Cloud" },
+      { "step": 2, "title": "Secure Element computes HMAC-SHA256(SecretKey, Nonce)", "actor": "Device Secure Element" },
+      { "step": 3, "title": "Device returns computed signature digest to server", "actor": "Device" },
+      { "step": 4, "title": "Server verifies digest against stored public device key", "actor": "Cloud" }
+    ]
+  },
+  {
+    "id": "flash-encryption-xts",
+    "title": "Hardware Flash Encryption & Memory Probing Defense",
+    "hardwareComponent": "ESP32 AES-XTS 256-bit Flash Encryption Engine",
+    "description": "Demonstrates how external SPI Flash lines are protected against physical logic analyzer snooping.",
+    "plaintextSample": "INTEL_IOT_FIRMWARE_V1.0.0_BOOT_ENTRY_POINT_0x40080000",
+    "simulatedCiphertextHex": "3f 8a 12 b4 e9 01 c7 da f8 44 2e 9b 11 88 56 c2 90 de fa 33 b1 5c 77 aa",
+    "hardeningTips": [
+      "Permanently burn eFuse FLASH_CRYPT_CNT to prohibit flash decryption.",
+      "Disable JTAG hardware debugging interface via EFUSE_DIS_PAD_JTAG.",
+      "Enable Secure Boot v2 with RSA-3072 signature verification."
+    ]
+  }
+]

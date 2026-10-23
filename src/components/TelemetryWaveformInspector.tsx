@@ -1017,7 +1017,12 @@ export function TelemetryWaveformInspector() {
         </div>
 
         {/* Packets Stream Table */}
-        <div className="border border-border rounded-[var(--radius-control)] overflow-x-auto terminal-scroll">
+        <div
+          tabIndex={0}
+          role="region"
+          aria-label="Packets stream table"
+          className="border border-border rounded-[var(--radius-control)] overflow-x-auto terminal-scroll focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        >
           <table className="w-full text-left font-mono text-xs border-collapse">
             <thead>
               <tr className="bg-bg border-b border-border text-muted text-[11px]">

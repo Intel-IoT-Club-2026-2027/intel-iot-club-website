@@ -1143,7 +1143,12 @@ export function PinoutVisualizer() {
 
               {/* Code Snippet Box */}
               <div className="relative">
-                <pre className="p-4 bg-bg border border-border rounded-[var(--radius-control)] text-xs font-mono text-ink overflow-x-auto max-h-96 leading-relaxed">
+                <pre
+                  tabIndex={0}
+                  role="region"
+                  aria-label="Generated firmware boilerplate code snippet"
+                  className="p-4 bg-bg border border-border rounded-[var(--radius-control)] text-xs font-mono text-ink overflow-x-auto max-h-96 leading-relaxed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                >
                   <code>{generatedCode}</code>
                 </pre>
               </div>

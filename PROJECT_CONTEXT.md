@@ -67,7 +67,7 @@ pnpm build        # Production Next.js build (12+ routes prerendered)
 
 ---
 
-## 5. Contributor Roster (9 Active Members)
+## 5. Contributor Roster (10 Active Members)
 | GitHub Username | Name / Handle | Wing / Role |
 | :--- | :--- | :--- |
 | `@bavanvrmk` | Bavan Vijaya Raja M K | Contributor |
@@ -79,6 +79,7 @@ pnpm build        # Production Next.js build (12+ routes prerendered)
 | `@S-Trishala` | Trishala | Contributor |
 | `@pramitm1910-droid` | Pramit M | Contributor |
 | `@kiruthika-dsa` | Kiruthika | Contributor |
+| `@sujaikarthick17` | Sujai Karthick | Contributor |
 
 ---
 
@@ -153,27 +154,52 @@ pnpm build        # Production Next.js build (12+ routes prerendered)
 - **PR #88 (Issue #82):** Multi-channel 60fps digital oscilloscope waveform canvas and protocol hex packet inspector (`TelemetryWaveformInspector.tsx`) on `/lab` and homepage (`@pranavprasad25`)
 - **PR #90 (Issue #83):** Multi-language firmware code workbench (C, MicroPython, Rust) and interactive 32-bit register bitmask calculator (`CodeWorkbench.tsx`) on `/notes` (`@S-Trishala`)
 - **PR #95 (Issue #84):** Automated gzip bundle size budget enforcement gate & internal dead-link crawler workflow (`@pramitm1910-droid`)
-
-### Day 5 In-Progress Tasks
-- **PR #94 (Issue #85):** Event registration wizard modal & digital attendee pass generator with QR code on `/events` (`@kiruthika-dsa`) — *Reviewed, changes requested (merge conflicts, restore page header/footer/breadcrumbs layout, replace untokenized colors, eliminate browser alert)*.
+- **PR #94 (Issue #85):** Interactive 3-step event registration wizard modal (`EventRegistrationModal.tsx`), Canvas PNG badge pass generator (`AttendeeBadge.tsx`), and RSVP manager on `/events` (`@kiruthika-dsa`)
 
 ---
 
 ## 10. Day 6 Tasks (Round 6 of 7 — Deep Technical Workbenches & Simulators)
-All 9 tasks are self-contained with complete JSON data schemas, algorithmic specifications, and acceptance gates:
-- **Issue #97:** Interactive sensor calibration studio and transfer function curve fitting playground (`SensorCalibrationStudio.tsx`) on `/lab` (`@AnonymoushackDwrks`)
-- **Issue #98:** Interactive edge TinyML deployment and memory footprint estimator (`EdgeModelEstimator.tsx`) on `/lab` (`@bavanvrmk`)
-- **Issue #99:** Interactive bill of materials (BOM) cost and component procurement explorer (`ProjectBomEstimator.tsx`) on `/projects` (`@sujan28-rgb`)
-- **Issue #100:** Interactive trainee milestone completion tracker and capstone submission dashboard (`TraineeProgressDashboard.tsx`) on `/programme` (`@inigar23`)
-- **Issue #101:** Interactive network protocol payload inspector and packet byte parser (`PacketInspector.tsx`) on `/lab` (`@ithyaash3090`)
-- **Issue #102:** Real-time RF mesh network topology and free-space path loss simulator (`MeshTopologyVisualizer.tsx`) on `/lab` (`@pranavprasad25`)
-- **Issue #103:** Interactive IoT hardware security sandbox and cryptographic key verification playground (`CryptoPlayground.tsx`) on `/notes` (`@S-Trishala`)
-- **Issue #104:** Automated WCAG AA accessibility audit CLI and static route contrast validator (`check-a11y-audit.mjs` & CI gate) (`@pramitm1910-droid`)
-- **Issue #105:** Attendee check-in verification portal and digital QR code scanner (`EventCheckinScanner.tsx`) on `/events/verify` (`@kiruthika-dsa`)
+
+### Day 6 Merged PRs
+- **PR #106 (Issue #98):** Interactive edge TinyML deployment and memory footprint estimator (`EdgeModelEstimator.tsx`) with TFLM tensor arena code generator on `/lab` (`@bavanvrmk`)
+- **PR #107 (Issue #103):** Interactive IoT hardware security sandbox and cryptographic key verification playground (`CryptoPlayground.tsx`) on `/notes` (`@S-Trishala`)
+- **PR #108 (Issue #100):** Interactive trainee milestone completion tracker and capstone submission dashboard (`TraineeProgressDashboard.tsx`) on `/programme` (`@inigar23`)
+- **PR #110 (Issue #99):** Interactive bill of materials (BOM) cost and component procurement explorer (`ProjectBomEstimator.tsx`) with CSV export on `/projects` (`@sujan28-rgb`)
+
+### Day 6 In-Progress & Changes Requested
+- **PR #109 (Issue #104):** Automated WCAG AA accessibility audit CLI and static route contrast validator (`check-a11y-audit.mjs` & CI gate) (`@pramitm1910-droid`) — *Reviewed, changes requested: Rebase onto main to resolve EventCard heading conflict*.
+- **PR #111 (Issue #102):** Real-time RF mesh network topology and free-space path loss simulator (`MeshTopologyVisualizer.tsx`) on `/lab` (`@pranavprasad25`) — *Reviewed, changes requested: Rebase onto main to resolve lab tab & status token conflicts*.
+- **PR #112 (Issue #101):** Interactive network protocol payload inspector and packet byte parser (`PacketInspector.tsx`) on `/lab` (`@ithyaash3090`) — *Reviewed, changes requested: Rebase onto main to resolve lab page tab conflict*.
+- **PR #113 (Issue #97):** Interactive sensor calibration studio and transfer function curve fitting playground (`SensorCalibrationStudio.tsx`) on `/lab` (`@AnonymoushackDwrks`) — *Reviewed, changes requested: Remove extraneous root scratch files `mytask.md` and `design_system.txt`, rebase onto main to resolve lab page conflict*.
+- **Issue #105:** Attendee check-in verification portal and digital QR code scanner (`EventCheckinScanner.tsx`) on `/events/verify` (`@kiruthika-dsa`) — *In progress*.
 
 ---
 
-## 11. Review & Merge Protocol for New Chats
+## 11. Sprint 7 Tasks (Deep Embedded Hardware, DSP & Telemetry Workbenches — 10 Contributors)
+The project is scheduled for completion across the next 4–5 sprints (Sprints 7 to 11). All Sprint 7 tasks are self-contained with complete schemas, algorithms, and acceptance gates:
+- **Issue #114:** Interactive I2C and SPI digital bus timing diagram and protocol waveform analyzer (`BusTimingStudio.tsx`) on `/lab` (`@sujaikarthick17` — New Contributor)
+- **Issue #115:** Interactive 2D convolution layer kernel activation and feature map visualizer (`ConvLayerExplorer.tsx`) on `/lab` (`@bavanvrmk`)
+- **Issue #116:** Interactive microcontroller interrupt latency and nested ISR execution simulator (`InterruptSimulator.tsx`) on `/lab` (`@S-Trishala`)
+- **Issue #117:** Interactive IoT wing competency radar chart and skill self-assessment matrix (`WingCompetencyRadar.tsx`) on `/wings` (`@inigar23`)
+- **Issue #118:** Interactive PCB trace width and current carrying capacity IPC-2152 calculator (`PcbTraceCalculator.tsx`) on `/lab` (`@sujan28-rgb`)
+- **Issue #119:** Interactive closed-loop PID controller tuning and step-response simulation studio (`PidTuningStudio.tsx`) on `/lab` (`@AnonymoushackDwrks`)
+- **Issue #120:** Interactive sensor telemetry time-series plot and FFT spectral frequency analyzer (`SensorTimeSeriesStudio.tsx`) on `/lab` (`@ithyaash3090`)
+- **Issue #121:** Interactive MQTT pub-sub broker hierarchy simulator and wildcard topic matcher (`MqttBrokerSimulator.tsx`) on `/lab` (`@pranavprasad25`)
+- **Issue #122:** Resilient client-side error boundary and admin telemetry debug drawer (`ErrorBoundary.tsx`, `CrashTelemetryDrawer.tsx`) (`@pramitm1910-droid`)
+- **Issue #123:** Interactive hackathon team formation board and skill matchmaking portal (`TeamFormationBoard.tsx`) on `/events` (`@kiruthika-dsa`)
+
+---
+
+## 12. Remaining Sprints Roadmap (4-5 Sprints to Full Production Launch)
+- **Sprint 7 (Current):** Deep interactive hardware/bus simulators, DSP frequency analysis, error boundary telemetry, and team matchmaking board.
+- **Sprint 8:** Industrial IoT protocols, ROS2 and robotics kinematic explorer, edge computer vision pipeline, and live project demo playground.
+- **Sprint 9:** Interactive in-browser firmware compilation (WASM), digital twin device fleet simulator, and automated performance gates.
+- **Sprint 10:** Global fuzzy client-side search across notes/projects/tools, interactive 3D lab environment walkthrough, and background sync.
+- **Sprint 11 (Release & Launch):** Production hardening, cross-device QA audit, WCAG AAA accessibility verification, and live Vercel deployment.
+
+---
+
+## 13. Review & Merge Protocol for New Chats
 When asked to check, review, or merge PRs:
 1. Fetch latest changes: `git fetch origin`.
 2. Inspect PR list: `& "C:\Program Files\GitHub CLI\gh.exe" pr list --state open`.
