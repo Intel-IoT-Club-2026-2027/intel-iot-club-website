@@ -5,20 +5,23 @@ import { Breadcrumbs } from "@/src/components/Breadcrumbs";
 import { TelemetryWaveformInspector } from "@/src/components/TelemetryWaveformInspector";
 import { PinoutVisualizer } from "@/src/components/PinoutVisualizer";
 import { EdgeModelEstimator } from "@/src/components/EdgeModelEstimator";
+import { SensorTimeSeriesStudio, type TelemetrySignalPreset } from "@/src/components/SensorTimeSeriesStudio";
 import {
   LabWorkbenchView,
 } from "@/src/components/LabWorkbenchView";
 import { type HardwareItem, type ProjectReference } from "@/src/components/LabInventoryGrid";
 import hardwareData from "@/content/hardware.json";
 import projectsData from "@/content/projects.json";
+import telemetrySignalsData from "@/content/telemetry-signals.json";
 
 export const metadata: Metadata = {
   title: "Hardware Lab & Workbenches",
   description:
-    "Physical microcontrollers, edge compute nodes, sensors, interactive power budget calculators, TinyML memory footprint estimators, and workbench instruments at the Intel IoT Club lab.",
+    "Physical microcontrollers, edge compute nodes, sensors, interactive power budget calculators, TinyML memory footprint estimators, sensor FFT spectral analyzers, and workbench instruments at the Intel IoT Club lab.",
 };
 
 const inventory = hardwareData as unknown as HardwareItem[];
+const telemetrySignals = telemetrySignalsData as unknown as TelemetrySignalPreset[];
 const projectsList: ProjectReference[] = (
   projectsData as Array<{ id: string; title: string }>
 ).map((p) => ({
@@ -84,6 +87,15 @@ export default function LabPage() {
           className="mx-auto px-6 pb-16 max-w-[var(--container-max)]"
         >
           <EdgeModelEstimator />
+        </section>
+
+        {/* Interactive Sensor Telemetry Time-Series Plot & FFT Spectral Analyzer */}
+        <section
+          id="sensor-fft-studio"
+          aria-label="Interactive sensor telemetry time-series plot and FFT spectral frequency analyzer"
+          className="mx-auto px-6 pb-16 max-w-[var(--container-max)]"
+        >
+          <SensorTimeSeriesStudio presets={telemetrySignals} />
         </section>
 
         {/* Lab Workbench Navigation & Interactive Modules */}
