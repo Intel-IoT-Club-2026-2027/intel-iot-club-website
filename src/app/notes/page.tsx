@@ -5,6 +5,7 @@ import { Footer } from "@/src/components/Footer";
 import { Breadcrumbs } from "@/src/components/Breadcrumbs";
 import { NotesList, type NoteItem } from "@/src/components/NotesList";
 import CodeWorkbench from "@/src/components/CodeWorkbench";
+import { CryptoPlayground } from "@/src/components/CryptoPlayground";
 
 export const metadata: Metadata = {
   title: "Engineering Notes",
@@ -41,6 +42,10 @@ export default function NotesPage() {
 
         <div className="border-t border-border mt-16 pt-16">
           <CodeWorkbench />
+        </div>
+
+        <div className="border-t border-border mt-16 pt-16">
+          <CryptoPlayground />
         </div>
       </main>
       <Footer />
