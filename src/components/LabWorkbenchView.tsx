@@ -1,5 +1,7 @@
 "use client";
 
+import { ErrorBoundary } from "@/src/components/ErrorBoundary";
+
 import React, { useState, useSyncExternalStore, useRef, useCallback } from "react";
 import { PowerBudgetCalculator } from "@/src/components/PowerBudgetCalculator";
 import {
@@ -319,7 +321,7 @@ export function LabWorkbenchView({
             id="lab-panel-power-budget"
             aria-labelledby="lab-tab-power-budget"
           >
-            <PowerBudgetCalculator />
+            <ErrorBoundary workbenchName="Power Budget Calculator"><PowerBudgetCalculator /></ErrorBoundary>
           </section>
         )}
 
@@ -332,11 +334,11 @@ export function LabWorkbenchView({
             className="space-y-10"
           >
             {/* Guided Starter Kit Configurator */}
-            <LabKitConfigurator
+            <ErrorBoundary workbenchName="Lab Kit Configurator"><LabKitConfigurator
               inventory={hardwareItems}
               onRequestKitLoan={handleOpenLoanForKit}
               onRequestSingleLoan={handleOpenLoanForSingleItem}
-            />
+            /></ErrorBoundary>
 
             {/* Local Active Loans Status Queue */}
             <LabActiveLoans

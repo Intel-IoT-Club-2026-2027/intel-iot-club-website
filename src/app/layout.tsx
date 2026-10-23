@@ -1,4 +1,5 @@
 import "./globals.css";
+import { CrashTelemetryDrawer } from "@/src/components/CrashTelemetryDrawer";
 import type { Metadata, Viewport } from "next";
 import { DM_Serif_Display, DM_Sans } from "next/font/google";
 import { ScrollProgressBar } from "@/src/components/ScrollProgressBar";
@@ -66,6 +67,7 @@ export default function RootLayout({
         <KeyboardShortcutsModal />
         <OfflineIndicator />
         <SwRegister />
+        <CrashTelemetryDrawer />
       </body>
     </html>
   );

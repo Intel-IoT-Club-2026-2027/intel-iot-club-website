@@ -1,3 +1,5 @@
+
+import { ErrorBoundary } from "@/src/components/ErrorBoundary";
 import type { Metadata } from "next";
 import { Header } from "@/src/components/Header";
 import { Footer } from "@/src/components/Footer";
@@ -69,12 +71,12 @@ export default function LabPage() {
           <p className="text-muted text-sm max-w-[var(--measure)] mb-6">
             Live multi-channel hardware trace testing simulated analog accelerometer vibration, motor driver PWM duty cycles, and 2-wire I2C protocol frames from lab workbench testbeds.
           </p>
-          <TelemetryWaveformInspector />
+          <ErrorBoundary workbenchName="Telemetry Waveform Inspector"><TelemetryWaveformInspector /></ErrorBoundary>
         </section>
 
         {/* Interactive Pinout & Multiplexer Workbench Section */}
         <div className="mx-auto px-6 pb-16 max-w-[var(--container-max)]">
-          <PinoutVisualizer />
+          <ErrorBoundary workbenchName="Pinout Visualizer"><PinoutVisualizer /></ErrorBoundary>
         </div>
 
         {/* Interactive Edge TinyML Deployment & Memory Footprint Estimator Section */}
@@ -83,12 +85,12 @@ export default function LabPage() {
           aria-label="Interactive edge TinyML deployment and memory footprint estimator"
           className="mx-auto px-6 pb-16 max-w-[var(--container-max)]"
         >
-          <EdgeModelEstimator />
+          <ErrorBoundary workbenchName="Edge Model Estimator"><EdgeModelEstimator /></ErrorBoundary>
         </section>
 
         {/* Lab Workbench Navigation & Interactive Modules */}
         <div className="mx-auto px-6 pb-24 max-w-[var(--container-max)]">
-          <LabWorkbenchView inventory={inventory} projectsList={projectsList} />
+          <ErrorBoundary workbenchName="Lab Workbench View"><LabWorkbenchView inventory={inventory} projectsList={projectsList} /></ErrorBoundary>
         </div>
       </main>
       <Footer />

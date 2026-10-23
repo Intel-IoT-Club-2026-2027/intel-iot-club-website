@@ -1,3 +1,5 @@
+
+import { ErrorBoundary } from "@/src/components/ErrorBoundary";
 import type { Metadata } from "next";
 import notesData from "@/content/notes.json";
 import { Header } from "@/src/components/Header";
@@ -41,11 +43,11 @@ export default function NotesPage() {
         <NotesList notes={notes} />
 
         <div className="border-t border-border mt-16 pt-16">
-          <CodeWorkbench />
+          <ErrorBoundary workbenchName="Code Workbench"><CodeWorkbench /></ErrorBoundary>
         </div>
 
         <div className="border-t border-border mt-16 pt-16">
-          <CryptoPlayground />
+          <ErrorBoundary workbenchName="Crypto Playground"><CryptoPlayground /></ErrorBoundary>
         </div>
       </main>
       <Footer />
