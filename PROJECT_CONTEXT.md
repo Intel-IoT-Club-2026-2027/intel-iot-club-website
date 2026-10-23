@@ -67,7 +67,7 @@ pnpm build        # Production Next.js build (12+ routes prerendered)
 
 ---
 
-## 5. Contributor Roster (9 Active Members)
+## 5. Contributor Roster (10 Active Members)
 | GitHub Username | Name / Handle | Wing / Role |
 | :--- | :--- | :--- |
 | `@bavanvrmk` | Bavan Vijaya Raja M K | Contributor |
@@ -79,6 +79,7 @@ pnpm build        # Production Next.js build (12+ routes prerendered)
 | `@S-Trishala` | Trishala | Contributor |
 | `@pramitm1910-droid` | Pramit M | Contributor |
 | `@kiruthika-dsa` | Kiruthika | Contributor |
+| `@sujaikarthick17` | Sujai Karthick | Contributor |
 
 ---
 
@@ -174,7 +175,31 @@ pnpm build        # Production Next.js build (12+ routes prerendered)
 
 ---
 
-## 11. Review & Merge Protocol for New Chats
+## 11. Sprint 7 Tasks (Deep Embedded Hardware, DSP & Telemetry Workbenches — 10 Contributors)
+The project is scheduled for completion across the next 4–5 sprints (Sprints 7 to 11). All Sprint 7 tasks are self-contained with complete schemas, algorithms, and acceptance gates:
+- **Issue #114:** Interactive I2C and SPI digital bus timing diagram and protocol waveform analyzer (`BusTimingStudio.tsx`) on `/lab` (`@sujaikarthick17` — New Contributor)
+- **Issue #115:** Interactive 2D convolution layer kernel activation and feature map visualizer (`ConvLayerExplorer.tsx`) on `/lab` (`@bavanvrmk`)
+- **Issue #116:** Interactive microcontroller interrupt latency and nested ISR execution simulator (`InterruptSimulator.tsx`) on `/lab` (`@S-Trishala`)
+- **Issue #117:** Interactive IoT wing competency radar chart and skill self-assessment matrix (`WingCompetencyRadar.tsx`) on `/wings` (`@inigar23`)
+- **Issue #118:** Interactive PCB trace width and current carrying capacity IPC-2152 calculator (`PcbTraceCalculator.tsx`) on `/lab` (`@sujan28-rgb`)
+- **Issue #119:** Interactive closed-loop PID controller tuning and step-response simulation studio (`PidTuningStudio.tsx`) on `/lab` (`@AnonymoushackDwrks`)
+- **Issue #120:** Interactive sensor telemetry time-series plot and FFT spectral frequency analyzer (`SensorTimeSeriesStudio.tsx`) on `/lab` (`@ithyaash3090`)
+- **Issue #121:** Interactive MQTT pub-sub broker hierarchy simulator and wildcard topic matcher (`MqttBrokerSimulator.tsx`) on `/lab` (`@pranavprasad25`)
+- **Issue #122:** Resilient client-side error boundary and admin telemetry debug drawer (`ErrorBoundary.tsx`, `CrashTelemetryDrawer.tsx`) (`@pramitm1910-droid`)
+- **Issue #123:** Interactive hackathon team formation board and skill matchmaking portal (`TeamFormationBoard.tsx`) on `/events` (`@kiruthika-dsa`)
+
+---
+
+## 12. Remaining Sprints Roadmap (4-5 Sprints to Full Production Launch)
+- **Sprint 7 (Current):** Deep interactive hardware/bus simulators, DSP frequency analysis, error boundary telemetry, and team matchmaking board.
+- **Sprint 8:** Industrial IoT protocols, ROS2 and robotics kinematic explorer, edge computer vision pipeline, and live project demo playground.
+- **Sprint 9:** Interactive in-browser firmware compilation (WASM), digital twin device fleet simulator, and automated performance gates.
+- **Sprint 10:** Global fuzzy client-side search across notes/projects/tools, interactive 3D lab environment walkthrough, and background sync.
+- **Sprint 11 (Release & Launch):** Production hardening, cross-device QA audit, WCAG AAA accessibility verification, and live Vercel deployment.
+
+---
+
+## 13. Review & Merge Protocol for New Chats
 When asked to check, review, or merge PRs:
 1. Fetch latest changes: `git fetch origin`.
 2. Inspect PR list: `& "C:\Program Files\GitHub CLI\gh.exe" pr list --state open`.
