@@ -153,23 +153,24 @@ pnpm build        # Production Next.js build (12+ routes prerendered)
 - **PR #88 (Issue #82):** Multi-channel 60fps digital oscilloscope waveform canvas and protocol hex packet inspector (`TelemetryWaveformInspector.tsx`) on `/lab` and homepage (`@pranavprasad25`)
 - **PR #90 (Issue #83):** Multi-language firmware code workbench (C, MicroPython, Rust) and interactive 32-bit register bitmask calculator (`CodeWorkbench.tsx`) on `/notes` (`@S-Trishala`)
 - **PR #95 (Issue #84):** Automated gzip bundle size budget enforcement gate & internal dead-link crawler workflow (`@pramitm1910-droid`)
-
-### Day 5 In-Progress Tasks
-- **PR #94 (Issue #85):** Event registration wizard modal & digital attendee pass generator with QR code on `/events` (`@kiruthika-dsa`) — *Reviewed, changes requested (merge conflicts, restore page header/footer/breadcrumbs layout, replace untokenized colors, eliminate browser alert)*.
+- **PR #94 (Issue #85):** Interactive 3-step event registration wizard modal (`EventRegistrationModal.tsx`), Canvas PNG badge pass generator (`AttendeeBadge.tsx`), and RSVP manager on `/events` (`@kiruthika-dsa`)
 
 ---
 
 ## 10. Day 6 Tasks (Round 6 of 7 — Deep Technical Workbenches & Simulators)
-All 9 tasks are self-contained with complete JSON data schemas, algorithmic specifications, and acceptance gates:
-- **Issue #97:** Interactive sensor calibration studio and transfer function curve fitting playground (`SensorCalibrationStudio.tsx`) on `/lab` (`@AnonymoushackDwrks`)
-- **Issue #98:** Interactive edge TinyML deployment and memory footprint estimator (`EdgeModelEstimator.tsx`) on `/lab` (`@bavanvrmk`)
-- **Issue #99:** Interactive bill of materials (BOM) cost and component procurement explorer (`ProjectBomEstimator.tsx`) on `/projects` (`@sujan28-rgb`)
-- **Issue #100:** Interactive trainee milestone completion tracker and capstone submission dashboard (`TraineeProgressDashboard.tsx`) on `/programme` (`@inigar23`)
-- **Issue #101:** Interactive network protocol payload inspector and packet byte parser (`PacketInspector.tsx`) on `/lab` (`@ithyaash3090`)
-- **Issue #102:** Real-time RF mesh network topology and free-space path loss simulator (`MeshTopologyVisualizer.tsx`) on `/lab` (`@pranavprasad25`)
-- **Issue #103:** Interactive IoT hardware security sandbox and cryptographic key verification playground (`CryptoPlayground.tsx`) on `/notes` (`@S-Trishala`)
-- **Issue #104:** Automated WCAG AA accessibility audit CLI and static route contrast validator (`check-a11y-audit.mjs` & CI gate) (`@pramitm1910-droid`)
-- **Issue #105:** Attendee check-in verification portal and digital QR code scanner (`EventCheckinScanner.tsx`) on `/events/verify` (`@kiruthika-dsa`)
+
+### Day 6 Merged PRs
+- **PR #106 (Issue #98):** Interactive edge TinyML deployment and memory footprint estimator (`EdgeModelEstimator.tsx`) with TFLM tensor arena code generator on `/lab` (`@bavanvrmk`)
+- **PR #107 (Issue #103):** Interactive IoT hardware security sandbox and cryptographic key verification playground (`CryptoPlayground.tsx`) on `/notes` (`@S-Trishala`)
+- **PR #108 (Issue #100):** Interactive trainee milestone completion tracker and capstone submission dashboard (`TraineeProgressDashboard.tsx`) on `/programme` (`@inigar23`)
+- **PR #110 (Issue #99):** Interactive bill of materials (BOM) cost and component procurement explorer (`ProjectBomEstimator.tsx`) with CSV export on `/projects` (`@sujan28-rgb`)
+
+### Day 6 In-Progress & Changes Requested
+- **PR #109 (Issue #104):** Automated WCAG AA accessibility audit CLI and static route contrast validator (`check-a11y-audit.mjs` & CI gate) (`@pramitm1910-droid`) — *Reviewed, changes requested: Rebase onto main to resolve EventCard heading conflict*.
+- **PR #111 (Issue #102):** Real-time RF mesh network topology and free-space path loss simulator (`MeshTopologyVisualizer.tsx`) on `/lab` (`@pranavprasad25`) — *Reviewed, changes requested: Rebase onto main to resolve lab tab & status token conflicts*.
+- **PR #112 (Issue #101):** Interactive network protocol payload inspector and packet byte parser (`PacketInspector.tsx`) on `/lab` (`@ithyaash3090`) — *Reviewed, changes requested: Rebase onto main to resolve lab page tab conflict*.
+- **PR #113 (Issue #97):** Interactive sensor calibration studio and transfer function curve fitting playground (`SensorCalibrationStudio.tsx`) on `/lab` (`@AnonymoushackDwrks`) — *Reviewed, changes requested: Remove extraneous root scratch files `mytask.md` and `design_system.txt`, rebase onto main to resolve lab page conflict*.
+- **Issue #105:** Attendee check-in verification portal and digital QR code scanner (`EventCheckinScanner.tsx`) on `/events/verify` (`@kiruthika-dsa`) — *In progress*.
 
 ---
 
