@@ -610,9 +610,9 @@ export function PidTuningStudio() {
                   onChange={() => handleSelectModel(m.id)}
                   style={{ position: "absolute", width: "1px", height: "1px", padding: 0, margin: "-1px", overflow: "hidden", clip: "rect(0,0,0,0)", border: 0 }}
                 />
-                <div style={{ fontSize: "11px", fontFamily: "monospace", color: "var(--accent)", marginBottom: "4px" }}>{m.unit}</div>
+                <div style={{ fontSize: "11px", fontFamily: "monospace", color: isActive ? "var(--ink)" : "var(--accent)", marginBottom: "4px" }}>{m.unit}</div>
                 <div style={{ fontSize: "13px", fontFamily: "var(--font-body)", color: "var(--ink)", fontWeight: 500, lineHeight: 1.4, marginBottom: "4px" }}>{m.name}</div>
-                <div style={{ fontSize: "12px", fontFamily: "var(--font-body)", color: "var(--muted)", lineHeight: 1.6 }}>{m.description}</div>
+                <div style={{ fontSize: "12px", fontFamily: "var(--font-body)", color: isActive ? "var(--ink)" : "var(--muted)", lineHeight: 1.6 }}>{m.description}</div>
               </label>
             );
           })}
@@ -822,6 +822,8 @@ export function PidTuningStudio() {
               <CopyButton textToCopy={cCode} label="C code" />
             </div>
             <pre
+              tabIndex={0}
+              aria-label="Generated firmware C code"
               style={{
                 background: "var(--bg)",
                 padding: "var(--space-6)",
