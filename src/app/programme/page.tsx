@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { Header } from "@/src/components/Header";
 import { Footer } from "@/src/components/Footer";
+import { Breadcrumbs } from "@/src/components/Breadcrumbs";
 import { StageList } from "@/src/components/StageList";
 import { StageChecklist } from "@/src/components/StageChecklist";
 import { TraineeRoadmap } from "@/src/components/TraineeRoadmap";
-import { Breadcrumbs } from "@/src/components/Breadcrumbs";
+import { StageDiagnosticQuiz } from "@/src/components/StageDiagnosticQuiz";
+import { TraineeProgressDashboard } from "@/src/components/TraineeProgressDashboard";
 
 export const metadata: Metadata = {
   title: "Programme",
@@ -32,6 +34,10 @@ export default function ProgrammePage() {
           <StageChecklist />
 
           <TraineeRoadmap />
+
+          <StageDiagnosticQuiz />
+
+          <TraineeProgressDashboard />
         </div>
       </main>
       <Footer />
