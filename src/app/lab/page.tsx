@@ -5,6 +5,7 @@ import { Breadcrumbs } from "@/src/components/Breadcrumbs";
 import { TelemetryWaveformInspector } from "@/src/components/TelemetryWaveformInspector";
 import { PinoutVisualizer } from "@/src/components/PinoutVisualizer";
 import { EdgeModelEstimator } from "@/src/components/EdgeModelEstimator";
+import { MeshTopologyVisualizer } from "@/src/components/MeshTopologyVisualizer";
 import {
   LabWorkbenchView,
 } from "@/src/components/LabWorkbenchView";
@@ -15,7 +16,7 @@ import projectsData from "@/content/projects.json";
 export const metadata: Metadata = {
   title: "Hardware Lab & Workbenches",
   description:
-    "Physical microcontrollers, edge compute nodes, sensors, interactive power budget calculators, TinyML memory footprint estimators, and workbench instruments at the Intel IoT Club lab.",
+    "Physical microcontrollers, edge compute nodes, sensors, interactive power budget calculators, TinyML memory footprint estimators, RF mesh network topology simulators, and workbench instruments at the Intel IoT Club lab.",
 };
 
 const inventory = hardwareData as unknown as HardwareItem[];
@@ -84,6 +85,24 @@ export default function LabPage() {
           className="mx-auto px-6 pb-16 max-w-[var(--container-max)]"
         >
           <EdgeModelEstimator />
+        </section>
+
+        {/* RF Mesh Network Topology & Path Loss Simulator */}
+        <section
+          aria-label="RF mesh network topology & path loss simulator"
+          className="mx-auto px-6 pb-16 max-w-[var(--container-max)]"
+        >
+          <div className="flex items-center gap-2 mb-3">
+            <span className="font-mono text-xs text-accent">04 rf propagation</span>
+            <span className="font-mono text-xs text-muted">/ mesh topology &amp; path loss</span>
+          </div>
+          <h2 className="font-display text-ink text-2xl font-normal mb-2">
+            RF mesh network topology &amp; path loss simulator
+          </h2>
+          <p className="text-muted text-sm max-w-[var(--measure)] mb-6">
+            Real-time multi-hop wireless link analysis using the Friis transmission formula. Drag nodes to inspect live RSSI, toggle router offline states to trigger dynamic self-healing rerouting, and animate telemetry packet hops to edge gateways.
+          </p>
+          <MeshTopologyVisualizer />
         </section>
 
         {/* Lab Workbench Navigation & Interactive Modules */}

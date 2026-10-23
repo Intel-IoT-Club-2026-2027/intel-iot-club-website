@@ -18,6 +18,9 @@
   --status-safe:    #3FB950; /* subdued green for safe memory headroom         */
   --status-warning: #D29922; /* amber for tight memory allocations            */
   --status-danger:  #F85149; /* subdued coral for memory ceiling overflows     */
+  --status-strong:   #2E9F75; /* strong RF link (> -75 dBm)                    */
+  --status-moderate: #D4A338; /* moderate RF link (-75 to -95 dBm)             */
+  --status-weak:     #D05353; /* weak / out-of-range RF link                   */
 }
 
 /* --- Typography ------------------------------------------------------------ */
@@ -84,9 +87,12 @@
   --color-muted:      var(--muted);
   --color-accent:     var(--accent);
   --color-accent-dim: var(--accent-dim);
-  --color-status-safe:    var(--status-safe);
-  --color-status-warning: var(--status-warning);
-  --color-status-danger:  var(--status-danger);
+  --color-status-safe:     var(--status-safe);
+  --color-status-warning:  var(--status-warning);
+  --color-status-danger:   var(--status-danger);
+  --color-status-strong:   var(--status-strong);
+  --color-status-moderate: var(--status-moderate);
+  --color-status-weak:     var(--status-weak);
 
   /* Typography */
   --font-display: var(--font-display);
