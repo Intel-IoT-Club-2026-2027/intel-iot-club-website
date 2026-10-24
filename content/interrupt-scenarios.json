@@ -1,64 +1,64 @@
 [
   {
     "id": "motor-encoder-vs-telemetry",
-    "title": "High-Speed Motor Encoder (High Priority) vs UART Logging (Low Priority)",
-    "mcuArchitecture": "ARM Cortex-M4 (NVIC 4-bit Priority Grouping)",
+    "title": "High-Speed Motor Encoder vs UART Logging",
+    "mcuArchitecture": "ARM Cortex-M4",
     "clockFrequencyMhz": 168,
     "contextSwitchCycles": 12,
     "interrupts": [
       {
         "id": "irq-timer",
-        "name": "TIM1 Emergency E-Stop IRQ",
+        "name": "TIM1 Emergency E-Stop",
         "preemptionPriority": 0,
         "subPriority": 0,
         "durationUs": 8,
         "triggerAtUs": 15,
-        "description": "Hardware over-current limit detection requiring immediate PWM shutdown."
+        "description": "Over-current PWM shutdown."
       },
       {
         "id": "irq-gpio",
-        "name": "EXTI0 Quadrature Optical Encoder Pulse",
+        "name": "EXTI0 Motor Encoder",
         "preemptionPriority": 1,
         "subPriority": 0,
         "durationUs": 25,
         "triggerAtUs": 10,
-        "description": "Motor shaft rotational angle counter updating PID control loop."
+        "description": "Optical encoder PID."
       },
       {
         "id": "irq-uart",
-        "name": "USART1 Telemetry Packet RX Handler",
+        "name": "USART1 Telemetry RX",
         "preemptionPriority": 2,
         "subPriority": 1,
         "durationUs": 60,
         "triggerAtUs": 5,
-        "description": "DMA receive buffer complete notification sending telemetry to gateway."
+        "description": "DMA telemetry."
       }
     ]
   },
   {
     "id": "tail-chaining-demo",
-    "title": "Cortex-M Hardware Tail-Chaining Optimization Demo",
+    "title": "Hardware Tail-Chaining Demo",
     "mcuArchitecture": "ARM Cortex-M3/M4",
     "clockFrequencyMhz": 72,
     "contextSwitchCycles": 12,
     "interrupts": [
       {
         "id": "irq-adc",
-        "name": "ADC Conversion Complete IRQ",
+        "name": "ADC Conversion IRQ",
         "preemptionPriority": 1,
         "subPriority": 0,
         "durationUs": 20,
         "triggerAtUs": 5,
-        "description": "Reads analog pressure transducer value."
+        "description": "Pressure transducer."
       },
       {
         "id": "irq-i2c",
-        "name": "I2C Transaction Complete IRQ",
+        "name": "I2C Transaction IRQ",
         "preemptionPriority": 1,
         "subPriority": 1,
         "durationUs": 30,
         "triggerAtUs": 15,
-        "description": "Triggered while ADC IRQ is active; demonstrates 6-cycle tail-chaining transition without pop/push."
+        "description": "6-cycle tail-chain."
       }
     ]
   }
