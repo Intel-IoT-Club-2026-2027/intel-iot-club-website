@@ -773,7 +773,12 @@ export function InterruptSimulator() {
           </div>
 
           {/* Responsive SVG Container */}
-          <div className="overflow-x-auto">
+          <div
+            tabIndex={0}
+            role="region"
+            aria-label="Execution timeline and preemption tracks"
+            className="overflow-x-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
             <svg
               viewBox={`0 0 ${SVG_WIDTH} ${totalSvgHeight}`}
               className="w-full min-w-[760px] select-none text-xs"
@@ -1048,7 +1053,12 @@ export function InterruptSimulator() {
             </span>
           </div>
 
-          <div className="mt-4 overflow-x-auto">
+          <div
+            tabIndex={0}
+            role="region"
+            aria-label="Real-time interrupt latency and deadline verification table"
+            className="mt-4 overflow-x-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
             <table className="w-full border-collapse font-mono text-xs text-left">
               <thead>
                 <tr className="border-b border-border text-muted">
@@ -1234,7 +1244,12 @@ export function InterruptSimulator() {
             </button>
           </div>
 
-          <pre className="mt-4 overflow-x-auto rounded-[var(--radius-control)] border border-border bg-surface p-4 font-mono text-xs text-ink leading-relaxed">
+          <pre
+            tabIndex={0}
+            role="region"
+            aria-label="Generated C CMSIS NVIC configuration code"
+            className="mt-4 overflow-x-auto rounded-[var(--radius-control)] border border-border bg-surface p-4 font-mono text-xs text-ink leading-relaxed focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
             <code>{generatedCmsisCode}</code>
           </pre>
         </div>
