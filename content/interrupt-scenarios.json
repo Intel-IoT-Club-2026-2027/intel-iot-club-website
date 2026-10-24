@@ -1,0 +1,65 @@
+[
+  {
+    "id": "motor-encoder-vs-telemetry",
+    "title": "High-Speed Motor Encoder (High Priority) vs UART Logging (Low Priority)",
+    "mcuArchitecture": "ARM Cortex-M4 (NVIC 4-bit Priority Grouping)",
+    "clockFrequencyMhz": 168,
+    "contextSwitchCycles": 12,
+    "interrupts": [
+      {
+        "id": "irq-timer",
+        "name": "TIM1 Emergency E-Stop IRQ",
+        "preemptionPriority": 0,
+        "subPriority": 0,
+        "durationUs": 8,
+        "triggerAtUs": 15,
+        "description": "Hardware over-current limit detection requiring immediate PWM shutdown."
+      },
+      {
+        "id": "irq-gpio",
+        "name": "EXTI0 Quadrature Optical Encoder Pulse",
+        "preemptionPriority": 1,
+        "subPriority": 0,
+        "durationUs": 25,
+        "triggerAtUs": 10,
+        "description": "Motor shaft rotational angle counter updating PID control loop."
+      },
+      {
+        "id": "irq-uart",
+        "name": "USART1 Telemetry Packet RX Handler",
+        "preemptionPriority": 2,
+        "subPriority": 1,
+        "durationUs": 60,
+        "triggerAtUs": 5,
+        "description": "DMA receive buffer complete notification sending telemetry to gateway."
+      }
+    ]
+  },
+  {
+    "id": "tail-chaining-demo",
+    "title": "Cortex-M Hardware Tail-Chaining Optimization Demo",
+    "mcuArchitecture": "ARM Cortex-M3/M4",
+    "clockFrequencyMhz": 72,
+    "contextSwitchCycles": 12,
+    "interrupts": [
+      {
+        "id": "irq-adc",
+        "name": "ADC Conversion Complete IRQ",
+        "preemptionPriority": 1,
+        "subPriority": 0,
+        "durationUs": 20,
+        "triggerAtUs": 5,
+        "description": "Reads analog pressure transducer value."
+      },
+      {
+        "id": "irq-i2c",
+        "name": "I2C Transaction Complete IRQ",
+        "preemptionPriority": 1,
+        "subPriority": 1,
+        "durationUs": 30,
+        "triggerAtUs": 15,
+        "description": "Triggered while ADC IRQ is active; demonstrates 6-cycle tail-chaining transition without pop/push."
+      }
+    ]
+  }
+]

@@ -5,6 +5,7 @@ import { Breadcrumbs } from "@/src/components/Breadcrumbs";
 import { TelemetryWaveformInspector } from "@/src/components/TelemetryWaveformInspector";
 import { PinoutVisualizer } from "@/src/components/PinoutVisualizer";
 import { EdgeModelEstimator } from "@/src/components/EdgeModelEstimator";
+import { InterruptSimulator } from "@/src/components/InterruptSimulator";
 import {
   LabWorkbenchView,
 } from "@/src/components/LabWorkbenchView";
@@ -84,6 +85,14 @@ export default function LabPage() {
           className="mx-auto px-6 pb-16 max-w-[var(--container-max)]"
         >
           <EdgeModelEstimator />
+        </section>
+
+        {/* Interactive Microcontroller Interrupt Latency & Nested ISR Simulator */}
+        <section
+          aria-label="Microcontroller interrupt latency and nested ISR execution simulator"
+          className="mx-auto px-6 pb-16 max-w-[var(--container-max)]"
+        >
+          <InterruptSimulator />
         </section>
 
         {/* Lab Workbench Navigation & Interactive Modules */}
