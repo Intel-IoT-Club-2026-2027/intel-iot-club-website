@@ -84,6 +84,6 @@ test("integrated studio reflows at the real viewport width with accessible react
   const audit = await new AxeBuilder({ page }).include("#bus-timing-studio")
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "best-practice"]).analyze();
   expect(audit.violations.filter(item => item.impact === "serious" || item.impact === "critical")).toEqual([]);
-  expect(await studio.locator("svg").evaluate(element => element.getAnimations({ subtree: true }).length)).toBe(0);
+  expect(await studio.getByRole("img", { name: /SPI timing waveform/ }).evaluate(element => element.getAnimations({ subtree: true }).length)).toBe(0);
   await testInfo.attach("integrated-studio", { body: await studio.screenshot(), contentType: "image/png" });
 });
