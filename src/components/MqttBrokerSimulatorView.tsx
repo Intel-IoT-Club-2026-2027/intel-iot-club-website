@@ -631,14 +631,14 @@ export default function MqttBrokerSimulatorView() {
               <span className={node.isLeaf ? "text-ink font-semibold" : "text-muted"}>
                 {node.name}
               </span>
-              {!node.isLeaf && <span className="text-muted/60">/</span>}
+              {!node.isLeaf && <span className="text-muted">/</span>}
             </button>
           </div>
 
           <div className="flex items-center gap-1.5 shrink-0 ml-2">
             {node.retainedPayload && (
               <span
-                className="px-1.5 py-0.5 text-[10px] bg-amber-950/60 text-[var(--status-warning)] border border-amber-800/60 rounded"
+                className="px-1.5 py-0.5 text-[10px] bg-amber-950/80 text-amber-200 border border-amber-700/80 rounded font-mono font-medium"
                 title={`Retained: "${node.retainedPayload.payload}" (QoS ${node.retainedPayload.qos})`}
               >
                 RET
@@ -647,7 +647,7 @@ export default function MqttBrokerSimulatorView() {
 
             {node.matchingSubscribersCount > 0 && (
               <span
-                className="px-1.5 py-0.5 text-[10px] bg-[var(--accent-dim)] text-accent border border-accent/40 rounded font-mono"
+                className="px-1.5 py-0.5 text-[10px] bg-[var(--accent-dim)] text-ink border border-accent/50 rounded font-mono font-medium"
                 title={`${node.matchingSubscribersCount} active subscribers matching this topic`}
               >
                 {node.matchingSubscribersCount} sub{node.matchingSubscribersCount === 1 ? "" : "s"}
@@ -805,7 +805,7 @@ export default function MqttBrokerSimulatorView() {
                     }}
                     className={`px-1.5 py-0.5 text-[10px] font-mono rounded border ${
                       publishTopic === top.path
-                        ? "bg-[var(--accent-dim)] text-accent border-accent"
+                        ? "bg-[var(--accent-dim)] text-ink font-medium border-accent"
                         : "bg-surface text-muted border-border hover:border-accent"
                     }`}
                   >
@@ -843,7 +843,7 @@ export default function MqttBrokerSimulatorView() {
                       onClick={() => setPublishQoS(q)}
                       className={`py-1 text-xs font-mono rounded-[var(--radius-control)] border text-center ${
                         publishQoS === q
-                          ? "bg-[var(--accent-dim)] border-accent text-accent font-semibold"
+                          ? "bg-[var(--accent-dim)] border-accent text-ink font-semibold"
                           : "bg-surface border-border text-muted hover:text-ink"
                       }`}
                     >
@@ -1123,11 +1123,11 @@ export default function MqttBrokerSimulatorView() {
                     </div>
 
                     <div className="mt-1 flex items-center justify-between text-[11px] font-mono text-muted">
-                      <span className="text-accent truncate" title={sub.filter}>
+                      <span className={`truncate ${wasDelivered ? "text-ink font-medium" : "text-accent"}`} title={sub.filter}>
                         {sub.filter}
                       </span>
                       {sub.lastReceivedAt && (
-                        <span className="text-[10px] text-muted/70 shrink-0 ml-2">
+                        <span className="text-[10px] text-muted shrink-0 ml-2">
                           {sub.lastReceivedAt}
                         </span>
                       )}
@@ -1182,7 +1182,12 @@ export default function MqttBrokerSimulatorView() {
         {/* Vector SVG Diagram & Details Drawer */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* SVG Diagram Canvas (8 cols) */}
-          <div className="lg:col-span-8 bg-surface border border-border rounded-[var(--radius-control)] p-4 overflow-x-auto">
+          <div
+            tabIndex={0}
+            role="region"
+            aria-label="QoS packet sequence diagram canvas"
+            className="lg:col-span-8 bg-surface border border-border rounded-[var(--radius-control)] p-4 overflow-x-auto focus-visible:outline-accent"
+          >
             <svg
               viewBox={`0 0 680 ${handshakeFilterQoS === 2 ? 370 : handshakeFilterQoS === 1 ? 250 : 160}`}
               className="w-full min-w-[500px] h-auto font-mono text-xs select-none"
@@ -1394,27 +1399,27 @@ export default function MqttBrokerSimulatorView() {
           className="h-60 overflow-y-auto bg-surface border border-border/80 rounded-[var(--radius-control)] p-3 font-mono text-xs space-y-1.5 focus-visible:outline-accent"
         >
           {filteredLogs.length === 0 ? (
-            <div className="text-muted/60 italic py-4 text-center">
+            <div className="text-muted italic py-4 text-center">
               No message events recorded yet. Publish a message to initiate the delivery bus.
             </div>
           ) : (
             filteredLogs.map((log) => {
-              let badgeColor = "text-accent bg-[var(--accent-dim)] border-accent/40";
-              if (log.type === "PUB") badgeColor = "text-sky-300 bg-sky-950/60 border-sky-800/60";
-              if (log.type === "SUB_RECV") badgeColor = "text-[var(--status-safe)] bg-emerald-950/60 border-emerald-800/60";
+              let badgeColor = "text-ink bg-[var(--accent-dim)] border-accent/60";
+              if (log.type === "PUB") badgeColor = "text-sky-200 bg-sky-950/80 border-sky-600/80";
+              if (log.type === "SUB_RECV") badgeColor = "text-emerald-200 bg-emerald-950/80 border-emerald-600/80";
               if (log.type === "RETAIN_STORE" || log.type === "RETAIN_DELIVER")
-                badgeColor = "text-[var(--status-warning)] bg-amber-950/60 border-amber-800/60";
+                badgeColor = "text-amber-200 bg-amber-950/80 border-amber-600/80";
 
               return (
                 <div key={log.id} className="flex items-start gap-2 hover:bg-bg/40 px-1 py-0.5 rounded">
-                  <span className="text-muted/60 shrink-0 text-[11px]">{log.timestamp}</span>
+                  <span className="text-muted shrink-0 text-[11px]">{log.timestamp}</span>
                   <span className={`px-1.5 py-0.2 rounded text-[10px] font-semibold border shrink-0 ${badgeColor}`}>
                     {log.type}
                   </span>
-                  <span className="text-ink/80 shrink-0 font-semibold">[{log.clientOrNode}]</span>
-                  <span className="text-ink/90 break-all">{log.details}</span>
+                  <span className="text-ink shrink-0 font-semibold">[{log.clientOrNode}]</span>
+                  <span className="text-ink break-all">{log.details}</span>
                   {log.payload && (
-                    <span className="text-muted/80 text-[11px] shrink-0 ml-auto">
+                    <span className="text-muted text-[11px] shrink-0 ml-auto">
                       payload: &quot;{log.payload}&quot;
                     </span>
                   )}
