@@ -3,6 +3,7 @@ import { Header } from "@/src/components/Header";
 import { Footer } from "@/src/components/Footer";
 import { Breadcrumbs } from "@/src/components/Breadcrumbs";
 import { TelemetryWaveformInspector } from "@/src/components/TelemetryWaveformInspector";
+import { BusTimingStudioLoader } from "@/src/components/BusTimingStudioLoader";
 import { PinoutVisualizer } from "@/src/components/PinoutVisualizer";
 import { EdgeModelEstimator } from "@/src/components/EdgeModelEstimator";
 import {
@@ -70,6 +71,22 @@ export default function LabPage() {
             Live multi-channel hardware trace testing simulated analog accelerometer vibration, motor driver PWM duty cycles, and 2-wire I2C protocol frames from lab workbench testbeds.
           </p>
           <TelemetryWaveformInspector />
+        </section>
+
+        <section
+          id="bus-timing-studio"
+          aria-labelledby="bus-timing-studio-heading"
+          className="mx-auto px-6 pb-16 max-w-[var(--container-max)]"
+        >
+          <h2 id="bus-timing-studio-heading" className="font-display text-ink text-2xl font-normal mb-2">
+            I2C and SPI bus timing studio
+          </h2>
+          <p className="text-muted text-sm max-w-[var(--measure)] mb-6">
+            Explore simulated bus transactions, inspect sampling and timing,
+            investigate protocol faults, and adapt firmware initialization examples
+            to your hardware.
+          </p>
+          <BusTimingStudioLoader />
         </section>
 
         {/* Interactive Pinout & Multiplexer Workbench Section */}
