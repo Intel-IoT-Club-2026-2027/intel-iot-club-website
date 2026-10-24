@@ -5,6 +5,7 @@ import { Breadcrumbs } from "@/src/components/Breadcrumbs";
 import { TelemetryWaveformInspector } from "@/src/components/TelemetryWaveformInspector";
 import { PinoutVisualizer } from "@/src/components/PinoutVisualizer";
 import { EdgeModelEstimator } from "@/src/components/EdgeModelEstimator";
+import { PcbTraceCalculator } from "@/src/components/PcbTraceCalculator";
 import {
   LabWorkbenchView,
 } from "@/src/components/LabWorkbenchView";
@@ -15,7 +16,7 @@ import projectsData from "@/content/projects.json";
 export const metadata: Metadata = {
   title: "Hardware Lab & Workbenches",
   description:
-    "Physical microcontrollers, edge compute nodes, sensors, interactive power budget calculators, TinyML memory footprint estimators, and workbench instruments at the Intel IoT Club lab.",
+    "Physical microcontrollers, edge compute nodes, sensors, interactive power budget calculators, IPC-2152 PCB trace calculators, TinyML memory footprint estimators, and workbench instruments at the Intel IoT Club lab.",
 };
 
 const inventory = hardwareData as unknown as HardwareItem[];
@@ -84,6 +85,15 @@ export default function LabPage() {
           className="mx-auto px-6 pb-16 max-w-[var(--container-max)]"
         >
           <EdgeModelEstimator />
+        </section>
+
+        {/* Interactive PCB Trace Width & Current Carrying Capacity IPC-2152 Calculator Section */}
+        <section
+          id="pcb-trace-calculator"
+          aria-label="Interactive PCB trace width and current carrying capacity IPC-2152 calculator"
+          className="mx-auto px-6 pb-16 max-w-[var(--container-max)]"
+        >
+          <PcbTraceCalculator />
         </section>
 
         {/* Lab Workbench Navigation & Interactive Modules */}
