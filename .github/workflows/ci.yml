@@ -77,8 +77,14 @@ jobs:
       - name: Install Playwright Chromium
         run: pnpm exec playwright install --with-deps chromium
 
+      - name: Accessibility audit
+        id: accessibility-audit
+        run: |
+          node --test tests/a11y-reporter.test.mjs
+          node scripts/check-a11y-audit.mjs
+
       - name: Run end-to-end and accessibility tests
-        run: pnpm test:e2e
+        run: pnpm test:e2e --project=chromium-desktop --project=chromium-mobile
 
       - name: Upload Playwright reports
         if: ${{ !cancelled() }}

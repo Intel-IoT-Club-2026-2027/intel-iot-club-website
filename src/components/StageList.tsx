@@ -77,9 +77,9 @@ function StageItem({ stage, isVisible, reducedMotion }: StageItemProps) {
       </span>
 
       <div className="ml-2">
-        <h3 className="text-base font-medium text-ink leading-snug mb-1">
+        <h2 className="text-base font-medium text-ink leading-snug mb-1">
           Stage {stage.number}: {stage.title}
-        </h3>
+        </h2>
         <p className="text-sm text-muted leading-relaxed max-w-[var(--measure)]">
           {stage.description}
         </p>
