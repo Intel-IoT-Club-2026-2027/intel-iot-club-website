@@ -6,6 +6,7 @@ import { TelemetryWaveformInspector } from "@/src/components/TelemetryWaveformIn
 import { BusTimingStudioLoader } from "@/src/components/BusTimingStudioLoader";
 import { PinoutVisualizer } from "@/src/components/PinoutVisualizer";
 import { EdgeModelEstimator } from "@/src/components/EdgeModelEstimator";
+import { ConvLayerExplorer } from "@/src/components/ConvLayerExplorerWrapper";
 import {
   LabWorkbenchView,
 } from "@/src/components/LabWorkbenchView";
@@ -16,7 +17,7 @@ import projectsData from "@/content/projects.json";
 export const metadata: Metadata = {
   title: "Hardware Lab & Workbenches",
   description:
-    "Physical microcontrollers, edge compute nodes, sensors, interactive power budget calculators, TinyML memory footprint estimators, and workbench instruments at the Intel IoT Club lab.",
+    "Physical microcontrollers, edge compute nodes, sensors, interactive power budget calculators, TinyML memory footprint estimators, 2D CNN convolution kernel visualizers, and workbench instruments at the Intel IoT Club lab.",
 };
 
 const inventory = hardwareData as unknown as HardwareItem[];
@@ -101,6 +102,15 @@ export default function LabPage() {
           className="mx-auto px-6 pb-16 max-w-[var(--container-max)]"
         >
           <EdgeModelEstimator />
+        </section>
+
+        {/* Interactive 2D Convolution Layer Kernel Activation & Feature Map Visualizer Section */}
+        <section
+          id="conv-layer-explorer"
+          aria-label="Interactive 2D convolution layer kernel activation and feature map visualizer"
+          className="mx-auto px-6 pb-16 max-w-[var(--container-max)]"
+        >
+          <ConvLayerExplorer />
         </section>
 
         {/* Lab Workbench Navigation & Interactive Modules */}
