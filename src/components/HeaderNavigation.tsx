@@ -1,5 +1,6 @@
 "use client";
 
+import { ScrollProgressBar } from "./ScrollProgressBar";
 import React, { useState, useEffect, useRef } from "react";
 
 interface HeaderNavigationProps {
@@ -28,6 +29,7 @@ export function HeaderNavigation({ logoLink, desktopNav, mobileLinks }: HeaderNa
     <header
       className="sticky top-0 z-50 bg-surface border-b border-border backdrop-blur-none"
     >
+      <ScrollProgressBar />
       <div
         className="mx-auto flex items-center justify-between px-6 py-4 max-w-[var(--container-max)]"
       >

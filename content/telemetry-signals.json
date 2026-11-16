@@ -1,0 +1,39 @@
+[
+  {
+    "id": "bearing-vibration-fault",
+    "name": "Industrial Motor Bearing Outer Race Defect (BPFO)",
+    "samplingRateHz": 1000,
+    "fundamentalFreqHz": 25,
+    "harmonics": [
+      { "freqHz": 25, "amplitude": 1.0, "label": "Motor Shaft 1X RPM" },
+      { "freqHz": 88, "amplitude": 1.8, "label": "BPFO Ball Pass Defect" },
+      { "freqHz": 176, "amplitude": 0.9, "label": "BPFO 2nd Harmonic" }
+    ],
+    "noiseStdDev": 0.25,
+    "description": "Simulates accelerometer signal from an industrial motor with early-stage bearing race flaking."
+  },
+  {
+    "id": "powerline-hum-interference",
+    "name": "ECG / Analog Sensor 50 Hz Mains Hum Interference",
+    "samplingRateHz": 1000,
+    "fundamentalFreqHz": 5,
+    "harmonics": [
+      { "freqHz": 5, "amplitude": 1.2, "label": "Physiological Signal" },
+      { "freqHz": 50, "amplitude": 2.2, "label": "50 Hz Mains Ground Loop" },
+      { "freqHz": 150, "amplitude": 0.6, "label": "3rd Harmonic Hum" }
+    ],
+    "noiseStdDev": 0.15,
+    "description": "Demonstrates severe 50Hz electromagnetic coupling on unshielded analog sensor wires."
+  },
+  {
+    "id": "pure-tone-calibration",
+    "name": "Acoustic 440 Hz Tuning Fork Reference",
+    "samplingRateHz": 2000,
+    "fundamentalFreqHz": 440,
+    "harmonics": [
+      { "freqHz": 440, "amplitude": 2.0, "label": "Concert Pitch A4" }
+    ],
+    "noiseStdDev": 0.05,
+    "description": "Clean harmonic oscillator for frequency resolution calibration."
+  }
+]

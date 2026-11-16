@@ -1,7 +1,6 @@
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
 import { DM_Serif_Display, DM_Sans } from "next/font/google";
-import { ScrollProgressBar } from "@/src/components/ScrollProgressBar";
 import { ScrollToTop } from "@/src/components/ScrollToTop";
 import { StructuredData } from "@/src/components/StructuredData";
 import { KeyboardShortcutsModal } from "@/src/components/KeyboardShortcutsModal";
@@ -60,7 +59,6 @@ export default function RootLayout({
         <StructuredData />
       </head>
       <body>
-        <ScrollProgressBar />
         {children}
         <ScrollToTop />
         <KeyboardShortcutsModal />
