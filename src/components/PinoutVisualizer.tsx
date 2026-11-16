@@ -609,7 +609,7 @@ export function PinoutVisualizer() {
             {/* Main Header Banks + Center MCU Area */}
             <div className="grid grid-cols-[1fr_auto_1fr] gap-2 sm:gap-4 items-stretch">
               {/* Left Header Bank */}
-              <div className="flex flex-col gap-1.5" role="list" aria-label="Left header pins">
+              <div className="flex flex-col gap-1.5" role="group" aria-label="Left header pins">
                 {leftPins.map((pin) => {
                   const isMatch = matchesSubsystem(pin);
                   const isSelected = (hoveredPinNumber ?? selectedPinNumber) === pin.pin;
@@ -622,7 +622,6 @@ export function PinoutVisualizer() {
                       key={pin.pin}
                       id={`pin-btn-${pin.pin}`}
                       type="button"
-                      role="listitem"
                       aria-label={`Pin ${pin.pin}, ${pin.label}, voltage ${pin.voltage}, subsystems ${pin.subsystems.join(", ")}`}
                       tabIndex={selectedPinNumber === pin.pin ? 0 : -1}
                       onClick={() => setSelectedPinNumber(pin.pin)}
@@ -724,7 +723,7 @@ export function PinoutVisualizer() {
               </div>
 
               {/* Right Header Bank */}
-              <div className="flex flex-col gap-1.5" role="list" aria-label="Right header pins">
+              <div className="flex flex-col gap-1.5" role="group" aria-label="Right header pins">
                 {rightPins.map((pin) => {
                   const isMatch = matchesSubsystem(pin);
                   const isSelected = (hoveredPinNumber ?? selectedPinNumber) === pin.pin;
@@ -737,7 +736,6 @@ export function PinoutVisualizer() {
                       key={pin.pin}
                       id={`pin-btn-${pin.pin}`}
                       type="button"
-                      role="listitem"
                       aria-label={`Pin ${pin.pin}, ${pin.label}, voltage ${pin.voltage}, subsystems ${pin.subsystems.join(", ")}`}
                       tabIndex={selectedPinNumber === pin.pin ? 0 : -1}
                       onClick={() => setSelectedPinNumber(pin.pin)}

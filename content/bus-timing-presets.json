@@ -1,0 +1,57 @@
+[
+  {
+    "id": "i2c-100khz-register-read",
+    "name": "I2C 100 kHz register read",
+    "description": "Illustrative register read: write register 0x10, issue a repeated START, then read two simulated response bytes from address 0x50.",
+    "configuration": {
+      "protocol": "i2c",
+      "frequencyHz": 100000,
+      "address": 80,
+      "transfers": [
+        { "direction": "write", "bytes": [16] },
+        { "direction": "read", "bytes": [18, 52] }
+      ]
+    }
+  },
+  {
+    "id": "i2c-400khz-burst-write",
+    "name": "I2C 400 kHz burst write",
+    "description": "Illustrative burst write: select register 0x20 and send three data bytes to address 0x50 in one write phase.",
+    "configuration": {
+      "protocol": "i2c",
+      "frequencyHz": 400000,
+      "address": 80,
+      "transfers": [
+        { "direction": "write", "bytes": [32, 170, 85, 15] }
+      ]
+    }
+  },
+  {
+    "id": "spi-mode-0-flash-read",
+    "name": "SPI Mode 0 flash read",
+    "description": "Illustrative flash exchange: transmit command 0x03, a three-byte address and two dummy bytes while receiving two example data bytes. Check the actual device datasheet before using these values on hardware.",
+    "configuration": {
+      "protocol": "spi",
+      "frequencyHz": 1000000,
+      "mode": 0,
+      "bitOrder": "msb-first",
+      "chipSelect": "active-low",
+      "mosiBytes": [3, 0, 0, 16, 0, 0],
+      "misoBytes": [0, 0, 0, 0, 170, 85]
+    }
+  },
+  {
+    "id": "spi-mode-3-sensor-transfer",
+    "name": "SPI Mode 3 sensor transfer",
+    "description": "Illustrative sensor exchange with three simultaneous transmit and simulated receive bytes. Command format and response latency are device-specific.",
+    "configuration": {
+      "protocol": "spi",
+      "frequencyHz": 2000000,
+      "mode": 3,
+      "bitOrder": "msb-first",
+      "chipSelect": "active-low",
+      "mosiBytes": [144, 0, 0],
+      "misoBytes": [0, 18, 52]
+    }
+  }
+]

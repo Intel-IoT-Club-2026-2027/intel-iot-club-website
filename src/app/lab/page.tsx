@@ -3,9 +3,11 @@ import { Header } from "@/src/components/Header";
 import { Footer } from "@/src/components/Footer";
 import { Breadcrumbs } from "@/src/components/Breadcrumbs";
 import { TelemetryWaveformInspector } from "@/src/components/TelemetryWaveformInspector";
+import { BusTimingStudioLoader } from "@/src/components/BusTimingStudioLoader";
 import { PinoutVisualizer } from "@/src/components/PinoutVisualizer";
 import { EdgeModelEstimator } from "@/src/components/EdgeModelEstimator";
 import { SensorTimeSeriesStudio, type TelemetrySignalPreset } from "@/src/components/SensorTimeSeriesStudio";
+import { ConvLayerExplorer } from "@/src/components/ConvLayerExplorerWrapper";
 import {
   LabWorkbenchView,
 } from "@/src/components/LabWorkbenchView";
@@ -17,7 +19,7 @@ import telemetrySignalsData from "@/content/telemetry-signals.json";
 export const metadata: Metadata = {
   title: "Hardware Lab & Workbenches",
   description:
-    "Physical microcontrollers, edge compute nodes, sensors, interactive power budget calculators, TinyML memory footprint estimators, sensor FFT spectral analyzers, and workbench instruments at the Intel IoT Club lab.",
+    "Physical microcontrollers, edge compute nodes, sensors, interactive power budget calculators, TinyML memory footprint estimators, sensor FFT spectral analyzers, 2D CNN convolution kernel visualizers, and workbench instruments at the Intel IoT Club lab.",
 };
 
 const inventory = hardwareData as unknown as HardwareItem[];
@@ -75,6 +77,22 @@ export default function LabPage() {
           <TelemetryWaveformInspector />
         </section>
 
+        <section
+          id="bus-timing-studio"
+          aria-labelledby="bus-timing-studio-heading"
+          className="mx-auto px-6 pb-16 max-w-[var(--container-max)]"
+        >
+          <h2 id="bus-timing-studio-heading" className="font-display text-ink text-2xl font-normal mb-2">
+            I2C and SPI bus timing studio
+          </h2>
+          <p className="text-muted text-sm max-w-[var(--measure)] mb-6">
+            Explore simulated bus transactions, inspect sampling and timing,
+            investigate protocol faults, and adapt firmware initialization examples
+            to your hardware.
+          </p>
+          <BusTimingStudioLoader />
+        </section>
+
         {/* Interactive Pinout & Multiplexer Workbench Section */}
         <div className="mx-auto px-6 pb-16 max-w-[var(--container-max)]">
           <PinoutVisualizer />
@@ -96,6 +114,15 @@ export default function LabPage() {
           className="mx-auto px-6 pb-16 max-w-[var(--container-max)]"
         >
           <SensorTimeSeriesStudio presets={telemetrySignals} />
+        </section>
+
+        {/* Interactive 2D Convolution Layer Kernel Activation & Feature Map Visualizer Section */}
+        <section
+          id="conv-layer-explorer"
+          aria-label="Interactive 2D convolution layer kernel activation and feature map visualizer"
+          className="mx-auto px-6 pb-16 max-w-[var(--container-max)]"
+        >
+          <ConvLayerExplorer />
         </section>
 
         {/* Lab Workbench Navigation & Interactive Modules */}
