@@ -6,6 +6,7 @@ import { TelemetryWaveformInspector } from "@/src/components/TelemetryWaveformIn
 import { BusTimingStudioLoader } from "@/src/components/BusTimingStudioLoader";
 import { PinoutVisualizer } from "@/src/components/PinoutVisualizer";
 import { EdgeModelEstimator } from "@/src/components/EdgeModelEstimator";
+import { MqttBrokerSimulator } from "@/src/components/MqttBrokerSimulator";
 import { SensorTimeSeriesStudio, type TelemetrySignalPreset } from "@/src/components/SensorTimeSeriesStudio";
 import { ConvLayerExplorer } from "@/src/components/ConvLayerExplorerWrapper";
 import {
@@ -105,6 +106,25 @@ export default function LabPage() {
           className="mx-auto px-6 pb-16 max-w-[var(--container-max)]"
         >
           <EdgeModelEstimator />
+        </section>
+
+        {/* Interactive MQTT Pub/Sub Broker Hierarchy Simulator & Wildcard Matcher Section */}
+        <section
+          id="mqtt-broker-simulator"
+          aria-label="Interactive MQTT pub-sub broker hierarchy simulator and wildcard topic matcher"
+          className="mx-auto px-6 pb-16 max-w-[var(--container-max)]"
+        >
+          <div className="flex items-center gap-2 mb-3">
+            <span className="font-mono text-xs text-accent">04 protocol simulation</span>
+            <span className="font-mono text-xs text-muted">/ mqtt broker hierarchy &amp; qos</span>
+          </div>
+          <h2 className="font-display text-ink text-2xl font-normal mb-2">
+            MQTT pub/sub broker hierarchy &amp; wildcard matcher
+          </h2>
+          <p className="text-muted text-sm max-w-[var(--measure)] mb-6">
+            Virtual local MQTT broker simulator featuring hierarchical topic tree branch inspection, RFC-compliant single-level (<code className="text-accent">+</code>) and multi-level (<code className="text-accent">#</code>) wildcard filtering, live delivery bus, and QoS 0/1/2 handshake sequence diagrams.
+          </p>
+          <MqttBrokerSimulator />
         </section>
 
         {/* Interactive Sensor Telemetry Time-Series Plot & FFT Spectral Analyzer */}

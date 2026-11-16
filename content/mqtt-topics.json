@@ -1,0 +1,58 @@
+[
+  {
+    "id": "amrita-campus-iot",
+    "name": "Amrita Coimbatore Campus Smart IoT Network",
+    "description": "Distributed environmental sensors, smart energy meters, occupancy radars, and RFID security gateways deployed across Amrita campus academic blocks.",
+    "topics": [
+      { "path": "amrita/coimbatore/hall-1/temperature", "payloadType": "float", "example": "26.4", "unit": "°C" },
+      { "path": "amrita/coimbatore/hall-1/humidity", "payloadType": "float", "example": "65.2", "unit": "%RH" },
+      { "path": "amrita/coimbatore/hall-2/temperature", "payloadType": "float", "example": "24.8", "unit": "°C" },
+      { "path": "amrita/coimbatore/hall-2/humidity", "payloadType": "float", "example": "59.0", "unit": "%RH" },
+      { "path": "amrita/coimbatore/lab-4/power", "payloadType": "float", "example": "1420.8", "unit": "W" },
+      { "path": "amrita/coimbatore/lab-4/occupancy", "payloadType": "boolean", "example": "true", "unit": "state" },
+      { "path": "amrita/coimbatore/gate-1/rfid", "payloadType": "hex", "example": "0x4A81BC9F", "unit": "badge" },
+      { "path": "amrita/coimbatore/substation/grid-voltage", "payloadType": "float", "example": "415.2", "unit": "V" }
+    ],
+    "sampleSubscriptions": [
+      { "filter": "amrita/coimbatore/+/temperature", "description": "Single-level wildcard (+): matches ambient temperature across all campus halls and labs." },
+      { "filter": "amrita/coimbatore/lab-4/#", "description": "Multi-level wildcard (#): captures all telemetry metrics published under lab-4." },
+      { "filter": "amrita/#", "description": "Global wildcard (#): subscribes to the entire university campus MQTT telemetry hierarchy." },
+      { "filter": "amrita/+/+/occupancy", "description": "Multi-tier single-level (+/+): captures real-time room occupancy states across all facilities." }
+    ]
+  },
+  {
+    "id": "smart-agri-mesh",
+    "name": "AgriTech Smart Soil & Micro-Climate Mesh",
+    "description": "Precision agriculture sensor clusters measuring soil volumetric water content, electrical conductivity, ambient photosynthetically active radiation, and automated drip irrigation solenoid valves.",
+    "topics": [
+      { "path": "agri/polyhouse-1/zone-a/soil-moisture", "payloadType": "float", "example": "34.5", "unit": "%" },
+      { "path": "agri/polyhouse-1/zone-a/soil-ec", "payloadType": "float", "example": "1.82", "unit": "dS/m" },
+      { "path": "agri/polyhouse-1/zone-b/soil-moisture", "payloadType": "float", "example": "28.1", "unit": "%" },
+      { "path": "agri/polyhouse-1/weather/par-flux", "payloadType": "float", "example": "850.0", "unit": "µmol/m²/s" },
+      { "path": "agri/polyhouse-1/actuator/irrigation-valve", "payloadType": "boolean", "example": "false", "unit": "relay" },
+      { "path": "agri/polyhouse-2/zone-a/soil-moisture", "payloadType": "float", "example": "41.0", "unit": "%" }
+    ],
+    "sampleSubscriptions": [
+      { "filter": "agri/polyhouse-1/+/soil-moisture", "description": "Single-level wildcard (+): monitors volumetric soil water content across all zone clusters in polyhouse 1." },
+      { "filter": "agri/+/+/soil-moisture", "description": "Double single-level (+/+/): aggregates all soil moisture telemetry from all polyhouses and zones." },
+      { "filter": "agri/polyhouse-1/#", "description": "Multi-level wildcard (#): streams all climate, soil, and solenoid actuator state for polyhouse 1." }
+    ]
+  },
+  {
+    "id": "industrial-scada",
+    "name": "Industrial Motor Testbed & Vibration SCADA",
+    "description": "Shop-floor factory condition monitoring capturing 3-axis triaxial accelerometer vibration, stator winding thermistors, and emergency stop interlocks.",
+    "topics": [
+      { "path": "scada/line-1/pump-a/vibration-rms", "payloadType": "float", "example": "4.2", "unit": "mm/s" },
+      { "path": "scada/line-1/pump-a/bearing-temp", "payloadType": "float", "example": "68.4", "unit": "°C" },
+      { "path": "scada/line-1/pump-b/vibration-rms", "payloadType": "float", "example": "1.8", "unit": "mm/s" },
+      { "path": "scada/line-2/conveyor/drive-current", "payloadType": "float", "example": "18.6", "unit": "A" },
+      { "path": "scada/line-1/safety/estop-tripped", "payloadType": "boolean", "example": "false", "unit": "interlock" }
+    ],
+    "sampleSubscriptions": [
+      { "filter": "scada/line-1/+/vibration-rms", "description": "Single-level wildcard (+): detects vibration anomalies across all pumps on line 1." },
+      { "filter": "scada/+/safety/#", "description": "Scoped multi-level wildcard (+/safety/#): routes all industrial emergency stop events to safety controller." },
+      { "filter": "scada/#", "description": "Root multi-level wildcard (#): streams all industrial telemetry into the central SCADA historian." }
+    ]
+  }
+]
