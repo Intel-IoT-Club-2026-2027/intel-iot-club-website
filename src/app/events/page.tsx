@@ -5,6 +5,7 @@ import { Header } from "@/src/components/Header";
 import { Footer } from "@/src/components/Footer";
 import { Breadcrumbs } from "@/src/components/Breadcrumbs";
 import EventCard, { type EventItem } from "@/src/components/EventCard";
+import { TeamFormationBoard } from "@/src/components/TeamFormationBoard";
 import eventsData from "@/content/events.json";
 
 export default function EventsPage() {
@@ -28,9 +29,17 @@ export default function EventsPage() {
             Technical events &amp; workshops
           </h1>
 
-          <p className="text-muted text-[length:var(--text-body)] leading-[var(--leading-body)] max-w-[var(--measure)] mb-8">
-            Explore upcoming interactive hackathons, hands-on IoT workshops, and guest lectures hosted by the Intel IoT Club at Amrita Coimbatore.
-          </p>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+            <p className="text-muted text-[length:var(--text-body)] leading-[var(--leading-body)] max-w-[var(--measure)]">
+              Explore upcoming interactive hackathons, hands-on IoT workshops, and guest lectures hosted by the Intel IoT Club at Amrita Coimbatore.
+            </p>
+            <a
+              href="#hackathon-squads"
+              className="text-xs font-mono text-accent hover:underline focus-visible:outline-accent inline-flex items-center gap-1.5 whitespace-nowrap self-start sm:self-auto"
+            >
+              <span>Hackathon Team Formation ↓</span>
+            </a>
+          </div>
 
           {/* Tabs */}
           <div className="flex border-b border-border mb-8 gap-6" role="tablist" aria-label="Event filter tabs">
@@ -39,7 +48,7 @@ export default function EventsPage() {
               role="tab"
               aria-selected={activeTab === "upcoming"}
               onClick={() => setActiveTab("upcoming")}
-              className={`pb-3 text-xs font-semibold font-mono border-b-2 transition-colors cursor-pointer ${
+              className={`pb-3 text-xs font-semibold font-mono border-b-2 transition-colors cursor-pointer focus-visible:outline-accent ${
                 activeTab === "upcoming"
                   ? "border-accent text-accent"
                   : "border-transparent text-muted hover:text-ink"
@@ -52,7 +61,7 @@ export default function EventsPage() {
               role="tab"
               aria-selected={activeTab === "concluded"}
               onClick={() => setActiveTab("concluded")}
-              className={`pb-3 text-xs font-semibold font-mono border-b-2 transition-colors cursor-pointer ${
+              className={`pb-3 text-xs font-semibold font-mono border-b-2 transition-colors cursor-pointer focus-visible:outline-accent ${
                 activeTab === "concluded"
                   ? "border-accent text-accent"
                   : "border-transparent text-muted hover:text-ink"
@@ -76,6 +85,15 @@ export default function EventsPage() {
               </p>
             </div>
           )}
+
+          {/* Dedicated Section for Hackathon Team Formation Board */}
+          <section
+            id="hackathon-squads"
+            aria-label="Hackathon team formation and matchmaking"
+            className="mt-20 pt-16 border-t border-border"
+          >
+            <TeamFormationBoard />
+          </section>
         </div>
       </main>
       <Footer />
