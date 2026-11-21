@@ -5,10 +5,11 @@ import { Breadcrumbs } from "@/src/components/Breadcrumbs";
 import { TelemetryWaveformInspector } from "@/src/components/TelemetryWaveformInspector";
 import { BusTimingStudioLoader } from "@/src/components/BusTimingStudioLoader";
 import { PinoutVisualizer } from "@/src/components/PinoutVisualizer";
-import { EdgeModelEstimator } from "@/src/components/EdgeModelEstimator";
-import { PacketInspector } from "@/src/components/PacketInspector";
-import { MqttBrokerSimulator } from "@/src/components/MqttBrokerSimulator";
-import { SensorTimeSeriesStudio, type TelemetrySignalPreset } from "@/src/components/SensorTimeSeriesStudio";
+import { EdgeModelEstimator } from "@/src/components/EdgeModelEstimatorWrapper";
+import { PacketInspector } from "@/src/components/PacketInspectorWrapper";
+import { MqttBrokerSimulator } from "@/src/components/MqttBrokerSimulatorWrapper";
+import { SensorTimeSeriesStudio } from "@/src/components/SensorTimeSeriesStudioWrapper";
+import { type TelemetrySignalPreset } from "@/src/components/SensorTimeSeriesStudio";
 import { ConvLayerExplorer } from "@/src/components/ConvLayerExplorerWrapper";
 import {
   LabWorkbenchView,
