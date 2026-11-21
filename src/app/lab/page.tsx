@@ -114,7 +114,7 @@ export default function LabPage() {
         <section
           id="packet-inspector"
           aria-label="Interactive network protocol payload inspector & packet byte parser"
-          className="mx-auto px-6 pb-16 max-w-[var(--container-max)]"
+          className="mx-auto px-6 pb-16 max-w-[var(--container-max)] overflow-hidden"
         >
           <div className="flex items-center gap-2 mb-3">
             <span className="font-mono text-xs text-accent">03 protocol inspection</span>
@@ -133,7 +133,7 @@ export default function LabPage() {
         <section
           id="mqtt-broker-simulator"
           aria-label="Interactive MQTT pub-sub broker hierarchy simulator and wildcard topic matcher"
-          className="mx-auto px-6 pb-16 max-w-[var(--container-max)]"
+          className="mx-auto px-6 pb-16 max-w-[var(--container-max)] overflow-hidden"
         >
           <div className="flex items-center gap-2 mb-3">
             <span className="font-mono text-xs text-accent">04 protocol simulation</span>

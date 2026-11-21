@@ -264,7 +264,7 @@ export function PacketInspector() {
 
   return (
     <div
-      className="border border-border bg-surface rounded-sm p-6 space-y-6"
+      className="border border-border bg-surface rounded-sm p-4 sm:p-6 space-y-6 overflow-hidden min-w-0"
       data-testid="packet-inspector-workbench"
     >
       {/* Top Header Bar */}
@@ -556,8 +556,8 @@ export function PacketInspector() {
 
             {/* Current Active Byte Inspector Callout */}
             {activeByteHex && activeByteIndex !== null && (
-              <div className="border border-border bg-surface rounded-sm p-3 flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
-                <div className="flex items-center gap-3">
+              <div className="border border-border bg-surface rounded-sm p-3 flex flex-wrap items-center justify-between gap-3 text-xs font-mono min-w-0">
+                <div className="flex flex-wrap items-center gap-2 sm:gap-3">
                   <span className="text-muted">Offset:</span>
                   <span className="text-ink">
                     [{activeByteIndex}] (0x

@@ -677,7 +677,7 @@ export default function MqttBrokerSimulatorView() {
     <div
       role="region"
       aria-label="MQTT Pub/Sub Broker Hierarchy Simulator"
-      className="w-full bg-surface border border-border rounded-[var(--radius-panel)] p-4 sm:p-6 space-y-6 text-ink"
+      className="w-full min-w-0 overflow-hidden bg-surface border border-border rounded-[var(--radius-panel)] p-4 sm:p-6 space-y-6 text-ink"
     >
       {/* Top Banner / Preset & Network Selector */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-border">
@@ -702,7 +702,7 @@ export default function MqttBrokerSimulatorView() {
             id="mqtt-preset-select"
             value={selectedPresetId}
             onChange={(e) => handlePresetChange(e.target.value)}
-            className="bg-bg border border-border text-ink text-xs font-mono rounded-[var(--radius-control)] px-3 py-1.5 focus-visible:outline-accent"
+            className="bg-bg border border-border text-ink text-xs font-mono rounded-[var(--radius-control)] px-3 py-1.5 focus-visible:outline-accent max-w-full truncate"
           >
             {presets.map((preset) => (
               <option key={preset.id} value={preset.id}>
@@ -1180,13 +1180,13 @@ export default function MqttBrokerSimulatorView() {
         </div>
 
         {/* Vector SVG Diagram & Details Drawer */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start min-w-0">
           {/* SVG Diagram Canvas (8 cols) */}
           <div
             tabIndex={0}
             role="region"
             aria-label="QoS packet sequence diagram canvas"
-            className="lg:col-span-8 bg-surface border border-border rounded-[var(--radius-control)] p-4 overflow-x-auto focus-visible:outline-accent"
+            className="lg:col-span-8 min-w-0 w-full bg-surface border border-border rounded-[var(--radius-control)] p-4 overflow-x-auto focus-visible:outline-accent"
           >
             <svg
               viewBox={`0 0 680 ${handshakeFilterQoS === 2 ? 370 : handshakeFilterQoS === 1 ? 250 : 160}`}
