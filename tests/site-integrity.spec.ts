@@ -25,8 +25,10 @@ for (const route of routes) {
     await expect(page.getByRole("main").getByRole("heading", { level: 1 })).toBeVisible();
     if (route !== "/") {
       const breadcrumbs = page.getByRole("navigation", { name: "Breadcrumbs" });
+      // Breadcrumbs label the current (last) path segment, not the whole path.
+      const currentSegment = route.split("/").filter(Boolean).pop() ?? "";
       await expect(breadcrumbs.locator('[aria-current="page"]')).toHaveText(
-        route[1].toUpperCase() + route.slice(2),
+        currentSegment[0].toUpperCase() + currentSegment.slice(1),
       );
       await expect(breadcrumbs.getByRole("link", { name: "Home" })).toHaveAttribute("href", "/");
     }

@@ -16,10 +16,7 @@ export default function VerifyPage() {
     <>
       <Header />
       <main id="main" tabIndex={-1} className="mx-auto px-6 pt-16 pb-24 max-w-[var(--container-max)] min-h-[calc(100vh-16rem)]">
-        <Breadcrumbs
-          pathname="/events/verify"
-          customLabels={{ verify: "Check-in verification" }}
-        />
+        <Breadcrumbs pathname="/events/verify" />
         <header className="border-b border-border pb-8 mb-8">
           <div className="flex items-center gap-2 mb-3">
             <span className="font-mono text-xs text-accent">event operations</span>
