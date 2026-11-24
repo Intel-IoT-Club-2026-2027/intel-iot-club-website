@@ -175,7 +175,14 @@ audit budget was raised from 45s to 120s to cover the expanded lab page.
 - **PR #111 (Issue #102):** Real-time RF mesh network topology and free-space path loss simulator (`MeshTopologyVisualizer.tsx`) on `/lab` (`@pranavprasad25`) — merged after local conflict resolution.
 - **PR #112 (Issue #101):** Interactive network protocol payload inspector and packet byte parser (`PacketInspector.tsx`) on `/lab` (`@ithyaash3090`) — merged after local conflict resolution.
 - **PR #113 (Issue #97):** Interactive sensor calibration studio and transfer function curve fitting playground (`SensorCalibrationStudio.tsx`) on `/lab` (`@AnonymoushackDwrks`) — merged after removing `mytask.md` and `design_system.txt` and resolving the lab page conflict.
-- **Issue #105:** Attendee check-in verification portal and digital QR code scanner (`EventCheckinScanner.tsx`) on `/events/verify` (`@kiruthika-dsa`) — still in progress; not part of this merge batch.
+- **Issue #105:** Attendee check-in verification portal and digital QR code scanner (`EventCheckinScanner.tsx`) on `/events/verify` (`@kiruthika-dsa`) — completed and closed; implemented in its own `main` commit (`feat(events): add attendee check-in verification portal (issue #105)`). Supports `?id=` verification, manual ID entry, camera/image QR scanning, persisted check-ins, and manifest stats.
+
+### Remaining Issues Closed (Task Completion Audit)
+- **Issue #64:** Events operations portal — work was already delivered in `main` by PR #73; issue closed with a completion comment.
+- **Issue #85:** Event registration modal, RSVP workflow and attendee pass generator — work was already delivered in `main` by PR #94; issue closed with a completion comment.
+- **Issue #114:** I2C/SPI bus timing studio — work was already delivered in `main` by PR #132; issue closed with a completion comment.
+- **Issue #105:** Completed as a separate `main` commit after the check-in portal was implemented and verified; issue closed with a completion comment. No open issues remain.
+- **E2E stabilization:** axe scans now use a 120s timeout (previously 30s, causing timeouts under load), and the clipboard test observes the transient acknowledgement before clicking while verifying the copied report text.
 
 ---
 
