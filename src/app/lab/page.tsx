@@ -5,10 +5,12 @@ import { Breadcrumbs } from "@/src/components/Breadcrumbs";
 import { TelemetryWaveformInspector } from "@/src/components/TelemetryWaveformInspector";
 import { BusTimingStudioLoader } from "@/src/components/BusTimingStudioLoader";
 import { PinoutVisualizer } from "@/src/components/PinoutVisualizer";
-import { EdgeModelEstimator } from "@/src/components/EdgeModelEstimator";
+import { EdgeModelEstimator } from "@/src/components/EdgeModelEstimatorWrapper";
+import { PacketInspector } from "@/src/components/PacketInspectorWrapper";
 import { MeshTopologyVisualizer } from "@/src/components/MeshTopologyVisualizer";
-import { MqttBrokerSimulator } from "@/src/components/MqttBrokerSimulator";
-import { SensorTimeSeriesStudio, type TelemetrySignalPreset } from "@/src/components/SensorTimeSeriesStudio";
+import { MqttBrokerSimulator } from "@/src/components/MqttBrokerSimulatorWrapper";
+import { SensorTimeSeriesStudio } from "@/src/components/SensorTimeSeriesStudioWrapper";
+import { type TelemetrySignalPreset } from "@/src/components/SensorTimeSeriesStudio";
 import { ConvLayerExplorer } from "@/src/components/ConvLayerExplorerWrapper";
 import {
   LabWorkbenchView,
@@ -21,7 +23,7 @@ import telemetrySignalsData from "@/content/telemetry-signals.json";
 export const metadata: Metadata = {
   title: "Hardware Lab & Workbenches",
   description:
-    "Physical microcontrollers, edge compute nodes, sensors, interactive power budget calculators, TinyML memory footprint estimators, RF mesh network topology simulators, MQTT pub/sub broker simulators, sensor FFT spectral analyzers, 2D CNN convolution kernel visualizers, and workbench instruments at the Intel IoT Club lab.",
+    "Physical microcontrollers, edge compute nodes, sensors, interactive power budget calculators, TinyML memory footprint estimators, RF mesh network topology simulators, network protocol payload inspectors, MQTT pub/sub broker simulators, sensor FFT spectral analyzers, 2D CNN convolution kernel visualizers, and workbench instruments at the Intel IoT Club lab.",
 };
 
 const inventory = hardwareData as unknown as HardwareItem[];
@@ -109,10 +111,29 @@ export default function LabPage() {
           <EdgeModelEstimator />
         </section>
 
+        {/* Interactive Protocol Packet Inspector & Hex Parser */}
+        <section
+          id="packet-inspector"
+          aria-label="Interactive network protocol payload inspector & packet byte parser"
+          className="mx-auto px-6 pb-16 max-w-[var(--container-max)] overflow-hidden"
+        >
+          <div className="flex items-center gap-2 mb-3">
+            <span className="font-mono text-xs text-accent">03 protocol inspection</span>
+            <span className="font-mono text-xs text-muted">/ binary packet byte parser</span>
+          </div>
+          <h2 className="font-display text-ink text-2xl font-normal mb-2">
+            Network protocol payload inspector
+          </h2>
+          <p className="text-muted text-sm max-w-[var(--measure)] mb-6">
+            Inspect raw hexadecimal byte streams, analyze bitfields and header flags, decode MQTT, CoAP, BLE, LoRaWAN, and Modbus frames, or paste custom firmware packets for real-time validation.
+          </p>
+          <PacketInspector />
+        </section>
+
         {/* RF Mesh Network Topology & Path Loss Simulator */}
         <section
           aria-label="RF mesh network topology & path loss simulator"
-          className="mx-auto px-6 pb-16 max-w-[var(--container-max)]"
+          className="mx-auto px-6 pb-16 max-w-[var(--container-max)] overflow-hidden"
         >
           <div className="flex items-center gap-2 mb-3">
             <span className="font-mono text-xs text-accent">04 rf propagation</span>
@@ -131,7 +152,7 @@ export default function LabPage() {
         <section
           id="mqtt-broker-simulator"
           aria-label="Interactive MQTT pub-sub broker hierarchy simulator and wildcard topic matcher"
-          className="mx-auto px-6 pb-16 max-w-[var(--container-max)]"
+          className="mx-auto px-6 pb-16 max-w-[var(--container-max)] overflow-hidden"
         >
           <div className="flex items-center gap-2 mb-3">
             <span className="font-mono text-xs text-accent">04 protocol simulation</span>
