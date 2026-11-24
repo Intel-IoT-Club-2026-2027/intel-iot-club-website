@@ -1,0 +1,35 @@
+[
+  {
+    "id": "dc-motor-speed",
+    "name": "DC Brushless Motor Speed Controller (RPM)",
+    "plantType": "first-order-delay",
+    "unit": "RPM",
+    "targetSetpoint": 2400,
+    "timeConstantTau": 0.45,
+    "systemGainK": 1.0,
+    "defaultGains": { "kp": 1.8, "ki": 2.5, "kd": 0.08 },
+    "description": "High-inertia flywheel brushless motor with back-EMF feedback."
+  },
+  {
+    "id": "temperature-chamber",
+    "name": "IoT Thermal Calibration Chamber (\u00b0C)",
+    "plantType": "thermal-lag",
+    "unit": "\u00b0C",
+    "targetSetpoint": 65.0,
+    "timeConstantTau": 2.2,
+    "systemGainK": 0.8,
+    "defaultGains": { "kp": 3.2, "ki": 0.6, "kd": 0.4 },
+    "description": "Slow thermal response system with significant heat dissipation lag."
+  },
+  {
+    "id": "quadcopter-pitch",
+    "name": "Quadcopter Pitch Angle Stabilizer (Degrees)",
+    "plantType": "second-order-oscillator",
+    "unit": "\u00b0",
+    "targetSetpoint": 15.0,
+    "timeConstantTau": 0.15,
+    "systemGainK": 1.2,
+    "defaultGains": { "kp": 4.5, "ki": 0.2, "kd": 0.85 },
+    "description": "Fast-responding oscillatory aerodynamic airframe requiring aggressive derivative damping."
+  }
+]

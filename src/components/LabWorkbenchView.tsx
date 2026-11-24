@@ -1,13 +1,22 @@
 "use client";
 
 import React, { useState, useSyncExternalStore, useRef, useCallback } from "react";
-import { PowerBudgetCalculator } from "@/src/components/PowerBudgetCalculator";
+import dynamic from "next/dynamic";
+
+const PowerBudgetCalculator = dynamic(
+  () => import("@/src/components/PowerBudgetCalculator").then((m) => m.PowerBudgetCalculator),
+  { ssr: false }
+);
 import {
   LabInventoryGrid,
   type HardwareItem,
   type ProjectReference,
 } from "./LabInventoryGrid";
-import { LabKitConfigurator } from "./LabKitConfigurator";
+
+const LabKitConfigurator = dynamic(
+  () => import("./LabKitConfigurator").then((m) => m.LabKitConfigurator),
+  { ssr: false }
+);
 import { LabActiveLoans } from "./LabActiveLoans";
 import { LabLoanModal, type LabLoanRecord, LAB_LOANS_STORAGE_KEY } from "./LabLoanModal";
 
