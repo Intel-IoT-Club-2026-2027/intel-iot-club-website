@@ -1,0 +1,58 @@
+[
+  {
+    "id": "sobel-horizontal",
+    "name": "Horizontal Edge Detection (Sobel-X)",
+    "category": "Edge Filtering",
+    "kernelSize": 3,
+    "weights": [
+      [-1, 0, 1],
+      [-2, 0, 2],
+      [-1, 0, 1]
+    ],
+    "bias": 0,
+    "divisor": 1,
+    "description": "Highlights vertical boundaries and contrast changes across columns."
+  },
+  {
+    "id": "sobel-vertical",
+    "name": "Vertical Edge Detection (Sobel-Y)",
+    "category": "Edge Filtering",
+    "kernelSize": 3,
+    "weights": [
+      [-1, -2, -1],
+      [0, 0, 0],
+      [1, 2, 1]
+    ],
+    "bias": 0,
+    "divisor": 1,
+    "description": "Highlights horizontal gradients and surface orientation changes."
+  },
+  {
+    "id": "gaussian-blur",
+    "name": "Gaussian Spatial Smoothing (Low-Pass Filter)",
+    "category": "Denoising",
+    "kernelSize": 3,
+    "weights": [
+      [1, 2, 1],
+      [2, 4, 2],
+      [1, 2, 1]
+    ],
+    "bias": 0,
+    "divisor": 16,
+    "description": "Suppresses sensor thermal shot noise and high-frequency pixel jitter."
+  },
+  {
+    "id": "sharpen-ridge",
+    "name": "Laplacian Ridge & High-Pass Sharpening",
+    "category": "Feature Enhancement",
+    "kernelSize": 3,
+    "weights": [
+      [0, -1, 0],
+      [-1, 5, -1],
+      [0, -1, 0]
+    ],
+    "bias": 0,
+    "divisor": 1,
+    "description": "Sharpens sensor edges and accents micro-texture details."
+  }
+]

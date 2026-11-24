@@ -3,23 +3,29 @@ import { Header } from "@/src/components/Header";
 import { Footer } from "@/src/components/Footer";
 import { Breadcrumbs } from "@/src/components/Breadcrumbs";
 import { TelemetryWaveformInspector } from "@/src/components/TelemetryWaveformInspector";
+import { BusTimingStudioLoader } from "@/src/components/BusTimingStudioLoader";
 import { PinoutVisualizer } from "@/src/components/PinoutVisualizer";
 import { EdgeModelEstimator } from "@/src/components/EdgeModelEstimator";
 import { MeshTopologyVisualizer } from "@/src/components/MeshTopologyVisualizer";
+import { MqttBrokerSimulator } from "@/src/components/MqttBrokerSimulator";
+import { SensorTimeSeriesStudio, type TelemetrySignalPreset } from "@/src/components/SensorTimeSeriesStudio";
+import { ConvLayerExplorer } from "@/src/components/ConvLayerExplorerWrapper";
 import {
   LabWorkbenchView,
 } from "@/src/components/LabWorkbenchView";
 import { type HardwareItem, type ProjectReference } from "@/src/components/LabInventoryGrid";
 import hardwareData from "@/content/hardware.json";
 import projectsData from "@/content/projects.json";
+import telemetrySignalsData from "@/content/telemetry-signals.json";
 
 export const metadata: Metadata = {
   title: "Hardware Lab & Workbenches",
   description:
-    "Physical microcontrollers, edge compute nodes, sensors, interactive power budget calculators, TinyML memory footprint estimators, RF mesh network topology simulators, and workbench instruments at the Intel IoT Club lab.",
+    "Physical microcontrollers, edge compute nodes, sensors, interactive power budget calculators, TinyML memory footprint estimators, RF mesh network topology simulators, MQTT pub/sub broker simulators, sensor FFT spectral analyzers, 2D CNN convolution kernel visualizers, and workbench instruments at the Intel IoT Club lab.",
 };
 
 const inventory = hardwareData as unknown as HardwareItem[];
+const telemetrySignals = telemetrySignalsData as unknown as TelemetrySignalPreset[];
 const projectsList: ProjectReference[] = (
   projectsData as Array<{ id: string; title: string }>
 ).map((p) => ({
@@ -73,6 +79,22 @@ export default function LabPage() {
           <TelemetryWaveformInspector />
         </section>
 
+        <section
+          id="bus-timing-studio"
+          aria-labelledby="bus-timing-studio-heading"
+          className="mx-auto px-6 pb-16 max-w-[var(--container-max)]"
+        >
+          <h2 id="bus-timing-studio-heading" className="font-display text-ink text-2xl font-normal mb-2">
+            I2C and SPI bus timing studio
+          </h2>
+          <p className="text-muted text-sm max-w-[var(--measure)] mb-6">
+            Explore simulated bus transactions, inspect sampling and timing,
+            investigate protocol faults, and adapt firmware initialization examples
+            to your hardware.
+          </p>
+          <BusTimingStudioLoader />
+        </section>
+
         {/* Interactive Pinout & Multiplexer Workbench Section */}
         <div className="mx-auto px-6 pb-16 max-w-[var(--container-max)]">
           <PinoutVisualizer />
@@ -103,6 +125,43 @@ export default function LabPage() {
             Real-time multi-hop wireless link analysis using the Friis transmission formula. Drag nodes to inspect live RSSI, toggle router offline states to trigger dynamic self-healing rerouting, and animate telemetry packet hops to edge gateways.
           </p>
           <MeshTopologyVisualizer />
+        </section>
+
+        {/* Interactive MQTT Pub/Sub Broker Hierarchy Simulator & Wildcard Matcher Section */}
+        <section
+          id="mqtt-broker-simulator"
+          aria-label="Interactive MQTT pub-sub broker hierarchy simulator and wildcard topic matcher"
+          className="mx-auto px-6 pb-16 max-w-[var(--container-max)]"
+        >
+          <div className="flex items-center gap-2 mb-3">
+            <span className="font-mono text-xs text-accent">04 protocol simulation</span>
+            <span className="font-mono text-xs text-muted">/ mqtt broker hierarchy &amp; qos</span>
+          </div>
+          <h2 className="font-display text-ink text-2xl font-normal mb-2">
+            MQTT pub/sub broker hierarchy &amp; wildcard matcher
+          </h2>
+          <p className="text-muted text-sm max-w-[var(--measure)] mb-6">
+            Virtual local MQTT broker simulator featuring hierarchical topic tree branch inspection, RFC-compliant single-level (<code className="text-accent">+</code>) and multi-level (<code className="text-accent">#</code>) wildcard filtering, live delivery bus, and QoS 0/1/2 handshake sequence diagrams.
+          </p>
+          <MqttBrokerSimulator />
+        </section>
+
+        {/* Interactive Sensor Telemetry Time-Series Plot & FFT Spectral Analyzer */}
+        <section
+          id="sensor-fft-studio"
+          aria-label="Interactive sensor telemetry time-series plot and FFT spectral frequency analyzer"
+          className="mx-auto px-6 pb-16 max-w-[var(--container-max)]"
+        >
+          <SensorTimeSeriesStudio presets={telemetrySignals} />
+        </section>
+
+        {/* Interactive 2D Convolution Layer Kernel Activation & Feature Map Visualizer Section */}
+        <section
+          id="conv-layer-explorer"
+          aria-label="Interactive 2D convolution layer kernel activation and feature map visualizer"
+          className="mx-auto px-6 pb-16 max-w-[var(--container-max)]"
+        >
+          <ConvLayerExplorer />
         </section>
 
         {/* Lab Workbench Navigation & Interactive Modules */}
