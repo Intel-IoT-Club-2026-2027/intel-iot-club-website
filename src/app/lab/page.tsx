@@ -14,6 +14,7 @@ import { MqttBrokerSimulator } from "@/src/components/MqttBrokerSimulatorWrapper
 import { SensorTimeSeriesStudio } from "@/src/components/SensorTimeSeriesStudioWrapper";
 import { type TelemetrySignalPreset } from "@/src/components/SensorTimeSeriesStudio";
 import { SensorCalibrationStudio } from "@/src/components/SensorCalibrationStudio";
+import { InterruptSimulator } from "@/src/components/InterruptSimulator";
 import { PidTuningStudio } from "@/src/components/PidTuningStudio";
 import { ConvLayerExplorer } from "@/src/components/ConvLayerExplorerWrapper";
 import {
@@ -27,7 +28,7 @@ import telemetrySignalsData from "@/content/telemetry-signals.json";
 export const metadata: Metadata = {
   title: "Hardware Lab & Workbenches",
   description:
-    "Physical microcontrollers, edge compute nodes, sensors, interactive power budget calculators, TinyML memory footprint estimators, RF mesh network topology simulators, network protocol payload inspectors, MQTT pub/sub broker simulators, sensor calibration and FFT spectral analyzers, PID controller tuning studios, 2D CNN convolution kernel visualizers, and workbench instruments at the Intel IoT Club lab.",
+    "Physical microcontrollers, edge compute nodes, sensors, interactive power budget calculators, TinyML memory footprint estimators, RF mesh network topology simulators, network protocol payload inspectors, MQTT pub/sub broker simulators, sensor calibration and FFT spectral analyzers, interrupt latency simulators, PID controller tuning studios, 2D CNN convolution kernel visualizers, and workbench instruments at the Intel IoT Club lab.",
 };
 
 const inventory = hardwareData as unknown as HardwareItem[];
@@ -203,6 +204,14 @@ export default function LabPage() {
           className="mx-auto px-6 pb-16 max-w-[var(--container-max)]"
         >
           <PidTuningStudio />
+        </section>
+
+        {/* Interactive Microcontroller Interrupt Latency & Nested ISR Simulator */}
+        <section
+          aria-label="Microcontroller interrupt latency and nested ISR execution simulator"
+          className="mx-auto px-6 pb-16 max-w-[var(--container-max)]"
+        >
+          <InterruptSimulator />
         </section>
 
         {/* Lab Workbench Navigation & Interactive Modules */}

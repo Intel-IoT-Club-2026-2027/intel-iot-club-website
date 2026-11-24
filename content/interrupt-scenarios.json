@@ -1,0 +1,65 @@
+[
+  {
+    "id": "motor-encoder-vs-telemetry",
+    "title": "High-Speed Motor Encoder vs UART Logging",
+    "mcuArchitecture": "ARM Cortex-M4",
+    "clockFrequencyMhz": 168,
+    "contextSwitchCycles": 12,
+    "interrupts": [
+      {
+        "id": "irq-timer",
+        "name": "TIM1 Emergency E-Stop",
+        "preemptionPriority": 0,
+        "subPriority": 0,
+        "durationUs": 8,
+        "triggerAtUs": 15,
+        "description": "Over-current PWM shutdown."
+      },
+      {
+        "id": "irq-gpio",
+        "name": "EXTI0 Motor Encoder",
+        "preemptionPriority": 1,
+        "subPriority": 0,
+        "durationUs": 25,
+        "triggerAtUs": 10,
+        "description": "Optical encoder PID."
+      },
+      {
+        "id": "irq-uart",
+        "name": "USART1 Telemetry RX",
+        "preemptionPriority": 2,
+        "subPriority": 1,
+        "durationUs": 60,
+        "triggerAtUs": 5,
+        "description": "DMA telemetry."
+      }
+    ]
+  },
+  {
+    "id": "tail-chaining-demo",
+    "title": "Hardware Tail-Chaining Demo",
+    "mcuArchitecture": "ARM Cortex-M3/M4",
+    "clockFrequencyMhz": 72,
+    "contextSwitchCycles": 12,
+    "interrupts": [
+      {
+        "id": "irq-adc",
+        "name": "ADC Conversion IRQ",
+        "preemptionPriority": 1,
+        "subPriority": 0,
+        "durationUs": 20,
+        "triggerAtUs": 5,
+        "description": "Pressure transducer."
+      },
+      {
+        "id": "irq-i2c",
+        "name": "I2C Transaction IRQ",
+        "preemptionPriority": 1,
+        "subPriority": 1,
+        "durationUs": 30,
+        "triggerAtUs": 15,
+        "description": "6-cycle tail-chain."
+      }
+    ]
+  }
+]
