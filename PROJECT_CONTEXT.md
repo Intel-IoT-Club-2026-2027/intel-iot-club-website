@@ -65,6 +65,10 @@ pnpm verify:docs  # Markdown structure, local relative links, and spelling check
 pnpm build        # Production Next.js build (12+ routes prerendered)
 ```
 
+The final merge batch also ran the task-specific gates: `pnpm test:budget`,
+`pnpm test:budget:unit`, `pnpm test:a11y`, and `pnpm test:e2e`. The accessibility
+audit budget was raised from 45s to 120s to cover the expanded lab page.
+
 ---
 
 ## 5. Contributor Roster (10 Active Members)
@@ -166,12 +170,12 @@ pnpm build        # Production Next.js build (12+ routes prerendered)
 - **PR #108 (Issue #100):** Interactive trainee milestone completion tracker and capstone submission dashboard (`TraineeProgressDashboard.tsx`) on `/programme` (`@inigar23`)
 - **PR #110 (Issue #99):** Interactive bill of materials (BOM) cost and component procurement explorer (`ProjectBomEstimator.tsx`) with CSV export on `/projects` (`@sujan28-rgb`)
 
-### Day 6 In-Progress & Changes Requested
-- **PR #109 (Issue #104):** Automated WCAG AA accessibility audit CLI and static route contrast validator (`check-a11y-audit.mjs` & CI gate) (`@pramitm1910-droid`) — *Reviewed, changes requested: Rebase onto main to resolve EventCard heading conflict*.
-- **PR #111 (Issue #102):** Real-time RF mesh network topology and free-space path loss simulator (`MeshTopologyVisualizer.tsx`) on `/lab` (`@pranavprasad25`) — *Reviewed, changes requested: Rebase onto main to resolve lab tab & status token conflicts*.
-- **PR #112 (Issue #101):** Interactive network protocol payload inspector and packet byte parser (`PacketInspector.tsx`) on `/lab` (`@ithyaash3090`) — *Reviewed, changes requested: Rebase onto main to resolve lab page tab conflict*.
-- **PR #113 (Issue #97):** Interactive sensor calibration studio and transfer function curve fitting playground (`SensorCalibrationStudio.tsx`) on `/lab` (`@AnonymoushackDwrks`) — *Reviewed, changes requested: Remove extraneous root scratch files `mytask.md` and `design_system.txt`, rebase onto main to resolve lab page conflict*.
-- **Issue #105:** Attendee check-in verification portal and digital QR code scanner (`EventCheckinScanner.tsx`) on `/events/verify` (`@kiruthika-dsa`) — *In progress*.
+### Day 6 Follow-up Merges (Completed)
+- **PR #109 (Issue #104):** Automated WCAG AA accessibility audit CLI and static route contrast validator (`check-a11y-audit.mjs` & CI gate) (`@pramitm1910-droid`) — merged.
+- **PR #111 (Issue #102):** Real-time RF mesh network topology and free-space path loss simulator (`MeshTopologyVisualizer.tsx`) on `/lab` (`@pranavprasad25`) — merged after local conflict resolution.
+- **PR #112 (Issue #101):** Interactive network protocol payload inspector and packet byte parser (`PacketInspector.tsx`) on `/lab` (`@ithyaash3090`) — merged after local conflict resolution.
+- **PR #113 (Issue #97):** Interactive sensor calibration studio and transfer function curve fitting playground (`SensorCalibrationStudio.tsx`) on `/lab` (`@AnonymoushackDwrks`) — merged after removing `mytask.md` and `design_system.txt` and resolving the lab page conflict.
+- **Issue #105:** Attendee check-in verification portal and digital QR code scanner (`EventCheckinScanner.tsx`) on `/events/verify` (`@kiruthika-dsa`) — still in progress; not part of this merge batch.
 
 ---
 
@@ -190,8 +194,24 @@ The project is scheduled for completion across the next 4–5 sprints (Sprints 7
 
 ---
 
+### Sprint 7 Final Integration (All Merged)
+- **PR #114 (Issue #114):** I2C and SPI bus timing studio (`BusTimingStudio.tsx`) on `/lab` (`@sujaikarthick17`) — merged as PR #132.
+- **PR #115 (Issue #115):** 2D convolution layer kernel activation and feature map visualizer (`ConvLayerExplorer.tsx`) on `/lab` (`@bavanvrmk`) — merged as PR #129.
+- **PR #116 (Issue #116):** Interrupt latency and nested ISR execution simulator (`InterruptSimulator.tsx`) on `/lab` (`@S-Trishala`) — merged as PR #130.
+- **PR #117 (Issue #117):** Wing competency radar and skill self-assessment matrix (`WingCompetencyRadar.tsx`) on `/wings` (`@inigar23`) — merged as PR #126.
+- **PR #118 (Issue #118):** PCB trace width and current carrying capacity calculator (`PcbTraceCalculator.tsx`) on `/lab` (`@sujan28-rgb`) — merged as PR #131.
+- **PR #119 (Issue #119):** PID controller tuning studio (`PidTuningStudio.tsx`) on `/lab` (`@AnonymoushackDwrks`) — merged as PR #125.
+- **PR #120 (Issue #120):** Sensor telemetry time-series and FFT spectral analyzer (`SensorTimeSeriesStudio.tsx`) on `/lab` (`@ithyaash3090`) — merged as PR #124.
+- **PR #121 (Issue #121):** MQTT pub-sub broker hierarchy simulator (`MqttBrokerSimulator.tsx`) on `/lab` (`@pranavprasad25`) — merged as PR #127.
+- **PR #122 (Issue #122):** Resilient error boundary and telemetry debug drawer (`ErrorBoundary.tsx`, `CrashTelemetryDrawer.tsx`) (`@pramitm1910-droid`) — merged as PR #128 after reverting contributor dependency upgrades and keeping Next.js 16.4.0.
+- **PR #123 (Issue #123):** Hackathon team formation board (`TeamFormationBoard.tsx`) on `/events` (`@kiruthika-dsa`) — merged as PR #133.
+- Final integration fixes kept the lab's dynamic import boundaries, moved PID and interrupt simulators behind lazy loaders to stay inside the budget, tokenized hardcoded colors, fixed duplicate landmarks and mobile overflow, and made the team board tests wait for hydration.
+- All nine formerly open PRs (#111, #112, #113, #125, #126, #128, #130, #131, #133) are merged into `main`; no pull requests remain open.
+
+---
+
 ## 12. Remaining Sprints Roadmap (4-5 Sprints to Full Production Launch)
-- **Sprint 7 (Current):** Deep interactive hardware/bus simulators, DSP frequency analysis, error boundary telemetry, and team matchmaking board.
+- **Sprint 7 (Complete):** Deep interactive hardware/bus simulators, DSP frequency analysis, error boundary telemetry, and team matchmaking board.
 - **Sprint 8:** Industrial IoT protocols, ROS2 and robotics kinematic explorer, edge computer vision pipeline, and live project demo playground.
 - **Sprint 9:** Interactive in-browser firmware compilation (WASM), digital twin device fleet simulator, and automated performance gates.
 - **Sprint 10:** Global fuzzy client-side search across notes/projects/tools, interactive 3D lab environment walkthrough, and background sync.
