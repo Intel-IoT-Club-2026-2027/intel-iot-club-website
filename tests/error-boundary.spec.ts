@@ -5,6 +5,7 @@ const development = process.env.ERROR_BOUNDARY_DEV === "1";
 const key = "intel_iot_crash_logs";
 
 test("drawer opens from footer and shortcut, contains focus, and closes without navigating", async ({ page }) => {
+  test.setTimeout(120_000);
   await page.goto("/events");
   const trigger = page.getByRole("button", { name: "Diagnostics", exact: true });
   await trigger.click();

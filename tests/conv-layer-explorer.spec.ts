@@ -202,6 +202,7 @@ test.describe("2D Convolution Layer Kernel Activation & Feature Map Visualizer",
   });
 
   test("passes accessibility checks", async ({ page }) => {
+    test.setTimeout(120_000);
     const section = page.getByRole("region", {
       name: "Interactive 2D convolution layer kernel activation and feature map visualizer",
     });

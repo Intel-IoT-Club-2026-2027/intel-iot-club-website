@@ -55,9 +55,11 @@ export function CopyButton({
     if (success) {
       setCopied(true);
       if (timeoutRef.current) clearTimeout(timeoutRef.current);
+      // Keep the acknowledgement long enough to be observed on slow workers
+      // and mobile emulation without leaving it sticking around indefinitely.
       timeoutRef.current = setTimeout(() => {
         setCopied(false);
-      }, 2000);
+      }, 4000);
     }
   }, [textToCopy]);
 

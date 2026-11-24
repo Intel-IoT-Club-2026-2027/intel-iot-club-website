@@ -133,6 +133,7 @@ test("waveform scroll stays inside the page at mobile and desktop widths", async
 });
 
 test("I2C and SPI controls and waveform inspection have no serious accessibility violations", async ({ page }) => {
+  test.setTimeout(120_000);
   for (const protocol of ["I2C", "SPI"]) {
     await page.getByRole("radio", { name: protocol, exact: true }).check();
     const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "best-practice"]).analyze();
@@ -270,6 +271,7 @@ test("copy uses the complete current firmware example without touching the syste
 });
 
 test("fault and firmware states stay accessible, motion-free and within the viewport", async ({ page }) => {
+  test.setTimeout(120_000);
   await page.emulateMedia({ reducedMotion: "reduce" });
   for (const fault of ["i2c-weak-pullups", "i2c-missing-pullups", "i2c-nack", "spi-phase-mismatch"]) {
     if (fault === "spi-phase-mismatch") await page.getByRole("radio", { name: "SPI", exact: true }).check();

@@ -133,8 +133,16 @@ test.describe("PCB Trace Width & Current Carrying Capacity IPC-2152 Calculator",
 
     const copyBtn = section.getByRole("button", { name: /Copy Report/i });
     await expect(copyBtn).toBeVisible();
-    await copyBtn.click();
 
-    await expect(section.getByText("Copied!")).toBeVisible();
+    // Start observing before the click so a brief transient acknowledgement
+    // cannot be missed while the browser is busy with parallel workers.
+    const acknowledgement = page.waitForFunction(() =>
+      document.querySelector("#pcb-trace-calculator")?.textContent?.includes("Copied!") ?? false,
+    null, { timeout: 10_000 });
+    await copyBtn.click();
+    await acknowledgement;
+
+    await expect.poll(() => page.evaluate(() => navigator.clipboard.readText()))
+      .toContain("IPC-2152 PCB Trace Report");
   });
 });

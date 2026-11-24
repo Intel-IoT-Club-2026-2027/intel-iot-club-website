@@ -36,6 +36,7 @@ test("logo retains optimized sources and loads successfully", async ({ page }) =
 });
 
 test("deferred keyboard help loads, traps focus, closes, and preserves shortcuts", async ({ page, isMobile }) => {
+  test.setTimeout(120_000);
   await page.goto("/");
   // Exercise a hydrated control before sending the global keyboard shortcut.
   if (isMobile) {

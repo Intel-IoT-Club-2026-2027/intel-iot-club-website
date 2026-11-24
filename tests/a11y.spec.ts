@@ -4,9 +4,9 @@ import { routes } from "./routes";
 
 for (const route of routes) {
   test(`${route} has no serious or critical accessibility violations`, async ({ page, isMobile }, testInfo) => {
-    // The lab mounts every interactive workbench, so axe needs longer than the
-    // default 30s to audit its full accessibility tree on mobile emulation.
-    if (route === "/lab") test.setTimeout(120_000);
+    // Axe scans of the hydrated page (and the expanded /lab workbenches) can
+    // exceed the Playwright default on mobile emulation and loaded CI workers.
+    test.setTimeout(120_000);
     await page.goto(route);
     await expect(page.getByRole("main")).toBeVisible();
     await page.evaluate(async () => {

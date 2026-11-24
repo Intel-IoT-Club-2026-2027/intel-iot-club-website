@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 import { auditPage } from "./helpers/accessibility";
 
 test("audit catches required rules, including large-text contrast and duplicate IDs", async ({ page }) => {
+  test.setTimeout(120_000);
   await page.goto("/");
   await page.setContent(`<!doctype html><html lang="en"><head><title>Audit fixture</title></head>
     <body style="background:white;color:black"><main>

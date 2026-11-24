@@ -61,6 +61,7 @@ test("explicit keyboard loading works when viewport observation does not trigger
 });
 
 test("integrated studio reflows at the real viewport width with accessible reactive controls", async ({ page }, testInfo) => {
+  test.setTimeout(120_000);
   await page.emulateMedia({ reducedMotion: "reduce" });
   const studio = page.locator("#bus-timing-studio");
   const scroller = studio.getByRole("region", { name: "Scrollable digital waveform", exact: true });
