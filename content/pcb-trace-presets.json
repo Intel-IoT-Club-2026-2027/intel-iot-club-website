@@ -1,0 +1,42 @@
+[
+  {
+    "id": "esp32-rf-power-rail",
+    "name": "ESP32-S3 3.3V RF Power Rail (Surge Current)",
+    "currentAmps": 0.5,
+    "tempRiseC": 10.0,
+    "copperWeightOz": 1.0,
+    "traceLengthMm": 45.0,
+    "layer": "external",
+    "description": "3.3V rail feeding Wi-Fi/BLE power amplifier bursts during calibration."
+  },
+  {
+    "id": "stepper-motor-phase",
+    "name": "NEMA 17 Stepper Motor Phase Drive Line",
+    "currentAmps": 2.0,
+    "tempRiseC": 20.0,
+    "copperWeightOz": 2.0,
+    "traceLengthMm": 80.0,
+    "layer": "external",
+    "description": "High-current H-bridge drive traces requiring thick 2 oz copper pour."
+  },
+  {
+    "id": "usb-c-vbus",
+    "name": "USB-C VBUS 5V Power Delivery Track",
+    "currentAmps": 1.5,
+    "tempRiseC": 15.0,
+    "copperWeightOz": 1.0,
+    "traceLengthMm": 30.0,
+    "layer": "internal",
+    "description": "Internal power plane trace with reduced heat dissipation compared to outer air."
+  },
+  {
+    "id": "i2c-signal-trace",
+    "name": "I2C SDA/SCL High-Density Signal Trace",
+    "currentAmps": 0.01,
+    "tempRiseC": 2.0,
+    "copperWeightOz": 1.0,
+    "traceLengthMm": 60.0,
+    "layer": "external",
+    "description": "Minimum-width signal trace constrained by fab house clearance rules (6 mil)."
+  }
+]

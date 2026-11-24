@@ -15,6 +15,7 @@ import { SensorTimeSeriesStudio } from "@/src/components/SensorTimeSeriesStudioW
 import { type TelemetrySignalPreset } from "@/src/components/SensorTimeSeriesStudio";
 import { SensorCalibrationStudio } from "@/src/components/SensorCalibrationStudio";
 import { InterruptSimulator } from "@/src/components/InterruptSimulator";
+import { PcbTraceCalculator } from "@/src/components/PcbTraceCalculator";
 import { PidTuningStudio } from "@/src/components/PidTuningStudio";
 import { ConvLayerExplorer } from "@/src/components/ConvLayerExplorerWrapper";
 import {
@@ -28,7 +29,7 @@ import telemetrySignalsData from "@/content/telemetry-signals.json";
 export const metadata: Metadata = {
   title: "Hardware Lab & Workbenches",
   description:
-    "Physical microcontrollers, edge compute nodes, sensors, interactive power budget calculators, TinyML memory footprint estimators, RF mesh network topology simulators, network protocol payload inspectors, MQTT pub/sub broker simulators, sensor calibration and FFT spectral analyzers, interrupt latency simulators, PID controller tuning studios, 2D CNN convolution kernel visualizers, and workbench instruments at the Intel IoT Club lab.",
+    "Physical microcontrollers, edge compute nodes, sensors, interactive power budget calculators, IPC-2152 PCB trace width calculators, TinyML memory footprint estimators, RF mesh network topology simulators, network protocol payload inspectors, MQTT pub/sub broker simulators, sensor calibration and FFT spectral analyzers, interrupt latency simulators, PID controller tuning studios, 2D CNN convolution kernel visualizers, and workbench instruments at the Intel IoT Club lab.",
 };
 
 const inventory = hardwareData as unknown as HardwareItem[];
@@ -212,6 +213,15 @@ export default function LabPage() {
           className="mx-auto px-6 pb-16 max-w-[var(--container-max)]"
         >
           <InterruptSimulator />
+        </section>
+
+        {/* Interactive PCB Trace Width & Current Carrying Capacity IPC-2152 Calculator Section */}
+        <section
+          id="pcb-trace-calculator"
+          aria-label="Interactive PCB trace width and current carrying capacity IPC-2152 calculator"
+          className="mx-auto px-6 pb-16 max-w-[var(--container-max)]"
+        >
+          <PcbTraceCalculator />
         </section>
 
         {/* Lab Workbench Navigation & Interactive Modules */}
