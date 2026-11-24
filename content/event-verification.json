@@ -1,0 +1,54 @@
+[
+  {
+    "attendeeId": "TOT-2026-HACK-1042",
+    "name": "Kiruthika M",
+    "rollNo": "26BCSE101",
+    "email": "kiruthika@amrita.edu",
+    "eventTitle": "Edge AI & TinyML 24-Hour Hackathon",
+    "category": "Hackathon",
+    "track": "Advanced: TinyML & RTOS Task Synchronization",
+    "wing": "Physical AI",
+    "registeredAt": "2026-10-16T18:30:00Z",
+    "checkedIn": false,
+    "checkInTime": null
+  },
+  {
+    "attendeeId": "TOT-2026-HACK-1187",
+    "name": "Pranav Prasad",
+    "rollNo": "26BCSE142",
+    "email": "pranav@amrita.edu",
+    "eventTitle": "Edge AI & ROS2 Autonomous Systems Hackathon 2026",
+    "category": "Hackathon",
+    "track": "Advanced: ROS2 Navigation & OpenVINO Inference",
+    "wing": "AI & Software",
+    "registeredAt": "2026-10-17T09:20:00Z",
+    "checkedIn": false,
+    "checkInTime": null
+  },
+  {
+    "attendeeId": "TOT-2026-WORK-2089",
+    "name": "Bavan Vijaya Raja",
+    "rollNo": "26BCSE204",
+    "email": "bavan@amrita.edu",
+    "eventTitle": "Hands-On Sensor Interfacing with ESP32-S3",
+    "category": "Workshop",
+    "track": "Beginner: Sensor Interfacing & Microcontrollers",
+    "wing": "AI & Software",
+    "registeredAt": "2026-10-16T19:00:00Z",
+    "checkedIn": true,
+    "checkInTime": "2026-10-21T09:15:00Z"
+  },
+  {
+    "attendeeId": "TOT-2026-WORK-2140",
+    "name": "Sujaikarthick R",
+    "rollNo": "26ECE118",
+    "email": "sujai@amrita.edu",
+    "eventTitle": "TinyML on ESP32 Hands-on Lab",
+    "category": "Workshop",
+    "track": "Intermediate: Quantized Inference on Microcontrollers",
+    "wing": "Physical AI",
+    "registeredAt": "2026-10-18T11:45:00Z",
+    "checkedIn": true,
+    "checkInTime": "2026-10-22T14:05:00Z"
+  }
+]

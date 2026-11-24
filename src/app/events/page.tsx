@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { Header } from "@/src/components/Header";
 import { Footer } from "@/src/components/Footer";
 import { Breadcrumbs } from "@/src/components/Breadcrumbs";
@@ -20,6 +21,12 @@ export default function EventsPage() {
       <main id="main" tabIndex={-1}>
         <div className="mx-auto px-6 pt-16 pb-24 max-w-[var(--container-max)]">
           <Breadcrumbs pathname="/events" />
+          <Link
+            href="/events/verify"
+            className="inline-block font-mono text-xs text-accent hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-[var(--radius-control)] mb-6"
+          >
+            Organizer check-in portal →
+          </Link>
           <div className="flex items-center gap-2 mb-3">
             <span className="font-mono text-xs text-accent">05 events</span>
             <span className="font-mono text-xs text-muted">/ workshops &amp; hackathons</span>
