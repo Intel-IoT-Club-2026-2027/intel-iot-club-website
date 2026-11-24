@@ -14,9 +14,9 @@ import { MqttBrokerSimulator } from "@/src/components/MqttBrokerSimulatorWrapper
 import { SensorTimeSeriesStudio } from "@/src/components/SensorTimeSeriesStudioWrapper";
 import { type TelemetrySignalPreset } from "@/src/components/SensorTimeSeriesStudio";
 import { SensorCalibrationStudio } from "@/src/components/SensorCalibrationStudio";
-import { InterruptSimulator } from "@/src/components/InterruptSimulator";
+import { InterruptSimulatorLoader } from "@/src/components/InterruptSimulatorLoader";
 import { PcbTraceCalculator } from "@/src/components/PcbTraceCalculator";
-import { PidTuningStudio } from "@/src/components/PidTuningStudio";
+import { PidTuningStudioLoader } from "@/src/components/PidTuningStudioLoader";
 import { ConvLayerExplorer } from "@/src/components/ConvLayerExplorerWrapper";
 import {
   LabWorkbenchView,
@@ -200,20 +200,14 @@ export default function LabPage() {
         </section>
 
         {/* PID Controller Tuning Studio */}
-        <section
-          aria-label="PID controller tuning studio"
-          className="mx-auto px-6 pb-16 max-w-[var(--container-max)]"
-        >
-          <PidTuningStudio />
-        </section>
+        <div className="mx-auto px-6 pb-16 max-w-[var(--container-max)]">
+          <PidTuningStudioLoader />
+        </div>
 
         {/* Interactive Microcontroller Interrupt Latency & Nested ISR Simulator */}
-        <section
-          aria-label="Microcontroller interrupt latency and nested ISR execution simulator"
-          className="mx-auto px-6 pb-16 max-w-[var(--container-max)]"
-        >
-          <InterruptSimulator />
-        </section>
+        <div className="mx-auto px-6 pb-16 max-w-[var(--container-max)]">
+          <InterruptSimulatorLoader />
+        </div>
 
         {/* Interactive PCB Trace Width & Current Carrying Capacity IPC-2152 Calculator Section */}
         <section

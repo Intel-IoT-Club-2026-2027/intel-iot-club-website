@@ -1080,7 +1080,7 @@ export default function MqttBrokerSimulatorView() {
                     key={sub.id}
                     className={`p-2.5 rounded-[var(--radius-control)] border transition-all ${
                       wasDelivered
-                        ? "bg-[var(--accent-dim)] border-accent shadow-[0_0_12px_rgba(74,158,191,0.25)]"
+                        ? "bg-[var(--accent-dim)] border-accent"
                         : sub.active
                         ? "bg-surface border-border"
                         : "bg-surface/40 border-border/40 opacity-60"

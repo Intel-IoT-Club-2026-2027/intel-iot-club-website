@@ -432,7 +432,7 @@ export function InterruptSimulator() {
       >
         <div className={PANEL_BOX}>
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4">
-            <div className="flex items-center gap-3">
+            <div className="flex min-w-0 flex-wrap items-center gap-2 sm:gap-3">
               <button
                 type="button"
                 onClick={() => setIsPlaying(!isPlaying)}

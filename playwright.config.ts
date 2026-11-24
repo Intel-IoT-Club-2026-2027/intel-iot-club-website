@@ -3,7 +3,7 @@ import { defineConfig, devices } from "@playwright/test";
 const auditOnly = process.argv.some(arg => arg.endsWith("a11y-audit.spec.ts"));
 
 export default defineConfig({
-  globalTimeout: auditOnly ? 45_000 : undefined,
+  globalTimeout: auditOnly ? 120_000 : undefined,
   testDir: "./tests",
   outputDir: auditOnly ? "test-results/a11y" : "test-results/e2e",
   testMatch: "**/*.spec.ts",

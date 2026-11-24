@@ -457,9 +457,9 @@ function Toggle({ id, checked, onChange, label }: ToggleProps) {
 
 function StabilityBadge({ stability }: { stability: PerfMetrics["stability"] }) {
   const map = {
-    stable: { color: "#22c55e", label: "STABLE & DAMPED" },
-    underdamped: { color: "#eab308", label: "UNDERDAMPED (Oscillatory)" },
-    unstable: { color: "#ef4444", label: "UNSTABLE (Divergent)" },
+    stable: { color: "var(--status-safe)", label: "STABLE & DAMPED" },
+    underdamped: { color: "var(--status-warning)", label: "UNDERDAMPED (Oscillatory)" },
+    unstable: { color: "var(--status-danger)", label: "UNSTABLE (Divergent)" },
   };
   const { color, label } = map[stability];
   return (

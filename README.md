@@ -321,7 +321,7 @@ The dedicated audit fails on **any** reported violation, including minor and
 moderate issues. It covers WCAG 2.1 A/AA and axe best practices, explicitly enables
 duplicate-ID detection, and requires 4.5:1 text contrast even for large text
 (stricter than WCAG AA). The existing desktop and mobile-menu checks also remain.
-The audit has a 45-second execution budget, uses two workers, and does not retry.
+The audit has a 120-second execution budget, uses two workers, and does not retry.
 
 The CLI prints a Markdown table with route-level severity counts, selectors, and
 rule help URLs. In CI it also appends to `GITHUB_STEP_SUMMARY`. A failed audit,

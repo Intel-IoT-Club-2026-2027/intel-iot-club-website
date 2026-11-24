@@ -346,7 +346,7 @@ export function TeamFormationBoard() {
   });
 
   return (
-    <div className="w-full">
+    <div className="w-full" data-hydrated={isClient ? "true" : "false"}>
       {/* Header & Pitch action */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
         <div>

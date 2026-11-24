@@ -12,6 +12,8 @@ test.describe("Hackathon Team Formation Board & Skill Matchmaking Portal", () =>
     await expect(
       page.getByRole("heading", { name: "Hackathon team formation & skill matchmaking" })
     ).toBeVisible();
+    // The board is server-rendered; wait for hydration before driving its controls.
+    await expect(page.locator('[data-hydrated="true"]')).toBeVisible();
   });
 
   test("renders initial board with preset teams and recruitment statuses", async ({ page }) => {
