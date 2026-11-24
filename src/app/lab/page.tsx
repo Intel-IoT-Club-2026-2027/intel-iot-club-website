@@ -11,6 +11,7 @@ import { MeshTopologyVisualizer } from "@/src/components/MeshTopologyVisualizer"
 import { MqttBrokerSimulator } from "@/src/components/MqttBrokerSimulatorWrapper";
 import { SensorTimeSeriesStudio } from "@/src/components/SensorTimeSeriesStudioWrapper";
 import { type TelemetrySignalPreset } from "@/src/components/SensorTimeSeriesStudio";
+import { SensorCalibrationStudio } from "@/src/components/SensorCalibrationStudio";
 import { ConvLayerExplorer } from "@/src/components/ConvLayerExplorerWrapper";
 import {
   LabWorkbenchView,
@@ -23,7 +24,7 @@ import telemetrySignalsData from "@/content/telemetry-signals.json";
 export const metadata: Metadata = {
   title: "Hardware Lab & Workbenches",
   description:
-    "Physical microcontrollers, edge compute nodes, sensors, interactive power budget calculators, TinyML memory footprint estimators, RF mesh network topology simulators, network protocol payload inspectors, MQTT pub/sub broker simulators, sensor FFT spectral analyzers, 2D CNN convolution kernel visualizers, and workbench instruments at the Intel IoT Club lab.",
+    "Physical microcontrollers, edge compute nodes, sensors, interactive power budget calculators, TinyML memory footprint estimators, RF mesh network topology simulators, network protocol payload inspectors, MQTT pub/sub broker simulators, sensor calibration and FFT spectral analyzers, 2D CNN convolution kernel visualizers, and workbench instruments at the Intel IoT Club lab.",
 };
 
 const inventory = hardwareData as unknown as HardwareItem[];
@@ -183,6 +184,14 @@ export default function LabPage() {
           className="mx-auto px-6 pb-16 max-w-[var(--container-max)]"
         >
           <ConvLayerExplorer />
+        </section>
+
+        {/* Sensor Calibration Studio */}
+        <section
+          aria-label="Sensor calibration studio"
+          className="mx-auto px-6 pb-16 max-w-[var(--container-max)]"
+        >
+          <SensorCalibrationStudio />
         </section>
 
         {/* Lab Workbench Navigation & Interactive Modules */}
