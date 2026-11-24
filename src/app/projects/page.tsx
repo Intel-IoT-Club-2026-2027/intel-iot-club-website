@@ -1,3 +1,5 @@
+
+import { ErrorBoundary } from "@/src/components/ErrorBoundary";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Header } from "@/src/components/Header";
@@ -90,7 +92,7 @@ export default function ProjectsPage() {
           />
 
           <section id="bom-explorer" className="mt-20 pt-12 border-t border-border">
-            <ProjectBomEstimator />
+            <ErrorBoundary workbenchName="Project Bom Estimator"><ProjectBomEstimator /></ErrorBoundary>
           </section>
         </div>
       </main>

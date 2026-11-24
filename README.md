@@ -335,3 +335,38 @@ CI runs the dedicated accessibility step after building and installing Chromium,
 then runs the remaining browser tests. Regression fixtures verify that the audit
 actually detects the required rules, including duplicate IDs and large-text
 contrast failures.
+
+## Workbench recovery and local diagnostics
+
+Interactive workbenches have individual client error boundaries. A rendering error
+shows an inline recovery panel while the surrounding page stays available. Reset
+remounts that tool and discards its unsaved component state; it does not delete
+saved browser data. Event-handler, timer, and asynchronous errors need explicit
+handling by their owning tool; React boundaries do not catch those errors.
+
+Open Application diagnostics from the footer or with `Ctrl+Shift+D`. Escape closes
+it and returns focus to the opener. This is a local diagnostic tool, not an
+authenticated admin area. Crash records remain in `sessionStorage` under
+`intel_iot_crash_logs`, with an in-memory fallback when storage is unavailable.
+The latest 20 distinct workbench/route/error-message combinations are retained;
+repeated errors replace the previous matching record. Closing the browser tab
+ends the stored session. No diagnostic data is uploaded.
+
+The storage inspector displays app keys beginning with `intel_iot_` or
+`intel-iot-club:`. Clear removes only the selected item and notifies existing
+storage subscribers. Refresh updates the inspector after same-tab changes.
+Exports include these saved values, which can include attendee personal data;
+review the downloaded JSON before sharing it in an issue.
+
+The synthetic error button is available only in development. Run recovery tests
+on desktop and a 360px mobile viewport with:
+
+```bash
+pnpm exec playwright test --config=playwright.error-boundary.config.ts
+```
+
+After `pnpm build`, production drawer, storage, accessibility, and export tests
+also run with `pnpm exec playwright test tests/error-boundary.spec.ts`.
+Development-only crash tests are skipped in that production run.
+The dedicated recovery config uses webpack with the same Tailwind loader as
+Turbopack. The standard `pnpm build` command continues to use Turbopack.
