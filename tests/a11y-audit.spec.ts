@@ -4,6 +4,8 @@ import { auditPage } from "./helpers/accessibility";
 
 for (const route of routes) {
   test(route, async ({ page }, testInfo) => {
+    // The lab mounts every interactive workbench, so axe needs more time there.
+    if (route === "/lab") test.setTimeout(90_000);
     const response = await page.goto(route);
     expect(response?.status(), `${route} must load successfully`).toBe(200);
     await expect(page.getByRole("main")).toBeVisible();

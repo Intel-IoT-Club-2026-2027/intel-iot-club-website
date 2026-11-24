@@ -1,3 +1,5 @@
+
+import { ErrorBoundary } from "@/src/components/ErrorBoundary";
 import type { Metadata } from "next";
 import { Header } from "@/src/components/Header";
 import { Footer } from "@/src/components/Footer";
@@ -31,13 +33,13 @@ export default function ProgrammePage() {
 
           <StageList />
 
-          <StageChecklist />
+          <ErrorBoundary workbenchName="Stage Checklist"><StageChecklist /></ErrorBoundary>
 
-          <TraineeRoadmap />
+          <ErrorBoundary workbenchName="Trainee Roadmap"><TraineeRoadmap /></ErrorBoundary>
 
-          <StageDiagnosticQuiz />
+          <ErrorBoundary workbenchName="Stage Diagnostic Quiz"><StageDiagnosticQuiz /></ErrorBoundary>
 
-          <TraineeProgressDashboard />
+          <ErrorBoundary workbenchName="Trainee Progress Dashboard"><TraineeProgressDashboard /></ErrorBoundary>
         </div>
       </main>
       <Footer />

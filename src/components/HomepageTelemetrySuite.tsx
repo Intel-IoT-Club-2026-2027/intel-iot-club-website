@@ -1,5 +1,7 @@
 "use client";
 
+import { ErrorBoundary } from "@/src/components/ErrorBoundary";
+
 import React, { useState } from "react";
 import { LiveTelemetryStream } from "./LiveTelemetryStream";
 import { TelemetryWaveformInspector } from "./TelemetryWaveformInspector";
@@ -57,9 +59,9 @@ export function HomepageTelemetrySuite() {
 
       {/* Render Active View */}
       {activeView === "stream" ? (
-        <LiveTelemetryStream />
+        <ErrorBoundary key="stream" workbenchName="Live Telemetry Stream"><LiveTelemetryStream /></ErrorBoundary>
       ) : (
-        <TelemetryWaveformInspector />
+        <ErrorBoundary key="oscilloscope" workbenchName="Telemetry Waveform Inspector"><TelemetryWaveformInspector /></ErrorBoundary>
       )}
     </div>
   );

@@ -1,0 +1,244 @@
+[
+  {
+    "id": "mqtt-publish-qos1",
+    "name": "MQTT v3.1.1 PUBLISH (QoS 1)",
+    "protocol": "MQTT",
+    "standard": "OASIS MQTT v3.1.1 §3.3",
+    "summary": "Telemetry data publication with delivery acknowledgment (QoS 1) and packet identifier.",
+    "rawHex": "32 17 00 0B 73 65 6E 73 6F 72 2F 74 65 6D 70 00 01 7B 22 74 22 3A 32 34 7D",
+    "fields": [
+      {
+        "name": "Fixed Header: Control Packet Type & Flags",
+        "byteRange": [0, 0],
+        "value": "0x32 (PUBLISH, DUP=0, QoS=1, RETAIN=0)",
+        "description": "Bits 7-4: 0011 (PUBLISH), Bit 3: DUP flag (0), Bits 2-1: QoS level 1 (01), Bit 0: Retain flag (0)."
+      },
+      {
+        "name": "Remaining Length",
+        "byteRange": [1, 1],
+        "value": "0x17 (23 bytes)",
+        "description": "Variable-byte integer defining the length of the remaining packet payload."
+      },
+      {
+        "name": "Topic Name Length",
+        "byteRange": [2, 3],
+        "value": "0x000B (11 bytes)",
+        "description": "Two-byte big-endian integer specifying the length of the UTF-8 topic string."
+      },
+      {
+        "name": "Topic Name String",
+        "byteRange": [4, 14],
+        "value": "\"sensor/temp\"",
+        "description": "UTF-8 encoded destination topic hierarchy for routing to edge brokers."
+      },
+      {
+        "name": "Packet Identifier",
+        "byteRange": [15, 16],
+        "value": "0x0001 (1)",
+        "description": "Two-byte message ID required for QoS 1 PUBACK confirmation handshake."
+      },
+      {
+        "name": "Application Payload",
+        "byteRange": [17, 24],
+        "value": "{\"t\":24}",
+        "description": "JSON sensor reading payload (ambient temperature in degrees Celsius)."
+      }
+    ]
+  },
+  {
+    "id": "coap-get-confirmable",
+    "name": "CoAP GET /telemetry (Confirmable)",
+    "protocol": "CoAP",
+    "standard": "IETF RFC 7252 §3",
+    "summary": "Constrained Application Protocol confirmable GET request targeting a sensor resource.",
+    "rawHex": "40 01 1A 2B B9 74 65 6C 65 6D 65 74 72 79",
+    "fields": [
+      {
+        "name": "CoAP Header (Ver, Type, Token Length)",
+        "byteRange": [0, 0],
+        "value": "0x40 (Ver=1, Type=CON, TKL=0)",
+        "description": "Bits 7-6: Version 1, Bits 5-4: Confirmable message (00), Bits 3-0: Token length (0 bytes)."
+      },
+      {
+        "name": "Method Code",
+        "byteRange": [1, 1],
+        "value": "0x01 (0.01 GET)",
+        "description": "Class 0, Detail 01 representing the RESTful HTTP GET method equivalent."
+      },
+      {
+        "name": "Message ID",
+        "byteRange": [2, 3],
+        "value": "0x1A2B (6699)",
+        "description": "16-bit network byte order message identifier for deduplication and ACK matching."
+      },
+      {
+        "name": "Uri-Path Option Header",
+        "byteRange": [4, 4],
+        "value": "0xB9 (Delta=11, Len=9)",
+        "description": "Option 11 (Uri-Path) delta encoding with a 9-byte option string length."
+      },
+      {
+        "name": "Uri-Path Option Value",
+        "byteRange": [5, 13],
+        "value": "\"telemetry\"",
+        "description": "UTF-8 string specifying the target resource path on the CoAP server."
+      }
+    ]
+  },
+  {
+    "id": "ble-adv-ind",
+    "name": "BLE 5.0 ADV_IND Beacon",
+    "protocol": "BLE",
+    "standard": "Bluetooth Core v5.0 Vol 6 Part B",
+    "summary": "Connectable undirected advertising event carrying device flags, 16-bit Service UUID, and node metadata.",
+    "rawHex": "02 01 06 03 03 AA FE 0A 09 69 6F 74 2D 6E 6F 64 65 31",
+    "fields": [
+      {
+        "name": "Flags AD Structure Length",
+        "byteRange": [0, 0],
+        "value": "0x02 (2 bytes)",
+        "description": "Specifies total bytes following in this Advertising Data record (Type + Flags)."
+      },
+      {
+        "name": "Flags AD Type",
+        "byteRange": [1, 1],
+        "value": "0x01 (Flags)",
+        "description": "Standard Bluetooth SIG AD Type 0x01 denoting GAP Discoverability flags."
+      },
+      {
+        "name": "Flags Bitmask Value",
+        "byteRange": [2, 2],
+        "value": "0x06 (LE General Discoverable, BR/EDR Not Supported)",
+        "description": "Bit 1: LE General Discoverable Mode, Bit 2: BR/EDR Not Supported (BLE-only node)."
+      },
+      {
+        "name": "Service UUID AD Structure Length",
+        "byteRange": [3, 3],
+        "value": "0x03 (3 bytes)",
+        "description": "Specifies 3 remaining bytes in this record (Type + 16-bit UUID)."
+      },
+      {
+        "name": "Service UUID AD Type",
+        "byteRange": [4, 4],
+        "value": "0x03 (Complete List of 16-bit Service Class UUIDs)",
+        "description": "Indicates the advertisement contains complete 16-bit service identifiers."
+      },
+      {
+        "name": "Service UUID (Little-Endian)",
+        "byteRange": [5, 6],
+        "value": "0xFEAA (Eddystone / IoT Sensor Beacon)",
+        "description": "16-bit Bluetooth SIG assigned UUID for open beacon sensor telemetry."
+      },
+      {
+        "name": "Local Name AD Structure Length",
+        "byteRange": [7, 7],
+        "value": "0x0A (10 bytes)",
+        "description": "Specifies 10 bytes following (Type + 9-character device name)."
+      },
+      {
+        "name": "Local Name AD Type",
+        "byteRange": [8, 8],
+        "value": "0x09 (Complete Local Name)",
+        "description": "Bluetooth SIG AD Type 0x09 denoting the human-readable advertising device name."
+      },
+      {
+        "name": "Device Local Name",
+        "byteRange": [9, 17],
+        "value": "\"iot-node1\"",
+        "description": "UTF-8 plain text string identifying the hardware test node."
+      }
+    ]
+  },
+  {
+    "id": "lorawan-uplink-unconfirmed",
+    "name": "LoRaWAN v1.0.3 Unconfirmed Data Up",
+    "protocol": "LoRaWAN",
+    "standard": "LoRaWAN Regional Parameters & Spec v1.0.3",
+    "summary": "Sub-GHz long-range uplink transmission containing device network address, frame counter, and payload.",
+    "rawHex": "40 26 01 11 A0 00 02 00 01 48 65 6C 6C 6F 38 4B",
+    "fields": [
+      {
+        "name": "MAC Header (MHDR)",
+        "byteRange": [0, 0],
+        "value": "0x40 (Unconfirmed Data Up, Major=0)",
+        "description": "Bits 7-5: 010 (Unconfirmed Data Up), Bits 4-2: Reserved (000), Bits 1-0: LoRaWAN R1 (00)."
+      },
+      {
+        "name": "Device Address (DevAddr)",
+        "byteRange": [1, 4],
+        "value": "0xA0110126 (NetID: 0x13, NwkAddr: 0x0111A0)",
+        "description": "32-bit network address assigned during ABP activation or OTAA join accept."
+      },
+      {
+        "name": "Frame Control (FCtrl)",
+        "byteRange": [5, 5],
+        "value": "0x00 (ADR=0, ADRACKReq=0, ACK=0, FOptsLen=0)",
+        "description": "Uplink frame control flags regulating adaptive data rate and piggybacked MAC commands."
+      },
+      {
+        "name": "Frame Counter (FCnt)",
+        "byteRange": [6, 7],
+        "value": "0x0002 (Uplink Sequence #2)",
+        "description": "16-bit sequence number used to prevent replay attacks and track packet drop rates."
+      },
+      {
+        "name": "Frame Port (FPort)",
+        "byteRange": [8, 8],
+        "value": "0x01 (Application Telemetry Port 1)",
+        "description": "Multiplexing port dividing network management (Port 0) from application traffic."
+      },
+      {
+        "name": "Frame Payload (FRMPayload)",
+        "byteRange": [9, 13],
+        "value": "\"Hello\" (5 bytes)",
+        "description": "Application telemetry bytes (typically AES-128 encrypted in production networks)."
+      },
+      {
+        "name": "Message Integrity Code (MIC)",
+        "byteRange": [14, 15],
+        "value": "0x4B38 (AES-CMAC Verification Token)",
+        "description": "Cryptographic checksum computed over the packet header and payload."
+      }
+    ]
+  },
+  {
+    "id": "modbus-rtu-read",
+    "name": "Modbus RTU Read Holding Registers",
+    "protocol": "Modbus",
+    "standard": "Modbus Application Protocol Spec v1.1b3",
+    "summary": "Industrial RS-485 serial master query requesting 3 analog sensor input registers from slave node 1.",
+    "rawHex": "01 03 00 6B 00 03 76 87",
+    "fields": [
+      {
+        "name": "Slave Address",
+        "byteRange": [0, 0],
+        "value": "0x01 (Node 1)",
+        "description": "Single-byte address designating target field instrument on the 2-wire RS-485 bus."
+      },
+      {
+        "name": "Function Code",
+        "byteRange": [1, 1],
+        "value": "0x03 (Read Holding Registers)",
+        "description": "Command requesting read access to contiguous 16-bit holding registers (4x reference)."
+      },
+      {
+        "name": "Starting Address",
+        "byteRange": [2, 3],
+        "value": "0x006B (Register 107 / 40108)",
+        "description": "Two-byte zero-based offset of the first register requested by the PLC master."
+      },
+      {
+        "name": "Quantity of Registers",
+        "byteRange": [4, 5],
+        "value": "0x0003 (3 Registers / 6 Bytes)",
+        "description": "Number of consecutive 16-bit registers to read (Registers 107, 108, 109)."
+      },
+      {
+        "name": "CRC-16 Checksum",
+        "byteRange": [6, 7],
+        "value": "0x8776 (Modbus CRC-16 polynomial 0xA001)",
+        "description": "Cyclic Redundancy Check error-detecting code transmitted low-byte first."
+      }
+    ]
+  }
+]

@@ -1,0 +1,31 @@
+[
+  {
+    "id": "smart-agriculture-mesh",
+    "name": "Smart Agriculture Multi-Hop Soil Grid",
+    "frequencyMhz": 868,
+    "txPowerDbm": 14,
+    "rxSensitivityDbm": -120,
+    "nodes": [
+      { "id": "gateway", "label": "Edge Gateway", "role": "coordinator", "x": 50, "y": 50, "batteryPct": 100 },
+      { "id": "node-1", "label": "Orchard Sector A", "role": "router", "x": 180, "y": 90, "batteryPct": 88 },
+      { "id": "node-2", "label": "Greenhouse Relay", "role": "router", "x": 160, "y": 240, "batteryPct": 75 },
+      { "id": "node-3", "label": "Soil Moisture Probe 1", "role": "end_device", "x": 320, "y": 70, "batteryPct": 92 },
+      { "id": "node-4", "label": "Weather Station", "role": "end_device", "x": 340, "y": 220, "batteryPct": 64 }
+    ],
+    "description": "868 MHz long-range mesh covering a 500m agricultural field with 2 relay routers."
+  },
+  {
+    "id": "indoor-industrial-thread",
+    "name": "Industrial Automation 2.4 GHz Thread Mesh",
+    "frequencyMhz": 2400,
+    "txPowerDbm": 4,
+    "rxSensitivityDbm": -95,
+    "nodes": [
+      { "id": "gateway", "label": "OT Border Router", "role": "coordinator", "x": 60, "y": 150, "batteryPct": 100 },
+      { "id": "node-1", "label": "Motor Controller 1", "role": "router", "x": 190, "y": 70, "batteryPct": 100 },
+      { "id": "node-2", "label": "Conveyor Belt Monitor", "role": "router", "x": 200, "y": 230, "batteryPct": 100 },
+      { "id": "node-3", "label": "Vibration Sensor B1", "role": "end_device", "x": 350, "y": 140, "batteryPct": 58 }
+    ],
+    "description": "2.4 GHz low-latency IEEE 802.15.4 mesh across a CNC machining floor."
+  }
+]

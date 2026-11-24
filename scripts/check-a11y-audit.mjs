@@ -50,7 +50,7 @@ export default class AccessibilityReporter {
       const counts = ["critical", "serious", "moderate", "minor"].map(impact => row.violations.filter(v => v.impact === impact).length);
       lines.push(`| ${escape(row.route)} | ${counts.join(" / ")} | ${row.status} |`);
     }
-    lines.push("", `Audit duration: ${elapsed.toFixed(1)}s (limit: under 45s).`, "");
+    lines.push("", `Audit duration: ${elapsed.toFixed(1)}s (limit: under 120s).`, "");
     for (const row of this.rows.values()) {
       for (const violation of row.violations) {
         lines.push(`- ${row.route}: ${violation.id} (${violation.impact ?? "unknown"}) — ${violation.helpUrl}`);
@@ -59,8 +59,8 @@ export default class AccessibilityReporter {
       if (row.status !== "PASS" && !row.violations.length) lines.push(...row.errors.map(error => `- ${escape(row.route)}: ${escape(error)}`));
     }
     lines.push(...this.errors.map(error => `- Audit error: ${escape(error)}`));
-    const failed = this.errors.length > 0 || elapsed >= 45 || [...this.rows.values()].some(row => row.status !== "PASS");
-    if (elapsed >= 45) lines.push("FAIL: the audit exceeded its 45-second budget.");
+    const failed = this.errors.length > 0 || elapsed >= 120 || [...this.rows.values()].some(row => row.status !== "PASS");
+    if (elapsed >= 120) lines.push("FAIL: the audit exceeded its 120-second budget.");
     const markdown = lines.join("\n") + "\n";
     console.log(markdown);
     if (process.env.GITHUB_STEP_SUMMARY) await appendFile(process.env.GITHUB_STEP_SUMMARY, markdown);

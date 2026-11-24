@@ -45,7 +45,7 @@ test("missing results, skipped routes, runtime errors, and time-budget overruns 
   assert.deepEqual(await reporter().onEnd({ status: "passed" }), { status: "failed" });
   const slow = reporter();
   slow.onTestEnd(routeTest, result());
-  slow.started = slow.ended - 45_000;
+  slow.started = slow.ended - 120_000;
   assert.deepEqual(await slow.onEnd({ status: "passed" }), { status: "failed" });
   const error = new AccessibilityReporter();
   error.onError({ message: "Server failed" });

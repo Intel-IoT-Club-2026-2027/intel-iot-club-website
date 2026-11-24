@@ -1,3 +1,5 @@
+
+import { ErrorBoundary } from "@/src/components/ErrorBoundary";
 import type { Metadata } from "next";
 import { Header } from "@/src/components/Header";
 import { Footer } from "@/src/components/Footer";
@@ -5,9 +7,16 @@ import { Breadcrumbs } from "@/src/components/Breadcrumbs";
 import { TelemetryWaveformInspector } from "@/src/components/TelemetryWaveformInspector";
 import { BusTimingStudioLoader } from "@/src/components/BusTimingStudioLoader";
 import { PinoutVisualizer } from "@/src/components/PinoutVisualizer";
-import { EdgeModelEstimator } from "@/src/components/EdgeModelEstimator";
-import { MqttBrokerSimulator } from "@/src/components/MqttBrokerSimulator";
-import { SensorTimeSeriesStudio, type TelemetrySignalPreset } from "@/src/components/SensorTimeSeriesStudio";
+import { EdgeModelEstimator } from "@/src/components/EdgeModelEstimatorWrapper";
+import { PacketInspector } from "@/src/components/PacketInspectorWrapper";
+import { MeshTopologyVisualizer } from "@/src/components/MeshTopologyVisualizer";
+import { MqttBrokerSimulator } from "@/src/components/MqttBrokerSimulatorWrapper";
+import { SensorTimeSeriesStudio } from "@/src/components/SensorTimeSeriesStudioWrapper";
+import { type TelemetrySignalPreset } from "@/src/components/SensorTimeSeriesStudio";
+import { SensorCalibrationStudio } from "@/src/components/SensorCalibrationStudio";
+import { InterruptSimulatorLoader } from "@/src/components/InterruptSimulatorLoader";
+import { PcbTraceCalculator } from "@/src/components/PcbTraceCalculator";
+import { PidTuningStudioLoader } from "@/src/components/PidTuningStudioLoader";
 import { ConvLayerExplorer } from "@/src/components/ConvLayerExplorerWrapper";
 import {
   LabWorkbenchView,
@@ -20,7 +29,7 @@ import telemetrySignalsData from "@/content/telemetry-signals.json";
 export const metadata: Metadata = {
   title: "Hardware Lab & Workbenches",
   description:
-    "Physical microcontrollers, edge compute nodes, sensors, interactive power budget calculators, TinyML memory footprint estimators, sensor FFT spectral analyzers, 2D CNN convolution kernel visualizers, and workbench instruments at the Intel IoT Club lab.",
+    "Physical microcontrollers, edge compute nodes, sensors, interactive power budget calculators, IPC-2152 PCB trace width calculators, TinyML memory footprint estimators, RF mesh network topology simulators, network protocol payload inspectors, MQTT pub/sub broker simulators, sensor calibration and FFT spectral analyzers, interrupt latency simulators, PID controller tuning studios, 2D CNN convolution kernel visualizers, and workbench instruments at the Intel IoT Club lab.",
 };
 
 const inventory = hardwareData as unknown as HardwareItem[];
@@ -75,7 +84,7 @@ export default function LabPage() {
           <p className="text-muted text-sm max-w-[var(--measure)] mb-6">
             Live multi-channel hardware trace testing simulated analog accelerometer vibration, motor driver PWM duty cycles, and 2-wire I2C protocol frames from lab workbench testbeds.
           </p>
-          <TelemetryWaveformInspector />
+          <ErrorBoundary workbenchName="Telemetry Waveform Inspector"><TelemetryWaveformInspector /></ErrorBoundary>
         </section>
 
         <section
@@ -96,7 +105,7 @@ export default function LabPage() {
 
         {/* Interactive Pinout & Multiplexer Workbench Section */}
         <div className="mx-auto px-6 pb-16 max-w-[var(--container-max)]">
-          <PinoutVisualizer />
+          <ErrorBoundary workbenchName="Pinout Visualizer"><PinoutVisualizer /></ErrorBoundary>
         </div>
 
         {/* Interactive Edge TinyML Deployment & Memory Footprint Estimator Section */}
@@ -105,14 +114,51 @@ export default function LabPage() {
           aria-label="Interactive edge TinyML deployment and memory footprint estimator"
           className="mx-auto px-6 pb-16 max-w-[var(--container-max)]"
         >
-          <EdgeModelEstimator />
+          <ErrorBoundary workbenchName="Edge Model Estimator"><EdgeModelEstimator /></ErrorBoundary>
+        </section>
+
+        {/* Interactive Protocol Packet Inspector & Hex Parser */}
+        <section
+          id="packet-inspector"
+          aria-label="Interactive network protocol payload inspector & packet byte parser"
+          className="mx-auto px-6 pb-16 max-w-[var(--container-max)] overflow-hidden"
+        >
+          <div className="flex items-center gap-2 mb-3">
+            <span className="font-mono text-xs text-accent">03 protocol inspection</span>
+            <span className="font-mono text-xs text-muted">/ binary packet byte parser</span>
+          </div>
+          <h2 className="font-display text-ink text-2xl font-normal mb-2">
+            Network protocol payload inspector
+          </h2>
+          <p className="text-muted text-sm max-w-[var(--measure)] mb-6">
+            Inspect raw hexadecimal byte streams, analyze bitfields and header flags, decode MQTT, CoAP, BLE, LoRaWAN, and Modbus frames, or paste custom firmware packets for real-time validation.
+          </p>
+          <PacketInspector />
+        </section>
+
+        {/* RF Mesh Network Topology & Path Loss Simulator */}
+        <section
+          aria-label="RF mesh network topology & path loss simulator"
+          className="mx-auto px-6 pb-16 max-w-[var(--container-max)] overflow-hidden"
+        >
+          <div className="flex items-center gap-2 mb-3">
+            <span className="font-mono text-xs text-accent">04 rf propagation</span>
+            <span className="font-mono text-xs text-muted">/ mesh topology &amp; path loss</span>
+          </div>
+          <h2 className="font-display text-ink text-2xl font-normal mb-2">
+            RF mesh network topology &amp; path loss simulator
+          </h2>
+          <p className="text-muted text-sm max-w-[var(--measure)] mb-6">
+            Real-time multi-hop wireless link analysis using the Friis transmission formula. Drag nodes to inspect live RSSI, toggle router offline states to trigger dynamic self-healing rerouting, and animate telemetry packet hops to edge gateways.
+          </p>
+          <MeshTopologyVisualizer />
         </section>
 
         {/* Interactive MQTT Pub/Sub Broker Hierarchy Simulator & Wildcard Matcher Section */}
         <section
           id="mqtt-broker-simulator"
           aria-label="Interactive MQTT pub-sub broker hierarchy simulator and wildcard topic matcher"
-          className="mx-auto px-6 pb-16 max-w-[var(--container-max)]"
+          className="mx-auto px-6 pb-16 max-w-[var(--container-max)] overflow-hidden"
         >
           <div className="flex items-center gap-2 mb-3">
             <span className="font-mono text-xs text-accent">04 protocol simulation</span>
@@ -145,9 +191,36 @@ export default function LabPage() {
           <ConvLayerExplorer />
         </section>
 
+        {/* Sensor Calibration Studio */}
+        <section
+          aria-label="Sensor calibration studio"
+          className="mx-auto px-6 pb-16 max-w-[var(--container-max)]"
+        >
+          <SensorCalibrationStudio />
+        </section>
+
+        {/* PID Controller Tuning Studio */}
+        <div className="mx-auto px-6 pb-16 max-w-[var(--container-max)]">
+          <PidTuningStudioLoader />
+        </div>
+
+        {/* Interactive Microcontroller Interrupt Latency & Nested ISR Simulator */}
+        <div className="mx-auto px-6 pb-16 max-w-[var(--container-max)]">
+          <InterruptSimulatorLoader />
+        </div>
+
+        {/* Interactive PCB Trace Width & Current Carrying Capacity IPC-2152 Calculator Section */}
+        <section
+          id="pcb-trace-calculator"
+          aria-label="Interactive PCB trace width and current carrying capacity IPC-2152 calculator"
+          className="mx-auto px-6 pb-16 max-w-[var(--container-max)]"
+        >
+          <PcbTraceCalculator />
+        </section>
+
         {/* Lab Workbench Navigation & Interactive Modules */}
         <div className="mx-auto px-6 pb-24 max-w-[var(--container-max)]">
-          <LabWorkbenchView inventory={inventory} projectsList={projectsList} />
+          <ErrorBoundary workbenchName="Lab Workbench View"><LabWorkbenchView inventory={inventory} projectsList={projectsList} /></ErrorBoundary>
         </div>
       </main>
       <Footer />

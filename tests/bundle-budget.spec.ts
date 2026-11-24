@@ -103,7 +103,15 @@ test("rejects empty and unsupported dynamic route sets", async () => {
 
 test("rejects chunks symlinked outside static output", async () => {
   await rm(path.join(directory, extra));
-  await symlink(path.join(directory, "build-manifest.json"), path.join(directory, extra));
+  try {
+    await symlink(path.join(directory, "build-manifest.json"), path.join(directory, extra));
+  } catch (error) {
+    const code = (error as NodeJS.ErrnoException).code;
+    if (code === "EPERM" || code === "EACCES" || code === "ENOTSUP") {
+      test.skip(true, "symlink creation is restricted in this environment");
+    }
+    throw error;
+  }
   await expect(analyzeBuild(directory)).rejects.toThrow("Chunk escapes");
 });
 
