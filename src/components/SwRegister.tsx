@@ -11,11 +11,29 @@ export function SwRegister() {
   useEffect(() => {
     if (
       typeof window === "undefined" ||
-      !("serviceWorker" in navigator) ||
-      process.env.NODE_ENV !== "production" &&
-        !window.location.hostname.includes("localhost") &&
-        !window.location.hostname.includes("127.0.0.1")
+      !("serviceWorker" in navigator)
     ) {
+      return;
+    }
+
+    // In local development, unregister any existing service worker and clear caches to avoid stale dev chunks
+    if (
+      process.env.NODE_ENV !== "production" ||
+      window.location.hostname === "localhost" ||
+      window.location.hostname === "127.0.0.1"
+    ) {
+      navigator.serviceWorker.getRegistrations().then((registrations) => {
+        for (const reg of registrations) {
+          reg.unregister();
+        }
+      });
+      if ("caches" in window) {
+        caches.keys().then((names) => {
+          for (const name of names) {
+            caches.delete(name);
+          }
+        });
+      }
       return;
     }
 
