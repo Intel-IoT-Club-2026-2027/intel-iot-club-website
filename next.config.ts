@@ -3,6 +3,22 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   // Keep this checkout independent of any parent workspace.
   outputFileTracingRoot: __dirname,
+  images: {
+    remotePatterns: [
+      {
+        protocol: "http",
+        hostname: "localhost",
+      },
+      {
+        protocol: "http",
+        hostname: "127.0.0.1",
+      },
+      {
+        protocol: "https",
+        hostname: "intel-iot-club.vercel.app",
+      },
+    ],
+  },
   // Keep explicit webpack runs (including recovery tests) on the same Tailwind loader.
   webpack(config) {
     // Extend Next's existing CSS chains without replacing its CSS handling.

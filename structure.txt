@@ -1,0 +1,240 @@
+﻿club-website/
++-- .git
++-- .github
+|   +-- ISSUE_TEMPLATE
+|   |   \-- task.yml
+|   +-- workflows
+|   |   \-- ci.yml
+|   \-- pull_request_template.md
++-- .next
++-- .vscode
+|   \-- settings.json
++-- content
+|   +-- bus-timing-presets.json
+|   +-- code-snippets.json
+|   +-- conv-filters.json
+|   +-- edge-ai-hardware.json
+|   +-- events.json
+|   +-- event-verification.json
+|   +-- hackathon-teams.json
+|   +-- hardware.json
+|   +-- interrupt-scenarios.json
+|   +-- mesh-topologies.json
+|   +-- mqtt-topics.json
+|   +-- notes.json
+|   +-- pcb-trace-presets.json
+|   +-- pid-models.json
+|   +-- pinouts.json
+|   +-- programme.json
+|   +-- project-boms.json
+|   +-- projects.json
+|   +-- protocol-packets.json
+|   +-- security-labs.json
+|   +-- sensor-calibration.json
+|   +-- stage-diagnostics.json
+|   +-- team.json
+|   +-- tech-radar.json
+|   +-- telemetry-signals.json
+|   +-- wing-competencies.json
+|   \-- wings.json
++-- docs
+|   \-- screenshots
+|       \-- issue-122
+|           +-- desktop.png
+|           +-- mobile.png
+|           \-- tablet.png
++-- node_modules
++-- playwright-report
++-- public
+|   +-- file.svg
+|   +-- globe.svg
+|   +-- logo.jpeg
+|   +-- next.svg
+|   +-- sw.js
+|   +-- vercel.svg
+|   \-- window.svg
++-- scripts
+|   +-- lib
+|   |   \-- bundle-budget.mjs
+|   +-- check-a11y-audit.mjs
+|   +-- check-bundle-budget.mjs
+|   \-- verify-docs.mjs
++-- src
+|   +-- app
+|   |   +-- contact
+|   |   |   \-- page.tsx
+|   |   +-- events
+|   |   |   +-- verify
+|   |   |   |   \-- page.tsx
+|   |   |   \-- page.tsx
+|   |   +-- join
+|   |   |   \-- page.tsx
+|   |   +-- lab
+|   |   |   \-- page.tsx
+|   |   +-- notes
+|   |   |   \-- page.tsx
+|   |   +-- offline
+|   |   |   \-- page.tsx
+|   |   +-- programme
+|   |   |   \-- page.tsx
+|   |   +-- projects
+|   |   |   \-- page.tsx
+|   |   +-- team
+|   |   |   \-- page.tsx
+|   |   +-- wings
+|   |   |   \-- page.tsx
+|   |   +-- file.svg
+|   |   +-- globals.css
+|   |   +-- globe.svg
+|   |   +-- layout.tsx
+|   |   +-- loading.tsx
+|   |   +-- manifest.ts
+|   |   +-- next.svg
+|   |   +-- not-found.tsx
+|   |   +-- opengraph-image.tsx
+|   |   +-- page.tsx
+|   |   +-- robots.ts
+|   |   +-- sitemap.ts
+|   |   +-- vercel.svg
+|   |   \-- window.svg
+|   +-- components
+|   |   +-- bus-timing
+|   |   |   +-- DiagnosticInspector.tsx
+|   |   |   +-- faults.ts
+|   |   |   +-- firmware.ts
+|   |   |   +-- FirmwarePanel.tsx
+|   |   |   +-- model.ts
+|   |   |   +-- simulation.ts
+|   |   |   \-- Waveform.tsx
+|   |   +-- AttendeeBadge.tsx
+|   |   +-- Breadcrumbs.tsx
+|   |   +-- BusTimingStudio.tsx
+|   |   +-- BusTimingStudioLoader.tsx
+|   |   +-- Button.tsx
+|   |   +-- CodeWorkbench.tsx
+|   |   +-- ContactForm.tsx
+|   |   +-- ConvLayerExplorer.tsx
+|   |   +-- ConvLayerExplorerWrapper.tsx
+|   |   +-- CopyButton.tsx
+|   |   +-- CrashTelemetryDrawer.tsx
+|   |   +-- CryptoPlayground.tsx
+|   |   +-- diagnostics.css
+|   |   +-- DiagnosticsTrigger.tsx
+|   |   +-- DisclosurePanel.tsx
+|   |   +-- EdgeModelEstimator.tsx
+|   |   +-- EdgeModelEstimatorWrapper.tsx
+|   |   +-- ErrorBoundary.tsx
+|   |   +-- EventCard.tsx
+|   |   +-- EventCheckinScanner.tsx
+|   |   +-- EventRegistrationModal.tsx
+|   |   +-- FaqAccordion.tsx
+|   |   +-- Footer.tsx
+|   |   +-- Header.tsx
+|   |   +-- HeaderNavigation.tsx
+|   |   +-- HomepageTelemetrySuite.tsx
+|   |   +-- InterruptSimulator.tsx
+|   |   +-- InterruptSimulatorLoader.tsx
+|   |   +-- KeyboardShortcutsDialog.tsx
+|   |   +-- KeyboardShortcutsModal.tsx
+|   |   +-- LabActiveLoans.tsx
+|   |   +-- LabInventoryGrid.tsx
+|   |   +-- LabKitConfigurator.tsx
+|   |   +-- LabLoanModal.tsx
+|   |   +-- LabWorkbenchView.tsx
+|   |   +-- LiveTelemetryStream.tsx
+|   |   +-- MeshTopologyVisualizer.tsx
+|   |   +-- MeshTopologyVisualizerCanvas.tsx
+|   |   +-- MqttBrokerSimulator.tsx
+|   |   +-- MqttBrokerSimulatorView.tsx
+|   |   +-- MqttBrokerSimulatorWrapper.tsx
+|   |   +-- NotesList.tsx
+|   |   +-- OfflineIndicator.tsx
+|   |   +-- PacketInspector.tsx
+|   |   +-- PacketInspectorWrapper.tsx
+|   |   +-- PcbTraceCalculator.tsx
+|   |   +-- PidTuningStudio.tsx
+|   |   +-- PidTuningStudioLoader.tsx
+|   |   +-- PinoutVisualizer.tsx
+|   |   +-- PowerBudgetCalculator.tsx
+|   |   +-- ProjectBomEstimator.tsx
+|   |   +-- ProjectDetailDrawer.tsx
+|   |   +-- ProjectFilter.tsx
+|   |   +-- ProjectsContent.tsx
+|   |   +-- ProjectSearch.tsx
+|   |   +-- RecruitmentTimeline.tsx
+|   |   +-- RuleList.tsx
+|   |   +-- ScrollProgressBar.tsx
+|   |   +-- ScrollToTop.tsx
+|   |   +-- SensorCalibrationStudio.tsx
+|   |   +-- SensorTimeSeriesStudio.tsx
+|   |   +-- SensorTimeSeriesStudioWrapper.tsx
+|   |   +-- SignalTrace.tsx
+|   |   +-- SocialLinks.tsx
+|   |   +-- StageChecklist.tsx
+|   |   +-- StageDiagnosticQuiz.tsx
+|   |   +-- StageList.tsx
+|   |   +-- StructuredData.tsx
+|   |   +-- SwRegister.tsx
+|   |   +-- TeamDirectory.tsx
+|   |   +-- TeamFormationBoard.tsx
+|   |   +-- TechRadar.tsx
+|   |   +-- TelemetryWaveformInspector.tsx
+|   |   +-- TraineeProgressDashboard.tsx
+|   |   +-- TraineeRoadmap.tsx
+|   |   +-- WingCard.tsx
+|   |   +-- WingCompetencyRadar.tsx
+|   |   +-- WingIcon.tsx
+|   |   \-- WingSideNav.tsx
+|   +-- data
+|   |   \-- programmeMilestones.ts
+|   +-- hooks
+|   |   \-- useReducedMotion.ts
+|   +-- lib
+|   |   \-- crashTelemetry.ts
+|   \-- styles
+|       \-- tokens.css
++-- test-results
++-- tests
+|   +-- helpers
+|   |   +-- accessibility.ts
+|   |   \-- bus-timing-fixture.ts
+|   +-- a11y.spec.ts
+|   +-- a11y-audit.spec.ts
+|   +-- a11y-reporter.test.mjs
+|   +-- a11y-rules.spec.ts
+|   +-- animation-behavior.spec.ts
+|   +-- bundle-budget.spec.ts
+|   +-- bus-timing.spec.ts
+|   +-- bus-timing-integration.spec.ts
+|   +-- bus-timing-model.spec.ts
+|   +-- conv-layer-explorer.spec.ts
+|   +-- error-boundary.spec.ts
+|   +-- event-checkin.spec.ts
+|   +-- internal-links.spec.ts
+|   +-- mqtt-broker-simulator.spec.ts
+|   +-- packet-inspector.spec.ts
+|   +-- pcb-trace-calculator.spec.ts
+|   +-- project-bom-estimator.spec.ts
+|   +-- routes.ts
+|   +-- sensor-fft-studio.spec.ts
+|   +-- shared-ui.spec.ts
+|   +-- site-integrity.spec.ts
+|   +-- team-formation-board.spec.ts
+|   \-- trainee-dashboard.spec.ts
++-- .gitignore
++-- AGENTS.md
++-- CLAUDE.md
++-- eslint.config.mjs
++-- next.config.ts
++-- next-env.d.ts
++-- package.json
++-- playwright.budget.config.ts
++-- playwright.bus-timing.config.ts
++-- playwright.config.ts
++-- playwright.dev.config.ts
++-- playwright.error-boundary.config.ts
++-- pnpm-lock.yaml
++-- pnpm-workspace.yaml
++-- PROJECT_CONTEXT.md
++-- README.md
+\-- tsconfig.json

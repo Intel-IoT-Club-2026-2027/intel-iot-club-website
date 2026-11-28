@@ -445,6 +445,6 @@ export function generateMarkdownRecord(options: {
     lines.push("");
   }
 
-  lines.push("---", "", "_Intel IoT Club · Trainee Progression System_");
+  lines.push("---", "", "_Intel IoT Club — Trainee Progression System_");
   return lines.join("\n");
 }

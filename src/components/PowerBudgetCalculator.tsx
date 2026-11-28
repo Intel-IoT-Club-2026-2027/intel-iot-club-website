@@ -450,7 +450,7 @@ export function PowerBudgetCalculator() {
       `> ${calculations.engineeringTip}`,
       "",
       "---",
-      "*Intel IoT Club • Amrita Vishwa Vidyapeetham • Edge IoT Hardware Engineering*",
+      "*Intel IoT Club — Amrita Vishwa Vidyapeetham — Edge IoT Hardware Engineering*",
     ].join("\n");
   };
 

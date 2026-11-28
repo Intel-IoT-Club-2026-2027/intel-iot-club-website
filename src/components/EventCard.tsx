@@ -1,6 +1,9 @@
 "use client";
 
 import React, { useState, useSyncExternalStore } from "react";
+import Image from "next/image";
+import { motion, useReducedMotion } from "framer-motion";
+import { Camera } from "lucide-react";
 import { EventRegistrationModal } from "./EventRegistrationModal";
 import { AttendeeBadge } from "./AttendeeBadge";
 
@@ -15,6 +18,7 @@ export interface EventItem {
   status: "upcoming" | "concluded";
   wing: "AI & Software" | "Physical AI" | "PR";
   registrationUrl: string;
+  image?: string | null;
   agenda?: { time: string; title: string }[];
   prerequisites?: string[];
 }
@@ -102,6 +106,7 @@ export default function EventCard({ event }: { event: EventItem }) {
   const [isAgendaOpen, setIsAgendaOpen] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isBadgeOpen, setIsBadgeOpen] = useState(false);
+  const shouldReduceMotion = useReducedMotion();
 
   const rsvps = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   const rsvpData = rsvps[event.id] ?? null;
@@ -125,26 +130,54 @@ export default function EventCard({ event }: { event: EventItem }) {
   )}&details=${encodeURIComponent(event.tagline)}&location=${encodeURIComponent(event.venue)}`;
 
   return (
-    <div className="border border-border bg-surface text-ink rounded-[var(--radius-panel)] p-6 flex flex-col justify-between transition-all">
+    <motion.div
+      whileHover={shouldReduceMotion ? undefined : { y: -2 }}
+      transition={{ duration: 0.2 }}
+      className="border border-[var(--border)] hover:border-[var(--accent)] bg-[var(--bg-card)] text-[var(--text-primary)] rounded-[var(--radius-md)] shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-hover)] p-6 flex flex-col justify-between transition-[var(--transition)]"
+    >
       <div>
+        {/* Image placeholder slot */}
+        <div className="relative w-full h-[200px] mb-5 rounded-[var(--radius-sm)] overflow-hidden bg-[linear-gradient(135deg,#F1F5F9,#E2E8F0)] flex items-center justify-center border border-[var(--border)]">
+          {event.image ? (
+            <Image
+              src={event.image}
+              alt={event.title}
+              fill
+              className="object-cover"
+            />
+          ) : (
+            <Camera
+              size={24}
+              className="text-[var(--text-muted)]"
+              aria-hidden="true"
+            />
+          )}
+        </div>
+
         <div className="flex items-center justify-between gap-2 mb-3 flex-wrap">
           <div className="flex items-center gap-2">
-            <span className="bg-accent-dim text-ink rounded-[var(--radius-control)] px-2 py-0.5 text-xs font-mono">
+            <span className="bg-[var(--accent-light)] text-[var(--accent-dark)] rounded-[var(--radius-full)] px-3 py-1 text-xs font-medium">
               {event.category}
             </span>
-            <span className="text-xs font-mono text-muted">{event.wing}</span>
+            <span className="text-xs font-[var(--font-mono)] text-[var(--text-secondary)]">
+              {event.wing}
+            </span>
           </div>
           {isRegistered && (
-            <span className="text-xs font-mono text-accent border border-accent/40 bg-accent-dim/40 px-2 py-0.5 rounded-[var(--radius-control)]">
+            <span className="text-xs font-medium text-[var(--accent-dark)] bg-[var(--accent-light)] px-2.5 py-0.5 rounded-[var(--radius-full)]">
               Registered
             </span>
           )}
         </div>
 
-        <h2 className="text-xl font-bold mb-2">{event.title}</h2>
-        <p className="text-sm text-muted mb-4">{event.tagline}</p>
+        <h2 className="font-[var(--font-heading)] text-[20px] leading-[28px] font-semibold text-[var(--text-primary)] mb-2">
+          {event.title}
+        </h2>
+        <p className="text-sm text-[var(--text-secondary)] mb-4">
+          {event.tagline}
+        </p>
 
-        <div className="space-y-1 text-xs font-mono text-muted mb-4">
+        <div className="space-y-1 text-xs font-[var(--font-mono)] text-[var(--text-secondary)] mb-4">
           <div>
             Date: {formattedDate} ({event.time})
           </div>
@@ -153,8 +186,10 @@ export default function EventCard({ event }: { event: EventItem }) {
 
         {event.prerequisites && event.prerequisites.length > 0 && (
           <div className="mb-4">
-            <span className="text-xs font-semibold block mb-1">Prerequisites:</span>
-            <ul className="list-disc list-inside text-xs text-muted space-y-0.5">
+            <span className="text-xs font-semibold text-[var(--text-primary)] block mb-1">
+              Prerequisites:
+            </span>
+            <ul className="list-disc list-inside text-xs text-[var(--text-secondary)] space-y-0.5">
               {event.prerequisites.map((req, idx) => (
                 <li key={idx}>{req}</li>
               ))}
@@ -163,21 +198,25 @@ export default function EventCard({ event }: { event: EventItem }) {
         )}
 
         {event.agenda && event.agenda.length > 0 && (
-          <div className="border-t border-border pt-3 mb-4">
+          <div className="border-t border-[var(--border)] pt-3 mb-4">
             <button
               type="button"
               onClick={() => setIsAgendaOpen(!isAgendaOpen)}
-              className="text-xs font-mono text-accent hover:underline w-full text-left cursor-pointer focus-visible:outline-accent"
+              className="text-xs font-[var(--font-mono)] text-[var(--accent)] hover:text-[var(--accent-hover)] hover:underline w-full text-left cursor-pointer focus-visible:outline-[var(--accent)]"
               aria-expanded={isAgendaOpen}
             >
               {isAgendaOpen ? "Hide Agenda [Close]" : "View Schedule & Agenda [Open]"}
             </button>
             {isAgendaOpen && (
-              <div className="mt-3 space-y-2 border-l-2 border-border pl-3">
+              <div className="mt-3 space-y-2 border-l-2 border-[var(--accent)] pl-3">
                 {event.agenda.map((item, idx) => (
                   <div key={idx} className="text-xs">
-                    <span className="font-mono text-accent">{item.time}</span>
-                    <span className="text-muted"> — {item.title}</span>
+                    <span className="font-[var(--font-mono)] text-[var(--accent)]">
+                      {item.time}
+                    </span>
+                    <span className="text-[var(--text-secondary)]">
+                      {" "}— {item.title}
+                    </span>
                   </div>
                 ))}
               </div>
@@ -187,13 +226,13 @@ export default function EventCard({ event }: { event: EventItem }) {
       </div>
 
       {/* CTA Buttons */}
-      <div className="pt-4 border-t border-border flex flex-col sm:flex-row gap-2 items-center justify-between">
+      <div className="pt-4 border-t border-[var(--border)] flex flex-col sm:flex-row gap-2 items-center justify-between">
         {event.status === "upcoming" ? (
           !isRegistered ? (
             <button
               type="button"
               onClick={() => setIsModalOpen(true)}
-              className="w-full sm:w-auto text-center bg-accent text-bg font-semibold px-4 py-2 text-xs rounded-[var(--radius-control)] hover:opacity-90 transition-opacity cursor-pointer focus-visible:outline-accent"
+              className="w-full sm:w-auto text-center bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white font-semibold px-4 py-2 text-xs rounded-[var(--radius-sm)] transition-colors duration-200 cursor-pointer focus-visible:outline-[var(--accent)]"
             >
               Register for Event
             </button>
@@ -202,14 +241,14 @@ export default function EventCard({ event }: { event: EventItem }) {
               <button
                 type="button"
                 onClick={() => setIsBadgeOpen(true)}
-                className="flex-1 sm:flex-none text-center bg-accent-dim text-ink border border-accent/40 font-semibold px-4 py-2 text-xs rounded-[var(--radius-control)] hover:bg-accent-dim/80 transition-colors cursor-pointer focus-visible:outline-accent"
+                className="flex-1 sm:flex-none text-center bg-[var(--accent-light)] text-[var(--accent-dark)] border border-[var(--accent)]/40 font-semibold px-4 py-2 text-xs rounded-[var(--radius-sm)] hover:opacity-90 transition-opacity cursor-pointer focus-visible:outline-[var(--accent)]"
               >
                 View My Pass
               </button>
               <button
                 type="button"
                 onClick={handleCancelRsvp}
-                className="text-xs font-mono px-3 py-2 border border-border bg-surface text-muted hover:text-ink hover:border-accent rounded-[var(--radius-control)] transition-colors cursor-pointer focus-visible:outline-accent"
+                className="text-xs font-[var(--font-mono)] px-3 py-2 border border-[var(--border)] bg-[var(--bg-card)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--accent)] rounded-[var(--radius-sm)] transition-colors cursor-pointer focus-visible:outline-[var(--accent)]"
               >
                 Cancel
               </button>
@@ -219,7 +258,7 @@ export default function EventCard({ event }: { event: EventItem }) {
           <button
             type="button"
             disabled
-            className="w-full sm:w-auto text-center bg-surface border border-border text-muted cursor-not-allowed font-semibold px-4 py-2 text-xs rounded-[var(--radius-control)]"
+            className="w-full sm:w-auto text-center bg-[var(--bg-card-hover)] border border-[var(--border)] text-[var(--text-muted)] cursor-not-allowed font-semibold px-4 py-2 text-xs rounded-[var(--radius-sm)]"
           >
             Registration Closed
           </button>
@@ -230,7 +269,7 @@ export default function EventCard({ event }: { event: EventItem }) {
             href={googleCalendarUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-xs font-mono text-accent hover:underline focus-visible:outline-accent"
+            className="text-xs font-[var(--font-mono)] text-[var(--accent)] hover:text-[var(--accent-hover)] hover:underline focus-visible:outline-[var(--accent)]"
           >
             + Add to Google Calendar
           </a>
@@ -268,6 +307,6 @@ export default function EventCard({ event }: { event: EventItem }) {
           onClose={() => setIsBadgeOpen(false)}
         />
       )}
-    </div>
+    </motion.div>
   );
 }

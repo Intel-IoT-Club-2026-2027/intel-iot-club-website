@@ -70,11 +70,20 @@ export function KeyboardShortcutsModal() {
           case "p":
             destination = "/projects";
             break;
+          case "e":
+            destination = "/events";
+            break;
           case "w":
             destination = "/wings";
             break;
           case "l":
             destination = "/lab";
+            break;
+          case "n":
+            destination = "/notes";
+            break;
+          case "m":
+            destination = "/programme";
             break;
           case "t":
             destination = "/team";

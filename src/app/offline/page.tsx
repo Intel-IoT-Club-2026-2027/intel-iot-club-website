@@ -105,7 +105,7 @@ export default function OfflinePage() {
 
           <div className="mt-6 inline-flex items-center gap-2 px-3 py-1.5 bg-surface border border-border rounded-[var(--radius-control)] text-xs font-mono text-muted">
             <span className="w-2 h-2 rounded-full bg-accent inline-block" />
-            <span>Service worker cached • Ready for offline hardware hacking</span>
+            <span>Service worker cached / Ready for offline hardware hacking</span>
           </div>
         </section>
 

@@ -40,6 +40,9 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# ide
+.vscode/
+
 # Playwright
 /playwright-report/
 /test-results/

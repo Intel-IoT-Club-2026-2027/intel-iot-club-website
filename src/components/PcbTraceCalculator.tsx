@@ -27,8 +27,8 @@ export interface CopperWeightOption {
 
 export const COPPER_WEIGHT_OPTIONS: CopperWeightOption[] = [
   { oz: 0.5, thicknessUm: 17.5, thicknessMils: 0.68898, label: "0.5 oz", sublabel: "17.5 µm" },
-  { oz: 1.0, thicknessUm: 35.0, thicknessMils: 1.37795, label: "1.0 oz", sublabel: "35 µm • Std" },
-  { oz: 2.0, thicknessUm: 70.0, thicknessMils: 2.75591, label: "2.0 oz", sublabel: "70 µm • Heavy" },
+  { oz: 1.0, thicknessUm: 35.0, thicknessMils: 1.37795, label: "1.0 oz", sublabel: "35 µm / Std" },
+  { oz: 2.0, thicknessUm: 70.0, thicknessMils: 2.75591, label: "2.0 oz", sublabel: "70 µm / Heavy" },
 ];
 
 export const IPC_CONSTANTS = {
@@ -446,7 +446,7 @@ export function PcbTraceCalculator() {
               >
                 <div className="text-xs font-medium font-sans text-ink">External Layer</div>
                 <div className={`text-[11px] mt-0.5 ${layer === "external" ? "text-ink/80" : "text-muted"}`}>
-                  Outer surface • Air cooled
+                  Outer surface / Air cooled
                 </div>
               </button>
 
@@ -463,7 +463,7 @@ export function PcbTraceCalculator() {
               >
                 <div className="text-xs font-medium font-sans text-ink">Internal Layer</div>
                 <div className={`text-[11px] mt-0.5 ${layer === "internal" ? "text-ink/80" : "text-muted"}`}>
-                  Inner plane • FR-4 insulated
+                  Inner plane / FR-4 insulated
                 </div>
               </button>
             </div>

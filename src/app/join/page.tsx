@@ -4,6 +4,7 @@ import { Footer } from "@/src/components/Footer";
 import { RecruitmentTimeline } from "@/src/components/RecruitmentTimeline";
 import { FaqAccordion } from "@/src/components/FaqAccordion";
 import { Breadcrumbs } from "@/src/components/Breadcrumbs";
+import { FadeIn } from "@/src/components/FadeIn";
 
 export const metadata: Metadata = {
   title: "Join",
@@ -15,29 +16,46 @@ export default function JoinPage() {
   return (
     <>
       <Header />
-      <main>
-        <div className="mx-auto px-6 pt-16 pb-24 max-w-[var(--container-max)]">
-          <Breadcrumbs pathname="/join" />
-          <h1 className="font-display text-ink leading-tight mb-3 text-[length:var(--text-h1)]">
-            Join the club
-          </h1>
-          <p className="text-muted mb-12 text-[length:var(--text-body)] leading-[var(--leading-body)] max-w-[var(--measure)]">
-            We recruit trainees at the start of each academic semester.
-            Recruitment is open to all students at Amrita Vishwa Vidyapeetham,
-            Coimbatore.
-          </p>
+      <main className="bg-[var(--bg-page)]">
+        {/* Page Header Block */}
+        <header className="bg-[var(--bg-card)] border-b border-[var(--border)]">
+          <div className="mx-auto px-6 pt-12 pb-8 max-w-[var(--container-max)]">
+            <Breadcrumbs pathname="/join" />
+            <h1 className="font-[var(--font-heading)] font-extrabold text-[40px] sm:text-[56px] leading-[1.07] tracking-[-0.02em] text-[var(--text-primary)] mb-3">
+              Join the club
+            </h1>
+            <p className="font-[var(--font-body)] text-[18px] leading-[28px] text-[var(--text-secondary)] max-w-[var(--measure)]">
+              We recruit trainees at the start of each academic semester.
+              Recruitment is open to all students at Amrita Vishwa Vidyapeetham,
+              Coimbatore.
+            </p>
+          </div>
+        </header>
 
-          <RecruitmentTimeline />
+        {/* Page Body */}
+        <div className="mx-auto px-6 py-12 max-w-[var(--container-max)]">
+          <FadeIn>
+            <RecruitmentTimeline />
+          </FadeIn>
 
-          <section aria-labelledby="faq-heading" className="mt-16 pt-16 border-t border-border">
-            <h2
-              id="faq-heading"
-              className="font-display text-ink text-[length:var(--text-h2)] leading-tight mb-8"
+          <FadeIn>
+            <section
+              aria-labelledby="faq-heading"
+              className="mt-16 pt-12 border-t border-[var(--border)]"
             >
-              Frequently asked questions
-            </h2>
-            <FaqAccordion />
-          </section>
+              <h2
+                id="faq-heading"
+                className="font-[var(--font-heading)] font-bold text-[36px] leading-[44px] tracking-[-0.01em] text-[var(--text-primary)] mb-2"
+              >
+                Frequently asked questions
+              </h2>
+              <span
+                className="block w-10 h-[2px] bg-[var(--accent)] mb-8"
+                aria-hidden="true"
+              />
+              <FaqAccordion />
+            </section>
+          </FadeIn>
         </div>
       </main>
       <Footer />

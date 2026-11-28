@@ -226,7 +226,17 @@ The project is scheduled for completion across the next 4–5 sprints (Sprints 7
 
 ---
 
-## 13. Review & Merge Protocol for New Chats
+## 13. Production Hardening & Codebase Polish Audit
+- **Leadership Sync:** Homepage leadership cards now dynamically map from `content/team.json` instead of legacy placeholder objects, presenting proper "In appointment" badges for unconfirmed roles and linking directly to `/team`.
+- **Navigation Completeness:** Added `Notes` to the top navigation header and synchronized the footer links across all routes (`/notes`, `/programme`, `/join`, `/contact`).
+- **Keyboard Navigation Chords:** Expanded the global `?` modal and `g` navigation handler with chords for `/events` (`g e`), `/notes` (`g n`), and `/programme` (`g m`).
+- **Design Token & Blocklist Sanitization:** Replaced bullet characters (`•`, `·`) with accessible slash/dash dividers and replaced unicode icon characters with vector SVGs across `AttendeeBadge`, `PcbTraceCalculator`, `PowerBudgetCalculator`, `StageDiagnosticQuiz`, `TeamFormationBoard`, and `WingCompetencyRadar`.
+- **Motion & Accessibility Compliance:** Enforced `transition-property: none !important;` under `@media (prefers-reduced-motion: reduce)` in `globals.css` to guarantee instant state changes, and verified WCAG AA accessibility across all 12 routes with zero violations.
+- **Verification Gates:** `pnpm lint`, `pnpm typecheck`, `pnpm verify:docs`, `pnpm test:budget:unit`, and `scripts/check-bundle-budget.mjs` all pass with 0 errors.
+
+---
+
+## 14. Review & Merge Protocol for New Chats
 When asked to check, review, or merge PRs:
 1. Fetch latest changes: `git fetch origin`.
 2. Inspect PR list: `& "C:\Program Files\GitHub CLI\gh.exe" pr list --state open`.

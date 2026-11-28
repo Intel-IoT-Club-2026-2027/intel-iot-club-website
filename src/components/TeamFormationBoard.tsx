@@ -553,7 +553,7 @@ export function TeamFormationBoard() {
                             <div className="text-ink font-medium truncate">{member.name}</div>
                             <div className="text-muted text-[11px] truncate flex items-center gap-1">
                               <span>{member.role}</span>
-                              <span className="text-border">·</span>
+                              <span className="text-border">/</span>
                               <span className="text-accent font-mono text-[10px]">{member.wing}</span>
                             </div>
                           </div>
@@ -1218,7 +1218,22 @@ function RegisterTeamModal({ isOpen, onClose, onSubmit }: RegisterTeamModalProps
                         : "bg-surface text-muted border-border hover:text-ink hover:border-muted/50"
                     }`}
                   >
-                    {isSelected ? "✓ " : "+ "}
+                    {isSelected ? (
+                      <svg
+                        className="w-3.5 h-3.5 inline mr-1 text-accent"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                      >
+                        <polyline points="20 6 9 17 4 12" />
+                      </svg>
+                    ) : (
+                      <span className="font-mono text-xs mr-1">+</span>
+                    )}
                     {role}
                   </button>
                 );

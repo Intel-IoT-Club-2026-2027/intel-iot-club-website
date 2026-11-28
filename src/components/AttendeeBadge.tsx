@@ -75,7 +75,7 @@ export function AttendeeBadge({
         // Category & Header
         ctx.fillStyle = "#4A9EBF";
         ctx.font = "bold 13px monospace";
-        ctx.fillText(`INTEL IOT CLUB • ${category.toUpperCase()}`, 36, 48);
+        ctx.fillText(`INTEL IOT CLUB / ${category.toUpperCase()}`, 36, 48);
 
         ctx.fillStyle = "#F0EDE6";
         ctx.font = "bold 20px sans-serif";

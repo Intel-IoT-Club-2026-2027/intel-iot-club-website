@@ -664,11 +664,11 @@ arm_cmsis_nn_status run_cnn_feature_extraction(
           <div className="flex items-center gap-2 mb-2">
             <span className="font-mono text-xs text-accent">04 cnn convolution</span>
             <span className="font-mono text-xs text-muted">
-              / 2d kernel activation &amp; feature map visualizer
+              / 2d kernel activation & feature map visualizer
             </span>
           </div>
           <h2 className="font-display text-ink text-2xl sm:text-3xl font-normal">
-            2D Convolution layer kernel activation &amp; feature map visualizer
+            2D Convolution layer kernel activation & feature map visualizer
           </h2>
           <p className="text-muted text-sm max-w-[var(--measure)] mt-2 leading-relaxed">
             Step through the mathematical mechanics of 2D convolutional neural network (CNN)

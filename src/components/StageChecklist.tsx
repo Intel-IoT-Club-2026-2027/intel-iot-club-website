@@ -312,14 +312,19 @@ export function StageChecklist() {
           ).length;
           const isStageComplete =
             completedCount === stage.milestones.length;
+          const isStageActive = completedCount > 0 || stage.number === 1;
 
           return (
             <div
               key={stage.number}
               className={[
-                "bg-surface border rounded-[var(--radius-panel)] p-5 sm:p-6 flex flex-col justify-between",
-                "transition-colors duration-[var(--dur-base)]",
-                isStageComplete ? "border-accent/60" : "border-border",
+                "bg-[var(--bg-card)] border rounded-[var(--radius-md)] shadow-[var(--shadow-card)] p-6 flex flex-col justify-between",
+                "transition-all duration-200 hover:shadow-[var(--shadow-hover)]",
+                isStageComplete
+                  ? "border-[var(--accent)] border-l-[3px] border-l-[var(--accent)]"
+                  : isStageActive
+                  ? "border-[var(--border)] border-l-[3px] border-l-[var(--accent)]"
+                  : "border-[var(--border)]",
               ].join(" ")}
             >
               <div>
@@ -402,8 +407,32 @@ export function StageChecklist() {
                             checked={isChecked}
                             aria-checked={isChecked}
                             onChange={() => toggleMilestoneInStore(milestone.id)}
-                            className="mt-1 h-4 w-4 shrink-0 rounded-[var(--radius-control)] border-border bg-bg text-accent accent-[var(--accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent cursor-pointer"
+                            className="sr-only peer"
                           />
+                          <span
+                            aria-hidden="true"
+                            className={[
+                              "mt-0.5 h-4 w-4 shrink-0 rounded-[4px] border flex items-center justify-center transition-colors duration-200",
+                              "peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[var(--accent)]",
+                              isChecked
+                                ? "bg-[var(--accent)] border-[var(--accent)] text-white"
+                                : "bg-[var(--bg-card)] border-[var(--border-strong)] hover:border-[var(--accent)]",
+                            ].join(" ")}
+                          >
+                            {isChecked && (
+                              <svg
+                                className="w-3 h-3"
+                                viewBox="0 0 16 16"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="2.5"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                              >
+                                <polyline points="3.5 8.5 6.5 11.5 12.5 4.5" />
+                              </svg>
+                            )}
+                          </span>
                           <div className="flex-1 min-w-0">
                             <div className="flex items-baseline justify-between gap-2">
                               <span

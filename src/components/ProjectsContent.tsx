@@ -1,13 +1,18 @@
 "use client";
 
 import { useState, useMemo, useCallback } from "react";
-import { RuleList, type RuleItem } from "@/src/components/RuleList";
+import Image from "next/image";
+import { motion, useReducedMotion } from "framer-motion";
+import { Camera } from "lucide-react";
+import { type RuleItem } from "@/src/components/RuleList";
+import { DisclosurePanel } from "@/src/components/DisclosurePanel";
 import { ProjectFilter } from "@/src/components/ProjectFilter";
 import { ProjectSearch } from "@/src/components/ProjectSearch";
 import {
   ProjectDetailDrawer,
   type DetailProject,
 } from "@/src/components/ProjectDetailDrawer";
+import { StaggerContainer, StaggerItem } from "@/src/components/FadeIn";
 
 /** Raw project fields needed for full-text search. */
 export interface SearchableProject {
@@ -16,6 +21,7 @@ export interface SearchableProject {
   tagline: string;
   description: string;
   stack: string[];
+  image?: string | null;
 }
 
 interface ProjectsContentProps {
@@ -33,9 +39,11 @@ export function ProjectsContent({
 }: ProjectsContentProps) {
   const [activeFilter, setActiveFilter] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
+  const [openId, setOpenId] = useState<string | null>(null);
   const [selectedProject, setSelectedProject] = useState<DetailProject | null>(
     null
   );
+  const shouldReduceMotion = useReducedMotion();
 
   const filterOptions = useMemo(() => {
     const predefined = ["all", "shipped", "active"];
@@ -88,14 +96,6 @@ export function ProjectsContent({
     setSelectedProject(null);
   }, []);
 
-  const itemsWithAction = useMemo(() => {
-    return filteredItems.map((item) => ({
-      ...item,
-      actionLabel: item.actionLabel ?? "View specs",
-      onAction: () => handleSelectProject(item.id),
-    }));
-  }, [filteredItems, handleSelectProject]);
-
   const trimmedQuery = searchQuery.trim();
 
   return (
@@ -110,19 +110,142 @@ export function ProjectsContent({
 
       <p
         aria-live="polite"
-        className="text-muted text-xs mb-4"
+        className="text-[var(--text-secondary)] text-xs mb-4 font-[var(--font-mono)]"
       >
         Showing {filteredItems.length} of {items.length} projects
       </p>
 
       {filteredItems.length > 0 ? (
-        <RuleList items={itemsWithAction} />
+        <StaggerContainer className="space-y-4">
+          {filteredItems.map((item) => {
+            const raw = searchableData.find((p) => p.id === item.id);
+            const isOpen = openId === item.id;
+            const hasDetail = Boolean(item.detail);
+            const isShipped = item.status === "shipped";
+            const isActive = item.status === "active";
+
+            const statusBadgeClass = isShipped
+              ? "bg-[var(--accent-light)] text-[var(--accent-dark)]"
+              : isActive
+              ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
+              : "bg-[var(--bg-card-hover)] text-[var(--text-secondary)] border border-[var(--border)]";
+
+            return (
+              <StaggerItem key={item.id}>
+                <motion.article
+                  id={item.id}
+                  whileHover={shouldReduceMotion ? undefined : { y: -2 }}
+                  transition={{ duration: 0.2 }}
+                  className="bg-[var(--bg-card)] border border-[var(--border)] hover:border-[var(--accent)] rounded-[var(--radius-md)] shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-hover)] p-6 transition-[var(--transition)]"
+                >
+                  <div className="flex flex-col sm:flex-row gap-6 items-start">
+                    {/* Left Image Placeholder Slot (160x120px) */}
+                    <div className="relative w-full sm:w-[160px] h-[160px] sm:h-[120px] shrink-0 rounded-[var(--radius-sm)] overflow-hidden border border-[var(--border)] bg-[linear-gradient(135deg,#F1F5F9,#E2E8F0)] flex items-center justify-center">
+                      {raw?.image ? (
+                        <Image
+                          src={raw.image}
+                          alt={item.title}
+                          fill
+                          className="object-cover"
+                        />
+                      ) : (
+                        <Camera
+                          size={24}
+                          className="text-[var(--text-muted)]"
+                          aria-hidden="true"
+                        />
+                      )}
+                    </div>
+
+                    {/* Right Project Content */}
+                    <div className="flex-1 min-w-0 w-full">
+                      <div className="flex flex-wrap items-center justify-between gap-3 mb-2">
+                        {hasDetail ? (
+                          <button
+                            type="button"
+                            aria-expanded={isOpen}
+                            aria-controls={`detail-${item.id}`}
+                            onClick={() =>
+                              setOpenId((prev) => (prev === item.id ? null : item.id))
+                            }
+                            className="text-left font-[var(--font-heading)] text-[20px] leading-[28px] font-semibold text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors duration-200 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] rounded-[var(--radius-sm)]"
+                          >
+                            {item.title}
+                          </button>
+                        ) : (
+                          <h2 className="font-[var(--font-heading)] text-[20px] leading-[28px] font-semibold text-[var(--text-primary)]">
+                            {item.title}
+                          </h2>
+                        )}
+
+                        {item.status && (
+                          <span
+                            className={`text-xs font-medium px-3 py-1 rounded-[var(--radius-full)] ${statusBadgeClass}`}
+                            aria-label={`Status: ${item.status}`}
+                          >
+                            {item.status}
+                          </span>
+                        )}
+                      </div>
+
+                      <p className="text-[15px] text-[var(--text-secondary)] leading-relaxed mb-4">
+                        {item.summary}
+                      </p>
+
+                      {raw?.stack && raw.stack.length > 0 && (
+                        <div className="flex flex-wrap gap-1.5 mb-4">
+                          {raw.stack.map((tech) => (
+                            <span
+                              key={tech}
+                              className="bg-[#F1F5F9] text-[var(--text-secondary)] text-xs font-[var(--font-mono)] px-2.5 py-0.5 rounded-[var(--radius-sm)]"
+                            >
+                              {tech}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+
+                      <div className="flex flex-wrap items-center gap-4 pt-3 border-t border-[var(--border)]">
+                        <button
+                          type="button"
+                          onClick={() => handleSelectProject(item.id)}
+                          className="text-xs font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] underline decoration-1 underline-offset-2 hover:decoration-2 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] rounded-[var(--radius-sm)]"
+                        >
+                          {item.actionLabel ?? "View specs"}
+                        </button>
+
+                        {item.href && (
+                          <a
+                            href={item.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--accent)] underline decoration-1 underline-offset-2 hover:decoration-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] rounded-[var(--radius-sm)]"
+                          >
+                            {item.hrefLabel ?? "GitHub"}
+                          </a>
+                        )}
+                      </div>
+
+                      {hasDetail && (
+                        <DisclosurePanel id={`detail-${item.id}`} open={isOpen}>
+                          <p className="pt-4 text-sm text-[var(--text-secondary)] leading-relaxed max-w-[var(--measure)]">
+                            {item.detail}
+                          </p>
+                        </DisclosurePanel>
+                      )}
+                    </div>
+                  </div>
+                </motion.article>
+              </StaggerItem>
+            );
+          })}
+        </StaggerContainer>
       ) : trimmedQuery.length > 0 ? (
-        <p className="text-muted text-sm py-8 border-y border-border">
+        <p className="text-[var(--text-secondary)] text-sm py-8 border-y border-[var(--border)]">
           {`No projects matching "${trimmedQuery}" found.`}
         </p>
       ) : (
-        <p className="text-muted text-sm py-8 border-y border-border">
+        <p className="text-[var(--text-secondary)] text-sm py-8 border-y border-[var(--border)]">
           No {activeFilter} projects at the moment.
         </p>
       )}

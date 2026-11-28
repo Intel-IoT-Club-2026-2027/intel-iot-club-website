@@ -1,33 +1,42 @@
 import "./globals.css";
 import { CrashTelemetryDrawer } from "@/src/components/CrashTelemetryDrawer";
 import type { Metadata, Viewport } from "next";
-import { DM_Serif_Display, DM_Sans } from "next/font/google";
+import { Syne, Inter, JetBrains_Mono } from "next/font/google";
 import { ScrollToTop } from "@/src/components/ScrollToTop";
 import { StructuredData } from "@/src/components/StructuredData";
 import { KeyboardShortcutsModal } from "@/src/components/KeyboardShortcutsModal";
 import { SwRegister } from "@/src/components/SwRegister";
 import { OfflineIndicator } from "@/src/components/OfflineIndicator";
+import { cn } from "@/lib/utils";
 
 /* --- Fonts ---------------------------------------------------------------- */
-const dmSerifDisplay = DM_Serif_Display({
-  weight: ["400"],
+const syne = Syne({
+  weight: ["400", "500", "600", "700", "800"],
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-dm-serif-display",
-  fallback: ["Georgia", "Times New Roman", "serif"],
+  variable: "--font-heading",
+  fallback: ["system-ui", "sans-serif"],
 });
 
-const dmSans = DM_Sans({
+const inter = Inter({
+  weight: ["400", "500", "600"],
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-dm-sans",
+  variable: "--font-body",
   fallback: ["system-ui", "-apple-system", "sans-serif"],
-  axes: ["opsz"],
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  weight: ["400", "500"],
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-mono",
+  fallback: ["ui-monospace", "SFMono-Regular", "monospace"],
 });
 
 /* --- Viewport & Theme ----------------------------------------------------- */
 export const viewport: Viewport = {
-  themeColor: "#0E1117",
+  themeColor: "#F8FAFC",
 };
 
 /* --- Metadata ------------------------------------------------------------- */
@@ -54,12 +63,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${dmSerifDisplay.variable} ${dmSans.variable}`}
+      className={cn(syne.variable, inter.variable, jetbrainsMono.variable)}
     >
       <head>
         <StructuredData />
       </head>
-      <body>
+      <body className="bg-[var(--bg-page)] text-[var(--text-primary)] font-[var(--font-body)] antialiased">
         {children}
         <ScrollToTop />
         <KeyboardShortcutsModal />

@@ -7,6 +7,7 @@ import { WingIcon } from "@/src/components/WingIcon";
 import { Breadcrumbs } from "@/src/components/Breadcrumbs";
 import { TechRadar } from "@/src/components/TechRadar";
 import { WingCompetencyRadar } from "@/src/components/WingCompetencyRadar";
+import { FadeIn, StaggerContainer, StaggerItem } from "@/src/components/FadeIn";
 import wingsData from "@/content/wings.json";
 
 export const metadata: Metadata = {
@@ -27,75 +28,81 @@ export default function WingsPage() {
       {/* Floating side navigation dock on the side of the website */}
       <WingSideNav wings={navTargets} />
 
-      <main>
-        {/* Page Hero */}
-        <section
-          aria-label="Wings introduction"
-          className="mx-auto px-6 pt-16 pb-12 max-w-[var(--container-max)]"
-        >
-          <Breadcrumbs pathname="/wings" />
-          <div className="flex items-center gap-2 mb-3">
-            <span className="font-mono text-xs text-accent">03 divisions</span>
-            <span className="font-mono text-xs text-muted">/ club structure</span>
-          </div>
+      <main className="bg-[var(--bg-page)]">
+        {/* Page Header Block */}
+        <header className="bg-[var(--bg-card)] border-b border-[var(--border)]">
+          <div className="mx-auto px-6 pt-12 pb-8 max-w-[var(--container-max)]">
+            <Breadcrumbs pathname="/wings" />
+            <div className="flex items-center gap-2 mb-3">
+              <span className="font-[var(--font-mono)] text-xs text-[var(--accent)]">
+                03 divisions
+              </span>
+              <span className="font-[var(--font-mono)] text-xs text-[var(--text-secondary)]">
+                / club structure
+              </span>
+            </div>
 
-          <h1 className="font-display text-ink leading-tight mb-4 text-[length:var(--text-h1)]">
-            Wings
-          </h1>
+            <h1 className="font-[var(--font-heading)] font-extrabold text-[40px] sm:text-[56px] leading-[1.07] tracking-[-0.02em] text-[var(--text-primary)] mb-3">
+              Wings
+            </h1>
 
-          <p className="text-muted text-[length:var(--text-body)] leading-[var(--leading-body)] max-w-[var(--measure)]">
-            The club operates across three specialist wings. Each wing has a head
-            who owns technical direction and membership, uniting software
-            systems, edge physical computing, and external outreach.
-          </p>
+            <p className="font-[var(--font-body)] text-[18px] leading-[28px] text-[var(--text-secondary)] max-w-[var(--measure)]">
+              The club operates across three specialist wings. Each wing has a head
+              who owns technical direction and membership, uniting software
+              systems, edge physical computing, and external outreach.
+            </p>
 
-          {/* Quick jump navigation */}
-          <nav aria-label="Jump to wing" className="mt-8 flex flex-wrap gap-2.5">
-            {wings.map((wing, i) => (
+            {/* Quick jump navigation */}
+            <nav aria-label="Jump to wing" className="mt-8 flex flex-wrap gap-2.5">
+              {wings.map((wing, i) => (
+                <a
+                  key={wing.id}
+                  href={`#${wing.id}`}
+                  className="inline-flex items-center gap-2 text-xs font-[var(--font-mono)] text-[var(--text-secondary)] bg-[var(--bg-page)] border border-[var(--border)] px-3 py-1.5 rounded-[var(--radius-sm)] hover:text-[var(--text-primary)] hover:border-[var(--accent)] transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+                >
+                  <WingIcon id={wing.id} className="w-3.5 h-3.5 text-[var(--accent)]" />
+                  <span className="text-[var(--accent)]">{`0${i + 1}`}</span>
+                  <span>{wing.name}</span>
+                </a>
+              ))}
               <a
-                key={wing.id}
-                href={`#${wing.id}`}
-                className="inline-flex items-center gap-2 text-xs font-mono text-muted bg-surface border border-border px-3 py-1.5 rounded-[var(--radius-control)] hover:text-ink hover:border-accent transition-colors duration-[var(--dur-fast)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                href="#competency-radar"
+                className="inline-flex items-center gap-2 text-xs font-[var(--font-mono)] text-[var(--text-secondary)] bg-[var(--bg-page)] border border-[var(--border)] px-3 py-1.5 rounded-[var(--radius-sm)] hover:text-[var(--text-primary)] hover:border-[var(--accent)] transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
               >
-                <WingIcon id={wing.id} className="w-3.5 h-3.5 text-accent" />
-                <span className="text-accent">{`0${i + 1}`}</span>
-                <span>{wing.name}</span>
+                <span className="w-2 h-2 rounded-full bg-[var(--accent)]" aria-hidden="true" />
+                <span>Competency radar</span>
               </a>
-            ))}
-            <a
-              href="#competency-radar"
-              className="inline-flex items-center gap-2 text-xs font-mono text-muted bg-surface border border-border px-3 py-1.5 rounded-[var(--radius-control)] hover:text-ink hover:border-accent transition-colors duration-[var(--dur-fast)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-            >
-              <span className="w-2 h-2 rounded-full bg-accent" aria-hidden="true" />
-              <span>Competency radar</span>
-            </a>
-            <a
-              href="#tech-radar"
-              className="inline-flex items-center gap-2 text-xs font-mono text-muted bg-surface border border-border px-3 py-1.5 rounded-[var(--radius-control)] hover:text-ink hover:border-accent transition-colors duration-[var(--dur-fast)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-            >
-              <span className="w-2 h-2 rounded-full bg-accent" aria-hidden="true" />
-              <span>Technology radar</span>
-            </a>
-          </nav>
-        </section>
-
-        {/* Wings List with Asymmetric Layout */}
-        <div className="mx-auto px-6 max-w-[var(--container-max)]">
-          <div className="divide-y divide-border border-y border-border">
-            {wings.map((wing, index) => (
-              <WingCard key={wing.id} wing={wing} index={index + 1} />
-            ))}
+              <a
+                href="#tech-radar"
+                className="inline-flex items-center gap-2 text-xs font-[var(--font-mono)] text-[var(--text-secondary)] bg-[var(--bg-page)] border border-[var(--border)] px-3 py-1.5 rounded-[var(--radius-sm)] hover:text-[var(--text-primary)] hover:border-[var(--accent)] transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+              >
+                <span className="w-2 h-2 rounded-full bg-[var(--accent)]" aria-hidden="true" />
+                <span>Technology radar</span>
+              </a>
+            </nav>
           </div>
-        </div>
+        </header>
 
-        {/* Wing Competency Radar & Self-Assessment Matrix */}
-        <div className="mx-auto px-6 max-w-[var(--container-max)]">
-          <WingCompetencyRadar />
-        </div>
+        {/* Page Body */}
+        <div className="mx-auto px-6 py-12 max-w-[var(--container-max)]">
+          {/* Wings List with Asymmetric Layout */}
+          <StaggerContainer className="divide-y divide-[var(--border)]">
+            {wings.map((wing, index) => (
+              <StaggerItem key={wing.id}>
+                <WingCard wing={wing} index={index + 1} />
+              </StaggerItem>
+            ))}
+          </StaggerContainer>
 
-        {/* Club Technology Radar & Architecture Stack Explorer */}
-        <div className="mx-auto px-6 pb-24 max-w-[var(--container-max)]">
-          <TechRadar />
+          {/* Wing Competency Radar & Self-Assessment Matrix */}
+          <FadeIn className="mt-12">
+            <WingCompetencyRadar />
+          </FadeIn>
+
+          {/* Club Technology Radar & Architecture Stack Explorer */}
+          <FadeIn className="mt-12 pb-12">
+            <TechRadar />
+          </FadeIn>
         </div>
       </main>
       <Footer />

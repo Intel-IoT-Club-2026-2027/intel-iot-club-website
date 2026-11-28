@@ -1,4 +1,3 @@
-
 import { ErrorBoundary } from "@/src/components/ErrorBoundary";
 import type { Metadata } from "next";
 import { Header } from "@/src/components/Header";
@@ -9,6 +8,7 @@ import { StageChecklist } from "@/src/components/StageChecklist";
 import { TraineeRoadmap } from "@/src/components/TraineeRoadmap";
 import { StageDiagnosticQuiz } from "@/src/components/StageDiagnosticQuiz";
 import { TraineeProgressDashboard } from "@/src/components/TraineeProgressDashboard";
+import { FadeIn } from "@/src/components/FadeIn";
 
 export const metadata: Metadata = {
   title: "Programme",
@@ -20,26 +20,50 @@ export default function ProgrammePage() {
   return (
     <>
       <Header />
-      <main>
-        <div className="mx-auto px-6 pt-16 pb-24 max-w-[var(--container-max)]">
-          <Breadcrumbs pathname="/programme" />
-          <h1 className="font-display text-ink leading-tight mb-3 text-[length:var(--text-h1)]">
-            Trainee programme
-          </h1>
-          <p className="text-muted mb-12 text-[length:var(--text-body)] leading-[var(--leading-body)] max-w-[var(--measure)]">
-            Every new member joins as a trainee and works through four stages.
-            There&apos;s no timeline — you progress when your work shows it.
-          </p>
+      <main className="bg-[var(--bg-page)]">
+        {/* Page Header Block */}
+        <header className="bg-[var(--bg-card)] border-b border-[var(--border)]">
+          <div className="mx-auto px-6 pt-12 pb-8 max-w-[var(--container-max)]">
+            <Breadcrumbs pathname="/programme" />
+            <h1 className="font-[var(--font-heading)] font-extrabold text-[40px] sm:text-[56px] leading-[1.07] tracking-[-0.02em] text-[var(--text-primary)] mb-3">
+              Trainee programme
+            </h1>
+            <p className="font-[var(--font-body)] text-[18px] leading-[28px] text-[var(--text-secondary)] max-w-[var(--measure)]">
+              Every new member joins as a trainee and works through four stages.
+              There&apos;s no timeline — you progress when your work shows it.
+            </p>
+          </div>
+        </header>
 
-          <StageList />
+        {/* Page Body */}
+        <div className="mx-auto px-6 py-12 max-w-[var(--container-max)] space-y-12">
+          <FadeIn>
+            <StageList />
+          </FadeIn>
 
-          <ErrorBoundary workbenchName="Stage Checklist"><StageChecklist /></ErrorBoundary>
+          <FadeIn>
+            <ErrorBoundary workbenchName="Stage Checklist">
+              <StageChecklist />
+            </ErrorBoundary>
+          </FadeIn>
 
-          <ErrorBoundary workbenchName="Trainee Roadmap"><TraineeRoadmap /></ErrorBoundary>
+          <FadeIn>
+            <ErrorBoundary workbenchName="Trainee Roadmap">
+              <TraineeRoadmap />
+            </ErrorBoundary>
+          </FadeIn>
 
-          <ErrorBoundary workbenchName="Stage Diagnostic Quiz"><StageDiagnosticQuiz /></ErrorBoundary>
+          <FadeIn>
+            <ErrorBoundary workbenchName="Stage Diagnostic Quiz">
+              <StageDiagnosticQuiz />
+            </ErrorBoundary>
+          </FadeIn>
 
-          <ErrorBoundary workbenchName="Trainee Progress Dashboard"><TraineeProgressDashboard /></ErrorBoundary>
+          <FadeIn>
+            <ErrorBoundary workbenchName="Trainee Progress Dashboard">
+              <TraineeProgressDashboard />
+            </ErrorBoundary>
+          </FadeIn>
         </div>
       </main>
       <Footer />

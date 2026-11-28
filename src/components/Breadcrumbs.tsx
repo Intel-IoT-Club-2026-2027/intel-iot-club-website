@@ -31,7 +31,6 @@ export interface BreadcrumbsProps {
 }
 
 export function Breadcrumbs({ pathname, className = "mb-5", customLabels }: BreadcrumbsProps) {
-  // If on homepage or pathname is empty, no breadcrumbs needed
   if (!pathname || pathname === "/") {
     return null;
   }
@@ -55,40 +54,34 @@ export function Breadcrumbs({ pathname, className = "mb-5", customLabels }: Brea
 
   return (
     <nav aria-label="Breadcrumbs" className={className}>
-      <ol role="list" className="flex items-center flex-wrap gap-2 text-sm">
+      <ol
+        role="list"
+        className="flex items-center flex-wrap gap-2 font-[var(--font-mono)] text-[12px] leading-[16px] text-[var(--text-muted)]"
+      >
         <li className="flex items-center">
           <Link
             href="/"
-            className="text-muted hover:text-accent focus-visible:outline-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 rounded-[var(--radius-control)] transition-colors duration-[var(--dur-fast)]"
+            className="text-[var(--text-muted)] hover:text-[var(--accent)] focus-visible:outline-[var(--accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 rounded-[var(--radius-sm)] transition-colors duration-200"
           >
             Home
           </Link>
         </li>
         {breadcrumbs.map((crumb) => (
           <li key={crumb.href} className="flex items-center gap-2">
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="w-3.5 h-3.5 text-muted/60 select-none shrink-0"
-            >
-              <line x1="16" y1="4" x2="8" y2="20" />
-            </svg>
+            <span aria-hidden="true" className="text-[var(--text-muted)] select-none">
+              ›
+            </span>
             {crumb.isCurrent ? (
               <span
                 aria-current="page"
-                className="text-ink font-medium"
+                className="text-[var(--text-secondary)] font-medium"
               >
                 {crumb.label}
               </span>
             ) : (
               <Link
                 href={crumb.href}
-                className="text-muted hover:text-accent focus-visible:outline-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 rounded-[var(--radius-control)] transition-colors duration-[var(--dur-fast)]"
+                className="text-[var(--text-muted)] hover:text-[var(--accent)] focus-visible:outline-[var(--accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 rounded-[var(--radius-sm)] transition-colors duration-200"
               >
                 {crumb.label}
               </Link>

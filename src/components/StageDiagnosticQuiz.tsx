@@ -233,7 +233,7 @@ export function StageDiagnosticQuiz() {
                   Diagnostic score: {scores.overallPercentage}%
                 </h3>
                 <p className="text-xs text-muted mt-1">
-                  Completed: {new Date().toLocaleString()} · {scores.totalCorrect} of {QUESTIONS.length} questions correct
+                  Completed: {new Date().toLocaleString()} / {scores.totalCorrect} of {QUESTIONS.length} questions correct
                 </p>
                 {storageStatusMessage && (
                   <p className="text-xs text-muted mt-1 print:hidden">{storageStatusMessage}</p>
@@ -326,7 +326,7 @@ export function StageDiagnosticQuiz() {
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
                       <span className="text-xs font-mono text-muted">
-                        Question {idx + 1} · Stage {q.stage} · {q.topic}
+                        Question {idx + 1} / Stage {q.stage} / {q.topic}
                       </span>
                       <span
                         className={[
@@ -428,7 +428,7 @@ export function StageDiagnosticQuiz() {
                 className="border border-border rounded-[var(--radius-panel)] p-6 bg-surface/20"
               >
                 <legend className="text-xs font-mono text-muted px-2 uppercase tracking-wider">
-                  Stage {q.stage} · Question {idx + 1} ({q.topic})
+                  Stage {q.stage} / Question {idx + 1} ({q.topic})
                 </legend>
                 <p className="text-ink text-sm font-medium mb-4 leading-relaxed mt-2">
                   {q.question}

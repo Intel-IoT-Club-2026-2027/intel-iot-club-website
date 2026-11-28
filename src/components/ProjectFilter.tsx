@@ -15,7 +15,7 @@ export function ProjectFilter({
     <div
       role="group"
       aria-label="Filter projects by status"
-      className="flex flex-wrap gap-2 mb-8"
+      className="inline-flex flex-wrap gap-1.5 p-1.5 mb-8 bg-[var(--bg-card)] border border-[var(--border)] rounded-[var(--radius-sm)] shadow-[var(--shadow-card)]"
     >
       {filters.map((filter) => {
         const isActive = filter === activeFilter;
@@ -27,13 +27,13 @@ export function ProjectFilter({
             aria-pressed={isActive}
             onClick={() => onChange(filter)}
             className={[
-              "px-3 py-1 text-sm border cursor-pointer",
-              "rounded-[var(--radius-control)]",
-              "transition-colors duration-[var(--dur-fast)]",
-              "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+              "px-3.5 py-1.5 text-sm font-medium cursor-pointer",
+              "rounded-[var(--radius-sm)]",
+              "transition-colors duration-200",
+              "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]",
               isActive
-                ? "border-accent text-ink bg-accent-dim"
-                : "border-border text-muted hover:text-ink hover:border-accent",
+                ? "bg-[var(--accent)] text-white"
+                : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-card-hover)]",
             ].join(" ")}
           >
             {filter.charAt(0).toUpperCase() + filter.slice(1)}

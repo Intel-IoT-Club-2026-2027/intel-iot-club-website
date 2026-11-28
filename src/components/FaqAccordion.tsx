@@ -75,6 +75,12 @@ export function FaqAccordion({
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => toggle(item.id)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    toggle(item.id);
+                  }
+                }}
                 className="group flex w-full items-center justify-between py-4 text-left font-medium text-ink transition-colors duration-[var(--dur-fast)] hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
                 <span className="text-[length:var(--text-body)] font-semibold">

@@ -1028,7 +1028,7 @@ export function WingCompetencyRadar() {
                           {gap.axisName}
                         </div>
                         <div className="text-[11px] text-muted font-mono mt-0.5">
-                          Current score: {gap.userScore}/5 · Target score:{" "}
+                          Current score: {gap.userScore}/5 / Target score:{" "}
                           {gap.targetScore}/5
                         </div>
                       </div>

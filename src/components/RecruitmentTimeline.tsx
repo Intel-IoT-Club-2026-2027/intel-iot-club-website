@@ -39,50 +39,54 @@ const ELIGIBILITY_POINTS = [
 export function RecruitmentTimeline() {
   return (
     <section aria-labelledby="timeline-heading" className="w-full">
-      <div className="border-t border-border pt-12 pb-16">
+      <div className="pb-12">
         <h2
           id="timeline-heading"
-          className="font-display text-ink text-[length:var(--text-h2)] leading-tight mb-8"
+          className="font-[var(--font-heading)] font-bold text-[36px] leading-[44px] tracking-[-0.01em] text-[var(--text-primary)] mb-2"
         >
           Recruitment journey
         </h2>
+        <span
+          className="block w-10 h-[2px] bg-[var(--accent)] mb-8"
+          aria-hidden="true"
+        />
 
         {/* Timeline Stages */}
-        <ol className="list-none p-0 m-0 border-t border-border">
+        <ol className="list-none p-0 m-0 space-y-4">
           {STAGES.map((stage) => (
             <li
               key={stage.number}
-              className="grid grid-cols-1 md:grid-cols-[12rem_1fr] gap-2 md:gap-8 py-8 border-b border-border"
+              className="grid grid-cols-1 md:grid-cols-[auto_1fr] items-start gap-4 md:gap-8 p-6 bg-[var(--bg-card)] border border-[var(--border)] rounded-[var(--radius-md)] shadow-[var(--shadow-card)]"
             >
-              <div className="flex items-baseline gap-3">
-                <span className="text-accent font-mono text-sm">
-                  {stage.number}
-                </span>
-                <span className="font-medium text-ink text-[length:var(--text-body)]">
+              <span className="font-[var(--font-heading)] font-extrabold text-[40px] leading-none text-[var(--accent)] select-none">
+                {stage.number}
+              </span>
+              <div>
+                <h3 className="font-[var(--font-heading)] font-semibold text-[18px] leading-[28px] text-[var(--text-primary)] mb-1.5">
                   {stage.title}
-                </span>
+                </h3>
+                <p className="text-[var(--text-secondary)] text-[16px] leading-[24px] m-0">
+                  {stage.description}
+                </p>
               </div>
-              <p className="text-muted text-[length:var(--text-body)] leading-[var(--leading-body)] m-0">
-                {stage.description}
-              </p>
             </li>
           ))}
         </ol>
 
         {/* Eligibility Highlights */}
-        <div className="mt-14 pt-10 border-t border-border">
-          <div className="grid grid-cols-1 md:grid-cols-[12rem_1fr] gap-6 md:gap-8">
-            <h3 className="font-display text-ink text-lg m-0">
+        <div className="mt-12 p-6 bg-[var(--bg-card)] border border-[var(--border)] rounded-[var(--radius-md)] shadow-[var(--shadow-card)]">
+          <div className="grid grid-cols-1 md:grid-cols-[14rem_1fr] gap-6 md:gap-8">
+            <h3 className="font-[var(--font-heading)] font-semibold text-[18px] leading-[28px] text-[var(--text-primary)] m-0">
               Eligibility & details
             </h3>
-            <ul className="list-none p-0 m-0 space-y-4">
+            <ul className="list-none p-0 m-0 space-y-3">
               {ELIGIBILITY_POINTS.map((point) => (
                 <li
                   key={point}
-                  className="flex items-start gap-3 text-muted text-[length:var(--text-body)] leading-[var(--leading-body)]"
+                  className="flex items-start gap-3 text-[var(--text-secondary)] text-[16px] leading-[24px]"
                 >
                   <span
-                    className="inline-block w-1.5 h-1.5 rounded-full bg-accent mt-2 shrink-0"
+                    className="inline-block w-2 h-2 rounded-full bg-[var(--accent)] mt-2 shrink-0"
                     aria-hidden="true"
                   />
                   <span>{point}</span>
@@ -93,8 +97,12 @@ export function RecruitmentTimeline() {
         </div>
 
         {/* Action Button */}
-        <div className="mt-12 flex items-center">
-          <Button href="/contact" variant="primary">
+        <div className="mt-10 flex items-center">
+          <Button
+            href="/contact"
+            variant="primary"
+            className="bg-[var(--accent)] hover:bg-[var(--accent-hover)] border-[var(--accent)] !text-white px-6 py-3 rounded-[var(--radius-sm)] shadow-[var(--shadow-card)]"
+          >
             Apply now
           </Button>
         </div>

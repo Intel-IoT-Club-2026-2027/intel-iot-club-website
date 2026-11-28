@@ -1,47 +1,79 @@
 /*
  * tokens.css — Intel IoT Club Design System
  * All visual values live here. Never hard-code hex values in components.
- * Import this file in the root layout and it applies globally.
  */
 
-/* --- Palette --------------------------------------------------------------- */
 :root {
-  --bg:         #0E1117; /* dark slate page background                        */
-  --surface:    #161B24; /* slightly lighter for panels, nav                  */
-  --border:     #222C3C; /* subtle dividers and rules                         */
-  --ink:        #F0EDE6; /* warm off-white, primary text                      */
-  --muted:      #8A96A8; /* secondary text, metadata                          */
-  --accent:     #4A9EBF; /* steel blue — links, CTA, focus rings              */
-  --accent-dim: #1E3A4A; /* accent at low opacity for hover backgrounds       */
+  /* Backgrounds */
+  --bg-page:        #F8FAFC;
+  --bg-card:        #FFFFFF;
+  --bg-card-hover:  #F1F5F9;
+  --bg-dark:        #0F172A;
 
-  /* Status tones (subtle progress and alert indications) */
-  --status-safe:    #3FB950; /* subdued green for safe memory headroom         */
-  --status-warning: #D29922; /* amber for tight memory allocations            */
-  --status-danger:  #F85149; /* subdued coral for memory ceiling overflows     */
-  --status-strong:   #2E9F75; /* strong RF link (> -75 dBm)                    */
-  --status-moderate: #D4A338; /* moderate RF link (-75 to -95 dBm)             */
-  --status-weak:     #D05353; /* weak / out-of-range RF link                   */
-}
+  /* Text */
+  --text-primary:   #0F172A;
+  --text-secondary: #64748B;
+  --text-muted:     #94A3B8;
+  --text-inverse:   #F8FAFC;
 
-/* --- Typography ------------------------------------------------------------ */
-:root {
-  --font-display: var(--font-dm-serif-display), "DM Serif Display", Georgia, "Times New Roman", serif;
-  --font-body:    var(--font-dm-sans), "DM Sans", system-ui, -apple-system, sans-serif;
+  /* Accent (cyan/teal — IoT brand color) */
+  --accent:         #06B6D4;
+  --accent-hover:   #0891B2;
+  --accent-light:   #CFFAFE;
+  --accent-dark:    #164E63;
 
-  --text-body:    17px;
-  --leading-body: 1.65;
+  /* Borders */
+  --border:         #E2E8F0;
+  --border-strong:  #CBD5E1;
+
+  /* Shadows */
+  --shadow-card:    0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-hover:   0 4px 12px rgba(6,182,212,0.12), 0 2px 6px rgba(0,0,0,0.06);
+  --shadow-strong:  0 8px 24px rgba(0,0,0,0.10);
+
+  /* Typography scale */
+  --font-heading:   'Syne', sans-serif;
+  --font-body:      'Inter', sans-serif;
+  --font-mono:      'JetBrains Mono', monospace;
+
+  /* Spacing unit */
+  --space:          8px;
+
+  /* Border radius */
+  --radius-sm:      6px;
+  --radius-md:      10px;
+  --radius-lg:      16px;
+  --radius-full:    9999px;
+
+  /* Transitions */
+  --transition:     all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Legacy & layout token aliases (mapped to new design system) */
+  --bg:             var(--bg-page);
+  --surface:        var(--bg-card);
+  --ink:            var(--text-primary);
+  --muted:          var(--text-secondary);
+  --accent-dim:     var(--accent-light);
+  --font-display:   var(--font-heading);
+
+  /* Status tones */
+  --status-safe:     #16A34A;
+  --status-warning:  #D97706;
+  --status-danger:   #DC2626;
+  --status-strong:   #059669;
+  --status-moderate: #D97706;
+  --status-weak:     #DC2626;
+
+  /* Layout & measure */
+  --text-body:    16px;
+  --leading-body: 1.5;
   --measure:      66ch;
+  --text-h1:      clamp(2.25rem, 4vw + 1rem, 3.5rem);
+  --text-h2:      clamp(1.75rem, 2.5vw + 0.75rem, 2.25rem);
+  --text-h3:      clamp(1.25rem, 1.5vw + 0.5rem, 1.5rem);
+  --text-sm:      0.875rem;
+  --text-xs:      0.75rem;
 
-  /* Fluid heading scale via clamp(min, preferred, max) */
-  --text-h1: clamp(2rem, 4vw + 1rem, 3.5rem);
-  --text-h2: clamp(1.5rem, 2.5vw + 0.75rem, 2.25rem);
-  --text-h3: clamp(1.125rem, 1.5vw + 0.5rem, 1.5rem);
-  --text-sm: 0.875rem;
-  --text-xs: 0.75rem;
-}
-
-/* --- Spacing --------------------------------------------------------------- */
-:root {
   --space-1:  0.25rem;
   --space-2:  0.5rem;
   --space-3:  0.75rem;
@@ -52,41 +84,37 @@
   --space-16: 4rem;
   --space-24: 6rem;
 
-  /* Layout */
   --container-max: 72rem;   /* 1152px */
   --label-col:     24ch;
-}
 
-/* --- Border radius --------------------------------------------------------- */
-:root {
-  --radius-control: 2px;
-  --radius-panel:   4px;
-}
+  --radius-control: var(--radius-sm);
+  --radius-panel:   var(--radius-md);
 
-/* --- Animation tokens ------------------------------------------------------ */
-:root {
-  --ease-out:  cubic-bezier(0.2, 0.7, 0.2, 1);
-  --dur-fast:  120ms;   /* hover, press                     */
-  --dur-base:  220ms;   /* disclosure, focus                */
-  --dur-slow:  480ms;   /* page transition                  */
-  --dur-trace: 1600ms;  /* signal trace, fires once on load */
+  --ease-out:  cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast:  150ms;
+  --dur-base:  200ms;
+  --dur-slow:  300ms;
+  --dur-trace: 1600ms;
 }
 
 /* --- Tailwind v4 theme registration ---------------------------------------- */
-/*
- * Maps CSS variables into Tailwind's design token system so that
- * bg-bg, text-ink, border-border etc. work in components.
- * All colours reference our variables — never the default palette.
- */
 @theme inline {
   /* Colours */
-  --color-bg:         var(--bg);
-  --color-surface:    var(--surface);
-  --color-border:     var(--border);
-  --color-ink:        var(--ink);
-  --color-muted:      var(--muted);
-  --color-accent:     var(--accent);
-  --color-accent-dim: var(--accent-dim);
+  --color-bg:              var(--bg-page);
+  --color-surface:         var(--bg-card);
+  --color-card-hover:      var(--bg-card-hover);
+  --color-dark:            var(--bg-dark);
+  --color-border:          var(--border);
+  --color-border-strong:   var(--border-strong);
+  --color-ink:             var(--text-primary);
+  --color-muted:           var(--text-secondary);
+  --color-text-muted:      var(--text-muted);
+  --color-text-inverse:    var(--text-inverse);
+  --color-accent:          var(--accent);
+  --color-accent-hover:    var(--accent-hover);
+  --color-accent-light:    var(--accent-light);
+  --color-accent-dark:     var(--accent-dark);
+  --color-accent-dim:      var(--accent-light);
   --color-status-safe:     var(--status-safe);
   --color-status-warning:  var(--status-warning);
   --color-status-danger:   var(--status-danger);
@@ -95,12 +123,19 @@
   --color-status-weak:     var(--status-weak);
 
   /* Typography */
-  --font-display: var(--font-display);
+  --font-heading: var(--font-heading);
+  --font-display: var(--font-heading);
   --font-body:    var(--font-body);
+  --font-sans:    var(--font-body);
+  --font-mono:    var(--font-mono);
 
   /* Radii */
-  --radius-control: var(--radius-control);
-  --radius-panel:   var(--radius-panel);
+  --radius-sm:      var(--radius-sm);
+  --radius-md:      var(--radius-md);
+  --radius-lg:      var(--radius-lg);
+  --radius-full:    var(--radius-full);
+  --radius-control: var(--radius-sm);
+  --radius-panel:   var(--radius-md);
 
   /* Durations */
   --duration-fast:  var(--dur-fast);
