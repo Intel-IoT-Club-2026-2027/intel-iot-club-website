@@ -59,10 +59,10 @@
 
   /* Status tones */
   --status-safe:     #16A34A;
-  --status-warning:  #D97706;
+  --status-warning:  #B45309;
   --status-danger:   #DC2626;
   --status-strong:   #059669;
-  --status-moderate: #D97706;
+  --status-moderate: #B45309;
   --status-weak:     #DC2626;
 
   /* Layout & measure */

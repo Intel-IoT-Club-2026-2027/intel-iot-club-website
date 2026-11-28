@@ -98,7 +98,6 @@ export default function LabPage() {
             </ErrorBoundary>
           </section>
 
-          <FadeIn>
             <section
               id="bus-timing-studio"
               aria-labelledby="bus-timing-studio-heading"
@@ -117,14 +116,13 @@ export default function LabPage() {
               </p>
               <BusTimingStudioLoader />
             </section>
-          </FadeIn>
 
           {/* Interactive Pinout & Multiplexer Workbench Section */}
-          <FadeIn className="mx-auto px-6 pb-16 max-w-[var(--container-max)]">
+          <div className="mx-auto px-6 pb-16 max-w-[var(--container-max)]">
             <ErrorBoundary workbenchName="Pinout Visualizer">
               <PinoutVisualizer />
             </ErrorBoundary>
-          </FadeIn>
+          </div>
 
           {/* Interactive Edge TinyML Deployment & Memory Footprint Estimator Section */}
           <FadeIn>
