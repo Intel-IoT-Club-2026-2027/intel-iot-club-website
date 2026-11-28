@@ -15,11 +15,11 @@ export function Footer() {
             <p className="text-sm font-semibold text-[var(--text-inverse)] font-[var(--font-heading)]">
               Intel IoT Club
             </p>
-            <p className="text-xs text-[var(--text-muted)]">
+            <p className="text-xs text-slate-400">
               Amrita Vishwa Vidyapeetham, Coimbatore
             </p>
             {/* Social Links Component Added Here */}
-            <div className="mt-2 [&_a]:text-[var(--text-muted)] [&_a:hover]:text-[var(--accent)]">
+            <div className="mt-2 [&_a]:text-slate-400 [&_a:hover]:text-[var(--accent)]">
               <SocialLinks />
             </div>
           </div>
@@ -30,7 +30,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/projects"
-                  className="text-xs text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors duration-200 underline decoration-transparent hover:decoration-[var(--accent)] decoration-1 underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] rounded-[var(--radius-sm)]"
+                  className="text-xs text-slate-400 hover:text-[var(--accent)] transition-colors duration-200 underline decoration-transparent hover:decoration-[var(--accent)] decoration-1 underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] rounded-[var(--radius-sm)]"
                 >
                   Projects
                 </Link>
@@ -38,7 +38,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/events"
-                  className="text-xs text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors duration-200 underline decoration-transparent hover:decoration-[var(--accent)] decoration-1 underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] rounded-[var(--radius-sm)]"
+                  className="text-xs text-slate-400 hover:text-[var(--accent)] transition-colors duration-200 underline decoration-transparent hover:decoration-[var(--accent)] decoration-1 underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] rounded-[var(--radius-sm)]"
                 >
                   Events
                 </Link>
@@ -46,7 +46,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/wings"
-                  className="text-xs text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors duration-200 underline decoration-transparent hover:decoration-[var(--accent)] decoration-1 underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] rounded-[var(--radius-sm)]"
+                  className="text-xs text-slate-400 hover:text-[var(--accent)] transition-colors duration-200 underline decoration-transparent hover:decoration-[var(--accent)] decoration-1 underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] rounded-[var(--radius-sm)]"
                 >
                   Wings
                 </Link>
@@ -54,7 +54,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/lab"
-                  className="text-xs text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors duration-200 underline decoration-transparent hover:decoration-[var(--accent)] decoration-1 underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] rounded-[var(--radius-sm)]"
+                  className="text-xs text-slate-400 hover:text-[var(--accent)] transition-colors duration-200 underline decoration-transparent hover:decoration-[var(--accent)] decoration-1 underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] rounded-[var(--radius-sm)]"
                 >
                   Lab
                 </Link>
@@ -62,7 +62,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/notes"
-                  className="text-xs text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors duration-200 underline decoration-transparent hover:decoration-[var(--accent)] decoration-1 underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] rounded-[var(--radius-sm)]"
+                  className="text-xs text-slate-400 hover:text-[var(--accent)] transition-colors duration-200 underline decoration-transparent hover:decoration-[var(--accent)] decoration-1 underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] rounded-[var(--radius-sm)]"
                 >
                   Notes
                 </Link>
@@ -70,7 +70,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/programme"
-                  className="text-xs text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors duration-200 underline decoration-transparent hover:decoration-[var(--accent)] decoration-1 underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] rounded-[var(--radius-sm)]"
+                  className="text-xs text-slate-400 hover:text-[var(--accent)] transition-colors duration-200 underline decoration-transparent hover:decoration-[var(--accent)] decoration-1 underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] rounded-[var(--radius-sm)]"
                 >
                   Programme
                 </Link>
@@ -78,7 +78,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/team"
-                  className="text-xs text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors duration-200 underline decoration-transparent hover:decoration-[var(--accent)] decoration-1 underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] rounded-[var(--radius-sm)]"
+                  className="text-xs text-slate-400 hover:text-[var(--accent)] transition-colors duration-200 underline decoration-transparent hover:decoration-[var(--accent)] decoration-1 underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] rounded-[var(--radius-sm)]"
                 >
                   Team
                 </Link>
@@ -86,7 +86,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/join"
-                  className="text-xs text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors duration-200 underline decoration-transparent hover:decoration-[var(--accent)] decoration-1 underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] rounded-[var(--radius-sm)]"
+                  className="text-xs text-slate-400 hover:text-[var(--accent)] transition-colors duration-200 underline decoration-transparent hover:decoration-[var(--accent)] decoration-1 underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] rounded-[var(--radius-sm)]"
                 >
                   Join
                 </Link>
@@ -94,7 +94,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/contact"
-                  className="text-xs text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors duration-200 underline decoration-transparent hover:decoration-[var(--accent)] decoration-1 underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] rounded-[var(--radius-sm)]"
+                  className="text-xs text-slate-400 hover:text-[var(--accent)] transition-colors duration-200 underline decoration-transparent hover:decoration-[var(--accent)] decoration-1 underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] rounded-[var(--radius-sm)]"
                 >
                   Contact
                 </Link>
@@ -104,7 +104,7 @@ export function Footer() {
                   href="https://github.com/Intel-IoT-Club-2026-2027"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-xs text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors duration-200 underline decoration-transparent hover:decoration-[var(--accent)] decoration-1 underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] rounded-[var(--radius-sm)]"
+                  className="text-xs text-slate-400 hover:text-[var(--accent)] transition-colors duration-200 underline decoration-transparent hover:decoration-[var(--accent)] decoration-1 underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] rounded-[var(--radius-sm)]"
                 >
                   GitHub org
                 </a>
@@ -119,7 +119,7 @@ export function Footer() {
         <DiagnosticsTrigger />
 
         {/* Disclaimer */}
-        <p className="text-xs text-[var(--text-muted)] max-w-prose leading-relaxed">
+        <p className="text-xs text-slate-400 max-w-prose leading-relaxed">
           Intel IoT Club is a student community at Amrita Vishwa
           Vidyapeetham. &copy; {year}.
         </p>

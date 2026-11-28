@@ -12,15 +12,16 @@
 
   /* Text */
   --text-primary:   #0F172A;
-  --text-secondary: #64748B;
-  --text-muted:     #94A3B8;
+  --text-secondary: #475569;
+  --text-muted:     #64748B;
   --text-inverse:   #F8FAFC;
 
-  /* Accent (cyan/teal — IoT brand color) */
-  --accent:         #06B6D4;
-  --accent-hover:   #0891B2;
+  /* Accent (cyan/teal — IoT brand color, calibrated for WCAG AA 4.5:1 contrast) */
+  --accent:         #0E7490;
+  --accent-hover:   #155E75;
   --accent-light:   #CFFAFE;
   --accent-dark:    #164E63;
+  --accent-text:    #0E7490;
 
   /* Borders */
   --border:         #E2E8F0;
@@ -110,7 +111,7 @@
   --color-muted:           var(--text-secondary);
   --color-text-muted:      var(--text-muted);
   --color-text-inverse:    var(--text-inverse);
-  --color-accent:          var(--accent);
+  --color-accent:          var(--accent-text);
   --color-accent-hover:    var(--accent-hover);
   --color-accent-light:    var(--accent-light);
   --color-accent-dark:     var(--accent-dark);
