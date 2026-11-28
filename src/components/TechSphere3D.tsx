@@ -73,8 +73,8 @@ export function TechSphere3D({ tags = DEFAULT_TAGS }: { tags?: TechTag[] }) {
     if (!ctx) return;
 
     let animationFrameId: number;
-    let width = container.clientWidth;
-    let height = container.clientHeight || 440;
+    let width = container.clientWidth || 500;
+    let height = container.clientHeight || 460;
 
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = width * dpr;
@@ -99,8 +99,8 @@ export function TechSphere3D({ tags = DEFAULT_TAGS }: { tags?: TechTag[] }) {
 
     const handleResize = () => {
       if (!container || !canvas) return;
-      width = container.clientWidth;
-      height = container.clientHeight || 440;
+      width = container.clientWidth || 500;
+      height = container.clientHeight || 460;
       canvas.width = width * dpr;
       canvas.height = height * dpr;
       canvas.style.width = `${width}px`;
@@ -109,6 +109,10 @@ export function TechSphere3D({ tags = DEFAULT_TAGS }: { tags?: TechTag[] }) {
     };
 
     window.addEventListener("resize", handleResize);
+    const resizeObserver = new ResizeObserver(() => {
+      handleResize();
+    });
+    resizeObserver.observe(container);
 
     const onPointerMove = (e: PointerEvent) => {
       const rect = canvas.getBoundingClientRect();
@@ -275,7 +279,9 @@ export function TechSphere3D({ tags = DEFAULT_TAGS }: { tags?: TechTag[] }) {
         ctx.restore();
       }
 
-      setActiveTag(hoveredTagFound);
+      ctx.restore();
+
+      setActiveTag((prev) => (prev?.id === hoveredTagFound?.id ? prev : hoveredTagFound));
       canvas.style.cursor = hoveredTagFound ? "pointer" : isInteracting ? "grabbing" : "grab";
 
       animationFrameId = requestAnimationFrame(render);
@@ -286,13 +292,17 @@ export function TechSphere3D({ tags = DEFAULT_TAGS }: { tags?: TechTag[] }) {
     return () => {
       cancelAnimationFrame(animationFrameId);
       window.removeEventListener("resize", handleResize);
+      resizeObserver.disconnect();
       canvas.removeEventListener("pointermove", onPointerMove);
       canvas.removeEventListener("pointerleave", onPointerLeave);
     };
-  }, [initialPoints, shouldReduceMotion, isInteracting]);
+  }, [initialPoints, shouldReduceMotion]);
 
   return (
-    <div className="relative w-full h-[460px] flex items-center justify-center select-none overflow-hidden rounded-[var(--radius-lg)] bg-[var(--bg-page)] border border-[var(--border)] shadow-[var(--shadow-card)]">
+    <div
+      ref={containerRef}
+      className="relative w-full h-[460px] flex items-center justify-center select-none overflow-hidden rounded-[var(--radius-lg)] bg-[var(--bg-page)] border border-[var(--border)] shadow-[var(--shadow-card)]"
+    >
       {/* Background radial highlight */}
       <div
         className="pointer-events-none absolute inset-0 opacity-40"
