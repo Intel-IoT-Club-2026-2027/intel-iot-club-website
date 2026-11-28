@@ -1,7 +1,7 @@
 // Intel IoT Club — Service Worker Engine
 // Offline-first PWA caching, stale-while-revalidate for content, and emergency fallback
 
-const CACHE_VERSION = 'intel-iot-v2';
+const CACHE_VERSION = 'intel-iot-v3';
 const PRECACHE_NAME = `${CACHE_VERSION}-shell`;
 const CONTENT_CACHE_NAME = `${CACHE_VERSION}-content`;
 const STATIC_CACHE_NAME = `${CACHE_VERSION}-static`;
@@ -20,8 +20,18 @@ const PRECACHE_URLS = [
   '/logo.jpeg',
 ];
 
-// Install: pre-cache core application shell
+const IS_LOCAL =
+  typeof self !== 'undefined' &&
+  (self.location.hostname === 'localhost' ||
+    self.location.hostname === '127.0.0.1' ||
+    self.location.hostname === '0.0.0.0');
+
+// Install: pre-cache core application shell (disabled on localhost to prevent stale dev chunks)
 self.addEventListener('install', (event) => {
+  if (IS_LOCAL) {
+    self.skipWaiting();
+    return;
+  }
   event.waitUntil(
     caches
       .open(PRECACHE_NAME)
@@ -32,6 +42,12 @@ self.addEventListener('install', (event) => {
 
 // Activate: purge obsolete caches and claim clients immediately
 self.addEventListener('activate', (event) => {
+  if (IS_LOCAL) {
+    event.waitUntil(
+      caches.keys().then((keys) => Promise.all(keys.map((k) => caches.delete(k))))
+    );
+    return;
+  }
   const allowedCaches = new Set([
     PRECACHE_NAME,
     CONTENT_CACHE_NAME,
@@ -57,6 +73,11 @@ self.addEventListener('activate', (event) => {
 
 // Fetch dispatcher
 self.addEventListener('fetch', (event) => {
+  // Completely bypass service worker on localhost / dev environments
+  if (IS_LOCAL) {
+    return;
+  }
+
   const { request } = event;
   const url = new URL(request.url);
 
