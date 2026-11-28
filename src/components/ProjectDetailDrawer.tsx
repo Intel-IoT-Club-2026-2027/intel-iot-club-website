@@ -165,7 +165,7 @@ export function ProjectDetailDrawer({
     >
       {/* Backdrop overlay */}
       <div
-        className="absolute inset-0 bg-bg/80 backdrop-blur-none cursor-pointer"
+        className="absolute inset-0 bg-bg/80 backdrop-blur-none cursor-pointer modal-backdrop-animate"
         onClick={onClose}
         aria-hidden="true"
       />

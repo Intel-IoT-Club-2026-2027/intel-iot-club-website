@@ -161,9 +161,11 @@ export function RuleList({
             {/* Expandable detail panel */}
             {hasDetail && (
               <DisclosurePanel id={`detail-${item.id}`} open={isOpen}>
-                <p className="pb-4 text-sm text-muted leading-relaxed max-w-[var(--measure)]">
-                  {item.detail}
-                </p>
+                <div className="mt-2 mb-3 p-4 rounded-[var(--radius-sm)] border border-[var(--border)] border-l-2 border-l-[var(--accent)] bg-[var(--bg-page)]/80 shadow-xs">
+                  <p className="text-sm text-[var(--text-secondary)] leading-relaxed max-w-[var(--measure)]">
+                    {item.detail}
+                  </p>
+                </div>
               </DisclosurePanel>
             )}
           </li>
