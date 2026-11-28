@@ -58,10 +58,10 @@
   --font-display:   var(--font-heading);
 
   /* Status tones */
-  --status-safe:     #16A34A;
+  --status-safe:     #166534;
   --status-warning:  #B45309;
   --status-danger:   #DC2626;
-  --status-strong:   #059669;
+  --status-strong:   #065F46;
   --status-moderate: #B45309;
   --status-weak:     #DC2626;
 

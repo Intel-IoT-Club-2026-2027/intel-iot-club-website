@@ -2,7 +2,6 @@
 
 import React from "react";
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
 import { Camera } from "lucide-react";
 import { WingIcon } from "@/src/components/WingIcon";
 
@@ -40,7 +39,6 @@ export interface WingCardProps {
 
 export function WingCard({ wing, index }: WingCardProps) {
   const indexFormatted = String(index).padStart(2, "0");
-  const shouldReduceMotion = useReducedMotion();
 
   return (
     <section
@@ -81,10 +79,8 @@ export function WingCard({ wing, index }: WingCardProps) {
           </div>
 
           {/* Wing leadership card */}
-          <motion.div
-            whileHover={shouldReduceMotion ? undefined : { y: -2 }}
-            transition={{ duration: 0.2 }}
-            className="bg-[var(--bg-card)] border border-[var(--border)] hover:border-[var(--accent)] rounded-[var(--radius-md)] shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-hover)] p-6 transition-[var(--transition)]"
+          <div
+            className="hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 transition-transform duration-200 bg-[var(--bg-card)] border border-[var(--border)] hover:border-[var(--accent)] rounded-[var(--radius-md)] shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-hover)] p-6"
           >
             <div className="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-[var(--border)]">
               <span className="text-xs font-[var(--font-mono)] text-[var(--text-secondary)]">
@@ -118,7 +114,7 @@ export function WingCard({ wing, index }: WingCardProps) {
             <p className="text-[13px] text-[var(--text-secondary)] leading-relaxed font-[var(--font-body)]">
               {wing.head.note}
             </p>
-          </motion.div>
+          </div>
         </div>
 
         {/* Wide content column */}
@@ -158,11 +154,9 @@ export function WingCard({ wing, index }: WingCardProps) {
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {wing.focusAreas.map((area, areaIdx) => (
-                <motion.div
+                <div
                   key={area.title}
-                  whileHover={shouldReduceMotion ? undefined : { y: -2 }}
-                  transition={{ duration: 0.2 }}
-                  className="bg-[var(--bg-card)] border border-[var(--border)] border-l-[3px] border-l-[var(--accent)] hover:border-[var(--accent)] rounded-[var(--radius-md)] shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-hover)] p-6 transition-[var(--transition)] group"
+                  className="hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 transition-transform duration-200 bg-[var(--bg-card)] border border-[var(--border)] border-l-[3px] border-l-[var(--accent)] hover:border-[var(--accent)] rounded-[var(--radius-md)] shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-hover)] p-6 group"
                 >
                   <div className="flex items-baseline gap-2 mb-2">
                     <span className="font-[var(--font-mono)] text-xs text-[var(--accent)] select-none">
@@ -175,7 +169,7 @@ export function WingCard({ wing, index }: WingCardProps) {
                   <p className="text-[13px] text-[var(--text-secondary)] leading-[20px] font-[var(--font-body)]">
                     {area.description}
                   </p>
-                </motion.div>
+                </div>
               ))}
             </div>
           </div>

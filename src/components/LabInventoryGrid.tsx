@@ -3,7 +3,6 @@
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
 import { Camera } from "lucide-react";
 
 export interface HardwareItem {
@@ -35,7 +34,6 @@ export function LabInventoryGrid({
 }: LabInventoryGridProps) {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [searchQuery, setSearchQuery] = useState<string>("");
-  const shouldReduceMotion = useReducedMotion();
 
   // Build a fast lookup map for project titles
   const projectTitleMap = useMemo(() => {
@@ -195,12 +193,10 @@ export function LabInventoryGrid({
               : "bg-red-500";
 
             return (
-              <motion.article
+              <article
                 key={item.id}
                 id={item.id}
-                whileHover={shouldReduceMotion ? undefined : { y: -2 }}
-                transition={{ duration: 0.2 }}
-                className="flex flex-col justify-between bg-[var(--bg-card)] border border-[var(--border)] hover:border-[var(--accent)] rounded-[var(--radius-md)] shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-hover)] p-6 transition-[var(--transition)]"
+                className="hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 transition-transform duration-200 flex flex-col justify-between bg-[var(--bg-card)] border border-[var(--border)] hover:border-[var(--accent)] rounded-[var(--radius-md)] shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-hover)] p-6"
               >
                 <div>
                   {/* Card Top: Square 120x120px Image Placeholder + Title + Status */}
@@ -337,7 +333,7 @@ export function LabInventoryGrid({
                     </div>
                   )}
                 </div>
-              </motion.article>
+              </article>
             );
           })}
         </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef, useCallback } from "react";
-import { useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "@/src/hooks/useReducedMotion";
 
 export interface TelemetryPacket {
   id: string;
