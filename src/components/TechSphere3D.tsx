@@ -91,10 +91,10 @@ export function TechSphere3D({ tags = DEFAULT_TAGS }: { tags?: TechTag[] }) {
     // Mouse velocity & rotational physics
     let mouseX = 0;
     let mouseY = 0;
-    let targetSpeedX = 0.002;
-    let targetSpeedY = 0.003;
-    let speedX = 0.002;
-    let speedY = 0.003;
+    let targetSpeedX = 0.0012;
+    let targetSpeedY = 0.0018;
+    let speedX = 0.0012;
+    let speedY = 0.0018;
     let isHovered = false;
 
     const handleResize = () => {
@@ -123,16 +123,16 @@ export function TechSphere3D({ tags = DEFAULT_TAGS }: { tags?: TechTag[] }) {
       isHovered = true;
       setIsInteracting(true);
 
-      // Rotate in the direction of the mouse vector
-      targetSpeedY = (x / width) * 0.025;
-      targetSpeedX = -(y / height) * 0.025;
+      // Smooth, gentle rotational velocity proportional to mouse offset
+      targetSpeedY = (x / width) * 0.012;
+      targetSpeedX = -(y / height) * 0.012;
     };
 
     const onPointerLeave = () => {
       isHovered = false;
       setIsInteracting(false);
-      targetSpeedX = 0.0015;
-      targetSpeedY = 0.0025;
+      targetSpeedX = 0.0012;
+      targetSpeedY = 0.0018;
       setActiveTag(null);
     };
 
@@ -145,10 +145,10 @@ export function TechSphere3D({ tags = DEFAULT_TAGS }: { tags?: TechTag[] }) {
       ctx.save();
       ctx.scale(dpr, dpr);
 
-      // Easing speed changes
+      // Buttery smooth inertial easing
       if (!shouldReduceMotion) {
-        speedX += (targetSpeedX - speedX) * 0.08;
-        speedY += (targetSpeedY - speedY) * 0.08;
+        speedX += (targetSpeedX - speedX) * 0.035;
+        speedY += (targetSpeedY - speedY) * 0.035;
       } else {
         speedX = 0;
         speedY = 0;
@@ -187,29 +187,30 @@ export function TechSphere3D({ tags = DEFAULT_TAGS }: { tags?: TechTag[] }) {
       for (let i = 0; i < sorted.length; i++) {
         const p = sorted[i];
 
-        // Perspective projection
-        const scale = focalLength / (focalLength + p.z * sphereRadius);
-        const screenX = centerX + p.x * sphereRadius * scale;
-        const screenY = centerY + p.y * sphereRadius * scale;
+        // Smooth 3D projection without distracting size expansion/shrinking
+        // Elements maintain consistent typography and pill size
+        const screenX = centerX + p.x * sphereRadius;
+        const screenY = centerY + p.y * sphereRadius;
 
-        // Normalized depth from 0 (farthest) to 1 (closest)
+        // Depth from 0 (deepest back, z = -1) to 1 (frontmost, z = +1)
         const depth = (p.z + 1) / 2;
-        const alpha = Math.max(0.18, Math.min(1, 0.2 + depth * 0.8));
-        const fontSize = Math.max(10, Math.floor(11.5 * scale));
+        // Smooth opacity falloff creates authentic 3D depth
+        const alpha = Math.max(0.24, Math.min(1.0, 0.28 + depth * 0.72));
 
-        // Check cursor hit test
+        // Uniform readable typography - no jarring size jumping
+        const fontSize = 12;
         const text = p.tag.name;
         ctx.font = `${p.tag.highlight ? "600" : "500"} ${fontSize}px 'Inter', -apple-system, BlinkMacSystemFont, sans-serif`;
         const textMetrics = ctx.measureText(text);
         const textWidth = textMetrics.width;
         const pillWidth = textWidth + 24;
-        const pillHeight = fontSize + 14;
+        const pillHeight = 26;
 
         const isMouseOver =
           isHovered &&
           Math.abs(mouseX + width / 2 - screenX) < pillWidth / 2 &&
           Math.abs(mouseY + height / 2 - screenY) < pillHeight / 2 &&
-          p.z > 0; // Only front-facing pills can be hovered
+          p.z > -0.15; // Only front/mid facing pills can be hovered
 
         if (isMouseOver) {
           hoveredTagFound = p.tag;
@@ -223,13 +224,13 @@ export function TechSphere3D({ tags = DEFAULT_TAGS }: { tags?: TechTag[] }) {
         const left = -pillWidth / 2;
         const top = -pillHeight / 2;
 
-        // Pill shadow
-        if (depth > 0.4) {
+        // Elegant subtle shadow for foreground pills
+        if (depth > 0.45) {
           ctx.shadowColor = isMouseOver
-            ? "rgba(14, 116, 144, 0.35)"
-            : "rgba(15, 23, 42, 0.08)";
-          ctx.shadowBlur = isMouseOver ? 16 : 8 * scale;
-          ctx.shadowOffsetY = 3 * scale;
+            ? "rgba(14, 116, 144, 0.3)"
+            : "rgba(15, 23, 42, 0.06)";
+          ctx.shadowBlur = isMouseOver ? 14 : 6;
+          ctx.shadowOffsetY = 2;
         }
 
         // Pill background
@@ -244,21 +245,19 @@ export function TechSphere3D({ tags = DEFAULT_TAGS }: { tags?: TechTag[] }) {
           ctx.strokeStyle = "#0E7490";
           ctx.stroke();
         } else {
-          // Pure white card with depth alpha
-          ctx.fillStyle = `rgba(255, 255, 255, ${Math.max(0.7, alpha)})`;
+          ctx.fillStyle = `rgba(255, 255, 255, ${Math.max(0.6, alpha)})`;
           ctx.fill();
           ctx.shadowColor = "transparent";
           ctx.lineWidth = 1;
           ctx.strokeStyle = p.tag.highlight
-            ? `rgba(14, 116, 144, ${Math.max(0.4, alpha)})`
+            ? `rgba(14, 116, 144, ${Math.max(0.35, alpha)})`
             : `rgba(226, 232, 240, ${alpha})`;
           ctx.stroke();
         }
 
         // Pill dot indicator
-        const dotRadius = Math.max(2, 3 * scale);
         ctx.beginPath();
-        ctx.arc(left + 12, 0, dotRadius, 0, Math.PI * 2);
+        ctx.arc(left + 11, 0, 2.5, 0, Math.PI * 2);
         ctx.fillStyle = isMouseOver
           ? "#0E7490"
           : p.tag.highlight
@@ -313,27 +312,21 @@ export function TechSphere3D({ tags = DEFAULT_TAGS }: { tags?: TechTag[] }) {
         aria-hidden="true"
       />
 
-      {/* Floating status pill indicator */}
-      <div className="absolute top-4 left-4 z-10 flex items-center gap-2 px-3 py-1 bg-white/90 backdrop-blur-xs border border-[var(--border)] rounded-[var(--radius-full)] text-xs font-[var(--font-mono)] shadow-xs">
-        <span
-          className="w-2 h-2 rounded-full bg-[var(--accent)] animate-pulse"
-          aria-hidden="true"
-        />
-        <span className="text-[var(--text-secondary)]">
-          {activeTag ? (
-            <span className="text-[var(--accent-dark)] font-semibold">
-              Selected: {activeTag.name}
-            </span>
-          ) : (
-            "Interactive 3D Sphere • Move cursor to spin"
-          )}
-        </span>
-      </div>
-
-      {/* Active tag category badge */}
+      {/* Top-left status badge: only appears when a domain is selected/hovered */}
       {activeTag && (
-        <div className="absolute bottom-4 right-4 z-10 px-3 py-1 bg-white/90 backdrop-blur-xs border border-[var(--accent)]/30 rounded-[var(--radius-full)] text-xs font-[var(--font-mono)] text-[var(--accent-dark)] shadow-xs">
-          Category: <span className="font-semibold">{activeTag.category}</span>
+        <div className="absolute top-4 left-4 z-10 flex items-center gap-2 px-3 py-1.5 bg-white/95 backdrop-blur-xs border border-[var(--accent)]/40 rounded-[var(--radius-full)] text-xs font-[var(--font-mono)] shadow-xs animate-in fade-in duration-200">
+          <span
+            className="w-2 h-2 rounded-full bg-[var(--accent)] animate-pulse"
+            aria-hidden="true"
+          />
+          <span className="text-[var(--text-secondary)]">Domain:</span>
+          <span className="text-[var(--accent-dark)] font-semibold">
+            {activeTag.name}
+          </span>
+          <span className="text-[var(--border)]">•</span>
+          <span className="text-[var(--text-secondary)] text-[11px]">
+            {activeTag.category}
+          </span>
         </div>
       )}
 
