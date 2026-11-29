@@ -43,7 +43,6 @@ export function TechSphere3D({ tags = DEFAULT_TAGS }: { tags?: TechTag[] }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const shouldReduceMotion = useReducedMotion();
   const [activeTag, setActiveTag] = useState<TechTag | null>(null);
-  const [isInteracting, setIsInteracting] = useState(false);
 
   // Fibonacci sphere 3D distribution
   const initialPoints: Point3D[] = useMemo(() => {
@@ -86,7 +85,6 @@ export function TechSphere3D({ tags = DEFAULT_TAGS }: { tags?: TechTag[] }) {
     const points = initialPoints.map((p) => ({ ...p }));
 
     let sphereRadius = Math.min(width, height) * 0.38;
-    const focalLength = sphereRadius * 2.2;
 
     // Mouse velocity & rotational physics
     let mouseX = 0;
@@ -121,7 +119,6 @@ export function TechSphere3D({ tags = DEFAULT_TAGS }: { tags?: TechTag[] }) {
       mouseX = x;
       mouseY = y;
       isHovered = true;
-      setIsInteracting(true);
 
       // Smooth, gentle rotational velocity proportional to mouse offset
       targetSpeedY = (x / width) * 0.012;
@@ -130,7 +127,6 @@ export function TechSphere3D({ tags = DEFAULT_TAGS }: { tags?: TechTag[] }) {
 
     const onPointerLeave = () => {
       isHovered = false;
-      setIsInteracting(false);
       targetSpeedX = 0.0012;
       targetSpeedY = 0.0018;
       setActiveTag(null);
@@ -281,7 +277,7 @@ export function TechSphere3D({ tags = DEFAULT_TAGS }: { tags?: TechTag[] }) {
       ctx.restore();
 
       setActiveTag((prev) => (prev?.id === hoveredTagFound?.id ? prev : hoveredTagFound));
-      canvas.style.cursor = hoveredTagFound ? "pointer" : isInteracting ? "grabbing" : "grab";
+      canvas.style.cursor = hoveredTagFound ? "pointer" : isHovered ? "grabbing" : "grab";
 
       animationFrameId = requestAnimationFrame(render);
     };

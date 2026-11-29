@@ -38,7 +38,7 @@ export function ProjectsContent({
 }: ProjectsContentProps) {
   const [activeFilter, setActiveFilter] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
-  const [openId, setOpenId] = useState<string | null>(null);
+  const [openIds, setOpenIds] = useState<Set<string>>(new Set());
   const [selectedProject, setSelectedProject] = useState<DetailProject | null>(
     null
   );
@@ -117,7 +117,7 @@ export function ProjectsContent({
         <StaggerContainer className="space-y-4">
           {filteredItems.map((item) => {
             const raw = searchableData.find((p) => p.id === item.id);
-            const isOpen = openId === item.id;
+            const isOpen = openIds.has(item.id);
             const hasDetail = Boolean(item.detail);
             const isShipped = item.status === "shipped";
             const isActive = item.status === "active";
@@ -156,23 +156,9 @@ export function ProjectsContent({
                     {/* Right Project Content */}
                     <div className="flex-1 min-w-0 w-full">
                       <div className="flex flex-wrap items-center justify-between gap-3 mb-2">
-                        {hasDetail ? (
-                          <button
-                            type="button"
-                            aria-expanded={isOpen}
-                            aria-controls={`detail-${item.id}`}
-                            onClick={() =>
-                              setOpenId((prev) => (prev === item.id ? null : item.id))
-                            }
-                            className="text-left font-[var(--font-heading)] text-[20px] leading-[28px] font-semibold text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors duration-200 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] rounded-[var(--radius-sm)]"
-                          >
-                            {item.title}
-                          </button>
-                        ) : (
-                          <h2 className="font-[var(--font-heading)] text-[20px] leading-[28px] font-semibold text-[var(--text-primary)]">
-                            {item.title}
-                          </h2>
-                        )}
+                        <h2 className="font-[var(--font-heading)] text-[20px] leading-[28px] font-semibold text-[var(--text-primary)]">
+                          {item.title}
+                        </h2>
 
                         {item.status && (
                           <span
@@ -208,7 +194,15 @@ export function ProjectsContent({
                             aria-expanded={isOpen}
                             aria-controls={`detail-${item.id}`}
                             onClick={() =>
-                              setOpenId((prev) => (prev === item.id ? null : item.id))
+                              setOpenIds((prev) => {
+                                const next = new Set(prev);
+                                if (next.has(item.id)) {
+                                  next.delete(item.id);
+                                } else {
+                                  next.add(item.id);
+                                }
+                                return next;
+                              })
                             }
                             className={[
                               "inline-flex items-center gap-1.5 text-xs font-[var(--font-mono)] px-3 py-1.5 rounded-[var(--radius-sm)] border",
