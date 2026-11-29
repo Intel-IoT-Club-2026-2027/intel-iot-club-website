@@ -151,10 +151,10 @@ export function AttendeeBadge({
       role="dialog"
       aria-modal="true"
       aria-labelledby="badge-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 modal-backdrop-animate"
     >
       <div
-        className="bg-surface border border-border rounded-[var(--radius-panel)] p-6 max-w-md w-full relative space-y-6 font-body"
+        className="bg-surface border border-border rounded-[var(--radius-panel)] p-6 max-w-md w-full relative space-y-6 font-body modal-content-animate"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between border-b border-border pb-4">

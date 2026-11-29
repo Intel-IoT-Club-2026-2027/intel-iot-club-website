@@ -38,7 +38,7 @@ export function ProjectsContent({
 }: ProjectsContentProps) {
   const [activeFilter, setActiveFilter] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
-  const [openId, setOpenId] = useState<string | null>(null);
+  const [openIds, setOpenIds] = useState<Set<string>>(new Set());
   const [selectedProject, setSelectedProject] = useState<DetailProject | null>(
     null
   );
@@ -117,7 +117,7 @@ export function ProjectsContent({
         <StaggerContainer className="space-y-4">
           {filteredItems.map((item) => {
             const raw = searchableData.find((p) => p.id === item.id);
-            const isOpen = openId === item.id;
+            const isOpen = openIds.has(item.id);
             const hasDetail = Boolean(item.detail);
             const isShipped = item.status === "shipped";
             const isActive = item.status === "active";
@@ -156,23 +156,9 @@ export function ProjectsContent({
                     {/* Right Project Content */}
                     <div className="flex-1 min-w-0 w-full">
                       <div className="flex flex-wrap items-center justify-between gap-3 mb-2">
-                        {hasDetail ? (
-                          <button
-                            type="button"
-                            aria-expanded={isOpen}
-                            aria-controls={`detail-${item.id}`}
-                            onClick={() =>
-                              setOpenId((prev) => (prev === item.id ? null : item.id))
-                            }
-                            className="text-left font-[var(--font-heading)] text-[20px] leading-[28px] font-semibold text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors duration-200 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] rounded-[var(--radius-sm)]"
-                          >
-                            {item.title}
-                          </button>
-                        ) : (
-                          <h2 className="font-[var(--font-heading)] text-[20px] leading-[28px] font-semibold text-[var(--text-primary)]">
-                            {item.title}
-                          </h2>
-                        )}
+                        <h2 className="font-[var(--font-heading)] text-[20px] leading-[28px] font-semibold text-[var(--text-primary)]">
+                          {item.title}
+                        </h2>
 
                         {item.status && (
                           <span
@@ -202,12 +188,48 @@ export function ProjectsContent({
                       )}
 
                       <div className="flex flex-wrap items-center gap-4 pt-3 border-t border-[var(--border)]">
+                        {hasDetail && (
+                          <button
+                            type="button"
+                            aria-expanded={isOpen}
+                            aria-controls={`detail-${item.id}`}
+                            onClick={() =>
+                              setOpenIds((prev) => {
+                                const next = new Set(prev);
+                                if (next.has(item.id)) {
+                                  next.delete(item.id);
+                                } else {
+                                  next.add(item.id);
+                                }
+                                return next;
+                              })
+                            }
+                            className={[
+                              "inline-flex items-center gap-1.5 text-xs font-[var(--font-mono)] px-3 py-1.5 rounded-[var(--radius-sm)] border",
+                              "transition-all duration-200 cursor-pointer shadow-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]",
+                              isOpen
+                                ? "border-[var(--accent)] text-[var(--accent-dark)] bg-[var(--accent)]/10 font-semibold ring-1 ring-[var(--accent)]/30"
+                                : "border-[var(--border)] text-[var(--text-secondary)] bg-[var(--bg-page)] hover:border-[var(--accent)] hover:text-[var(--text-primary)]",
+                            ].join(" ")}
+                          >
+                            <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)] shrink-0" aria-hidden="true" />
+                            <span>{isOpen ? "Hide specifications" : "Explore architecture & specs"}</span>
+                            <span
+                              className="text-xs transition-transform duration-200 inline-block"
+                              style={{ transform: isOpen ? "rotate(180deg)" : "rotate(0deg)" }}
+                              aria-hidden="true"
+                            >
+                              ↓
+                            </span>
+                          </button>
+                        )}
+
                         <button
                           type="button"
                           onClick={() => handleSelectProject(item.id)}
                           className="text-xs font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] underline decoration-1 underline-offset-2 hover:decoration-2 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] rounded-[var(--radius-sm)]"
                         >
-                          {item.actionLabel ?? "View specs"}
+                          {item.actionLabel ?? "View full workbench"}
                         </button>
 
                         {item.href && (
@@ -224,9 +246,19 @@ export function ProjectsContent({
 
                       {hasDetail && (
                         <DisclosurePanel id={`detail-${item.id}`} open={isOpen}>
-                          <p className="pt-4 text-sm text-[var(--text-secondary)] leading-relaxed max-w-[var(--measure)]">
-                            {item.detail}
-                          </p>
+                          <div className="mt-3 p-4 rounded-[var(--radius-sm)] border border-[var(--border)] border-l-2 border-l-[var(--accent)] bg-[var(--bg-page)]/80 shadow-xs">
+                            <div className="flex items-center justify-between pb-1.5 mb-2 border-b border-[var(--border)] text-[11px] font-[var(--font-mono)]">
+                              <span className="font-semibold uppercase tracking-wider text-[var(--accent-dark)]">
+                                System Architecture &amp; Specification
+                              </span>
+                              <span className="text-[var(--text-secondary)]">
+                                Verified Details
+                              </span>
+                            </div>
+                            <p className="text-sm text-[var(--text-secondary)] leading-relaxed max-w-[var(--measure)]">
+                              {item.detail}
+                            </p>
+                          </div>
                         </DisclosurePanel>
                       )}
                     </div>

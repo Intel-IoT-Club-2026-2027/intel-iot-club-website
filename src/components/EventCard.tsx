@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Camera } from "lucide-react";
 import { EventRegistrationModal } from "./EventRegistrationModal";
 import { AttendeeBadge } from "./AttendeeBadge";
+import { DisclosurePanel } from "./DisclosurePanel";
 
 export interface EventItem {
   id: string;
@@ -198,25 +199,50 @@ export default function EventCard({ event }: { event: EventItem }) {
             <button
               type="button"
               onClick={() => setIsAgendaOpen(!isAgendaOpen)}
-              className="text-xs font-[var(--font-mono)] text-[var(--accent)] hover:text-[var(--accent-hover)] hover:underline w-full text-left cursor-pointer focus-visible:outline-[var(--accent)]"
               aria-expanded={isAgendaOpen}
+              aria-controls={`agenda-${event.id}`}
+              className={[
+                "inline-flex items-center gap-2 text-xs font-[var(--font-mono)] px-3 py-1.5 rounded-[var(--radius-sm)] border",
+                "transition-all duration-200 cursor-pointer shadow-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]",
+                isAgendaOpen
+                  ? "border-[var(--accent)] bg-[var(--accent)]/10 text-[var(--accent-dark)] font-medium ring-1 ring-[var(--accent)]/30"
+                  : "border-[var(--border)] bg-[var(--bg-page)] text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--text-primary)]",
+              ].join(" ")}
             >
-              {isAgendaOpen ? "Hide Agenda [Close]" : "View Schedule & Agenda [Open]"}
+              <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)] shrink-0" aria-hidden="true" />
+              <span>{isAgendaOpen ? "Hide schedule & agenda" : "View schedule & agenda"}</span>
+              <span
+                className="text-xs transition-transform duration-200 inline-block"
+                style={{ transform: isAgendaOpen ? "rotate(180deg)" : "rotate(0deg)" }}
+                aria-hidden="true"
+              >
+                ↓
+              </span>
             </button>
-            {isAgendaOpen && (
-              <div className="mt-3 space-y-2 border-l-2 border-[var(--accent)] pl-3">
+
+            <DisclosurePanel id={`agenda-${event.id}`} open={isAgendaOpen}>
+              <div className="mt-3 p-4 rounded-[var(--radius-sm)] border border-[var(--border)] border-l-2 border-l-[var(--accent)] bg-[var(--bg-page)]/80 shadow-xs space-y-2.5">
+                <div className="flex items-center justify-between pb-1.5 border-b border-[var(--border)] text-[11px] font-[var(--font-mono)]">
+                  <span className="font-semibold uppercase tracking-wider text-[var(--accent-dark)]">
+                    Session Schedule
+                  </span>
+                  <span className="text-[var(--text-secondary)]">
+                    {event.agenda.length} items
+                  </span>
+                </div>
                 {event.agenda.map((item, idx) => (
-                  <div key={idx} className="text-xs">
-                    <span className="font-[var(--font-mono)] text-[var(--accent)]">
+                  <div key={idx} className="flex items-start gap-2.5 text-xs">
+                    <span className="font-[var(--font-mono)] text-[var(--accent-dark)] font-semibold shrink-0">
                       {item.time}
                     </span>
-                    <span className="text-[var(--text-secondary)]">
-                      {" "}— {item.title}
+                    <span className="text-[var(--border)]" aria-hidden="true">—</span>
+                    <span className="text-[var(--text-primary)] font-[var(--font-body)]">
+                      {item.title}
                     </span>
                   </div>
                 ))}
               </div>
-            )}
+            </DisclosurePanel>
           </div>
         )}
       </div>

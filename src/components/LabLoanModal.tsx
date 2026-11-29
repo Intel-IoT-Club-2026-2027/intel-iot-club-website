@@ -220,7 +220,7 @@ function LabLoanModalDialog({
     >
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-bg/80 backdrop-blur-xs transition-opacity duration-[var(--dur-fast)]"
+        className="fixed inset-0 bg-bg/80 backdrop-blur-xs modal-backdrop-animate"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -229,7 +229,7 @@ function LabLoanModalDialog({
       <div
         ref={modalRef}
         tabIndex={-1}
-        className="relative w-full max-w-2xl bg-surface border border-border rounded-[var(--radius-panel)] p-6 sm:p-8 shadow-2xl my-8 max-h-[90vh] overflow-y-auto focus:outline-none"
+        className="relative w-full max-w-2xl bg-surface border border-border rounded-[var(--radius-panel)] p-6 sm:p-8 shadow-2xl my-8 max-h-[90vh] overflow-y-auto focus:outline-none modal-content-animate"
       >
         {/* Modal Header */}
         <div className="flex items-start justify-between border-b border-border pb-4 mb-6">
