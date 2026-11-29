@@ -2,7 +2,6 @@
 
 import { useState, useMemo, useCallback } from "react";
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
 import { Camera } from "lucide-react";
 import { type RuleItem } from "@/src/components/RuleList";
 import { DisclosurePanel } from "@/src/components/DisclosurePanel";
@@ -43,7 +42,6 @@ export function ProjectsContent({
   const [selectedProject, setSelectedProject] = useState<DetailProject | null>(
     null
   );
-  const shouldReduceMotion = useReducedMotion();
 
   const filterOptions = useMemo(() => {
     const predefined = ["all", "shipped", "active"];
@@ -132,11 +130,9 @@ export function ProjectsContent({
 
             return (
               <StaggerItem key={item.id}>
-                <motion.article
+                <article
                   id={item.id}
-                  whileHover={shouldReduceMotion ? undefined : { y: -2 }}
-                  transition={{ duration: 0.2 }}
-                  className="bg-[var(--bg-card)] border border-[var(--border)] hover:border-[var(--accent)] rounded-[var(--radius-md)] shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-hover)] p-6 transition-[var(--transition)]"
+                  className="hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 transition-transform duration-200 bg-[var(--bg-card)] border border-[var(--border)] hover:border-[var(--accent)] rounded-[var(--radius-md)] shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-hover)] p-6"
                 >
                   <div className="flex flex-col sm:flex-row gap-6 items-start">
                     {/* Left Image Placeholder Slot (160x120px) */}
@@ -235,7 +231,7 @@ export function ProjectsContent({
                       )}
                     </div>
                   </div>
-                </motion.article>
+                </article>
               </StaggerItem>
             );
           })}

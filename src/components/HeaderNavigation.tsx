@@ -4,7 +4,6 @@ import { ScrollProgressBar } from "./ScrollProgressBar";
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
 
 export interface NavLinkItem {
   readonly href: string;
@@ -134,62 +133,56 @@ export function HeaderNavigation({ logoLink, navLinks }: HeaderNavigationProps) 
       </div>
 
       {/* Mobile drawer */}
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.nav
-            id="mobile-nav"
-            aria-label="Mobile navigation"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.2, ease: [0.4, 0, 0.2, 1] }}
-            onClick={(event) => {
-              if (event.target instanceof Element && event.target.closest("a[href]")) {
-                setMenuOpen(false);
-              }
-            }}
-            className="md:hidden overflow-hidden bg-[var(--bg-card)] border-t border-[var(--border)]"
-          >
-            <ul role="list" className="flex flex-col divide-y divide-[var(--border)]">
-              {navLinks.map(({ href, label }) => {
-                const isJoin = href === "/join";
-                const isActive =
-                  pathname === href || (href !== "/" && pathname?.startsWith(`${href}/`));
+      {menuOpen && (
+        <nav
+          id="mobile-nav"
+          aria-label="Mobile navigation"
+          onClick={(event) => {
+            if (event.target instanceof Element && event.target.closest("a[href]")) {
+              setMenuOpen(false);
+            }
+          }}
+          className="md:hidden bg-[var(--bg-card)] border-t border-[var(--border)]"
+        >
+          <ul role="list" className="flex flex-col divide-y divide-[var(--border)]">
+            {navLinks.map(({ href, label }) => {
+              const isJoin = href === "/join";
+              const isActive =
+                pathname === href || (href !== "/" && pathname?.startsWith(`${href}/`));
 
-                if (isJoin) {
-                  return (
-                    <li key={href} className="p-4">
-                      <Link
-                        href={href}
-                        className="block w-full text-center bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-sm font-medium px-4 py-2.5 rounded-[var(--radius-sm)] transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
-                      >
-                        {label}
-                      </Link>
-                    </li>
-                  );
-                }
-
+              if (isJoin) {
                 return (
-                  <li key={href}>
+                  <li key={href} className="p-4">
                     <Link
                       href={href}
-                      className={[
-                        "block px-6 py-3.5 text-[15px] font-medium transition-colors duration-200",
-                        "focus-visible:outline focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[var(--accent)]",
-                        isActive
-                          ? "text-[var(--text-primary)] bg-[var(--bg-card-hover)] border-l-2 border-[var(--accent)]"
-                          : "text-[var(--text-secondary)] hover:text-[var(--accent)] hover:bg-[var(--bg-card-hover)]",
-                      ].join(" ")}
+                      className="block w-full text-center bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white text-sm font-medium px-4 py-2.5 rounded-[var(--radius-sm)] transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
                     >
                       {label}
                     </Link>
                   </li>
                 );
-              })}
-            </ul>
-          </motion.nav>
-        )}
-      </AnimatePresence>
+              }
+
+              return (
+                <li key={href}>
+                  <Link
+                    href={href}
+                    className={[
+                      "block px-6 py-3.5 text-[15px] font-medium transition-colors duration-200",
+                      "focus-visible:outline focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[var(--accent)]",
+                      isActive
+                        ? "text-[var(--text-primary)] bg-[var(--bg-card-hover)] border-l-2 border-[var(--accent)]"
+                        : "text-[var(--text-secondary)] hover:text-[var(--accent)] hover:bg-[var(--bg-card-hover)]",
+                    ].join(" ")}
+                  >
+                    {label}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+      )}
     </header>
   );
 }

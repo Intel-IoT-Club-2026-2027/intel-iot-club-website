@@ -2,7 +2,6 @@
 
 import { useState, useMemo, useId } from "react";
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
 import { Camera } from "lucide-react";
 import { StaggerContainer, StaggerItem } from "@/src/components/FadeIn";
 
@@ -58,7 +57,6 @@ function getWingLabel(wing: WingId): string {
 export function TeamDirectory({ members }: TeamDirectoryProps) {
   const [activeWing, setActiveWing] = useState<FilterOption>("all");
   const tablistId = useId();
-  const shouldReduceMotion = useReducedMotion();
 
   const counts = useMemo(() => {
     const acc: Record<FilterOption, number> = {
@@ -163,11 +161,9 @@ export function TeamDirectory({ members }: TeamDirectoryProps) {
           <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredMembers.map((member) => (
               <StaggerItem key={member.id}>
-                <motion.article
+                <article
                   id={member.id}
-                  whileHover={shouldReduceMotion ? undefined : { y: -2 }}
-                  transition={{ duration: 0.2 }}
-                  className="group h-full border border-[var(--border)] hover:border-[var(--accent)] bg-[var(--bg-card)] rounded-[var(--radius-md)] shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-hover)] p-6 flex flex-col justify-between transition-[var(--transition)]"
+                  className="hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 transition-transform duration-200 group h-full border border-[var(--border)] hover:border-[var(--accent)] bg-[var(--bg-card)] rounded-[var(--radius-md)] shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-hover)] p-6 flex flex-col justify-between"
                 >
                   <div>
                     {/* Photo circle (80px diameter) */}
@@ -285,7 +281,7 @@ export function TeamDirectory({ members }: TeamDirectoryProps) {
                       </span>
                     )}
                   </div>
-                </motion.article>
+                </article>
               </StaggerItem>
             ))}
           </StaggerContainer>

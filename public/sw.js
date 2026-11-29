@@ -1,7 +1,7 @@
 // Intel IoT Club — Service Worker Engine
 // Offline-first PWA caching, stale-while-revalidate for content, and emergency fallback
 
-const CACHE_VERSION = 'intel-iot-v1';
+const CACHE_VERSION = 'intel-iot-v2';
 const PRECACHE_NAME = `${CACHE_VERSION}-shell`;
 const CONTENT_CACHE_NAME = `${CACHE_VERSION}-content`;
 const STATIC_CACHE_NAME = `${CACHE_VERSION}-static`;

@@ -56,32 +56,32 @@ export function Breadcrumbs({ pathname, className = "mb-5", customLabels }: Brea
     <nav aria-label="Breadcrumbs" className={className}>
       <ol
         role="list"
-        className="flex items-center flex-wrap gap-2 font-[var(--font-mono)] text-[12px] leading-[16px] text-[var(--text-muted)]"
+        className="flex items-center flex-wrap gap-2 font-[var(--font-mono)] text-[12px] leading-[16px] text-[var(--text-secondary)]"
       >
         <li className="flex items-center">
           <Link
             href="/"
-            className="text-[var(--text-muted)] hover:text-[var(--accent)] focus-visible:outline-[var(--accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 rounded-[var(--radius-sm)] transition-colors duration-200"
+            className="text-[var(--text-secondary)] hover:text-[var(--accent)] focus-visible:outline-[var(--accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 rounded-[var(--radius-sm)] transition-colors duration-200"
           >
             Home
           </Link>
         </li>
         {breadcrumbs.map((crumb) => (
           <li key={crumb.href} className="flex items-center gap-2">
-            <span aria-hidden="true" className="text-[var(--text-muted)] select-none">
+            <span aria-hidden="true" className="text-[var(--text-secondary)] select-none">
               ›
             </span>
             {crumb.isCurrent ? (
               <span
                 aria-current="page"
-                className="text-[var(--text-secondary)] font-medium"
+                className="text-[var(--text-primary)] font-medium"
               >
                 {crumb.label}
               </span>
             ) : (
               <Link
                 href={crumb.href}
-                className="text-[var(--text-muted)] hover:text-[var(--accent)] focus-visible:outline-[var(--accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 rounded-[var(--radius-sm)] transition-colors duration-200"
+                className="text-[var(--text-secondary)] hover:text-[var(--accent)] focus-visible:outline-[var(--accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 rounded-[var(--radius-sm)] transition-colors duration-200"
               >
                 {crumb.label}
               </Link>

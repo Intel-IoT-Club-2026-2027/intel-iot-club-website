@@ -169,7 +169,7 @@ export default function HomePage() {
               Building intelligent systems, from silicon to software.
             </h1>
 
-            <p className="mt-6 font-[var(--font-body)] text-[18px] leading-[28px] font-normal text-[var(--text-muted)] max-w-[var(--measure)]">
+            <p className="mt-6 font-[var(--font-body)] text-[18px] leading-[28px] font-normal text-slate-300 max-w-[var(--measure)]">
               We are a student-led engineering team at Amrita Vishwa Vidyapeetham exploring the intersection of artificial intelligence, backend systems, and physical computing.
             </p>
 
@@ -177,7 +177,7 @@ export default function HomePage() {
               <Button
                 href="/projects"
                 variant="primary"
-                className="bg-[var(--accent)] hover:bg-[var(--accent-hover)] border-[var(--accent)] !text-white rounded-[var(--radius-sm)]"
+                className="bg-[var(--accent)] hover:bg-[var(--accent-hover)] border-[var(--accent)] text-white font-semibold rounded-[var(--radius-sm)]"
               >
                 See our projects
               </Button>
@@ -209,9 +209,9 @@ export default function HomePage() {
                   className="inline-block w-2.5 h-2.5 rounded-full bg-[var(--accent)] shrink-0"
                   aria-hidden="true"
                 />
-                <h3 className="font-[var(--font-heading)] text-[24px] leading-[32px] font-semibold text-[var(--text-primary)]">
+                <h2 className="font-[var(--font-heading)] text-[24px] leading-[32px] font-semibold text-[var(--text-primary)]">
                   Telemetry &amp; Hardware Instrumentation
-                </h3>
+                </h2>
               </div>
 
               <div className="bg-[var(--bg-card)] border border-[var(--border)] border-t-[3px] border-t-[var(--accent)] rounded-[var(--radius-lg)] shadow-[var(--shadow-card)] overflow-hidden p-6">
@@ -230,7 +230,7 @@ export default function HomePage() {
             </p>
             <Link
               href="/projects"
-              className="text-xs font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] underline underline-offset-2 hover:decoration-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] rounded-[var(--radius-sm)] transition-all duration-200"
+              className="text-xs font-semibold text-[var(--accent-text)] hover:text-[var(--accent-hover)] underline underline-offset-2 hover:decoration-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] rounded-[var(--radius-sm)] transition-all duration-200"
             >
               Explore all projects →
             </Link>
@@ -250,7 +250,7 @@ export default function HomePage() {
             </p>
             <Link
               href="/wings"
-              className="text-xs font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] underline underline-offset-2 hover:decoration-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] rounded-[var(--radius-sm)] transition-all duration-200"
+              className="text-xs font-semibold text-[var(--accent-text)] hover:text-[var(--accent-hover)] underline underline-offset-2 hover:decoration-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] rounded-[var(--radius-sm)] transition-all duration-200"
             >
               Learn about our wings →
             </Link>
@@ -278,7 +278,7 @@ export default function HomePage() {
             </p>
             <Link
               href="/team"
-              className="text-xs font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] underline underline-offset-2 hover:decoration-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] rounded-[var(--radius-sm)] transition-all duration-200"
+              className="text-xs font-semibold text-[var(--accent-text)] hover:text-[var(--accent-hover)] underline underline-offset-2 hover:decoration-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] rounded-[var(--radius-sm)] transition-all duration-200"
             >
               View full leadership directory →
             </Link>

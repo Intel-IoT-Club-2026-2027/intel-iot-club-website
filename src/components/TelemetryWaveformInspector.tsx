@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef, useCallback } from "react";
-import { useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "@/src/hooks/useReducedMotion";
 
 export type Timebase = "1ms" | "5ms" | "20ms";
 export type VoltageScale = "1V" | "2V" | "3.3V";

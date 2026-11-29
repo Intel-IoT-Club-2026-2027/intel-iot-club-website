@@ -2,7 +2,6 @@
 
 import React, { useState, useSyncExternalStore } from "react";
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
 import { Camera } from "lucide-react";
 import { EventRegistrationModal } from "./EventRegistrationModal";
 import { AttendeeBadge } from "./AttendeeBadge";
@@ -106,7 +105,6 @@ export default function EventCard({ event }: { event: EventItem }) {
   const [isAgendaOpen, setIsAgendaOpen] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isBadgeOpen, setIsBadgeOpen] = useState(false);
-  const shouldReduceMotion = useReducedMotion();
 
   const rsvps = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   const rsvpData = rsvps[event.id] ?? null;
@@ -130,10 +128,8 @@ export default function EventCard({ event }: { event: EventItem }) {
   )}&details=${encodeURIComponent(event.tagline)}&location=${encodeURIComponent(event.venue)}`;
 
   return (
-    <motion.div
-      whileHover={shouldReduceMotion ? undefined : { y: -2 }}
-      transition={{ duration: 0.2 }}
-      className="border border-[var(--border)] hover:border-[var(--accent)] bg-[var(--bg-card)] text-[var(--text-primary)] rounded-[var(--radius-md)] shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-hover)] p-6 flex flex-col justify-between transition-[var(--transition)]"
+    <div
+      className="hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 transition-transform duration-200 border border-[var(--border)] hover:border-[var(--accent)] bg-[var(--bg-card)] text-[var(--text-primary)] rounded-[var(--radius-md)] shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-hover)] p-6 flex flex-col justify-between"
     >
       <div>
         {/* Image placeholder slot */}
@@ -307,6 +303,6 @@ export default function EventCard({ event }: { event: EventItem }) {
           onClose={() => setIsBadgeOpen(false)}
         />
       )}
-    </motion.div>
+    </div>
   );
 }

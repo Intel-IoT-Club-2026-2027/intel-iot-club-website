@@ -75,6 +75,16 @@ export function RuleList({
                         onItemSelect(item);
                       }
                     }}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        if (hasDetail) {
+                          toggle(item.id);
+                        } else if (onItemSelect) {
+                          onItemSelect(item);
+                        }
+                      }
+                    }}
                     className="text-left cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-[var(--radius-control)]"
                   >
                     {item.title}

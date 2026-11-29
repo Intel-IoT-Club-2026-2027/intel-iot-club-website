@@ -80,10 +80,20 @@ async function buildFixture() {
   const css = await compile(await readFile("src/app/globals.css", "utf8"), {
     base: path.resolve("src/app"),
     loadStylesheet: async (id, base) => {
-      const file = id === "tailwindcss"
-        ? path.resolve(path.dirname(nodeRequire.resolve("tailwindcss")), "../index.css")
-        : path.resolve(base, id);
-      return { path: file, base: path.dirname(file), content: await readFile(file, "utf8") };
+      let file: string;
+      if (id === "tailwindcss") {
+        file = path.resolve(path.dirname(nodeRequire.resolve("tailwindcss")), "../index.css");
+      } else if (id === "tw-animate-css") {
+        file = path.resolve("node_modules/tw-animate-css/dist/tw-animate.css");
+      } else {
+        file = path.resolve(base, id);
+      }
+      try {
+        const content = await readFile(file, "utf8");
+        return { path: file, base: path.dirname(file), content };
+      } catch {
+        return { path: file, base: path.dirname(file), content: "" };
+      }
     },
   });
   return { script, css: css.build(candidates) };

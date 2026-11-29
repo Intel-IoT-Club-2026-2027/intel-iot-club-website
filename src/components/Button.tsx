@@ -28,11 +28,11 @@ type ButtonProps = ButtonAsButton | ButtonAsLink;
 /* Variant style maps — all values from CSS tokens, never hardcoded hex */
 const variantStyles: Record<ButtonVariant, string> = {
   primary: [
-    "bg-accent text-bg !text-bg",
-    "border border-accent",
-    "hover:brightness-90",
-    "active:translate-y-px active:brightness-75",
-    "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+    "bg-[var(--accent)] text-white font-semibold",
+    "border border-[var(--accent)]",
+    "hover:bg-[var(--accent-hover)]",
+    "active:translate-y-px active:brightness-95",
+    "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]",
   ].join(" "),
 
   ghost: [

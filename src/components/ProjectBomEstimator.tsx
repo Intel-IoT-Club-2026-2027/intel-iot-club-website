@@ -607,7 +607,7 @@ export function ProjectBomEstimator({ initialProjectId }: ProjectBomEstimatorPro
                     <td className="py-2.5 px-3">
                       <div className="flex flex-col gap-0.5">
                         {component.inStock ? (
-                          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[var(--radius-control)] text-[10px] bg-accent/15 text-accent border border-accent/30 w-fit">
+                          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[var(--radius-control)] text-[10px] bg-accent/15 text-[var(--accent-dark)] font-medium border border-accent/30 w-fit">
                             <span className="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true" />
                             In Stock
                           </span>
