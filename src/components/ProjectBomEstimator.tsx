@@ -2,6 +2,7 @@
 
 import { useState, useMemo, useCallback } from "react";
 import projectBomsData from "@/content/project-boms.json";
+import { useUsdInrRate } from "@/src/hooks/useUsdInrRate";
 
 export interface BomComponent {
   designator: string;
@@ -56,7 +57,6 @@ export const BATCH_TIERS: BatchTier[] = [
   },
 ];
 
-const USD_TO_INR_RATE = 84.5;
 const ALL_PROJECTS: ProjectBom[] = projectBomsData as ProjectBom[];
 
 interface ProjectBomEstimatorProps {
@@ -64,6 +64,7 @@ interface ProjectBomEstimatorProps {
 }
 
 export function ProjectBomEstimator({ initialProjectId }: ProjectBomEstimatorProps) {
+  const { rate: usdToInrRate, isLive: isRateLive } = useUsdInrRate();
   const [selectedProjectId, setSelectedProjectId] = useState<string>(
     () => initialProjectId || ALL_PROJECTS[0]?.projectId || ""
   );
@@ -86,7 +87,7 @@ export function ProjectBomEstimator({ initialProjectId }: ProjectBomEstimatorPro
   const formatPrice = useCallback(
     (priceInr: number): string => {
       if (currency === "USD") {
-        const usdVal = priceInr / USD_TO_INR_RATE;
+        const usdVal = priceInr / usdToInrRate;
         return `$${usdVal.toLocaleString("en-US", {
           minimumFractionDigits: 2,
           maximumFractionDigits: 2,
@@ -97,7 +98,7 @@ export function ProjectBomEstimator({ initialProjectId }: ProjectBomEstimatorPro
         maximumFractionDigits: 2,
       })}`;
     },
-    [currency]
+    [currency, usdToInrRate]
   );
 
   /* Derive available categories for the active project */
@@ -199,12 +200,12 @@ export function ProjectBomEstimator({ initialProjectId }: ProjectBomEstimatorPro
 
       const unitPriceVal =
         currency === "USD"
-          ? (discountedUnitInr / USD_TO_INR_RATE).toFixed(2)
+          ? (discountedUnitInr / usdToInrRate).toFixed(2)
           : discountedUnitInr.toFixed(2);
 
       const extendedPriceVal =
         currency === "USD"
-          ? (extendedInr / USD_TO_INR_RATE).toFixed(2)
+          ? (extendedInr / usdToInrRate).toFixed(2)
           : extendedInr.toFixed(2);
 
       const safeComponent = `"${c.name.replace(/"/g, '""')}"`;
@@ -235,7 +236,7 @@ export function ProjectBomEstimator({ initialProjectId }: ProjectBomEstimatorPro
     link.click();
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
-  }, [currentProject, filteredComponents, activeTier, currency]);
+  }, [currentProject, filteredComponents, activeTier, currency, usdToInrRate]);
 
   if (!currentProject) {
     return null;
@@ -376,8 +377,8 @@ export function ProjectBomEstimator({ initialProjectId }: ProjectBomEstimatorPro
           <span className="font-mono text-xs text-ink font-medium">
             Production batch tier:
           </span>
-          <span className="font-mono text-xs text-muted">
-            Rate: 1 USD = {USD_TO_INR_RATE.toFixed(2)} INR
+          <span className="font-mono text-xs text-muted" title="Daily market exchange rate">
+            Rate: 1 USD = {usdToInrRate.toFixed(2)} INR {isRateLive ? "(Live Market)" : ""}
           </span>
         </div>
         <div

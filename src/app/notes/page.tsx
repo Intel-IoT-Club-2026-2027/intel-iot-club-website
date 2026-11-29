@@ -23,31 +23,42 @@ export default function NotesPage() {
       <Header />
       <main
         id="main-content"
-        className="mx-auto px-6 pt-16 pb-24 max-w-[var(--container-max)] min-h-[calc(100vh-16rem)]"
+        tabIndex={-1}
+        className="bg-[var(--bg-page)] min-h-[calc(100vh-16rem)]"
       >
-        <Breadcrumbs pathname="/notes" />
-        <header className="border-b border-border pb-8 mb-8">
-          <div className="flex items-center gap-2 mb-3">
-            <span className="font-mono text-xs text-accent">03 publications</span>
-            <span className="font-mono text-xs text-muted">/ technical teardowns</span>
+        {/* Page Header Block */}
+        <header className="bg-[var(--bg-card)] border-b border-[var(--border)]">
+          <div className="mx-auto px-6 pt-12 pb-8 max-w-[var(--container-max)]">
+            <Breadcrumbs pathname="/notes" />
+            <div className="flex items-center gap-2 mb-3">
+              <span className="font-[var(--font-mono)] text-xs text-[var(--accent)]">
+                03 publications
+              </span>
+              <span className="font-[var(--font-mono)] text-xs text-[var(--text-secondary)]">
+                / technical teardowns
+              </span>
+            </div>
+            <h1 className="font-[var(--font-heading)] font-extrabold text-[40px] sm:text-[56px] leading-[1.07] tracking-[-0.02em] text-[var(--text-primary)] mb-3">
+              Engineering Notes
+            </h1>
+            <p className="font-[var(--font-body)] text-[18px] leading-[28px] text-[var(--text-secondary)] max-w-[var(--measure)]">
+              Deep dives, PCB teardowns, and firmware notes from the lab. Technical writeups, circuit
+              reverse engineering teardowns, and engineering reports authored by club members.
+            </p>
           </div>
-          <h1 className="font-display text-ink text-[length:var(--text-h1)] leading-tight mb-4">
-            Engineering Notes
-          </h1>
-          <p className="text-muted text-[length:var(--text-body)] leading-[var(--leading-body)] max-w-[var(--measure)]">
-            Deep dives, PCB teardowns, and firmware notes from the lab. Technical writeups, circuit
-            reverse engineering teardowns, and engineering reports authored by club members.
-          </p>
         </header>
 
-        <NotesList notes={notes} />
+        {/* Page Content */}
+        <div className="mx-auto px-6 py-12 max-w-[var(--container-max)]">
+          <NotesList notes={notes} />
 
-        <div className="border-t border-border mt-16 pt-16">
-          <ErrorBoundary workbenchName="Code Workbench"><CodeWorkbench /></ErrorBoundary>
-        </div>
+          <div className="border-t border-[var(--border)] mt-16 pt-16">
+            <ErrorBoundary workbenchName="Code Workbench"><CodeWorkbench /></ErrorBoundary>
+          </div>
 
-        <div className="border-t border-border mt-16 pt-16">
-          <ErrorBoundary workbenchName="Crypto Playground"><CryptoPlayground /></ErrorBoundary>
+          <div className="border-t border-[var(--border)] mt-16 pt-16">
+            <ErrorBoundary workbenchName="Crypto Playground"><CryptoPlayground /></ErrorBoundary>
+          </div>
         </div>
       </main>
       <Footer />

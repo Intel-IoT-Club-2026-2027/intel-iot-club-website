@@ -17,57 +17,76 @@ export default function ContactPage() {
   return (
     <>
       <Header />
-      <main>
-        <div
-          className="mx-auto px-6 pt-16 pb-24 max-w-[var(--container-max)]"
-        >
-          <Breadcrumbs pathname="/contact" />
-          <h1
-            className="font-display text-ink leading-tight mb-3 text-[length:var(--text-h1)]"
-          >
-            Contact
-          </h1>
-          <p
-            className="text-muted mb-12 text-[length:var(--text-body)] leading-[var(--leading-body)] max-w-[var(--measure)]"
-          >
-            For membership queries, project collaborations, or press, reach
-            out to the club leads.
-          </p>
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="bg-[var(--bg-page)] min-h-[calc(100vh-16rem)]"
+      >
+        {/* Page Header Block */}
+        <header className="bg-[var(--bg-card)] border-b border-[var(--border)]">
+          <div className="mx-auto px-6 pt-12 pb-8 max-w-[var(--container-max)]">
+            <Breadcrumbs pathname="/contact" />
+            <div className="flex items-center gap-2 mb-3">
+              <span className="font-[var(--font-mono)] text-xs text-[var(--accent)]">
+                get in touch
+              </span>
+              <span className="font-[var(--font-mono)] text-xs text-[var(--text-secondary)]">
+                / club channels
+              </span>
+            </div>
+            <h1 className="font-[var(--font-heading)] font-extrabold text-[40px] sm:text-[56px] leading-[1.07] tracking-[-0.02em] text-[var(--text-primary)] mb-3">
+              Contact
+            </h1>
+            <p className="font-[var(--font-body)] text-[18px] leading-[28px] text-[var(--text-secondary)] max-w-[var(--measure)]">
+              For membership queries, project collaborations, or press inquiries, reach
+              out directly to our student leads and research mentors.
+            </p>
+          </div>
+        </header>
 
-          <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-12 items-start max-w-[var(--container-max)]">
-            <div className="max-w-[var(--measure)] w-full">
+        {/* Page Content */}
+        <div className="mx-auto px-6 py-12 max-w-[var(--container-max)]">
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-8 items-start">
+            <div className="w-full bg-[var(--bg-card)] border border-[var(--border)] rounded-[var(--radius-md)] p-6 sm:p-8 shadow-[var(--shadow-card)]">
               <ContactForm />
             </div>
 
-            <aside className="border border-border rounded-[var(--radius-panel)] p-6 bg-surface">
-              <h2 className="text-sm font-medium text-ink uppercase tracking-wide mb-3">
-                Official channels
-              </h2>
-              <p className="text-sm text-muted mb-4 leading-relaxed">
-                For open-source projects, repository discussions, and technical contributions, reach us via our official GitHub organisation.
-              </p>
-              <div className="flex flex-col gap-3 mb-6">
+            <aside className="border border-[var(--border)] rounded-[var(--radius-md)] p-6 bg-[var(--bg-card)] shadow-[var(--shadow-card)] space-y-6">
+              <div>
+                <h2 className="text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)] font-[var(--font-mono)] mb-2">
+                  Official Channels
+                </h2>
+                <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+                  For open-source projects, repository discussions, and technical contributions, reach us via our official GitHub organization.
+                </p>
+              </div>
+
+              <div className="flex flex-col gap-3 pt-4 border-t border-[var(--border)]">
                 <a
                   href={GITHUB_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm text-accent underline decoration-1 underline-offset-2 hover:decoration-2 transition-all duration-[var(--dur-fast)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent rounded-[var(--radius-control)]"
+                  className="text-sm font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] underline decoration-1 underline-offset-2 hover:decoration-2 transition-all rounded-[var(--radius-sm)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
                 >
-                  GitHub organisation
+                  GitHub Organization →
                 </a>
-                <div className="flex items-center justify-between gap-2 pt-2 border-t border-border">
-                  <code className="text-xs text-muted font-mono truncate">
+                <div className="flex items-center justify-between gap-2 p-2.5 bg-[var(--bg-page)] rounded-[var(--radius-sm)] border border-[var(--border)]">
+                  <code className="text-xs text-[var(--text-secondary)] font-[var(--font-mono)] truncate">
                     {GITHUB_URL}
                   </code>
                   <CopyButton textToCopy={GITHUB_URL} label="Copy URL" />
                 </div>
               </div>
-              <div className="border-t border-border pt-4">
-                <h3 className="text-xs font-medium text-muted uppercase tracking-wide mb-1">
-                  Location
+
+              <div className="border-t border-[var(--border)] pt-4">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] font-[var(--font-mono)] mb-1.5">
+                  Lab Location
                 </h3>
-                <p className="text-xs text-muted leading-relaxed">
-                  Amrita Vishwa Vidyapeetham, Coimbatore
+                <p className="text-sm text-[var(--text-primary)] leading-relaxed font-medium">
+                  Intel IoT Lab, AB-3 Academic Block
+                </p>
+                <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+                  Amrita Vishwa Vidyapeetham, Ettimadai, Coimbatore — 641112
                 </p>
               </div>
             </aside>

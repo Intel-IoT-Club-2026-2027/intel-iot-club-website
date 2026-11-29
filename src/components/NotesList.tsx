@@ -1,8 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
+import { Camera } from "lucide-react";
 
 export interface NoteItem {
+  id?: string;
   slug: string;
   title: string;
   wing: "AI & Software" | "Physical AI" | "PR" | string;
@@ -12,6 +15,7 @@ export interface NoteItem {
   author: string;
   abstract: string;
   tags: string[];
+  image?: string | null;
 }
 
 export type Note = NoteItem;
@@ -55,7 +59,7 @@ export function NotesList({ notes, initialNotes }: NotesListProps) {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search titles, abstracts, or tags (e.g. TinyML, RFID, MOSFET)..."
-          className="w-full rounded-[var(--radius-control)] border border-border bg-surface px-4 py-2.5 text-sm text-ink placeholder:text-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className="w-full rounded-[var(--radius-sm)] border border-[var(--border)] bg-white px-4 py-2.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] shadow-xs transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
         />
       </div>
 
@@ -69,10 +73,10 @@ export function NotesList({ notes, initialNotes }: NotesListProps) {
               type="button"
               aria-pressed={isActive}
               onClick={() => setSelectedWing(wing)}
-              className={`rounded-[var(--radius-control)] px-3 py-1.5 text-xs font-mono transition-colors duration-[var(--dur-fast)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+              className={`rounded-[var(--radius-sm)] px-3 py-1.5 text-xs font-[var(--font-mono)] transition-colors cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] ${
                 isActive
-                  ? "bg-accent-dim text-ink border border-accent/40 font-medium"
-                  : "bg-surface text-muted border border-border hover:text-ink hover:border-border"
+                  ? "bg-[var(--accent-light)] text-[var(--accent-dark)] border border-[var(--accent)] font-semibold"
+                  : "bg-white text-[var(--text-secondary)] border border-[var(--border)] hover:border-[var(--accent)] hover:text-[var(--text-primary)]"
               }`}
             >
               {wing}
@@ -82,66 +86,82 @@ export function NotesList({ notes, initialNotes }: NotesListProps) {
       </div>
 
       {/* Results Count */}
-      <p aria-live="polite" className="text-xs font-mono text-muted">
+      <p aria-live="polite" className="text-xs font-[var(--font-mono)] text-[var(--text-secondary)]">
         Showing {filteredNotes.length} of {items.length} notes
       </p>
 
       {/* Notes Feed */}
       {filteredNotes.length === 0 ? (
-        <div className="py-12 text-center border-y border-border">
-          <p className="text-sm text-muted">
+        <div className="py-12 text-center border border-[var(--border)] rounded-[var(--radius-md)] bg-[var(--bg-card)]">
+          <p className="text-sm text-[var(--text-secondary)]">
             No engineering notes found matching your criteria.
           </p>
         </div>
       ) : (
-        <div className="divide-y divide-border border-y border-border">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredNotes.map((note) => {
             const timeToRead = note.readingTime ?? note.readTime;
             return (
-              <article key={note.slug} className="py-8 space-y-3">
-                {/* Metadata row with subtle slash separators */}
-                <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-muted">
-                  <span className="text-accent font-medium">
-                    {note.wing}
-                  </span>
-                  {timeToRead && (
-                    <>
-                      <span className="text-border" aria-hidden="true">
-                        /
-                      </span>
-                      <span>{timeToRead}</span>
-                    </>
-                  )}
-                  <span className="text-border" aria-hidden="true">
-                    /
-                  </span>
-                  <span>{note.date}</span>
-                  <span className="text-border" aria-hidden="true">
-                    /
-                  </span>
-                  <span>By {note.author}</span>
+              <article
+                key={note.slug}
+                className="hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 transition-transform duration-200 border border-[var(--border)] hover:border-[var(--accent)] bg-[var(--bg-card)] text-[var(--text-primary)] rounded-[var(--radius-md)] shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-hover)] p-6 flex flex-col justify-between"
+              >
+                <div>
+                  {/* Image placeholder slot */}
+                  <div className="relative w-full h-[200px] mb-5 rounded-[var(--radius-sm)] overflow-hidden bg-[linear-gradient(135deg,#F1F5F9,#E2E8F0)] flex items-center justify-center border border-[var(--border)]">
+                    {note.image ? (
+                      <Image
+                        src={note.image}
+                        alt={note.title}
+                        fill
+                        className="object-cover"
+                      />
+                    ) : (
+                      <Camera
+                        size={24}
+                        className="text-[var(--text-muted)]"
+                        aria-hidden="true"
+                      />
+                    )}
+                  </div>
+
+                  {/* Metadata row */}
+                  <div className="flex flex-wrap items-center gap-2 text-xs font-[var(--font-mono)] text-[var(--text-secondary)] mb-3">
+                    <span className="bg-[var(--accent-light)] text-[var(--accent-dark)] rounded-[var(--radius-full)] px-2.5 py-0.5 font-medium">
+                      {note.wing}
+                    </span>
+                    {timeToRead && (
+                      <span>• {timeToRead}</span>
+                    )}
+                    <span>• {note.date}</span>
+                  </div>
+
+                  {/* Title */}
+                  <h2 className="text-lg font-[var(--font-heading)] font-semibold text-[var(--text-primary)] leading-snug mb-3">
+                    {note.title}
+                  </h2>
+
+                  {/* Abstract */}
+                  <p className="text-sm text-[var(--text-secondary)] leading-relaxed mb-4">
+                    {note.abstract}
+                  </p>
                 </div>
 
-                {/* Title */}
-                <h2 className="text-xl md:text-2xl font-display text-ink font-normal leading-snug">
-                  {note.title}
-                </h2>
-
-                {/* Abstract */}
-                <p className="text-sm md:text-base text-muted leading-relaxed max-w-[var(--measure)]">
-                  {note.abstract}
-                </p>
-
-                {/* Tags */}
-                <div className="flex flex-wrap gap-1.5 pt-1" aria-label="Tags">
-                  {note.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-[var(--radius-control)] bg-surface border border-border px-2 py-0.5 text-xs font-mono text-muted"
-                    >
-                      {tag}
-                    </span>
-                  ))}
+                <div>
+                  <div className="text-xs font-[var(--font-mono)] text-[var(--text-secondary)] mb-3">
+                    By {note.author}
+                  </div>
+                  {/* Tags */}
+                  <div className="flex flex-wrap gap-1.5" aria-label="Tags">
+                    {note.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-[var(--radius-sm)] bg-[#F1F5F9] border border-[var(--border)] px-2 py-0.5 text-[11px] font-[var(--font-mono)] text-[var(--text-secondary)]"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </article>
             );
