@@ -1,6 +1,21 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState, useRef, useSyncExternalStore } from "react";
+
+function subscribe(callback: () => void) {
+  if (typeof window === "undefined") return () => {};
+  const mql = window.matchMedia("(pointer: fine)");
+  mql.addEventListener("change", callback);
+  return () => mql.removeEventListener("change", callback);
+}
+
+function getSnapshot() {
+  return window.matchMedia("(pointer: fine)").matches;
+}
+
+function getServerSnapshot() {
+  return false;
+}
 
 interface ClickRipple {
   id: number;
@@ -10,6 +25,9 @@ interface ClickRipple {
 }
 
 export function KineticCursor() {
+  // Use React's useSyncExternalStore for hydration-safe external browser check
+  const hasFinePointer = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+
   const [isVisible, setIsVisible] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const [isClicked, setIsClicked] = useState(false);
@@ -23,10 +41,7 @@ export function KineticCursor() {
   const rippleCounter = useRef(0);
 
   useEffect(() => {
-    // Only enable on desktop devices with fine pointer (mouse)
-    if (typeof window === "undefined" || !window.matchMedia("(pointer: fine)").matches) {
-      return;
-    }
+    if (!hasFinePointer) return;
 
     const handlePointerMove = (e: PointerEvent) => {
       mousePos.current = { x: e.clientX, y: e.clientY };
@@ -106,10 +121,10 @@ export function KineticCursor() {
       document.removeEventListener("mouseleave", handlePointerLeave);
       document.removeEventListener("mouseenter", handlePointerEnter);
     };
-  }, [isVisible]);
+  }, [hasFinePointer, isVisible]);
 
-  // Don't render on non-fine pointer devices (touchscreens/mobile)
-  if (typeof window !== "undefined" && !window.matchMedia("(pointer: fine)").matches) {
+  // Return null if device doesn't have fine pointer (touchscreen/mobile or during SSR)
+  if (!hasFinePointer) {
     return null;
   }
 
