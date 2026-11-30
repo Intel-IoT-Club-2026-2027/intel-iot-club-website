@@ -2,18 +2,17 @@
 
 import { useEffect, useRef } from "react";
 
-interface EnergyNode {
+interface Node {
   x: number;
   y: number;
   vx: number;
   vy: number;
   radius: number;
-  baseRadius: number;
   alpha: number;
-  hue: number;
+  color: string;
 }
 
-interface Ripple {
+interface PulseWave {
   x: number;
   y: number;
   radius: number;
@@ -35,35 +34,42 @@ export function KineticPlexusBackground() {
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
 
-    // Mouse position with smooth damping
+    // Mouse coordinates with smooth damping
     const mouse = {
       x: -1000,
       y: -1000,
       targetX: -1000,
       targetY: -1000,
-      radius: 220,
+      radius: 165,
       isActive: false,
     };
 
-    const ripples: Ripple[] = [];
+    const pulseWaves: PulseWave[] = [];
 
-    // Refined, sparse particle count (clean & elegant, avoiding visual clutter)
+    // Balanced density: Clean, aesthetic, not cluttered
     const isMobile = window.innerWidth < 768;
-    const nodeCount = isMobile ? 16 : 28;
-    const nodes: EnergyNode[] = [];
+    const nodeCount = isMobile ? 22 : 44;
+    const connectionDistance = isMobile ? 90 : 120;
+    const nodes: Node[] = [];
+
+    const palette = [
+      "rgba(14, 116, 144, ", // Dark cyan
+      "rgba(2, 132, 199, ",  // Slate blue
+      "rgba(6, 182, 212, ",  // Electric cyan
+    ];
 
     const initNodes = () => {
       nodes.length = 0;
       for (let i = 0; i < nodeCount; i++) {
+        // Distribute nicely across screen including margins
         nodes.push({
           x: Math.random() * width,
           y: Math.random() * height,
-          vx: (Math.random() - 0.5) * 0.45,
-          vy: (Math.random() - 0.5) * 0.45,
-          radius: Math.random() * 2 + 1.5,
-          baseRadius: Math.random() * 2 + 1.5,
-          alpha: Math.random() * 0.4 + 0.3,
-          hue: Math.random() < 0.7 ? 190 : 205, // Cyan & Azure accents
+          vx: (Math.random() - 0.5) * 0.55,
+          vy: (Math.random() - 0.5) * 0.55,
+          radius: Math.random() * 1.6 + 1.4,
+          alpha: Math.random() * 0.4 + 0.35,
+          color: palette[Math.floor(Math.random() * palette.length)],
         });
       }
     };
@@ -91,23 +97,23 @@ export function KineticPlexusBackground() {
     };
 
     const handlePointerDown = (e: PointerEvent) => {
-      ripples.push({
+      pulseWaves.push({
         x: e.clientX,
         y: e.clientY,
         radius: 10,
-        maxRadius: 240,
-        alpha: 0.65,
+        maxRadius: 200,
+        alpha: 0.6,
       });
 
-      // Gentle radial wave pushing particles outward smoothly
+      // Kinetic repulsion blast
       for (const node of nodes) {
         const dx = node.x - e.clientX;
         const dy = node.y - e.clientY;
         const dist = Math.hypot(dx, dy);
-        if (dist < 240 && dist > 0) {
-          const factor = (240 - dist) / 240;
-          node.vx += (dx / dist) * factor * 4.5;
-          node.vy += (dy / dist) * factor * 4.5;
+        if (dist < 200 && dist > 0) {
+          const force = (200 - dist) / 200;
+          node.vx += (dx / dist) * force * 5.5;
+          node.vy += (dy / dist) * force * 5.5;
         }
       }
     };
@@ -124,56 +130,45 @@ export function KineticPlexusBackground() {
 
       // Smooth mouse interpolation
       if (mouse.isActive) {
-        mouse.x += (mouse.targetX - mouse.x) * 0.16;
-        mouse.y += (mouse.targetY - mouse.y) * 0.16;
+        mouse.x += (mouse.targetX - mouse.x) * 0.2;
+        mouse.y += (mouse.targetY - mouse.y) * 0.2;
 
-        // 1. Sleek Ambient Spotlight (The high-end agency flashlight glow)
-        const spotlight = ctx.createRadialGradient(
+        // Soft cursor ambient glow
+        const glow = ctx.createRadialGradient(
           mouse.x,
           mouse.y,
           0,
           mouse.x,
           mouse.y,
-          mouse.radius * 1.6
+          mouse.radius * 1.3
         );
-        spotlight.addColorStop(0, "rgba(14, 116, 144, 0.075)");
-        spotlight.addColorStop(0.4, "rgba(2, 132, 199, 0.035)");
-        spotlight.addColorStop(0.8, "rgba(6, 182, 212, 0.01)");
-        spotlight.addColorStop(1, "rgba(255, 255, 255, 0)");
-
-        ctx.fillStyle = spotlight;
+        glow.addColorStop(0, "rgba(14, 116, 144, 0.06)");
+        glow.addColorStop(0.5, "rgba(2, 132, 199, 0.02)");
+        glow.addColorStop(1, "rgba(255, 255, 255, 0)");
+        ctx.fillStyle = glow;
         ctx.beginPath();
-        ctx.arc(mouse.x, mouse.y, mouse.radius * 1.6, 0, Math.PI * 2);
+        ctx.arc(mouse.x, mouse.y, mouse.radius * 1.3, 0, Math.PI * 2);
         ctx.fill();
-
-        // 2. Interactive Precision Radar Crosshair Ring near cursor
-        ctx.beginPath();
-        ctx.arc(mouse.x, mouse.y, 45, 0, Math.PI * 2);
-        ctx.strokeStyle = "rgba(14, 116, 144, 0.18)";
-        ctx.lineWidth = 1;
-        ctx.setLineDash([4, 6]);
-        ctx.stroke();
-        ctx.setLineDash([]);
       }
 
-      // 3. Render Sonar Pulse Waves on Click
-      for (let i = ripples.length - 1; i >= 0; i--) {
-        const ripple = ripples[i];
-        ripple.radius += 5;
-        ripple.alpha *= 0.94;
+      // Render pulse waves on click
+      for (let i = pulseWaves.length - 1; i >= 0; i--) {
+        const wave = pulseWaves[i];
+        wave.radius += 5;
+        wave.alpha *= 0.94;
 
         ctx.beginPath();
-        ctx.arc(ripple.x, ripple.y, ripple.radius, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(14, 116, 144, ${ripple.alpha})`;
+        ctx.arc(wave.x, wave.y, wave.radius, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(14, 116, 144, ${wave.alpha})`;
         ctx.lineWidth = 1.5;
         ctx.stroke();
 
-        if (ripple.alpha < 0.02 || ripple.radius > ripple.maxRadius) {
-          ripples.splice(i, 1);
+        if (wave.alpha < 0.02 || wave.radius > wave.maxRadius) {
+          pulseWaves.splice(i, 1);
         }
       }
 
-      // 4. Update & Render Elegant Floating Ambient Nodes
+      // Update & Draw Nodes + Connective Beams
       for (let i = 0; i < nodes.length; i++) {
         const node = nodes[i];
 
@@ -184,26 +179,16 @@ export function KineticPlexusBackground() {
           node.vx *= 0.99;
           node.vy *= 0.99;
 
-          if (Math.abs(node.vx) < 0.12) node.vx += (Math.random() - 0.5) * 0.08;
-          if (Math.abs(node.vy) < 0.12) node.vy += (Math.random() - 0.5) * 0.08;
+          if (Math.abs(node.vx) < 0.15) node.vx += (Math.random() - 0.5) * 0.1;
+          if (Math.abs(node.vy) < 0.15) node.vy += (Math.random() - 0.5) * 0.1;
 
-          // Boundary bounce with soft wrap
-          if (node.x < 0) {
-            node.x = 0;
-            node.vx *= -1;
-          } else if (node.x > width) {
-            node.x = width;
-            node.vx *= -1;
-          }
-          if (node.y < 0) {
-            node.y = 0;
-            node.vy *= -1;
-          } else if (node.y > height) {
-            node.y = height;
-            node.vy *= -1;
-          }
+          // Soft boundary wrap
+          if (node.x < -10) node.x = width + 10;
+          else if (node.x > width + 10) node.x = -10;
+          if (node.y < -10) node.y = height + 10;
+          else if (node.y > height + 10) node.y = -10;
 
-          // Gentle evasion around cursor
+          // Interactive connection & gentle evasion with mouse cursor
           if (mouse.isActive) {
             const dx = node.x - mouse.x;
             const dy = node.y - mouse.y;
@@ -211,59 +196,41 @@ export function KineticPlexusBackground() {
 
             if (dist < mouse.radius && dist > 0) {
               const force = (mouse.radius - dist) / mouse.radius;
-              node.x += (dx / dist) * force * 1.8;
-              node.y += (dy / dist) * force * 1.8;
+              node.x += (dx / dist) * force * 2.2;
+              node.y += (dy / dist) * force * 2.2;
 
-              // Subtle glowing thread to pointer
-              const lineAlpha = (1 - dist / mouse.radius) * 0.35;
+              // Glowing ray from cursor to node
+              const lineAlpha = (1 - dist / mouse.radius) * 0.45;
               ctx.beginPath();
               ctx.moveTo(mouse.x, mouse.y);
               ctx.lineTo(node.x, node.y);
               ctx.strokeStyle = `rgba(14, 116, 144, ${lineAlpha})`;
-              ctx.lineWidth = 0.9;
+              ctx.lineWidth = 1.2;
               ctx.stroke();
             }
           }
         }
 
-        // Draw soft glowing ambient node
-        const glow = ctx.createRadialGradient(
-          node.x,
-          node.y,
-          0,
-          node.x,
-          node.y,
-          node.radius * 3.5
-        );
-        glow.addColorStop(0, `hsla(${node.hue}, 80%, 45%, ${node.alpha})`);
-        glow.addColorStop(0.4, `hsla(${node.hue}, 80%, 55%, ${node.alpha * 0.4})`);
-        glow.addColorStop(1, "transparent");
-
-        ctx.fillStyle = glow;
+        // Draw node
         ctx.beginPath();
-        ctx.arc(node.x, node.y, node.radius * 3.5, 0, Math.PI * 2);
+        ctx.arc(node.x, node.y, node.radius, 0, Math.PI * 2);
+        ctx.fillStyle = `${node.color}${node.alpha})`;
         ctx.fill();
 
-        // Core bright center point
-        ctx.beginPath();
-        ctx.arc(node.x, node.y, node.radius * 0.8, 0, Math.PI * 2);
-        ctx.fillStyle = `hsla(${node.hue}, 90%, 65%, ${node.alpha + 0.3})`;
-        ctx.fill();
-
-        // Soft, selective link only between very close companion nodes
+        // Connect adjacent nodes
         for (let j = i + 1; j < nodes.length; j++) {
           const node2 = nodes[j];
           const dx = node.x - node2.x;
           const dy = node.y - node2.y;
           const dist = Math.hypot(dx, dy);
 
-          if (dist < 110) {
-            const linkAlpha = (1 - dist / 110) * 0.18;
+          if (dist < connectionDistance) {
+            const alpha = (1 - dist / connectionDistance) * 0.22;
             ctx.beginPath();
             ctx.moveTo(node.x, node.y);
             ctx.lineTo(node2.x, node2.y);
-            ctx.strokeStyle = `rgba(14, 116, 144, ${linkAlpha})`;
-            ctx.lineWidth = 0.7;
+            ctx.strokeStyle = `rgba(14, 116, 144, ${alpha})`;
+            ctx.lineWidth = 0.85;
             ctx.stroke();
           }
         }
@@ -286,18 +253,19 @@ export function KineticPlexusBackground() {
   return (
     <div
       aria-hidden="true"
-      className="fixed inset-0 pointer-events-none z-0 overflow-hidden select-none"
+      className="fixed inset-0 pointer-events-none z-10 overflow-hidden select-none"
     >
-      {/* Precision Micro Blueprint Grid */}
+      {/* Subtle blueprint dot grid */}
       <div
-        className="absolute inset-0 opacity-[0.032] dark:opacity-[0.06]"
+        className="absolute inset-0 opacity-[0.035] dark:opacity-[0.06]"
         style={{
           backgroundImage:
-            "linear-gradient(to right, #0E7490 1px, transparent 1px), linear-gradient(to bottom, #0E7490 1px, transparent 1px)",
-          backgroundSize: "40px 40px",
+            "radial-gradient(#0E7490 1.2px, transparent 1.2px), radial-gradient(#0284C7 1.2px, transparent 1.2px)",
+          backgroundSize: "32px 32px",
+          backgroundPosition: "0 0, 16px 16px",
         }}
       />
-      {/* Ambient Canvas */}
+      {/* Interactive Plexus Canvas */}
       <canvas ref={canvasRef} className="block w-full h-full" />
     </div>
   );
