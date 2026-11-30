@@ -52,14 +52,6 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/notes"
-                  className="text-xs text-slate-400 hover:text-[var(--accent)] transition-colors duration-200 underline decoration-transparent hover:decoration-[var(--accent)] decoration-1 underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] rounded-[var(--radius-sm)]"
-                >
-                  Notes
-                </Link>
-              </li>
-              <li>
-                <Link
                   href="/programme"
                   className="text-xs text-slate-400 hover:text-[var(--accent)] transition-colors duration-200 underline decoration-transparent hover:decoration-[var(--accent)] decoration-1 underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] rounded-[var(--radius-sm)]"
                 >
