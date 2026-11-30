@@ -8,11 +8,21 @@ import EventCard, { type EventItem } from "@/src/components/EventCard";
 import { StaggerContainer, StaggerItem } from "@/src/components/FadeIn";
 import eventsData from "@/content/events.json";
 
-export default function EventsPage() {
-  const [activeTab, setActiveTab] = useState<"upcoming" | "concluded">("upcoming");
+const events = eventsData as EventItem[];
+const eventFilters = [
+  { status: "upcoming", label: "Upcoming events" },
+  { status: "concluded", label: "Past archive" },
+] as const;
+const eventsByStatus = {
+  upcoming: events.filter((event) => event.status === "upcoming"),
+  concluded: events.filter((event) => event.status === "concluded"),
+};
 
-  const events = eventsData as EventItem[];
-  const filteredEvents = events.filter((e) => e.status === activeTab);
+export default function EventsPage() {
+  const [activeFilter, setActiveFilter] = useState<EventItem["status"]>(
+    eventsByStatus.upcoming.length > 0 ? "upcoming" : "concluded",
+  );
+  const filteredEvents = eventsByStatus[activeFilter];
 
   return (
     <>
@@ -36,45 +46,33 @@ export default function EventsPage() {
             </h1>
 
             <p className="font-[var(--font-body)] text-[18px] leading-[28px] text-[var(--text-secondary)] max-w-[var(--measure)]">
-              Explore upcoming interactive hackathons, hands-on IoT workshops, and guest lectures hosted by the Intel IoT Club at Amrita Coimbatore.
+              Browse hackathons, hands-on IoT workshops, and talks hosted by the Intel IoT Club at Amrita Coimbatore.
             </p>
           </div>
         </header>
 
         {/* Page Body */}
         <div className="mx-auto px-6 py-12 max-w-[var(--container-max)]">
-          {/* Tabs */}
           <div
             className="inline-flex flex-wrap gap-1.5 p-1.5 mb-8 bg-[var(--bg-card)] border border-[var(--border)] rounded-[var(--radius-sm)] shadow-[var(--shadow-card)]"
-            role="tablist"
-            aria-label="Event filter tabs"
+            role="group"
+            aria-label="Filter events"
           >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeTab === "upcoming"}
-              onClick={() => setActiveTab("upcoming")}
-              className={`px-3.5 py-1.5 text-xs font-semibold font-[var(--font-mono)] rounded-[var(--radius-sm)] transition-colors cursor-pointer focus-visible:outline-[var(--accent)] ${
-                activeTab === "upcoming"
-                  ? "bg-[var(--accent)] text-white"
-                  : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-card-hover)]"
-              }`}
-            >
-              Upcoming Events ({events.filter((e) => e.status === "upcoming").length})
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeTab === "concluded"}
-              onClick={() => setActiveTab("concluded")}
-              className={`px-3.5 py-1.5 text-xs font-semibold font-[var(--font-mono)] rounded-[var(--radius-sm)] transition-colors cursor-pointer focus-visible:outline-[var(--accent)] ${
-                activeTab === "concluded"
-                  ? "bg-[var(--accent)] text-white"
-                  : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-card-hover)]"
-              }`}
-            >
-              Past Archive ({events.filter((e) => e.status === "concluded").length})
-            </button>
+            {eventFilters.map(({ status, label }) => (
+              <button
+                key={status}
+                type="button"
+                aria-pressed={activeFilter === status}
+                onClick={() => setActiveFilter(status)}
+                className={`px-3.5 py-1.5 text-xs font-semibold font-[var(--font-mono)] rounded-[var(--radius-sm)] transition-colors motion-reduce:transition-none cursor-pointer focus-visible:outline-[var(--accent)] ${
+                  activeFilter === status
+                    ? "bg-[var(--accent)] text-white"
+                    : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-card-hover)]"
+                }`}
+              >
+                {label} ({eventsByStatus[status].length})
+              </button>
+            ))}
           </div>
 
           {/* Grid or Empty State */}
@@ -88,8 +86,10 @@ export default function EventsPage() {
             </StaggerContainer>
           ) : (
             <div className="text-center py-16 bg-[var(--bg-card)] border border-dashed border-[var(--border)] rounded-[var(--radius-md)]">
-              <p className="text-[var(--text-secondary)] font-[var(--font-mono)] text-sm">
-                No {activeTab} events found at this time. Check back soon!
+              <p role="status" className="text-[var(--text-secondary)] font-[var(--font-mono)] text-sm">
+                {activeFilter === "upcoming"
+                  ? "No upcoming events are scheduled."
+                  : "No past events are listed."}
               </p>
             </div>
           )}
