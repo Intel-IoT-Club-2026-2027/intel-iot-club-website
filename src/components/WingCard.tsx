@@ -1,8 +1,8 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Image from "next/image";
-import { Camera } from "lucide-react";
+import { Camera, ChevronRight, Cpu, Layers, Sparkles, CheckCircle2, ArrowUpRight } from "lucide-react";
 import { WingIcon } from "@/src/components/WingIcon";
 
 export interface WingHead {
@@ -40,9 +40,7 @@ export interface WingCardProps {
 
 function LeadershipCard({ member }: { member: WingHead }) {
   return (
-    <div
-      className="hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 transition-transform duration-200 bg-[var(--bg-card)] border border-[var(--border)] hover:border-[var(--accent)] rounded-[var(--radius-md)] shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-hover)] p-6"
-    >
+    <div className="group relative bg-[var(--bg-card)] border border-[var(--border)] hover:border-[var(--accent)] rounded-[var(--radius-md)] shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-hover)] p-6 transition-all duration-300 ease-[cubic-bezier(0.25,1,0.5,1)] hover:-translate-y-1 motion-reduce:hover:translate-y-0">
       <div className="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-[var(--border)]">
         <span className="text-xs font-[var(--font-mono)] text-[var(--text-secondary)]">
           {member.role}
@@ -50,7 +48,7 @@ function LeadershipCard({ member }: { member: WingHead }) {
         {member.confirmed ? (
           <span className="inline-flex items-center gap-1.5 text-xs font-medium bg-[var(--accent-light)] text-[var(--accent-dark)] px-2.5 py-0.5 rounded-[var(--radius-full)]">
             <span
-              className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]"
+              className="w-1.5 h-1.5 rounded-full bg-[var(--accent)] animate-pulse"
               aria-hidden="true"
             />
             Confirmed
@@ -66,7 +64,7 @@ function LeadershipCard({ member }: { member: WingHead }) {
         )}
       </div>
 
-      <div className="text-base font-semibold text-[var(--text-primary)] font-[var(--font-heading)] mb-0.5">
+      <div className="text-base font-semibold text-[var(--text-primary)] font-[var(--font-heading)] mb-0.5 group-hover:text-[var(--accent-text)] transition-colors duration-200">
         {member.name}
       </div>
       <div className="text-xs text-[var(--text-secondary)] mb-2 font-[var(--font-body)]">
@@ -81,6 +79,8 @@ function LeadershipCard({ member }: { member: WingHead }) {
 
 export function WingCard({ wing, index }: WingCardProps) {
   const indexFormatted = String(index).padStart(2, "0");
+  const [selectedTech, setSelectedTech] = useState<string | null>(null);
+  const [expandedArea, setExpandedArea] = useState<number | null>(null);
 
   return (
     <section
@@ -128,99 +128,214 @@ export function WingCard({ wing, index }: WingCardProps) {
 
         {/* Wide content column */}
         <div className="flex-1 min-w-0 space-y-8">
-          {/* Image placeholder slot */}
-          <div className="relative w-full h-[200px] rounded-[var(--radius-md)] overflow-hidden border border-[var(--border)] bg-[linear-gradient(135deg,#F1F5F9,#E2E8F0)] flex items-center justify-center">
+          {/* Dynamic Interactive Banner Slot */}
+          <div className="group/banner relative w-full h-[240px] sm:h-[280px] rounded-[var(--radius-lg)] overflow-hidden border border-[var(--border)] bg-[var(--bg-card)] shadow-[var(--shadow-card)] transition-all duration-500 ease-out hover:shadow-[var(--shadow-hover)] hover:border-[var(--accent)]">
             {wing.image ? (
-              <Image
-                src={wing.image}
-                alt={wing.name}
-                fill
-                className="object-cover"
-              />
+              <>
+                <Image
+                  src={wing.image}
+                  alt={`${wing.name} division banner`}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 850px"
+                  priority={index === 1}
+                  className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover/banner:scale-105 motion-reduce:group-hover/banner:scale-100"
+                />
+                {/* Cinematic gradient scrim */}
+                <div
+                  className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/30 to-transparent pointer-events-none"
+                  aria-hidden="true"
+                />
+
+                {/* Top badge bar */}
+                <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-3 pointer-events-none">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[var(--radius-full)] bg-black/60 backdrop-blur-md border border-white/20 text-white text-xs font-[var(--font-mono)]">
+                    <WingIcon id={wing.id} className="w-3.5 h-3.5 text-[var(--accent)]" />
+                    <span>{wing.name}</span>
+                  </span>
+
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[var(--radius-full)] bg-black/60 backdrop-blur-md border border-white/20 text-white text-xs font-[var(--font-mono)]">
+                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                    <span>Active Division</span>
+                  </span>
+                </div>
+
+                {/* Bottom stats overlay */}
+                <div className="absolute bottom-4 left-4 right-4 flex flex-col sm:flex-row sm:items-end justify-between gap-3 pointer-events-none text-white">
+                  <div>
+                    <span className="text-[11px] font-[var(--font-mono)] uppercase tracking-wider text-white/70 block mb-1">
+                      Division Scope
+                    </span>
+                    <p className="text-sm font-medium line-clamp-1 drop-shadow-sm max-w-lg">
+                      {wing.tagline || wing.mission}
+                    </p>
+                  </div>
+
+                  <div className="flex items-center gap-2 shrink-0">
+                    <span className="text-xs font-[var(--font-mono)] bg-white/20 backdrop-blur-md px-2.5 py-1 rounded-[var(--radius-sm)] border border-white/20">
+                      {wing.focusAreas.length} Domains
+                    </span>
+                    <span className="text-xs font-[var(--font-mono)] bg-white/20 backdrop-blur-md px-2.5 py-1 rounded-[var(--radius-sm)] border border-white/20">
+                      {wing.technologies.length} Stacks
+                    </span>
+                  </div>
+                </div>
+              </>
             ) : (
-              <Camera
-                size={24}
-                className="text-[var(--text-muted)]"
-                aria-hidden="true"
-              />
+              <div className="w-full h-full flex flex-col items-center justify-center gap-2 bg-[linear-gradient(135deg,#F1F5F9,#E2E8F0)]">
+                <Camera size={28} className="text-[var(--text-muted)]" aria-hidden="true" />
+                <span className="text-xs font-[var(--font-mono)] text-[var(--text-secondary)]">
+                  Visual banner slot
+                </span>
+              </div>
             )}
           </div>
 
           {/* Mission overview */}
-          <div>
-            <div className="text-xs font-[var(--font-mono)] text-[var(--text-secondary)] mb-2">
-              Mission overview
+          <div className="p-6 bg-[var(--bg-card)] border border-[var(--border)] rounded-[var(--radius-md)] shadow-[var(--shadow-card)]">
+            <div className="flex items-center gap-2 text-xs font-[var(--font-mono)] text-[var(--accent)] mb-2">
+              <Sparkles size={14} aria-hidden="true" />
+              <span>Mission overview</span>
             </div>
-            <p className="text-[var(--text-primary)] text-[18px] leading-[28px] font-normal max-w-[var(--measure)] font-[var(--font-body)]">
+            <p className="text-[var(--text-primary)] text-[17px] sm:text-[18px] leading-[28px] font-normal font-[var(--font-body)]">
               {wing.mission}
             </p>
           </div>
 
-          {/* Core domain focus areas — cards with left cyan border accent */}
+          {/* Core domain focus areas — dynamic interactive cards */}
           <div>
-            <div className="text-xs font-[var(--font-mono)] text-[var(--text-secondary)] mb-3">
-              Core domain focus areas
+            <div className="flex items-center justify-between gap-3 mb-3">
+              <div className="text-xs font-[var(--font-mono)] text-[var(--text-secondary)] flex items-center gap-1.5">
+                <Layers size={14} className="text-[var(--accent)]" aria-hidden="true" />
+                <span>Core domain focus areas</span>
+              </div>
+              <span className="text-[11px] font-[var(--font-mono)] text-[var(--text-muted)] hidden sm:block">
+                Click any domain for details
+              </span>
             </div>
+
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {wing.focusAreas.map((area, areaIdx) => (
-                <div
-                  key={area.title}
-                  className="hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 transition-transform duration-200 bg-[var(--bg-card)] border border-[var(--border)] border-l-[3px] border-l-[var(--accent)] hover:border-[var(--accent)] rounded-[var(--radius-md)] shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-hover)] p-6 group"
-                >
-                  <div className="flex items-baseline gap-2 mb-2">
-                    <span className="font-[var(--font-mono)] text-xs text-[var(--accent)] select-none">
-                      {`0${areaIdx + 1}`}
-                    </span>
-                    <h3 className="text-[16px] font-semibold font-[var(--font-heading)] text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors duration-200">
-                      {area.title}
-                    </h3>
-                  </div>
-                  <p className="text-[13px] text-[var(--text-secondary)] leading-[20px] font-[var(--font-body)]">
-                    {area.description}
-                  </p>
-                </div>
-              ))}
+              {wing.focusAreas.map((area, areaIdx) => {
+                const isExpanded = expandedArea === areaIdx;
+                return (
+                  <button
+                    key={area.title}
+                    type="button"
+                    onClick={() => setExpandedArea(isExpanded ? null : areaIdx)}
+                    aria-expanded={isExpanded}
+                    className={`text-left transition-all duration-300 ease-[cubic-bezier(0.25,1,0.5,1)] bg-[var(--bg-card)] border rounded-[var(--radius-md)] p-6 group focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)] cursor-pointer ${
+                      isExpanded
+                        ? "border-[var(--accent)] shadow-[var(--shadow-hover)] -translate-y-1"
+                        : "border-[var(--border)] border-l-[3px] border-l-[var(--accent)] hover:border-[var(--accent)] shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-hover)] hover:-translate-y-1"
+                    }`}
+                  >
+                    <div className="flex items-baseline justify-between gap-2 mb-2">
+                      <div className="flex items-baseline gap-2">
+                        <span className="font-[var(--font-mono)] text-xs text-[var(--accent)] font-semibold select-none">
+                          {`0${areaIdx + 1}`}
+                        </span>
+                        <h3 className="text-[16px] font-semibold font-[var(--font-heading)] text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors duration-200">
+                          {area.title}
+                        </h3>
+                      </div>
+                      <ChevronRight
+                        size={16}
+                        className={`text-[var(--text-secondary)] group-hover:text-[var(--accent)] transition-transform duration-300 shrink-0 ${
+                          isExpanded ? "rotate-90 text-[var(--accent)]" : ""
+                        }`}
+                        aria-hidden="true"
+                      />
+                    </div>
+
+                    <p className="text-[13px] text-[var(--text-secondary)] leading-[20px] font-[var(--font-body)]">
+                      {area.description}
+                    </p>
+
+                    {isExpanded && (
+                      <div className="mt-4 pt-3 border-t border-[var(--border)] text-xs font-[var(--font-mono)] text-[var(--accent)] flex items-center gap-1.5 animate-fadeIn">
+                        <CheckCircle2 size={13} aria-hidden="true" />
+                        <span>Core competency for trainee inductions</span>
+                      </div>
+                    )}
+                  </button>
+                );
+              })}
             </div>
           </div>
 
           {/* Technical specification & representative projects */}
           <div className="pt-6 border-t border-[var(--border)] grid grid-cols-1 sm:grid-cols-2 gap-8">
+            {/* Core technical stacks */}
             <div>
-              <div className="text-xs font-[var(--font-mono)] text-[var(--text-secondary)] mb-3">
-                Core technical stacks
+              <div className="text-xs font-[var(--font-mono)] text-[var(--text-secondary)] mb-3 flex items-center justify-between">
+                <span className="flex items-center gap-1.5">
+                  <Cpu size={14} className="text-[var(--accent)]" aria-hidden="true" />
+                  <span>Core technical stacks</span>
+                </span>
+                {selectedTech && (
+                  <button
+                    type="button"
+                    onClick={() => setSelectedTech(null)}
+                    className="text-[11px] text-[var(--accent)] hover:underline"
+                  >
+                    Reset
+                  </button>
+                )}
               </div>
+
               <ul
-                className="flex flex-wrap gap-1.5"
+                className="flex flex-wrap gap-2"
                 aria-label={`${wing.name} core technical stack`}
               >
-                {wing.technologies.map((tech) => (
-                  <li
-                    key={tech}
-                    className="text-xs font-[var(--font-mono)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--accent)] border border-[var(--border)] bg-[var(--bg-card)] px-2.5 py-1 rounded-[var(--radius-sm)] transition-colors duration-200"
-                  >
-                    {tech}
-                  </li>
-                ))}
+                {wing.technologies.map((tech) => {
+                  const isSelected = selectedTech === tech;
+                  return (
+                    <li key={tech}>
+                      <button
+                        type="button"
+                        onClick={() => setSelectedTech(isSelected ? null : tech)}
+                        className={`text-xs font-[var(--font-mono)] px-3 py-1.5 rounded-[var(--radius-sm)] border transition-all duration-200 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)] ${
+                          isSelected
+                            ? "bg-[var(--accent)] text-white border-[var(--accent)] shadow-sm scale-105"
+                            : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--accent)] hover:bg-[var(--bg-card-hover)] border-[var(--border)] bg-[var(--bg-card)]"
+                        }`}
+                      >
+                        {tech}
+                      </button>
+                    </li>
+                  );
+                })}
               </ul>
+
+              {selectedTech && (
+                <div className="mt-3 p-3 rounded-[var(--radius-sm)] bg-[var(--bg-page)] border border-[var(--border)] text-xs font-[var(--font-mono)] text-[var(--text-secondary)]">
+                  Active stack filter: <span className="font-semibold text-[var(--accent)]">{selectedTech}</span> utilized across {wing.name} projects.
+                </div>
+              )}
             </div>
 
+            {/* Typical projects */}
             <div>
-              <div className="text-xs font-[var(--font-mono)] text-[var(--text-secondary)] mb-3">
-                Typical projects
+              <div className="text-xs font-[var(--font-mono)] text-[var(--text-secondary)] mb-3 flex items-center gap-1.5">
+                <ArrowUpRight size={14} className="text-[var(--accent)]" aria-hidden="true" />
+                <span>Representative projects</span>
               </div>
+
               <ul
-                className="space-y-2 text-xs text-[var(--text-secondary)]"
+                className="space-y-2.5 text-xs text-[var(--text-secondary)]"
                 aria-label={`${wing.name} typical projects`}
               >
                 {wing.projects.map((proj) => (
-                  <li key={proj} className="flex items-start gap-2 group">
+                  <li
+                    key={proj}
+                    className="p-3 bg-[var(--bg-card)] border border-[var(--border)] hover:border-[var(--accent)] rounded-[var(--radius-sm)] shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-hover)] transition-all duration-200 flex items-start gap-2.5 group cursor-default"
+                  >
                     <span
-                      className="text-[var(--accent)] select-none mt-0.5 shrink-0"
+                      className="text-[var(--accent)] font-bold select-none mt-0.5 shrink-0 group-hover:translate-x-0.5 transition-transform duration-200"
                       aria-hidden="true"
                     >
-                      —
+                      →
                     </span>
-                    <span className="text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors duration-200 leading-relaxed font-[var(--font-body)]">
+                    <span className="text-[var(--text-primary)] group-hover:text-[var(--accent-text)] transition-colors duration-200 leading-relaxed font-[var(--font-body)] font-medium">
                       {proj}
                     </span>
                   </li>
