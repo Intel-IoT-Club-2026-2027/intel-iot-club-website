@@ -143,9 +143,9 @@ export function StageList() {
       </div>
 
       {/* Main Flowchart & Detail Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
         {/* Left Column: Circular Flowchart Diagram */}
-        <div className="lg:col-span-6 flex flex-col items-center justify-center p-4">
+        <div className="lg:col-span-5 flex flex-col items-center justify-center p-2 sm:p-4">
           <div className="relative w-[300px] h-[300px] sm:w-[360px] sm:h-[360px] flex items-center justify-center select-none">
             {/* SVG Connecting Circular Flow Ring with Directional Markers */}
             <svg
@@ -295,7 +295,7 @@ export function StageList() {
         </div>
 
         {/* Right Column: Zoom In / Out Stage Details Card */}
-        <div className="lg:col-span-6">
+        <div className="lg:col-span-7">
           {isZoomedIn ? (
             /* Zoomed-In Interactive Details Card */
             <div
@@ -304,23 +304,23 @@ export function StageList() {
                 !prefersReduced ? "animate-in fade-in zoom-in-95" : ""
               }`}
             >
-              <div className="flex items-center justify-between gap-3 pb-4 mb-4 border-b border-[var(--border)]">
-                <div className="flex items-center gap-2.5">
-                  <span className="w-9 h-9 rounded-full bg-[var(--accent)] text-white flex items-center justify-center shrink-0">
-                    <ActiveIcon size={18} aria-hidden="true" />
+              <div className="flex flex-row items-center justify-between gap-4 pb-4 mb-5 border-b border-[var(--border)]">
+                <div className="flex items-center gap-3 min-w-0">
+                  <span className="w-10 h-10 rounded-full bg-[var(--accent)] text-white flex items-center justify-center shrink-0 shadow-sm">
+                    <ActiveIcon size={20} aria-hidden="true" />
                   </span>
-                  <div>
+                  <div className="min-w-0">
                     <span className="text-[11px] font-[var(--font-mono)] uppercase tracking-wider text-[var(--accent)] font-semibold block">
                       {activeStage.phase}
                     </span>
-                    <h2 className="font-[var(--font-heading)] text-[22px] sm:text-[26px] font-bold text-[var(--text-primary)] leading-tight">
+                    <h2 className="font-[var(--font-heading)] text-xl sm:text-2xl font-bold text-[var(--text-primary)] leading-tight truncate">
                       Stage {activeStage.number}: {activeStage.title}
                     </h2>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-1.5">
-                  <span className="text-xs font-[var(--font-mono)] px-2.5 py-1 rounded-[var(--radius-full)] bg-[var(--accent-light)] text-[var(--accent-dark)] font-semibold">
+                <div className="shrink-0">
+                  <span className="text-xs font-[var(--font-mono)] px-3.5 py-1.5 rounded-full bg-[var(--accent-light)] text-[var(--accent-dark)] font-semibold whitespace-nowrap inline-block">
                     Step {activeStage.number} of 4
                   </span>
                 </div>
