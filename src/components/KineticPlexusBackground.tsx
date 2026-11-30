@@ -269,54 +269,6 @@ export function KineticPlexusBackground() {
 
       mouse.linkedNodesCount = connectedCount;
 
-      // Draw Cyber Telemetry HUD badge near mouse if active and on desktop
-      if (mouse.isActive && !isMobile && mouse.x > 0 && mouse.y > 0) {
-        const hudX = mouse.x + 22;
-        const hudY = mouse.y - 36;
-        const boxWidth = 148;
-        const boxHeight = 44;
-
-        // Prevent HUD from slipping off right or top edge
-        const clampedX = Math.min(hudX, width - boxWidth - 16);
-        const clampedY = Math.max(hudY, 16);
-
-        // Glassmorphism HUD badge
-        ctx.save();
-        ctx.fillStyle = "rgba(15, 23, 42, 0.88)";
-        ctx.strokeStyle = "rgba(14, 116, 144, 0.6)";
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.roundRect(clampedX, clampedY, boxWidth, boxHeight, 6);
-        ctx.fill();
-        ctx.stroke();
-
-        // Cyber corner accents
-        ctx.fillStyle = "#06B6D4";
-        ctx.fillRect(clampedX, clampedY, 4, 4);
-        ctx.fillRect(clampedX + boxWidth - 4, clampedY + boxHeight - 4, 4, 4);
-
-        // Telemetry header
-        ctx.font = "bold 9px monospace";
-        ctx.fillStyle = "#38BDF8";
-        ctx.fillText("AIoT MESH TELEMETRY", clampedX + 8, clampedY + 14);
-
-        // Status indicator dot
-        ctx.beginPath();
-        ctx.arc(clampedX + boxWidth - 12, clampedY + 11, 3, 0, Math.PI * 2);
-        ctx.fillStyle = connectedCount > 0 ? "#10B981" : "#94A3B8";
-        ctx.fill();
-
-        // Node links count & coordinates
-        ctx.font = "8.5px monospace";
-        ctx.fillStyle = "#E2E8F0";
-        ctx.fillText(
-          `NODES: ${connectedCount} | ${Math.round(mouse.x)}, ${Math.round(mouse.y)}`,
-          clampedX + 8,
-          clampedY + 30
-        );
-        ctx.restore();
-      }
-
       animationFrameId = requestAnimationFrame(render);
     };
 
