@@ -154,7 +154,7 @@ audit budget was raised from 45s to 120s to cover the expanded lab page.
 - **PR #87 (Issue #78):** Multi-state IoT battery longevity & power budget calculator workbench (`PowerBudgetCalculator.tsx`) with stacked energy chart on `/lab` (`@bavanvrmk`)
 - **PR #92 (Issue #79):** Lab equipment loan management modal (`LabLoanModal.tsx`) with `localStorage` queue and starter kit configurator (`LabKitConfigurator.tsx`) on `/lab` (`@sujan28-rgb`)
 - **PR #86 (Issue #80):** Interactive trainee technical stage diagnostic evaluator and readiness quiz (`StageDiagnosticQuiz.tsx`) with scorecard on `/programme` (`@inigar23`)
-- **PR #91 (Issue #81):** Progressive Web App (PWA) offline architecture (`public/sw.js`), offline emergency reference (`/offline`), and status banner (`OfflineIndicator.tsx`) (`@ithyaash3090`)
+- **PR #91 (Issue #81):** Progressive Web App (PWA) offline architecture (service worker, `/offline`, and `OfflineIndicator` — later removed in minimalism cleanup) (`@ithyaash3090`)
 - **PR #88 (Issue #82):** Multi-channel 60fps digital oscilloscope waveform canvas and protocol hex packet inspector (`TelemetryWaveformInspector.tsx`) on `/lab` and homepage (`@pranavprasad25`)
 - **PR #90 (Issue #83):** Multi-language firmware code workbench (C, MicroPython, Rust) and interactive 32-bit register bitmask calculator (`CodeWorkbench.tsx`) on `/notes` (`@S-Trishala`)
 - **PR #95 (Issue #84):** Automated gzip bundle size budget enforcement gate & internal dead-link crawler workflow (`@pramitm1910-droid`)

@@ -1,5 +1,4 @@
 import React from "react";
-import { DiagnosticsTrigger } from "./DiagnosticsTrigger";
 import Link from "next/link";
 import { SocialLinks } from "./SocialLinks";
 
@@ -107,8 +106,6 @@ export function Footer() {
 
         {/* Divider */}
         <hr className="border-white/10 my-6" />
-
-        <DiagnosticsTrigger />
 
         {/* Disclaimer */}
         <p className="text-xs text-slate-400 max-w-prose leading-relaxed">
