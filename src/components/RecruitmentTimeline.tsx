@@ -97,15 +97,44 @@ export function RecruitmentTimeline() {
         </div>
 
         {/* Action Button */}
-        <div className="mt-10 flex items-center">
+        <div className="mt-10 flex flex-wrap items-center gap-4">
+          <a
+            href="https://linktr.ee/inteliotclub"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center px-6 py-3 text-sm font-semibold leading-none rounded-[var(--radius-sm)] bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white shadow-[var(--shadow-card)] transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] cursor-pointer"
+          >
+            Apply via Linktree ↗
+          </a>
           <Button
             href="/contact"
-            variant="primary"
-            className="bg-[var(--accent)] hover:bg-[var(--accent-hover)] border-[var(--accent)] !text-white px-6 py-3 rounded-[var(--radius-sm)] shadow-[var(--shadow-card)]"
+            variant="ghost"
+            className="px-6 py-3 rounded-[var(--radius-sm)]"
           >
-            Apply now
+            Contact Club Leads
           </Button>
         </div>
+        <p className="mt-3 text-xs text-[var(--text-secondary)] font-mono">
+          Official recruitment announcements and cohort induction forms are published through our{" "}
+          <a
+            href="https://linktr.ee/inteliotclub"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[var(--accent)] hover:underline font-medium"
+          >
+            Linktree
+          </a>
+          {" "}and{" "}
+          <a
+            href="https://www.instagram.com/inteliotclub/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[var(--accent)] hover:underline font-medium"
+          >
+            Instagram (@inteliotclub)
+          </a>
+          .
+        </p>
       </div>
     </section>
   );
