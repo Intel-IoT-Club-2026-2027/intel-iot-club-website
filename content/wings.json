@@ -14,6 +14,13 @@
       "role": "Wing Head",
       "note": "Leads AI systems, backend infrastructure, and developer tooling work."
     },
+    "coHead": {
+      "name": "Poornachandran A",
+      "status": "Confirmed",
+      "confirmed": true,
+      "role": "Wing Co-Head",
+      "note": "Co-leads AI & Software wing initiatives, web systems, and engineering delivery."
+    },
     "focusAreas": [
       {
         "title": "Agentic AI & Systems",
@@ -62,6 +69,13 @@
       "role": "Wing Head",
       "note": "Leadership appointment to be confirmed for the upcoming academic cycle."
     },
+    "coHead": {
+      "name": "TBA",
+      "status": "In confirmation",
+      "confirmed": false,
+      "role": "Wing Co-Head",
+      "note": "Co-head appointment to be confirmed for the upcoming academic cycle."
+    },
     "focusAreas": [
       {
         "title": "Robotics & Spatial Computing",
@@ -109,6 +123,13 @@
       "confirmed": false,
       "role": "Wing Head",
       "note": "Leadership appointment to be confirmed for the upcoming academic cycle."
+    },
+    "coHead": {
+      "name": "TBA",
+      "status": "In confirmation",
+      "confirmed": false,
+      "role": "Wing Co-Head",
+      "note": "Co-head appointment to be confirmed for the upcoming academic cycle."
     },
     "focusAreas": [
       {

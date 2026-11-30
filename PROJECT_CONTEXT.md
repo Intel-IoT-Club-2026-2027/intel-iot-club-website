@@ -134,7 +134,7 @@ audit budget was raised from 45s to 120s to cover the expanded lab page.
 
 ### Day 4 Merged PRs (All Day 4 PRs Merged)
 - **PR #51 (Issue #47):** PR title convention check in CI workflow (`@pramitm1910-droid`)
-- **PR #67 (Issue #60):** Interactive `TechRadar.tsx` and `content/tech-radar.json` on `/wings` (`@ithyaash3090`)
+- **PR #67 (Issue #60):** Interactive `TechRadar` on `/wings` (`@ithyaash3090`, later removed during simplification)
 - **PR #68 (Issue #56):** Interactive `ProjectDetailDrawer.tsx` with hardware architecture, pinouts, and BOM specs (`@AnonymoushackDwrks`)
 - **PR #71 (Issue #59):** Interactive `TraineeRoadmap.tsx` and `content/programme.json` replacing TODO on `/programme` (`@inigar23`)
 - **PR #74 (Issue #57):** Modernized `/team` directory with `TeamDirectory.tsx` and wing filters (`@bavanvrmk`)
