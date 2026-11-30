@@ -8,6 +8,10 @@ const ROUTE_LABELS: Record<string, string> = {
   team: "Team",
   join: "Join",
   contact: "Contact",
+  events: "Events",
+  verify: "Verify",
+  notes: "Notes",
+  offline: "Offline",
 };
 
 function formatSegment(segment: string, customLabels?: Record<string, string>): string {

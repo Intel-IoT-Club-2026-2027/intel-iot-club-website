@@ -7,26 +7,28 @@ export default function NotFound() {
     <>
       <Header />
 
-      <main className="min-h-[calc(100vh-20rem)] flex items-center py-20">
-        <div
-          className="mx-auto px-6 w-full max-w-[var(--container-max)]"
-        >
+      <main className="min-h-[calc(100vh-20rem)] flex items-center py-20 bg-[var(--bg-page)]">
+        <div className="mx-auto px-6 w-full max-w-[var(--container-max)]">
           <div className="max-w-[var(--measure)]">
-            <h1
-              className="text-ink leading-tight text-[length:var(--text-h1)] font-display"
-            >
-              404 — Page not found
+            <div className="flex items-center gap-2 mb-3">
+              <span className="font-[var(--font-mono)] text-xs text-[var(--accent)] font-semibold">404</span>
+              <span className="font-[var(--font-mono)] text-xs text-[var(--text-secondary)]">/ resource missing</span>
+            </div>
+
+            <h1 className="font-[var(--font-heading)] font-extrabold text-[40px] sm:text-[56px] leading-[1.07] tracking-[-0.02em] text-[var(--text-primary)] mb-4">
+              Page not found
             </h1>
 
-            <p
-              className="mt-6 text-muted text-[length:var(--text-body)] leading-[var(--leading-body)]"
-            >
-              The page you are looking for does not exist, may have been relocated, or is temporarily unavailable.
+            <p className="font-[var(--font-body)] text-[18px] leading-[28px] text-[var(--text-secondary)] mb-8">
+              The hardware documentation, laboratory spec, or route you requested does not exist, may have been relocated, or is temporarily unavailable.
             </p>
 
-            <div className="mt-8 flex flex-wrap gap-4">
-              <Button href="/" variant="primary">
-                Return Home
+            <div className="flex flex-wrap gap-4">
+              <Button href="/" variant="primary" className="shadow-xs hover:shadow-md transition-shadow">
+                Return to Home
+              </Button>
+              <Button href="/projects" variant="ghost">
+                Browse Projects
               </Button>
             </div>
           </div>
@@ -36,5 +38,4 @@ export default function NotFound() {
       <Footer />
     </>
   );
-  
 }

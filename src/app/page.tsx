@@ -7,7 +7,6 @@ import { RuleList, type RuleItem } from "@/src/components/RuleList";
 import { SignalTrace } from "@/src/components/SignalTrace";
 import { StageList } from "@/src/components/StageList";
 import { HomepageTelemetrySuite } from "@/src/components/HomepageTelemetrySuite";
-import { TechSphere3D } from "@/src/components/TechSphere3D";
 import { FadeIn } from "@/src/components/FadeIn";
 import projectsData from "@/content/projects.json";
 import wingsData from "@/content/wings.json";
@@ -219,47 +218,6 @@ export default function HomePage() {
                 <HomepageTelemetrySuite />
               </div>
             </FadeIn>
-          </div>
-        </section>
-
-        {/* -- Domains & Technologies We Explore --------------------------- */}
-        <section
-          id="domains"
-          aria-labelledby="domains-heading"
-          className="py-20 bg-[var(--bg-card)] border-y border-[var(--border)]"
-        >
-          <div className="mx-auto px-6 max-w-[var(--container-max)]">
-            <div className="flex flex-col lg:flex-row gap-12 items-center">
-              {/* Left Column Text */}
-              <div className="lg:w-[380px] shrink-0 space-y-4">
-                <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-[var(--radius-full)] bg-[var(--accent)]/10 text-[var(--accent-dark)] text-xs font-[var(--font-mono)] font-bold tracking-wider uppercase">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
-                  EXPLORE
-                </div>
-                <h2
-                  id="domains-heading"
-                  className="font-[var(--font-heading)] text-[32px] sm:text-[44px] font-bold leading-[1.12] tracking-[-0.02em] text-[var(--text-primary)]"
-                >
-                  Domains we explore
-                </h2>
-                <p className="text-[15px] sm:text-[16px] text-[var(--text-secondary)] leading-relaxed font-[var(--font-body)]">
-                  Pick a track, follow a learning path, and go as deep as you want. Move your pointer over the sphere to spin it.
-                </p>
-                <div className="pt-2 flex flex-wrap gap-2 text-xs font-[var(--font-mono)]">
-                  <span className="px-2.5 py-1 bg-[var(--bg-page)] border border-[var(--border)] rounded-[var(--radius-sm)] text-[var(--text-secondary)]">
-                    20+ Technologies
-                  </span>
-                  <span className="px-2.5 py-1 bg-[var(--bg-page)] border border-[var(--border)] rounded-[var(--radius-sm)] text-[var(--accent-dark)] font-medium">
-                    Intel oneAPI &amp; OpenVINO
-                  </span>
-                </div>
-              </div>
-
-              {/* Right Column: 3D Tech Sphere */}
-              <div className="flex-1 w-full min-w-0">
-                <TechSphere3D />
-              </div>
-            </div>
           </div>
         </section>
 

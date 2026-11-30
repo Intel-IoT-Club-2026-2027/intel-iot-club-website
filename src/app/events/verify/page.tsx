@@ -15,24 +15,30 @@ export default function VerifyPage() {
   return (
     <>
       <Header />
-      <main id="main" tabIndex={-1} className="mx-auto px-6 pt-16 pb-24 max-w-[var(--container-max)] min-h-[calc(100vh-16rem)]">
-        <Breadcrumbs pathname="/events/verify" />
-        <header className="border-b border-border pb-8 mb-8">
-          <div className="flex items-center gap-2 mb-3">
-            <span className="font-mono text-xs text-accent">event operations</span>
-            <span className="font-mono text-xs text-muted">/ registration desk</span>
+      <main id="main" tabIndex={-1} className="bg-[var(--bg-page)] min-h-[calc(100vh-16rem)]">
+        {/* Page Header Block */}
+        <header className="bg-[var(--bg-card)] border-b border-[var(--border)]">
+          <div className="mx-auto px-6 pt-12 pb-8 max-w-[var(--container-max)]">
+            <Breadcrumbs pathname="/events/verify" />
+            <div className="flex items-center gap-2 mb-3">
+              <span className="font-[var(--font-mono)] text-xs text-[var(--accent)]">event operations</span>
+              <span className="font-[var(--font-mono)] text-xs text-[var(--text-secondary)]">/ registration desk</span>
+            </div>
+            <h1 className="font-[var(--font-heading)] font-extrabold text-[40px] sm:text-[56px] leading-[1.07] tracking-[-0.02em] text-[var(--text-primary)] mb-3">
+              Attendee check-in verification
+            </h1>
+            <p className="font-[var(--font-body)] text-[18px] leading-[28px] text-[var(--text-secondary)] max-w-[var(--measure)]">
+              Verify passes issued by the registration wizard, mark attendees as checked in, and keep the event manifest in sync on this device.
+            </p>
           </div>
-          <h1 className="font-display text-ink leading-tight mb-4 text-[length:var(--text-h1)]">
-            Attendee check-in verification
-          </h1>
-          <p className="text-muted text-[length:var(--text-body)] leading-[var(--leading-body)] max-w-[var(--measure)]">
-            Verify passes issued by the registration wizard, mark attendees as checked in, and keep the event manifest in sync on this device.
-          </p>
         </header>
 
-        <Suspense fallback={<p className="font-mono text-sm text-muted">Loading verification portal…</p>}>
-          <EventCheckinScanner />
-        </Suspense>
+        {/* Page Content */}
+        <div className="mx-auto px-6 py-12 max-w-[var(--container-max)]">
+          <Suspense fallback={<p className="font-[var(--font-mono)] text-sm text-[var(--text-secondary)]">Loading verification portal…</p>}>
+            <EventCheckinScanner />
+          </Suspense>
+        </div>
       </main>
       <Footer />
     </>

@@ -9,7 +9,7 @@
     "venue": "Intel IoT Lab, AB-3, Amrita Coimbatore",
     "status": "upcoming",
     "wing": "AI & Software",
-    "registrationUrl": "https://forms.gle/sample-hackathon-reg",
+    "registrationUrl": "#",
     "agenda": [
       { "time": "09:00 AM", "title": "Opening Keynote & Problem Statement Release" },
       { "time": "10:00 AM", "title": "Hacking Phase 1: Model Optimization with OpenVINO" },
@@ -29,7 +29,7 @@
     "venue": "Intel IoT Lab, AB-3, Amrita Coimbatore",
     "status": "upcoming",
     "wing": "Physical AI",
-    "registrationUrl": "https://forms.gle/sample-tinyml-reg",
+    "registrationUrl": "#",
     "agenda": [
       { "time": "10:00 AM", "title": "Introduction to TinyML & Quantization" },
       { "time": "11:00 AM", "title": "Flash Models to ESP32 Microcontrollers" },

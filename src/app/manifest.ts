@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Official web platform of Intel IoT Club at Amrita Vishwa Vidyapeetham, Coimbatore.",
     start_url: "/",
     display: "standalone",
-    background_color: "#0E1117",
-    theme_color: "#0E1117",
+    background_color: "#F8FAFC",
+    theme_color: "#F8FAFC",
     icons: [
       {
         src: "/icon-192.png",

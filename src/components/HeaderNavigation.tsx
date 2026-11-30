@@ -59,6 +59,19 @@ export function HeaderNavigation({ logoLink, navLinks }: HeaderNavigationProps) 
         {/* Desktop nav */}
         <nav aria-label="Primary navigation" className="hidden md:block">
           <ul role="list" className="flex items-center gap-x-7">
+            {/* Command Palette Launcher */}
+            <li>
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new CustomEvent("open-command-palette"))}
+                className="inline-flex items-center gap-2 px-2.5 py-1 text-xs font-[var(--font-mono)] text-[var(--text-secondary)] bg-[var(--bg-page)] hover:bg-[var(--bg-card-hover)] border border-[var(--border)] hover:border-[var(--accent)] rounded-[var(--radius-sm)] transition-colors cursor-pointer shadow-2xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+                aria-label="Open command palette"
+              >
+                <span className="text-[13px]">Search...</span>
+                <kbd className="text-[10px] bg-white border border-[var(--border)] px-1 py-0.5 rounded-[2px] font-sans">⌘K</kbd>
+              </button>
+            </li>
+
             {navLinks.map(({ href, label }) => {
               const isJoin = href === "/join";
               const isActive =

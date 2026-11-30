@@ -98,8 +98,8 @@ export default function LabPage() {
             </ErrorBoundary>
           </section>
 
-            <section
-              id="bus-timing-studio"
+          <section
+            id="bus-timing-studio"
               aria-labelledby="bus-timing-studio-heading"
               className="mx-auto px-6 pb-16 max-w-[var(--container-max)]"
             >
