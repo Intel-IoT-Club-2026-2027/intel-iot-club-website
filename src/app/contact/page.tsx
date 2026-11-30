@@ -146,9 +146,6 @@ export default function ContactPage() {
                 </p>
               </div>
             </aside>
-                </p>
-              </div>
-            </aside>
           </div>
         </div>
       </main>
