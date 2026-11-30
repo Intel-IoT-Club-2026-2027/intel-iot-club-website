@@ -43,6 +43,7 @@ export interface DetailProject {
   stack: string[];
   status: string;
   github: string;
+  image?: string | null;
   specs: ProjectSpecs;
 }
 
