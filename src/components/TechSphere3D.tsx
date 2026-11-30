@@ -120,15 +120,15 @@ export function TechSphere3D({ tags = DEFAULT_TAGS }: { tags?: TechTag[] }) {
       mouseY = y;
       isHovered = true;
 
-      // Smooth, gentle rotational velocity proportional to mouse offset
-      targetSpeedY = (x / width) * 0.012;
-      targetSpeedX = -(y / height) * 0.012;
+      // Smooth, gentle rotational velocity proportional to mouse offset with fluid damping
+      targetSpeedY = (x / width) * 0.0085;
+      targetSpeedX = -(y / height) * 0.0085;
     };
 
     const onPointerLeave = () => {
       isHovered = false;
-      targetSpeedX = 0.0012;
-      targetSpeedY = 0.0018;
+      targetSpeedX = 0.0008;
+      targetSpeedY = 0.0014;
       setActiveTag(null);
     };
 
@@ -143,8 +143,8 @@ export function TechSphere3D({ tags = DEFAULT_TAGS }: { tags?: TechTag[] }) {
 
       // Buttery smooth inertial easing
       if (!shouldReduceMotion) {
-        speedX += (targetSpeedX - speedX) * 0.035;
-        speedY += (targetSpeedY - speedY) * 0.035;
+        speedX += (targetSpeedX - speedX) * 0.055;
+        speedY += (targetSpeedY - speedY) * 0.055;
       } else {
         speedX = 0;
         speedY = 0;

@@ -12,7 +12,6 @@ import type { TeamMember } from "@/src/components/TeamDirectory";
 import { FadeIn } from "@/src/components/FadeIn";
 import projectsData from "@/content/projects.json";
 import wingsData from "@/content/wings.json";
-import teamData from "@/content/team.json";
 
 export const metadata: Metadata = {
   title: "Intel IoT Club — Amrita Coimbatore",
@@ -268,22 +267,6 @@ export default function HomePage() {
             Every new member starts as a trainee. Here is how you will progress from learning the basics to shipping real features alongside the team.
           </p>
           <StageList />
-        </Section>
-
-        {/* -- Team ---------------------------------------------------------- */}
-        <Section id="team" label="Leadership" bgClass="bg-[var(--bg-page)]">
-          <TeamSlider members={teamData as TeamMember[]} />
-          <footer className="mt-8 flex flex-wrap items-center justify-between gap-4">
-            <p className="text-[13px] leading-[20px] text-[var(--text-secondary)]">
-              Executive leads and wing directors guiding technical initiatives.
-            </p>
-            <Link
-              href="/team"
-              className="text-xs font-semibold text-[var(--accent-text)] hover:text-[var(--accent-hover)] underline underline-offset-2 hover:decoration-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] rounded-[var(--radius-sm)] transition-all duration-200"
-            >
-              View full leadership directory →
-            </Link>
-          </footer>
         </Section>
       </main>
 
