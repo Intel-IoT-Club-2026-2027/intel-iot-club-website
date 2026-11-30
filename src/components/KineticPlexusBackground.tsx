@@ -2,19 +2,18 @@
 
 import { useEffect, useRef } from "react";
 
-interface Particle {
+interface EnergyNode {
   x: number;
   y: number;
   vx: number;
   vy: number;
-  baseRadius: number;
   radius: number;
-  color: string;
+  baseRadius: number;
   alpha: number;
-  isSideNode?: boolean;
+  hue: number;
 }
 
-interface PulseWave {
+interface Ripple {
   x: number;
   y: number;
   radius: number;
@@ -36,86 +35,53 @@ export function KineticPlexusBackground() {
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
 
-    // Mouse coordinates & tracking
+    // Mouse position with smooth damping
     const mouse = {
       x: -1000,
       y: -1000,
       targetX: -1000,
       targetY: -1000,
-      radius: 170,
+      radius: 220,
       isActive: false,
-      speed: 0,
-      lastX: -1000,
-      lastY: -1000,
-      linkedNodesCount: 0,
     };
 
-    const pulseWaves: PulseWave[] = [];
+    const ripples: Ripple[] = [];
 
-    // Particle settings
+    // Refined, sparse particle count (clean & elegant, avoiding visual clutter)
     const isMobile = window.innerWidth < 768;
-    const particleCount = isMobile ? 40 : 85;
-    const connectionDistance = isMobile ? 95 : 135;
-    const particles: Particle[] = [];
+    const nodeCount = isMobile ? 16 : 28;
+    const nodes: EnergyNode[] = [];
 
-    const palette = [
-      "#0E7490", // Cyan accent
-      "#0284C7", // Sky blue
-      "#0369A1", // Slate cyan
-      "#06B6D4", // Electric cyan
-    ];
-
-    const initParticles = () => {
-      particles.length = 0;
-      for (let i = 0; i < particleCount; i++) {
-        // Bias some particles toward lateral sides so they float on the sides of central text
-        const isSide = Math.random() < 0.45;
-        let x: number;
-        if (isSide) {
-          x = Math.random() < 0.5
-            ? Math.random() * (width * 0.22) // Left margin
-            : width - Math.random() * (width * 0.22); // Right margin
-        } else {
-          x = Math.random() * width;
-        }
-
-        particles.push({
-          x,
+    const initNodes = () => {
+      nodes.length = 0;
+      for (let i = 0; i < nodeCount; i++) {
+        nodes.push({
+          x: Math.random() * width,
           y: Math.random() * height,
-          vx: (Math.random() - 0.5) * 0.75,
-          vy: (Math.random() - 0.5) * 0.75,
-          baseRadius: Math.random() * 2 + 1.5,
+          vx: (Math.random() - 0.5) * 0.45,
+          vy: (Math.random() - 0.5) * 0.45,
           radius: Math.random() * 2 + 1.5,
-          color: palette[Math.floor(Math.random() * palette.length)],
-          alpha: Math.random() * 0.5 + 0.45,
-          isSideNode: isSide,
+          baseRadius: Math.random() * 2 + 1.5,
+          alpha: Math.random() * 0.4 + 0.3,
+          hue: Math.random() < 0.7 ? 190 : 205, // Cyan & Azure accents
         });
       }
     };
 
-    initParticles();
+    initNodes();
 
-    // Resize handling
     const handleResize = () => {
       width = canvas.width = window.innerWidth;
       height = canvas.height = window.innerHeight;
-      initParticles();
+      initNodes();
     };
 
     window.addEventListener("resize", handleResize);
 
-    // Mouse movement
     const handlePointerMove = (e: PointerEvent) => {
       mouse.targetX = e.clientX;
       mouse.targetY = e.clientY;
       mouse.isActive = true;
-
-      // Calculate instantaneous mouse speed
-      const dx = e.clientX - mouse.lastX;
-      const dy = e.clientY - mouse.lastY;
-      mouse.speed = Math.min(Math.hypot(dx, dy), 50);
-      mouse.lastX = e.clientX;
-      mouse.lastY = e.clientY;
     };
 
     const handlePointerLeave = () => {
@@ -124,25 +90,24 @@ export function KineticPlexusBackground() {
       mouse.targetY = -1000;
     };
 
-    // Click wave burst
     const handlePointerDown = (e: PointerEvent) => {
-      pulseWaves.push({
+      ripples.push({
         x: e.clientX,
         y: e.clientY,
-        radius: 12,
-        maxRadius: 220,
-        alpha: 0.75,
+        radius: 10,
+        maxRadius: 240,
+        alpha: 0.65,
       });
 
-      // Kinetic repulsion blast
-      for (const p of particles) {
-        const dx = p.x - e.clientX;
-        const dy = p.y - e.clientY;
+      // Gentle radial wave pushing particles outward smoothly
+      for (const node of nodes) {
+        const dx = node.x - e.clientX;
+        const dy = node.y - e.clientY;
         const dist = Math.hypot(dx, dy);
-        if (dist < 220 && dist > 0) {
-          const force = (220 - dist) / 220;
-          p.vx += (dx / dist) * force * 7;
-          p.vy += (dy / dist) * force * 7;
+        if (dist < 240 && dist > 0) {
+          const factor = (240 - dist) / 240;
+          node.vx += (dx / dist) * factor * 4.5;
+          node.vy += (dy / dist) * factor * 4.5;
         }
       }
     };
@@ -157,117 +122,152 @@ export function KineticPlexusBackground() {
     const render = () => {
       ctx.clearRect(0, 0, width, height);
 
-      // Smooth mouse interpolation (lerp)
+      // Smooth mouse interpolation
       if (mouse.isActive) {
-        mouse.x += (mouse.targetX - mouse.x) * 0.22;
-        mouse.y += (mouse.targetY - mouse.y) * 0.22;
+        mouse.x += (mouse.targetX - mouse.x) * 0.16;
+        mouse.y += (mouse.targetY - mouse.y) * 0.16;
+
+        // 1. Sleek Ambient Spotlight (The high-end agency flashlight glow)
+        const spotlight = ctx.createRadialGradient(
+          mouse.x,
+          mouse.y,
+          0,
+          mouse.x,
+          mouse.y,
+          mouse.radius * 1.6
+        );
+        spotlight.addColorStop(0, "rgba(14, 116, 144, 0.075)");
+        spotlight.addColorStop(0.4, "rgba(2, 132, 199, 0.035)");
+        spotlight.addColorStop(0.8, "rgba(6, 182, 212, 0.01)");
+        spotlight.addColorStop(1, "rgba(255, 255, 255, 0)");
+
+        ctx.fillStyle = spotlight;
+        ctx.beginPath();
+        ctx.arc(mouse.x, mouse.y, mouse.radius * 1.6, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 2. Interactive Precision Radar Crosshair Ring near cursor
+        ctx.beginPath();
+        ctx.arc(mouse.x, mouse.y, 45, 0, Math.PI * 2);
+        ctx.strokeStyle = "rgba(14, 116, 144, 0.18)";
+        ctx.lineWidth = 1;
+        ctx.setLineDash([4, 6]);
+        ctx.stroke();
+        ctx.setLineDash([]);
       }
 
-      // Render pulse waves on click
-      for (let i = pulseWaves.length - 1; i >= 0; i--) {
-        const wave = pulseWaves[i];
-        wave.radius += 5.5;
-        wave.alpha *= 0.93;
+      // 3. Render Sonar Pulse Waves on Click
+      for (let i = ripples.length - 1; i >= 0; i--) {
+        const ripple = ripples[i];
+        ripple.radius += 5;
+        ripple.alpha *= 0.94;
 
         ctx.beginPath();
-        ctx.arc(wave.x, wave.y, wave.radius, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(14, 116, 144, ${wave.alpha})`;
-        ctx.lineWidth = 2;
+        ctx.arc(ripple.x, ripple.y, ripple.radius, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(14, 116, 144, ${ripple.alpha})`;
+        ctx.lineWidth = 1.5;
         ctx.stroke();
 
-        // Secondary inner echo ring
-        ctx.beginPath();
-        ctx.arc(wave.x, wave.y, Math.max(0, wave.radius * 0.65), 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(6, 182, 212, ${wave.alpha * 0.5})`;
-        ctx.lineWidth = 1;
-        ctx.stroke();
-
-        if (wave.alpha < 0.02 || wave.radius > wave.maxRadius) {
-          pulseWaves.splice(i, 1);
+        if (ripple.alpha < 0.02 || ripple.radius > ripple.maxRadius) {
+          ripples.splice(i, 1);
         }
       }
 
-      let connectedCount = 0;
-
-      // Update and draw particles
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
+      // 4. Update & Render Elegant Floating Ambient Nodes
+      for (let i = 0; i < nodes.length; i++) {
+        const node = nodes[i];
 
         if (!prefersReducedMotion) {
-          p.x += p.vx;
-          p.y += p.vy;
+          node.x += node.vx;
+          node.y += node.vy;
 
-          p.vx *= 0.985;
-          p.vy *= 0.985;
+          node.vx *= 0.99;
+          node.vy *= 0.99;
 
-          // Cruising oscillation
-          if (Math.abs(p.vx) < 0.2) p.vx += (Math.random() - 0.5) * 0.12;
-          if (Math.abs(p.vy) < 0.2) p.vy += (Math.random() - 0.5) * 0.12;
+          if (Math.abs(node.vx) < 0.12) node.vx += (Math.random() - 0.5) * 0.08;
+          if (Math.abs(node.vy) < 0.12) node.vy += (Math.random() - 0.5) * 0.08;
 
-          // Soft boundary wrap
-          if (p.x < -20) p.x = width + 20;
-          else if (p.x > width + 20) p.x = -20;
-          if (p.y < -20) p.y = height + 20;
-          else if (p.y > height + 20) p.y = -20;
+          // Boundary bounce with soft wrap
+          if (node.x < 0) {
+            node.x = 0;
+            node.vx *= -1;
+          } else if (node.x > width) {
+            node.x = width;
+            node.vx *= -1;
+          }
+          if (node.y < 0) {
+            node.y = 0;
+            node.vy *= -1;
+          } else if (node.y > height) {
+            node.y = height;
+            node.vy *= -1;
+          }
 
-          // Mouse proximity reaction (spider connections & physical evasion)
+          // Gentle evasion around cursor
           if (mouse.isActive) {
-            const dx = p.x - mouse.x;
-            const dy = p.y - mouse.y;
+            const dx = node.x - mouse.x;
+            const dy = node.y - mouse.y;
             const dist = Math.hypot(dx, dy);
 
             if (dist < mouse.radius && dist > 0) {
-              connectedCount++;
               const force = (mouse.radius - dist) / mouse.radius;
-              p.x += (dx / dist) * force * 2.8;
-              p.y += (dy / dist) * force * 2.8;
+              node.x += (dx / dist) * force * 1.8;
+              node.y += (dy / dist) * force * 1.8;
 
-              // Glowing connector line from mouse to particle
-              const lineAlpha = (1 - dist / mouse.radius) * 0.65;
+              // Subtle glowing thread to pointer
+              const lineAlpha = (1 - dist / mouse.radius) * 0.35;
               ctx.beginPath();
               ctx.moveTo(mouse.x, mouse.y);
-              ctx.lineTo(p.x, p.y);
+              ctx.lineTo(node.x, node.y);
               ctx.strokeStyle = `rgba(14, 116, 144, ${lineAlpha})`;
-              ctx.lineWidth = 1.4;
+              ctx.lineWidth = 0.9;
               ctx.stroke();
-
-              // Node halo on proximity
-              ctx.beginPath();
-              ctx.arc(p.x, p.y, p.radius + 3 * force, 0, Math.PI * 2);
-              ctx.fillStyle = `rgba(6, 182, 212, ${0.3 * force})`;
-              ctx.fill();
             }
           }
         }
 
-        // Draw particle node
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fillStyle = p.color;
-        ctx.globalAlpha = p.alpha;
-        ctx.fill();
-        ctx.globalAlpha = 1;
+        // Draw soft glowing ambient node
+        const glow = ctx.createRadialGradient(
+          node.x,
+          node.y,
+          0,
+          node.x,
+          node.y,
+          node.radius * 3.5
+        );
+        glow.addColorStop(0, `hsla(${node.hue}, 80%, 45%, ${node.alpha})`);
+        glow.addColorStop(0.4, `hsla(${node.hue}, 80%, 55%, ${node.alpha * 0.4})`);
+        glow.addColorStop(1, "transparent");
 
-        // Connect adjacent particles within range
-        for (let j = i + 1; j < particles.length; j++) {
-          const p2 = particles[j];
-          const dx = p.x - p2.x;
-          const dy = p.y - p2.y;
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(node.x, node.y, node.radius * 3.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Core bright center point
+        ctx.beginPath();
+        ctx.arc(node.x, node.y, node.radius * 0.8, 0, Math.PI * 2);
+        ctx.fillStyle = `hsla(${node.hue}, 90%, 65%, ${node.alpha + 0.3})`;
+        ctx.fill();
+
+        // Soft, selective link only between very close companion nodes
+        for (let j = i + 1; j < nodes.length; j++) {
+          const node2 = nodes[j];
+          const dx = node.x - node2.x;
+          const dy = node.y - node2.y;
           const dist = Math.hypot(dx, dy);
 
-          if (dist < connectionDistance) {
-            const alpha = (1 - dist / connectionDistance) * 0.35;
+          if (dist < 110) {
+            const linkAlpha = (1 - dist / 110) * 0.18;
             ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(p2.x, p2.y);
-            ctx.strokeStyle = `rgba(14, 116, 144, ${alpha})`;
-            ctx.lineWidth = 1.0;
+            ctx.moveTo(node.x, node.y);
+            ctx.lineTo(node2.x, node2.y);
+            ctx.strokeStyle = `rgba(14, 116, 144, ${linkAlpha})`;
+            ctx.lineWidth = 0.7;
             ctx.stroke();
           }
         }
       }
-
-      mouse.linkedNodesCount = connectedCount;
 
       animationFrameId = requestAnimationFrame(render);
     };
@@ -286,19 +286,18 @@ export function KineticPlexusBackground() {
   return (
     <div
       aria-hidden="true"
-      className="fixed inset-0 pointer-events-none z-20 overflow-hidden select-none"
+      className="fixed inset-0 pointer-events-none z-0 overflow-hidden select-none"
     >
-      {/* Underlying subtle Cyber Dot-Matrix Grid */}
+      {/* Precision Micro Blueprint Grid */}
       <div
-        className="absolute inset-0 opacity-[0.03] dark:opacity-[0.06]"
+        className="absolute inset-0 opacity-[0.032] dark:opacity-[0.06]"
         style={{
           backgroundImage:
-            "radial-gradient(#0E7490 1.2px, transparent 1.2px), radial-gradient(#0284C7 1.2px, transparent 1.2px)",
-          backgroundSize: "28px 28px",
-          backgroundPosition: "0 0, 14px 14px",
+            "linear-gradient(to right, #0E7490 1px, transparent 1px), linear-gradient(to bottom, #0E7490 1px, transparent 1px)",
+          backgroundSize: "40px 40px",
         }}
       />
-      {/* Interactive HTML5 Plexus Canvas overlaying elements & margins */}
+      {/* Ambient Canvas */}
       <canvas ref={canvasRef} className="block w-full h-full" />
     </div>
   );
