@@ -7,6 +7,8 @@ import { RuleList, type RuleItem } from "@/src/components/RuleList";
 import { SignalTrace } from "@/src/components/SignalTrace";
 import { StageList } from "@/src/components/StageList";
 import { TechSphere3D } from "@/src/components/TechSphere3D";
+import { TeamSlider } from "@/src/components/TeamSlider";
+import type { TeamMember } from "@/src/components/TeamDirectory";
 import { FadeIn } from "@/src/components/FadeIn";
 import projectsData from "@/content/projects.json";
 import wingsData from "@/content/wings.json";
