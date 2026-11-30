@@ -136,7 +136,7 @@ audit budget was raised from 45s to 120s to cover the expanded lab page.
 - **PR #51 (Issue #47):** PR title convention check in CI workflow (`@pramitm1910-droid`)
 - **PR #67 (Issue #60):** Interactive `TechRadar` on `/wings` (`@ithyaash3090`, later removed during simplification)
 - **PR #68 (Issue #56):** Interactive `ProjectDetailDrawer.tsx` with hardware architecture, pinouts, and BOM specs (`@AnonymoushackDwrks`)
-- **PR #71 (Issue #59):** Interactive `TraineeRoadmap.tsx` and `content/programme.json` replacing TODO on `/programme` (`@inigar23`)
+- **PR #71 (Issue #59):** Interactive `TraineeRoadmap` replacing TODO on `/programme` (`@inigar23`, later removed during simplification)
 - **PR #74 (Issue #57):** Modernized `/team` directory with `TeamDirectory.tsx` and wing filters (`@bavanvrmk`)
 - **PR #76 (Issue #58):** Dedicated `/lab` Hardware Lab & Equipment workbench page and `content/hardware.json` (`@sujan28-rgb`)
 - **PR #75 (Issue #63):** Automated Playwright E2E and Axe accessibility testing suite in CI (`@pramitm1910-droid`)

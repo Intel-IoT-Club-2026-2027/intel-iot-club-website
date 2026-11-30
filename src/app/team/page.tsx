@@ -26,7 +26,7 @@ export default function TeamPage() {
             <Breadcrumbs pathname="/team" />
             <div className="flex items-center gap-2 mb-3">
               <span className="font-[var(--font-mono)] text-xs text-[var(--accent)]">
-                06 leadership positions
+                07 leadership positions
               </span>
               <span className="font-[var(--font-mono)] text-xs text-[var(--text-secondary)]">
                 / club direction
