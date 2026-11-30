@@ -1,13 +1,11 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
 import { Header } from "@/src/components/Header";
 import { Footer } from "@/src/components/Footer";
 import { Breadcrumbs } from "@/src/components/Breadcrumbs";
 import EventCard, { type EventItem } from "@/src/components/EventCard";
-import { TeamFormationBoard } from "@/src/components/TeamFormationBoard";
-import { FadeIn, StaggerContainer, StaggerItem } from "@/src/components/FadeIn";
+import { StaggerContainer, StaggerItem } from "@/src/components/FadeIn";
 import eventsData from "@/content/events.json";
 
 export default function EventsPage() {
@@ -24,15 +22,9 @@ export default function EventsPage() {
         <header className="bg-[var(--bg-card)] border-b border-[var(--border)]">
           <div className="mx-auto px-6 pt-12 pb-8 max-w-[var(--container-max)]">
             <Breadcrumbs pathname="/events" />
-            <Link
-              href="/events/verify"
-              className="inline-block font-[var(--font-mono)] text-xs text-[var(--accent)] hover:text-[var(--accent-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] rounded-[var(--radius-sm)] mb-4"
-            >
-              Organizer check-in portal →
-            </Link>
             <div className="flex items-center gap-2 mb-3">
               <span className="font-[var(--font-mono)] text-xs text-[var(--accent)]">
-                05 events
+                {String(events.length).padStart(2, "0")} events
               </span>
               <span className="font-[var(--font-mono)] text-xs text-[var(--text-secondary)]">
                 / workshops &amp; hackathons
@@ -43,17 +35,9 @@ export default function EventsPage() {
               Technical events &amp; workshops
             </h1>
 
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <p className="font-[var(--font-body)] text-[18px] leading-[28px] text-[var(--text-secondary)] max-w-[var(--measure)]">
-                Explore upcoming interactive hackathons, hands-on IoT workshops, and guest lectures hosted by the Intel IoT Club at Amrita Coimbatore.
-              </p>
-              <a
-                href="#hackathon-squads"
-                className="text-xs font-[var(--font-mono)] text-[var(--accent)] hover:text-[var(--accent-hover)] hover:underline focus-visible:outline-[var(--accent)] inline-flex items-center gap-1.5 whitespace-nowrap self-start sm:self-auto"
-              >
-                <span>Hackathon Team Formation ↓</span>
-              </a>
-            </div>
+            <p className="font-[var(--font-body)] text-[18px] leading-[28px] text-[var(--text-secondary)] max-w-[var(--measure)]">
+              Explore upcoming interactive hackathons, hands-on IoT workshops, and guest lectures hosted by the Intel IoT Club at Amrita Coimbatore.
+            </p>
           </div>
         </header>
 
@@ -109,17 +93,6 @@ export default function EventsPage() {
               </p>
             </div>
           )}
-
-          {/* Dedicated Section for Hackathon Team Formation Board */}
-          <FadeIn>
-            <section
-              id="hackathon-squads"
-              aria-label="Hackathon team formation and matchmaking"
-              className="mt-20 pt-16 border-t border-[var(--border)]"
-            >
-              <TeamFormationBoard />
-            </section>
-          </FadeIn>
         </div>
       </main>
       <Footer />
