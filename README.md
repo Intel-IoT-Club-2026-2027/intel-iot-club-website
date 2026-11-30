@@ -115,7 +115,6 @@ intel-iot-club-website/
 │   │   ├── page.tsx      Homepage
 │   │   ├── projects/     /projects page
 │   │   ├── wings/        /wings page
-│   │   ├── lab/          /lab page
 │   │   ├── team/         /team page
 │   │   ├── programme/    /programme page
 │   │   ├── join/         /join page
@@ -245,7 +244,7 @@ pnpm test:e2e
 
 Playwright starts and stops `next start` on port 3000 automatically; leave that
 port free. Rebuild after app changes so tests use the latest production code.
-Tests cover all 11 site routes, internal header/footer navigation, mobile
+Tests cover the routes listed in `tests/routes.ts`, internal header/footer navigation, mobile
 overflow at 360px, and Axe accessibility audits in desktop and mobile Chromium.
 Mobile checks also open the navigation drawer. External services and email links
 are not requested by the internal navigation tests.
@@ -310,7 +309,7 @@ links are excluded. Reports identify both the source page and broken destination
 
 After `pnpm build`, run `pnpm test:a11y` or
 `node scripts/check-a11y-audit.mjs`. Both start a production server automatically
-and audit all 11 routes in `tests/routes.ts` with headless Chromium. To audit an
+and audit the routes in `tests/routes.ts` with headless Chromium. To audit an
 already running development or production server, use:
 
 ```bash
@@ -335,38 +334,3 @@ CI runs the dedicated accessibility step after building and installing Chromium,
 then runs the remaining browser tests. Regression fixtures verify that the audit
 actually detects the required rules, including duplicate IDs and large-text
 contrast failures.
-
-## Workbench recovery and local diagnostics
-
-Interactive workbenches have individual client error boundaries. A rendering error
-shows an inline recovery panel while the surrounding page stays available. Reset
-remounts that tool and discards its unsaved component state; it does not delete
-saved browser data. Event-handler, timer, and asynchronous errors need explicit
-handling by their owning tool; React boundaries do not catch those errors.
-
-Open Application diagnostics from the footer or with `Ctrl+Shift+D`. Escape closes
-it and returns focus to the opener. This is a local diagnostic tool, not an
-authenticated admin area. Crash records remain in `sessionStorage` under
-`intel_iot_crash_logs`, with an in-memory fallback when storage is unavailable.
-The latest 20 distinct workbench/route/error-message combinations are retained;
-repeated errors replace the previous matching record. Closing the browser tab
-ends the stored session. No diagnostic data is uploaded.
-
-The storage inspector displays app keys beginning with `intel_iot_` or
-`intel-iot-club:`. Clear removes only the selected item and notifies existing
-storage subscribers. Refresh updates the inspector after same-tab changes.
-Exports include these saved values, which can include attendee personal data;
-review the downloaded JSON before sharing it in an issue.
-
-The synthetic error button is available only in development. Run recovery tests
-on desktop and a 360px mobile viewport with:
-
-```bash
-pnpm exec playwright test --config=playwright.error-boundary.config.ts
-```
-
-After `pnpm build`, production drawer, storage, accessibility, and export tests
-also run with `pnpm exec playwright test tests/error-boundary.spec.ts`.
-Development-only crash tests are skipped in that production run.
-The dedicated recovery config uses webpack with the same Tailwind loader as
-Turbopack. The standard `pnpm build` command continues to use Turbopack.

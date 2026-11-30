@@ -4,7 +4,7 @@ import { routes } from "./routes";
 
 for (const route of routes) {
   test(`${route} has no serious or critical accessibility violations`, async ({ page, isMobile }, testInfo) => {
-    // Axe scans of the hydrated page (and the expanded /lab workbenches) can
+    // Axe scans of hydrated pages can
     // exceed the Playwright default on mobile emulation and loaded CI workers.
     test.setTimeout(120_000);
     await page.goto(route);
