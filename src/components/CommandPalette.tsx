@@ -22,7 +22,6 @@ const DEFAULT_COMMANDS: SearchItem[] = [
   { id: "nav-events", title: "Technical Events & Hackathons", category: "Navigation", description: "Upcoming hackathons, workshops, and symposiums", href: "/events" },
   { id: "nav-verify", title: "Attendee Pass Verification Desk", category: "Navigation", description: "Event operations check-in portal", href: "/events/verify" },
   { id: "nav-wings", title: "Club Wings & Divisions", category: "Navigation", description: "AI & Software, Physical AI, and PR wings", href: "/wings" },
-  { id: "nav-lab", title: "Virtual Lab & Workbenches", category: "Navigation", description: "Pinouts, telemetry streams, and hardware tools", href: "/lab" },
   { id: "nav-notes", title: "Engineering Notes & Publications", category: "Navigation", description: "PCB teardowns, firmware specs, and lab reports", href: "/notes" },
   { id: "nav-offline", title: "Offline Emergency Lab Reference", category: "Navigation", description: "Cached I2C pinouts, baud rates, and resistor codes", href: "/offline" },
   { id: "nav-team", title: "Core Engineering Team", category: "Navigation", description: "Club leadership, heads, and members", href: "/team" },
@@ -42,7 +41,6 @@ const DEFAULT_COMMANDS: SearchItem[] = [
   { id: "tool-resistor", title: "Resistor Color-Code Calculator", category: "Tools", description: "Calculate 4-band and 5-band resistance values live", href: "/offline#resistor-calculator", keywords: ["resistor", "calculator", "color code", "ohms"] },
   { id: "tool-uart", title: "UART Baud Rate & Framing Error Simulator", category: "Tools", description: "Calculate UBRR registers, clock prescalers, and 8N1 serial frames", href: "/offline#uart-calculator", keywords: ["uart", "baud", "serial", "framing error"] },
   { id: "tool-bom", title: "BOM Procurement & Batch Cost Estimator", category: "Tools", description: "Calculate 1x, 10x, and 100x hardware prototype unit economics", href: "/projects#bom-explorer", keywords: ["bom", "cost", "pricing", "components"] },
-  { id: "tool-pinout", title: "Microcontroller Pinout Multiplexer", category: "Tools", description: "Inspect GPIO alternate functions for ESP32 and RP2040", href: "/lab#pinout-workbench", keywords: ["pinout", "gpio", "multiplexing", "pin"] },
 
   // Lab Hardware / I2C addresses
   { id: "i2c-mpu6050", title: "MPU6050 (0x68 / 0x69)", category: "Lab Hardware", description: "6-Axis IMU (Gyroscope & Accelerometer) I2C peripheral", href: "/offline#i2c-heading", keywords: ["imu", "gyro", "accelerometer", "0x68"] },

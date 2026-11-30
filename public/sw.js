@@ -9,7 +9,6 @@ const STATIC_CACHE_NAME = `${CACHE_VERSION}-static`;
 const PRECACHE_URLS = [
   '/',
   '/offline',
-  '/lab',
   '/wings',
   '/projects',
   '/programme',

@@ -19,7 +19,6 @@ const SHORTCUT_GROUPS: { category: string; shortcuts: ShortcutItem[] }[] = [
       { keys: ["g", "p"], description: "Navigate to Projects (/projects)" },
       { keys: ["g", "e"], description: "Navigate to Events (/events)" },
       { keys: ["g", "w"], description: "Navigate to Wings (/wings)" },
-      { keys: ["g", "l"], description: "Navigate to Lab (/lab)" },
       { keys: ["g", "n"], description: "Navigate to Notes (/notes)" },
       { keys: ["g", "m"], description: "Navigate to Programme (/programme)" },
       { keys: ["g", "t"], description: "Navigate to Team (/team)" },

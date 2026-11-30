@@ -1,6 +1,5 @@
 import { ErrorBoundary } from "@/src/components/ErrorBoundary";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Header } from "@/src/components/Header";
 import { Footer } from "@/src/components/Footer";
 import { type RuleItem } from "@/src/components/RuleList";
@@ -58,12 +57,6 @@ export default function ProjectsPage() {
               Hardware and software we&apos;ve built and shipped. Click a row or &quot;View specs&quot; to inspect architecture, pinouts, and hardware specifications.
             </p>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-              <Link
-                href="/lab#pinout-workbench"
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] underline decoration-1 underline-offset-4 hover:decoration-2 transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)] rounded-[var(--radius-sm)]"
-              >
-                <span>Verify microcontroller multiplexing in Lab Pinout Visualizer</span>
-              </Link>
               <a
                 href="#bom-explorer"
                 className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] underline decoration-1 underline-offset-4 hover:decoration-2 transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)] rounded-[var(--radius-sm)]"

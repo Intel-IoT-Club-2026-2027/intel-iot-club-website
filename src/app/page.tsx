@@ -6,7 +6,6 @@ import { Button } from "@/src/components/Button";
 import { RuleList, type RuleItem } from "@/src/components/RuleList";
 import { SignalTrace } from "@/src/components/SignalTrace";
 import { StageList } from "@/src/components/StageList";
-import { HomepageTelemetrySuite } from "@/src/components/HomepageTelemetrySuite";
 import { TechSphere3D } from "@/src/components/TechSphere3D";
 import { FadeIn } from "@/src/components/FadeIn";
 import projectsData from "@/content/projects.json";
@@ -198,35 +197,11 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* -- Telemetry ----------------------------------------------------- */}
-        <section
-          aria-label="Live telemetry instrumentation"
-          className="py-20 bg-[var(--bg-page)]"
-        >
-          <div className="mx-auto px-6 max-w-[var(--container-max)]">
-            <FadeIn>
-              <div className="flex items-center gap-3 mb-6">
-                <span
-                  className="inline-block w-2.5 h-2.5 rounded-full bg-[var(--accent)] shrink-0"
-                  aria-hidden="true"
-                />
-                <h2 className="font-[var(--font-heading)] text-[24px] leading-[32px] font-semibold text-[var(--text-primary)]">
-                  Telemetry &amp; Hardware Instrumentation
-                </h2>
-              </div>
-
-              <div className="bg-[var(--bg-card)] border border-[var(--border)] border-t-[3px] border-t-[var(--accent)] rounded-[var(--radius-lg)] shadow-[var(--shadow-card)] overflow-hidden p-6">
-                <HomepageTelemetrySuite />
-              </div>
-            </FadeIn>
-          </div>
-        </section>
-
         {/* -- Domains & Technologies We Explore --------------------------- */}
         <section
           id="domains"
           aria-labelledby="domains-heading"
-          className="py-20 bg-[var(--bg-card)] border-y border-[var(--border)]"
+          className="py-20 bg-[var(--bg-page)] border-b border-[var(--border)]"
         >
           <div className="mx-auto px-6 max-w-[var(--container-max)]">
             <div className="flex flex-col lg:flex-row gap-12 items-center">

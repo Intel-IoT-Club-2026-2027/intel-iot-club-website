@@ -76,9 +76,6 @@ export function KeyboardShortcutsModal() {
           case "w":
             destination = "/wings";
             break;
-          case "l":
-            destination = "/lab";
-            break;
           case "n":
             destination = "/notes";
             break;
