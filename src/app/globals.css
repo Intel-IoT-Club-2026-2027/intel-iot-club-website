@@ -307,3 +307,34 @@ p {
   --sidebar-border: var(--border);
   --sidebar-ring: var(--accent);
 }
+
+/* --- Kinetic Polish & Micro-Interactions --------------------------------- */
+::selection {
+  background-color: var(--accent-light);
+  color: var(--accent-dark);
+}
+
+.kinetic-card {
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.18s ease;
+}
+
+.kinetic-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--accent);
+}
+
+.kinetic-card:active {
+  transform: translateY(0px) scale(0.99);
+}
+
+.kinetic-press {
+  transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 0.15s ease;
+}
+
+.kinetic-press:active {
+  transform: scale(0.98);
+}

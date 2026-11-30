@@ -1,13 +1,8 @@
-import { ErrorBoundary } from "@/src/components/ErrorBoundary";
 import type { Metadata } from "next";
 import { Header } from "@/src/components/Header";
 import { Footer } from "@/src/components/Footer";
 import { Breadcrumbs } from "@/src/components/Breadcrumbs";
 import { StageList } from "@/src/components/StageList";
-import { StageChecklist } from "@/src/components/StageChecklist";
-import { TraineeRoadmap } from "@/src/components/TraineeRoadmap";
-import { StageDiagnosticQuiz } from "@/src/components/StageDiagnosticQuiz";
-import { TraineeProgressDashboard } from "@/src/components/TraineeProgressDashboard";
 import { FadeIn } from "@/src/components/FadeIn";
 
 export const metadata: Metadata = {
@@ -36,33 +31,9 @@ export default function ProgrammePage() {
         </header>
 
         {/* Page Body */}
-        <div className="mx-auto px-6 py-12 max-w-[var(--container-max)] space-y-12">
+        <div className="mx-auto px-6 py-12 max-w-[var(--container-max)]">
           <FadeIn>
             <StageList />
-          </FadeIn>
-
-          <FadeIn>
-            <ErrorBoundary workbenchName="Stage Checklist">
-              <StageChecklist />
-            </ErrorBoundary>
-          </FadeIn>
-
-          <FadeIn>
-            <ErrorBoundary workbenchName="Trainee Roadmap">
-              <TraineeRoadmap />
-            </ErrorBoundary>
-          </FadeIn>
-
-          <FadeIn>
-            <ErrorBoundary workbenchName="Stage Diagnostic Quiz">
-              <StageDiagnosticQuiz />
-            </ErrorBoundary>
-          </FadeIn>
-
-          <FadeIn>
-            <ErrorBoundary workbenchName="Trainee Progress Dashboard">
-              <TraineeProgressDashboard />
-            </ErrorBoundary>
           </FadeIn>
         </div>
       </main>

@@ -1,3 +1,3 @@
 export const routes = [
-  "/", "/projects", "/wings", "/lab", "/programme", "/notes", "/events", "/events/verify", "/team", "/join", "/contact", "/offline",
+  "/", "/projects", "/wings", "/programme", "/events", "/team", "/join", "/contact",
 ] as const;

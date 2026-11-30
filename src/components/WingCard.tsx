@@ -27,6 +27,7 @@ export interface WingData {
   description?: string;
   image?: string | null;
   head: WingHead;
+  coHead?: WingHead;
   focusAreas: WingFocusArea[];
   technologies: string[];
   projects: string[];
@@ -35,6 +36,47 @@ export interface WingData {
 export interface WingCardProps {
   wing: WingData;
   index: number;
+}
+
+function LeadershipCard({ member }: { member: WingHead }) {
+  return (
+    <div
+      className="hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 transition-transform duration-200 bg-[var(--bg-card)] border border-[var(--border)] hover:border-[var(--accent)] rounded-[var(--radius-md)] shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-hover)] p-6"
+    >
+      <div className="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-[var(--border)]">
+        <span className="text-xs font-[var(--font-mono)] text-[var(--text-secondary)]">
+          {member.role}
+        </span>
+        {member.confirmed ? (
+          <span className="inline-flex items-center gap-1.5 text-xs font-medium bg-[var(--accent-light)] text-[var(--accent-dark)] px-2.5 py-0.5 rounded-[var(--radius-full)]">
+            <span
+              className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]"
+              aria-hidden="true"
+            />
+            Confirmed
+          </span>
+        ) : (
+          <span className="inline-flex items-center gap-1.5 text-xs font-[var(--font-mono)] text-[var(--text-secondary)] bg-[var(--bg-card-hover)] border border-[var(--border)] px-2.5 py-0.5 rounded-[var(--radius-full)]">
+            <span
+              className="w-1.5 h-1.5 rounded-full border border-[var(--text-muted)]"
+              aria-hidden="true"
+            />
+            TBA
+          </span>
+        )}
+      </div>
+
+      <div className="text-base font-semibold text-[var(--text-primary)] font-[var(--font-heading)] mb-0.5">
+        {member.name}
+      </div>
+      <div className="text-xs text-[var(--text-secondary)] mb-2 font-[var(--font-body)]">
+        {member.role}
+      </div>
+      <p className="text-[13px] text-[var(--text-secondary)] leading-relaxed font-[var(--font-body)]">
+        {member.note}
+      </p>
+    </div>
+  );
 }
 
 export function WingCard({ wing, index }: WingCardProps) {
@@ -62,7 +104,7 @@ export function WingCard({ wing, index }: WingCardProps) {
 
       <div className="flex flex-col lg:flex-row gap-x-12 gap-y-10">
         {/* Asymmetric label & leadership column */}
-        <div className="w-full lg:w-[var(--label-col)] shrink-0 flex flex-col justify-between gap-6">
+        <div className="w-full lg:w-[var(--label-col)] shrink-0 flex flex-col gap-6">
           <div>
             <h2
               id={`wing-${wing.id}-title`}
@@ -78,42 +120,9 @@ export function WingCard({ wing, index }: WingCardProps) {
             )}
           </div>
 
-          {/* Wing leadership card */}
-          <div
-            className="hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 transition-transform duration-200 bg-[var(--bg-card)] border border-[var(--border)] hover:border-[var(--accent)] rounded-[var(--radius-md)] shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-hover)] p-6"
-          >
-            <div className="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-[var(--border)]">
-              <span className="text-xs font-[var(--font-mono)] text-[var(--text-secondary)]">
-                Wing leadership
-              </span>
-              {wing.head.confirmed ? (
-                <span className="inline-flex items-center gap-1.5 text-xs font-medium bg-[var(--accent-light)] text-[var(--accent-dark)] px-2.5 py-0.5 rounded-[var(--radius-full)]">
-                  <span
-                    className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]"
-                    aria-hidden="true"
-                  />
-                  Confirmed
-                </span>
-              ) : (
-                <span className="inline-flex items-center gap-1.5 text-xs font-[var(--font-mono)] text-[var(--text-secondary)] bg-[var(--bg-card-hover)] border border-[var(--border)] px-2.5 py-0.5 rounded-[var(--radius-full)]">
-                  <span
-                    className="w-1.5 h-1.5 rounded-full border border-[var(--text-muted)]"
-                    aria-hidden="true"
-                  />
-                  TBA
-                </span>
-              )}
-            </div>
-
-            <div className="text-base font-semibold text-[var(--text-primary)] font-[var(--font-heading)] mb-0.5">
-              {wing.head.name}
-            </div>
-            <div className="text-xs text-[var(--text-secondary)] mb-2 font-[var(--font-body)]">
-              {wing.head.role}
-            </div>
-            <p className="text-[13px] text-[var(--text-secondary)] leading-relaxed font-[var(--font-body)]">
-              {wing.head.note}
-            </p>
+          <div className="flex flex-col gap-4">
+            <LeadershipCard member={wing.head} />
+            {wing.coHead && <LeadershipCard member={wing.coHead} />}
           </div>
         </div>
 

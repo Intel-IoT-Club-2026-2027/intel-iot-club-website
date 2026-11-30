@@ -17,51 +17,63 @@ export default function ContactPage() {
   return (
     <>
       <Header />
-      <main>
-        <div
-          className="mx-auto px-6 pt-16 pb-24 max-w-[var(--container-max)]"
-        >
-          <Breadcrumbs pathname="/contact" />
-          <h1
-            className="font-display text-ink leading-tight mb-3 text-[length:var(--text-h1)]"
-          >
-            Contact
-          </h1>
-          <p
-            className="text-muted mb-12 text-[length:var(--text-body)] leading-[var(--leading-body)] max-w-[var(--measure)]"
-          >
-            For membership queries, project collaborations, or press, reach
-            out to the club leads.
-          </p>
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="bg-[var(--bg-page)] min-h-[calc(100vh-16rem)]"
+      >
+        {/* Page Header Block */}
+        <header className="bg-[var(--bg-card)] border-b border-[var(--border)]">
+          <div className="mx-auto px-6 pt-12 pb-8 max-w-[var(--container-max)]">
+            <Breadcrumbs pathname="/contact" />
+            <div className="flex items-center gap-2 mb-3">
+              <span className="font-[var(--font-mono)] text-xs text-[var(--accent)]">
+                get in touch
+              </span>
+              <span className="font-[var(--font-mono)] text-xs text-[var(--text-secondary)]">
+                / club channels
+              </span>
+            </div>
+            <h1 className="font-[var(--font-heading)] font-extrabold text-[40px] sm:text-[56px] leading-[1.07] tracking-[-0.02em] text-[var(--text-primary)] mb-3">
+              Contact
+            </h1>
+            <p className="font-[var(--font-body)] text-[18px] leading-[28px] text-[var(--text-secondary)] max-w-[var(--measure)]">
+              For membership queries, project collaborations, or press inquiries, reach
+              out directly to our student leads and research mentors.
+            </p>
+          </div>
+        </header>
 
-          <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-12 items-start max-w-[var(--container-max)]">
-            <div className="max-w-[var(--measure)] w-full">
+        {/* Page Content */}
+        <div className="mx-auto px-6 py-12 max-w-[var(--container-max)]">
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-8 items-start">
+            <div className="w-full bg-[var(--bg-card)] border border-[var(--border)] rounded-[var(--radius-md)] p-6 sm:p-8 shadow-[var(--shadow-card)]">
               <ContactForm />
             </div>
 
-            <aside className="border border-border rounded-[var(--radius-panel)] p-6 bg-surface space-y-6">
+            <aside className="border border-[var(--border)] rounded-[var(--radius-md)] p-6 bg-[var(--bg-card)] shadow-[var(--shadow-card)] space-y-6">
               {/* Faculty Coordinators */}
               <div>
-                <h2 className="text-sm font-medium text-ink uppercase tracking-wide mb-3">
+                <h2 className="text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)] font-[var(--font-mono)] mb-3">
                   Faculty Coordinators
                 </h2>
                 <div className="space-y-4">
                   <div className="text-xs space-y-1">
-                    <p className="font-semibold text-ink text-sm">Dr. Anbazhagan Mahadevan</p>
-                    <p className="text-muted">CSE — Faculty Coordinator</p>
+                    <p className="font-semibold text-[var(--text-primary)] text-sm">Dr. Anbazhagan Mahadevan</p>
+                    <p className="text-[var(--text-secondary)]">CSE — Faculty Coordinator</p>
                     <a
                       href="mailto:m_anbazhagan@cb.amrita.edu"
-                      className="text-accent hover:underline break-all block font-mono text-[11px]"
+                      className="text-[var(--accent)] hover:underline break-all block font-[var(--font-mono)] text-[11px]"
                     >
                       m_anbazhagan@cb.amrita.edu
                     </a>
                   </div>
-                  <div className="text-xs space-y-1 pt-3 border-t border-border">
-                    <p className="font-semibold text-ink text-sm">Dr. Anantha Narayanan V</p>
-                    <p className="text-muted">CSE — IoT Lab Faculty Incharge</p>
+                  <div className="text-xs space-y-1 pt-3 border-t border-[var(--border)]">
+                    <p className="font-semibold text-[var(--text-primary)] text-sm">Dr. Anantha Narayanan V</p>
+                    <p className="text-[var(--text-secondary)]">CSE — IoT Lab Faculty Incharge</p>
                     <a
                       href="mailto:v_ananthanarayanan@cb.amrita.edu"
-                      className="text-accent hover:underline break-all block font-mono text-[11px]"
+                      className="text-[var(--accent)] hover:underline break-all block font-[var(--font-mono)] text-[11px]"
                     >
                       v_ananthanarayanan@cb.amrita.edu
                     </a>
@@ -70,24 +82,24 @@ export default function ContactPage() {
               </div>
 
               {/* Official Channels */}
-              <div className="border-t border-border pt-5">
-                <h2 className="text-sm font-medium text-ink uppercase tracking-wide mb-3">
-                  Official channels
+              <div className="border-t border-[var(--border)] pt-5">
+                <h2 className="text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)] font-[var(--font-mono)] mb-2">
+                  Official Channels
                 </h2>
-                <p className="text-xs text-muted mb-4 leading-relaxed">
+                <p className="text-xs text-[var(--text-secondary)] mb-4 leading-relaxed">
                   For projects, event notifications, hackathon registrations, and community updates:
                 </p>
                 <div className="space-y-3">
                   <div>
-                    <span className="text-[11px] text-muted uppercase tracking-wider block font-medium mb-1">
-                      GitHub Organisation
+                    <span className="text-[11px] text-[var(--text-secondary)] uppercase tracking-wider block font-medium mb-1">
+                      GitHub Organization
                     </span>
-                    <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center justify-between gap-2 p-2 bg-[var(--bg-page)] rounded-[var(--radius-sm)] border border-[var(--border)]">
                       <a
                         href={GITHUB_URL}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-xs text-accent underline decoration-1 underline-offset-2 hover:decoration-2 transition-all font-mono truncate"
+                        className="text-xs text-[var(--accent)] underline decoration-1 underline-offset-2 hover:decoration-2 transition-all font-[var(--font-mono)] truncate"
                       >
                         Intel-IoT-Club-2026-2027
                       </a>
@@ -95,25 +107,25 @@ export default function ContactPage() {
                     </div>
                   </div>
 
-                  <div className="pt-2 border-t border-border flex items-center justify-between gap-2">
-                    <span className="text-xs text-muted">Instagram</span>
+                  <div className="pt-2 border-t border-[var(--border)] flex items-center justify-between gap-2">
+                    <span className="text-xs text-[var(--text-secondary)]">Instagram</span>
                     <a
                       href="https://www.instagram.com/inteliotclub/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-xs text-accent hover:underline font-mono"
+                      className="text-xs text-[var(--accent)] hover:underline font-[var(--font-mono)]"
                     >
                       @inteliotclub ↗
                     </a>
                   </div>
 
-                  <div className="pt-2 border-t border-border flex items-center justify-between gap-2">
-                    <span className="text-xs text-muted">Linktree</span>
+                  <div className="pt-2 border-t border-[var(--border)] flex items-center justify-between gap-2">
+                    <span className="text-xs text-[var(--text-secondary)]">Linktree</span>
                     <a
                       href="https://linktr.ee/inteliotclub"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-xs text-accent hover:underline font-mono"
+                      className="text-xs text-[var(--accent)] hover:underline font-[var(--font-mono)]"
                     >
                       linktr.ee/inteliotclub ↗
                     </a>
@@ -122,12 +134,18 @@ export default function ContactPage() {
               </div>
 
               {/* Location */}
-              <div className="border-t border-border pt-4">
-                <h3 className="text-xs font-medium text-muted uppercase tracking-wide mb-1">
-                  Location
+              <div className="border-t border-[var(--border)] pt-4">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] font-[var(--font-mono)] mb-1.5">
+                  Lab Location
                 </h3>
-                <p className="text-xs text-muted leading-relaxed">
-                  Intel IoT Lab, AB-3, Amrita Vishwa Vidyapeetham, Coimbatore
+                <p className="text-sm text-[var(--text-primary)] leading-relaxed font-medium">
+                  Intel IoT Lab, AB-3 Academic Block
+                </p>
+                <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+                  Amrita Vishwa Vidyapeetham, Ettimadai, Coimbatore — 641112
+                </p>
+              </div>
+            </aside>
                 </p>
               </div>
             </aside>

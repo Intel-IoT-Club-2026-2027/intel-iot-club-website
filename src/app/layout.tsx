@@ -1,12 +1,8 @@
 import "./globals.css";
-import { CrashTelemetryDrawer } from "@/src/components/CrashTelemetryDrawer";
 import type { Metadata, Viewport } from "next";
 import { Syne, Inter, JetBrains_Mono } from "next/font/google";
 import { ScrollToTop } from "@/src/components/ScrollToTop";
 import { StructuredData } from "@/src/components/StructuredData";
-import { KeyboardShortcutsModal } from "@/src/components/KeyboardShortcutsModal";
-import { SwRegister } from "@/src/components/SwRegister";
-import { OfflineIndicator } from "@/src/components/OfflineIndicator";
 import { cn } from "@/lib/utils";
 
 /* --- Fonts ---------------------------------------------------------------- */
@@ -71,10 +67,6 @@ export default function RootLayout({
       <body className="bg-[var(--bg-page)] text-[var(--text-primary)] font-[var(--font-body)] antialiased">
         {children}
         <ScrollToTop />
-        <KeyboardShortcutsModal />
-        <OfflineIndicator />
-        <SwRegister />
-        <CrashTelemetryDrawer />
       </body>
     </html>
   );

@@ -4,6 +4,7 @@
     "name": "AI & Software",
     "title": "AI & Software",
     "tagline": "Autonomous agents, scalable backend infrastructure, developer tooling, and modern web systems.",
+    "image": "/images/wings/ai-software.png",
     "mission": "Architecting reliable AI systems, autonomous agent toolchains, high-throughput backend infrastructure, and modern web applications.",
     "description": "Architecting reliable AI systems, autonomous agent toolchains, high-throughput backend infrastructure, and modern web applications.",
     "head": {
@@ -12,6 +13,13 @@
       "confirmed": true,
       "role": "Wing Head",
       "note": "Leads AI systems, backend infrastructure, and developer tooling work."
+    },
+    "coHead": {
+      "name": "Poornachandran A",
+      "status": "Confirmed",
+      "confirmed": true,
+      "role": "Wing Co-Head",
+      "note": "Co-leads AI & Software wing initiatives, web systems, and engineering delivery."
     },
     "focusAreas": [
       {
@@ -55,11 +63,18 @@
     "mission": "Bridging physical hardware and intelligent computation through edge ML, embedded microcontrollers, robotics, and cyber-physical sensor systems.",
     "description": "Bridging physical hardware and intelligent computation through edge ML, embedded microcontrollers, robotics, and cyber-physical sensor systems.",
     "head": {
-      "name": "TBA",
-      "status": "In confirmation",
-      "confirmed": false,
+      "name": "Keerthi Vasan A",
+      "status": "Confirmed",
+      "confirmed": true,
       "role": "Wing Head",
-      "note": "Leadership appointment to be confirmed for the upcoming academic cycle."
+      "note": "Leads robotics, edge ML, and embedded hardware initiatives."
+    },
+    "coHead": {
+      "name": "Vishal M",
+      "status": "Confirmed",
+      "confirmed": true,
+      "role": "Wing Co-Head",
+      "note": "Co-leads Physical AI hardware prototyping and embedded systems delivery."
     },
     "focusAreas": [
       {
@@ -103,11 +118,18 @@
     "mission": "Driving external community engagement, industry sponsorships, technical hackathons, symposiums, and the club's public voice.",
     "description": "Driving external community engagement, industry sponsorships, technical hackathons, symposiums, and the club's public voice.",
     "head": {
+      "name": "Samiksha",
+      "status": "Confirmed",
+      "confirmed": true,
+      "role": "Wing Head",
+      "note": "Leads outreach, technical events, sponsorships, and club communications."
+    },
+    "coHead": {
       "name": "TBA",
       "status": "In confirmation",
       "confirmed": false,
-      "role": "Wing Head",
-      "note": "Leadership appointment to be confirmed for the upcoming academic cycle."
+      "role": "Wing Co-Head",
+      "note": "Co-head appointment to be confirmed for the upcoming academic cycle."
     },
     "focusAreas": [
       {

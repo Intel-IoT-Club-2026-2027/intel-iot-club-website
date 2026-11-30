@@ -145,16 +145,16 @@ export function ContactForm({ className = "" }: ContactFormProps) {
       <div
         role="status"
         aria-live="polite"
-        className={`border border-border bg-surface rounded-[var(--radius-panel)] p-6 sm:p-8 space-y-4 ${className}`}
+        className={`border border-[var(--border)] bg-[var(--bg-card)] rounded-[var(--radius-md)] p-6 sm:p-8 space-y-4 shadow-[var(--shadow-card)] ${className}`}
       >
-        <h2 className="text-base font-medium text-ink">
+        <h2 className="text-lg font-semibold text-[var(--text-primary)] font-[var(--font-heading)]">
           Message sent successfully
         </h2>
-        <p className="text-sm text-muted leading-relaxed">
-          Thank you, <span className="text-ink font-medium">{submittedData.name}</span>.
-          Your inquiry regarding <span className="text-ink font-medium">{submittedData.topic}</span> has
+        <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+          Thank you, <span className="text-[var(--text-primary)] font-semibold">{submittedData.name}</span>.
+          Your inquiry regarding <span className="text-[var(--text-primary)] font-semibold">{submittedData.topic}</span> has
           been received. A club lead will follow up at{" "}
-          <span className="text-ink font-medium">{submittedData.email}</span>.
+          <span className="text-[var(--text-primary)] font-semibold">{submittedData.email}</span>.
         </p>
         <div className="pt-2">
           <Button type="button" variant="ghost" onClick={handleReset}>
@@ -176,9 +176,9 @@ export function ContactForm({ className = "" }: ContactFormProps) {
       <div>
         <label
           htmlFor="contact-name"
-          className="block text-xs uppercase tracking-wide text-muted mb-2 font-medium"
+          className="block text-xs uppercase tracking-wide text-[var(--text-secondary)] mb-2 font-medium font-[var(--font-mono)]"
         >
-          Full Name <span className="text-accent" aria-hidden="true">*</span>
+          Full Name <span className="text-[var(--accent)]" aria-hidden="true">*</span>
         </label>
         <input
           ref={nameInputRef}
@@ -194,12 +194,12 @@ export function ContactForm({ className = "" }: ContactFormProps) {
           aria-invalid={Boolean(errors.name)}
           aria-describedby={errors.name ? "contact-name-error" : undefined}
           className={[
-            "w-full px-3.5 py-2.5 text-sm font-body",
-            "bg-surface text-ink placeholder:text-muted",
-            errors.name ? "border border-accent" : "border border-border",
-            "rounded-[var(--radius-control)]",
-            "transition-colors duration-[var(--dur-fast)]",
-            "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+            "w-full px-3.5 py-2.5 text-sm font-[var(--font-body)]",
+            "bg-white text-[var(--text-primary)] placeholder:text-[var(--text-muted)]",
+            errors.name ? "border border-red-500 focus-visible:outline-red-500" : "border border-[var(--border)]",
+            "rounded-[var(--radius-sm)] shadow-xs",
+            "transition-colors duration-150",
+            "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]",
             "disabled:opacity-50 disabled:cursor-not-allowed",
           ].join(" ")}
         />
@@ -207,7 +207,7 @@ export function ContactForm({ className = "" }: ContactFormProps) {
           <p
             id="contact-name-error"
             role="alert"
-            className="text-xs text-accent mt-1.5"
+            className="text-xs text-red-600 mt-1.5 font-medium"
           >
             {errors.name}
           </p>
@@ -218,9 +218,9 @@ export function ContactForm({ className = "" }: ContactFormProps) {
       <div>
         <label
           htmlFor="contact-email"
-          className="block text-xs uppercase tracking-wide text-muted mb-2 font-medium"
+          className="block text-xs uppercase tracking-wide text-[var(--text-secondary)] mb-2 font-medium font-[var(--font-mono)]"
         >
-          College Email Address <span className="text-accent" aria-hidden="true">*</span>
+          College Email Address <span className="text-[var(--accent)]" aria-hidden="true">*</span>
         </label>
         <input
           ref={emailInputRef}
@@ -236,12 +236,12 @@ export function ContactForm({ className = "" }: ContactFormProps) {
           aria-invalid={Boolean(errors.email)}
           aria-describedby={errors.email ? "contact-email-error" : undefined}
           className={[
-            "w-full px-3.5 py-2.5 text-sm font-body",
-            "bg-surface text-ink placeholder:text-muted",
-            errors.email ? "border border-accent" : "border border-border",
-            "rounded-[var(--radius-control)]",
-            "transition-colors duration-[var(--dur-fast)]",
-            "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+            "w-full px-3.5 py-2.5 text-sm font-[var(--font-body)]",
+            "bg-white text-[var(--text-primary)] placeholder:text-[var(--text-muted)]",
+            errors.email ? "border border-red-500 focus-visible:outline-red-500" : "border border-[var(--border)]",
+            "rounded-[var(--radius-sm)] shadow-xs",
+            "transition-colors duration-150",
+            "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]",
             "disabled:opacity-50 disabled:cursor-not-allowed",
           ].join(" ")}
         />
@@ -249,7 +249,7 @@ export function ContactForm({ className = "" }: ContactFormProps) {
           <p
             id="contact-email-error"
             role="alert"
-            className="text-xs text-accent mt-1.5"
+            className="text-xs text-red-600 mt-1.5 font-medium"
           >
             {errors.email}
           </p>
@@ -260,9 +260,9 @@ export function ContactForm({ className = "" }: ContactFormProps) {
       <div>
         <label
           htmlFor="contact-topic"
-          className="block text-xs uppercase tracking-wide text-muted mb-2 font-medium"
+          className="block text-xs uppercase tracking-wide text-[var(--text-secondary)] mb-2 font-medium font-[var(--font-mono)]"
         >
-          Subject / Topic <span className="text-accent" aria-hidden="true">*</span>
+          Subject / Topic <span className="text-[var(--accent)]" aria-hidden="true">*</span>
         </label>
         <div className="relative">
           <select
@@ -276,23 +276,23 @@ export function ContactForm({ className = "" }: ContactFormProps) {
             aria-invalid={Boolean(errors.topic)}
             aria-describedby={errors.topic ? "contact-topic-error" : undefined}
             className={[
-              "w-full px-3.5 py-2.5 text-sm font-body appearance-none",
-              "bg-surface text-ink",
-              errors.topic ? "border border-accent" : "border border-border",
-              "rounded-[var(--radius-control)]",
-              "transition-colors duration-[var(--dur-fast)]",
-              "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+              "w-full px-3.5 py-2.5 text-sm font-[var(--font-body)] appearance-none",
+              "bg-white text-[var(--text-primary)]",
+              errors.topic ? "border border-red-500 focus-visible:outline-red-500" : "border border-[var(--border)]",
+              "rounded-[var(--radius-sm)] shadow-xs",
+              "transition-colors duration-150",
+              "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]",
               "disabled:opacity-50 disabled:cursor-not-allowed",
             ].join(" ")}
           >
             {TOPIC_OPTIONS.map((opt) => (
-              <option key={opt} value={opt} className="bg-surface text-ink">
+              <option key={opt} value={opt} className="bg-white text-[var(--text-primary)]">
                 {opt}
               </option>
             ))}
           </select>
           <div
-            className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3.5 text-muted"
+            className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3.5 text-[var(--text-secondary)]"
             aria-hidden="true"
           >
             <svg
@@ -314,7 +314,7 @@ export function ContactForm({ className = "" }: ContactFormProps) {
           <p
             id="contact-topic-error"
             role="alert"
-            className="text-xs text-accent mt-1.5"
+            className="text-xs text-red-600 mt-1.5 font-medium"
           >
             {errors.topic}
           </p>
@@ -325,9 +325,9 @@ export function ContactForm({ className = "" }: ContactFormProps) {
       <div>
         <label
           htmlFor="contact-message"
-          className="block text-xs uppercase tracking-wide text-muted mb-2 font-medium"
+          className="block text-xs uppercase tracking-wide text-[var(--text-secondary)] mb-2 font-medium font-[var(--font-mono)]"
         >
-          Message <span className="text-accent" aria-hidden="true">*</span>
+          Message <span className="text-[var(--accent)]" aria-hidden="true">*</span>
         </label>
         <textarea
           ref={messageTextareaRef}
@@ -342,12 +342,12 @@ export function ContactForm({ className = "" }: ContactFormProps) {
           aria-invalid={Boolean(errors.message)}
           aria-describedby={errors.message ? "contact-message-error" : undefined}
           className={[
-            "w-full px-3.5 py-2.5 text-sm font-body min-h-[140px] resize-y",
-            "bg-surface text-ink placeholder:text-muted",
-            errors.message ? "border border-accent" : "border border-border",
-            "rounded-[var(--radius-control)]",
-            "transition-colors duration-[var(--dur-fast)]",
-            "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
+            "w-full px-3.5 py-2.5 text-sm font-[var(--font-body)] min-h-[140px] resize-y",
+            "bg-white text-[var(--text-primary)] placeholder:text-[var(--text-muted)]",
+            errors.message ? "border border-red-500 focus-visible:outline-red-500" : "border border-[var(--border)]",
+            "rounded-[var(--radius-sm)] shadow-xs",
+            "transition-colors duration-150",
+            "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]",
             "disabled:opacity-50 disabled:cursor-not-allowed",
           ].join(" ")}
         />
@@ -355,7 +355,7 @@ export function ContactForm({ className = "" }: ContactFormProps) {
           <p
             id="contact-message-error"
             role="alert"
-            className="text-xs text-accent mt-1.5"
+            className="text-xs text-red-600 mt-1.5 font-medium"
           >
             {errors.message}
           </p>
@@ -368,6 +368,7 @@ export function ContactForm({ className = "" }: ContactFormProps) {
           type="submit"
           variant="primary"
           disabled={isSubmitting}
+          className="shadow-sm hover:shadow-md transition-shadow"
         >
           {isSubmitting ? "Sending..." : "Send message"}
         </Button>

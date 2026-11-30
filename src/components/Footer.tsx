@@ -1,5 +1,4 @@
 import React from "react";
-import { DiagnosticsTrigger } from "./DiagnosticsTrigger";
 import Link from "next/link";
 import { SocialLinks } from "./SocialLinks";
 
@@ -53,22 +52,6 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/lab"
-                  className="text-xs text-slate-400 hover:text-[var(--accent)] transition-colors duration-200 underline decoration-transparent hover:decoration-[var(--accent)] decoration-1 underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] rounded-[var(--radius-sm)]"
-                >
-                  Lab
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/notes"
-                  className="text-xs text-slate-400 hover:text-[var(--accent)] transition-colors duration-200 underline decoration-transparent hover:decoration-[var(--accent)] decoration-1 underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] rounded-[var(--radius-sm)]"
-                >
-                  Notes
-                </Link>
-              </li>
-              <li>
-                <Link
                   href="/programme"
                   className="text-xs text-slate-400 hover:text-[var(--accent)] transition-colors duration-200 underline decoration-transparent hover:decoration-[var(--accent)] decoration-1 underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] rounded-[var(--radius-sm)]"
                 >
@@ -115,8 +98,6 @@ export function Footer() {
 
         {/* Divider */}
         <hr className="border-white/10 my-6" />
-
-        <DiagnosticsTrigger />
 
         {/* Disclaimer */}
         <p className="text-xs text-slate-400 max-w-prose leading-relaxed">
