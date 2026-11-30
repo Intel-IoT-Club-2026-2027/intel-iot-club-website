@@ -7,6 +7,8 @@ import { RuleList, type RuleItem } from "@/src/components/RuleList";
 import { SignalTrace } from "@/src/components/SignalTrace";
 import { StageList } from "@/src/components/StageList";
 import { TechSphere3D } from "@/src/components/TechSphere3D";
+import { TeamSlider } from "@/src/components/TeamSlider";
+import type { TeamMember } from "@/src/components/TeamDirectory";
 import { FadeIn } from "@/src/components/FadeIn";
 import projectsData from "@/content/projects.json";
 import wingsData from "@/content/wings.json";
@@ -118,24 +120,6 @@ const WINGS: RuleItem[] = (wingsData as WingData[]).map((w) => ({
   meta: w.meta ?? (w.head?.name ? `Head: ${w.head.name}` : undefined),
 }));
 
-interface TeamMemberData {
-  id: string;
-  name: string;
-  role: string;
-  summary: string;
-  confirmed?: boolean;
-  focus?: string;
-}
-
-const TEAM: RuleItem[] = (teamData as TeamMemberData[]).slice(0, 4).map((m) => ({
-  id: m.id,
-  title: m.name === "TBA" ? `${m.role} (In appointment)` : m.name,
-  summary: `${m.role}. ${m.summary}`,
-  status: m.confirmed ? "Confirmed" : "In appointment",
-  href: "/team",
-  hrefLabel: "Profile",
-  detail: m.focus,
-}));
 
 /* --- Page ----------------------------------------------------------------- */
 export default function HomePage() {
@@ -288,8 +272,8 @@ export default function HomePage() {
 
         {/* -- Team ---------------------------------------------------------- */}
         <Section id="team" label="Leadership" bgClass="bg-[var(--bg-page)]">
-          <RuleList items={TEAM} />
-          <footer className="mt-6 flex flex-wrap items-center justify-between gap-4">
+          <TeamSlider members={teamData as TeamMember[]} />
+          <footer className="mt-8 flex flex-wrap items-center justify-between gap-4">
             <p className="text-[13px] leading-[20px] text-[var(--text-secondary)]">
               Executive leads and wing directors guiding technical initiatives.
             </p>

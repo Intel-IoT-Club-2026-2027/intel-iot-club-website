@@ -338,3 +338,32 @@ p {
 .kinetic-press:active {
   transform: scale(0.98);
 }
+
+/* --- Right-to-Left Sliding Carousel Marquee -------------------------------- */
+@keyframes slideRightToLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-slide-rtl {
+  display: flex;
+  width: max-content;
+  animation: slideRightToLeft 40s linear infinite;
+  will-change: transform;
+}
+
+.animate-slide-rtl:hover,
+.animate-slide-rtl:focus-within {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-slide-rtl {
+    animation: none !important;
+  }
+}
+
