@@ -63,18 +63,18 @@
     "mission": "Bridging physical hardware and intelligent computation through edge ML, embedded microcontrollers, robotics, and cyber-physical sensor systems.",
     "description": "Bridging physical hardware and intelligent computation through edge ML, embedded microcontrollers, robotics, and cyber-physical sensor systems.",
     "head": {
-      "name": "TBA",
-      "status": "In confirmation",
-      "confirmed": false,
+      "name": "Keerthi Vasan A",
+      "status": "Confirmed",
+      "confirmed": true,
       "role": "Wing Head",
-      "note": "Leadership appointment to be confirmed for the upcoming academic cycle."
+      "note": "Leads robotics, edge ML, and embedded hardware initiatives."
     },
     "coHead": {
-      "name": "TBA",
-      "status": "In confirmation",
-      "confirmed": false,
+      "name": "Vishal M",
+      "status": "Confirmed",
+      "confirmed": true,
       "role": "Wing Co-Head",
-      "note": "Co-head appointment to be confirmed for the upcoming academic cycle."
+      "note": "Co-leads Physical AI hardware prototyping and embedded systems delivery."
     },
     "focusAreas": [
       {
@@ -118,11 +118,11 @@
     "mission": "Driving external community engagement, industry sponsorships, technical hackathons, symposiums, and the club's public voice.",
     "description": "Driving external community engagement, industry sponsorships, technical hackathons, symposiums, and the club's public voice.",
     "head": {
-      "name": "TBA",
-      "status": "In confirmation",
-      "confirmed": false,
+      "name": "Samiksha",
+      "status": "Confirmed",
+      "confirmed": true,
       "role": "Wing Head",
-      "note": "Leadership appointment to be confirmed for the upcoming academic cycle."
+      "note": "Leads outreach, technical events, sponsorships, and club communications."
     },
     "coHead": {
       "name": "TBA",
