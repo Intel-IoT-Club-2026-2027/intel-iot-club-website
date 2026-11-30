@@ -60,6 +60,7 @@
     "name": "Physical AI",
     "title": "Physical AI",
     "tagline": "Embedded firmware, robotics perception, edge neural networks, and cyber-physical telemetry.",
+    "image": "/images/wings/physical-ai.png",
     "mission": "Bridging physical hardware and intelligent computation through edge ML, embedded microcontrollers, robotics, and cyber-physical sensor systems.",
     "description": "Bridging physical hardware and intelligent computation through edge ML, embedded microcontrollers, robotics, and cyber-physical sensor systems.",
     "head": {
@@ -115,6 +116,7 @@
     "name": "PR",
     "title": "PR",
     "tagline": "Technical hackathons, symposiums, industry partnerships, and public engineering communications.",
+    "image": "/images/wings/pr.png",
     "mission": "Driving external community engagement, industry sponsorships, technical hackathons, symposiums, and the club's public voice.",
     "description": "Driving external community engagement, industry sponsorships, technical hackathons, symposiums, and the club's public voice.",
     "head": {

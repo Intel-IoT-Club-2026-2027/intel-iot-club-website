@@ -7,10 +7,11 @@ import { RuleList, type RuleItem } from "@/src/components/RuleList";
 import { SignalTrace } from "@/src/components/SignalTrace";
 import { StageList } from "@/src/components/StageList";
 import { TechSphere3D } from "@/src/components/TechSphere3D";
+import { TeamSlider } from "@/src/components/TeamSlider";
+import type { TeamMember } from "@/src/components/TeamDirectory";
 import { FadeIn } from "@/src/components/FadeIn";
 import projectsData from "@/content/projects.json";
 import wingsData from "@/content/wings.json";
-import teamData from "@/content/team.json";
 
 export const metadata: Metadata = {
   title: "Intel IoT Club — Amrita Coimbatore",
@@ -118,24 +119,6 @@ const WINGS: RuleItem[] = (wingsData as WingData[]).map((w) => ({
   meta: w.meta ?? (w.head?.name ? `Head: ${w.head.name}` : undefined),
 }));
 
-interface TeamMemberData {
-  id: string;
-  name: string;
-  role: string;
-  summary: string;
-  confirmed?: boolean;
-  focus?: string;
-}
-
-const TEAM: RuleItem[] = (teamData as TeamMemberData[]).slice(0, 4).map((m) => ({
-  id: m.id,
-  title: m.name === "TBA" ? `${m.role} (In appointment)` : m.name,
-  summary: `${m.role}. ${m.summary}`,
-  status: m.confirmed ? "Confirmed" : "In appointment",
-  href: "/team",
-  hrefLabel: "Profile",
-  detail: m.focus,
-}));
 
 /* --- Page ----------------------------------------------------------------- */
 export default function HomePage() {
@@ -284,22 +267,6 @@ export default function HomePage() {
             Every new member starts as a trainee. Here is how you will progress from learning the basics to shipping real features alongside the team.
           </p>
           <StageList />
-        </Section>
-
-        {/* -- Team ---------------------------------------------------------- */}
-        <Section id="team" label="Leadership" bgClass="bg-[var(--bg-page)]">
-          <RuleList items={TEAM} />
-          <footer className="mt-6 flex flex-wrap items-center justify-between gap-4">
-            <p className="text-[13px] leading-[20px] text-[var(--text-secondary)]">
-              Executive leads and wing directors guiding technical initiatives.
-            </p>
-            <Link
-              href="/team"
-              className="text-xs font-semibold text-[var(--accent-text)] hover:text-[var(--accent-hover)] underline underline-offset-2 hover:decoration-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] rounded-[var(--radius-sm)] transition-all duration-200"
-            >
-              View full leadership directory →
-            </Link>
-          </footer>
         </Section>
       </main>
 
