@@ -39,7 +39,6 @@ const SEARCHABLE: SearchableProject[] = raw.map((p) => ({
   tagline: p.tagline,
   description: p.description,
   stack: p.stack,
-  image: p.image ?? null,
 }));
 
 export default function ProjectsPage() {
