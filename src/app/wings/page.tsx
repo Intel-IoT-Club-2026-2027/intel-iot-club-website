@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Header } from "@/src/components/Header";
 import { Footer } from "@/src/components/Footer";
 import { WingCard, type WingData } from "@/src/components/WingCard";
-import { WingIcon } from "@/src/components/WingIcon";
+import { WingNav } from "@/src/components/WingNav";
 import { Breadcrumbs } from "@/src/components/Breadcrumbs";
 import { StaggerContainer, StaggerItem } from "@/src/components/FadeIn";
 import wingsData from "@/content/wings.json";
@@ -44,20 +44,8 @@ export default function WingsPage() {
               systems, edge physical computing, and external outreach.
             </p>
 
-            {/* Quick jump navigation */}
-            <nav aria-label="Jump to wing" className="mt-8 flex flex-wrap gap-2.5">
-              {wings.map((wing, i) => (
-                <a
-                  key={wing.id}
-                  href={`#${wing.id}`}
-                  className="inline-flex items-center gap-2 text-xs font-[var(--font-mono)] text-[var(--text-secondary)] bg-[var(--bg-page)] border border-[var(--border)] px-3 py-1.5 rounded-[var(--radius-sm)] hover:text-[var(--text-primary)] hover:border-[var(--accent)] transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
-                >
-                  <WingIcon id={wing.id} className="w-3.5 h-3.5 text-[var(--accent)]" />
-                  <span className="text-[var(--accent)]">{`0${i + 1}`}</span>
-                  <span>{wing.name}</span>
-                </a>
-              ))}
-            </nav>
+            {/* Quick jump navigation with active scrollspy */}
+            <WingNav wings={wings.map((w) => ({ id: w.id, name: w.name }))} />
           </div>
         </header>
 
