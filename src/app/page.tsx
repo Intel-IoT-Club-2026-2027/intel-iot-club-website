@@ -1,17 +1,28 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
+import { Archivo_Black } from "next/font/google";
 import { Header } from "@/src/components/Header";
 import { Footer } from "@/src/components/Footer";
 import { Button } from "@/src/components/Button";
 import { RuleList, type RuleItem } from "@/src/components/RuleList";
-import { SignalTrace } from "@/src/components/SignalTrace";
 import { StageList } from "@/src/components/StageList";
 import { TechSphere3D } from "@/src/components/TechSphere3D";
-import { TeamSlider } from "@/src/components/TeamSlider";
-import type { TeamMember } from "@/src/components/TeamDirectory";
-import { FadeIn } from "@/src/components/FadeIn";
+import { HomeTelemetryPreview } from "@/src/components/HomeTelemetryPreview";
+import { HomeScrollReveals } from "@/src/components/HomeScrollReveals";
 import projectsData from "@/content/projects.json";
 import wingsData from "@/content/wings.json";
+import eventsData from "@/content/events.json";
+import teamData from "@/content/team.json";
+import "./home.css";
+import { HeroEntrance } from "@/src/components/HeroEntrance";
+
+const archivoBlack = Archivo_Black({
+  weight: "400",
+  subsets: ["latin"],
+  display: "swap",
+  fallback: ["system-ui", "sans-serif"],
+});
 
 export const metadata: Metadata = {
   title: "Intel IoT Club — Amrita Coimbatore",
@@ -23,166 +34,115 @@ export const metadata: Metadata = {
 function Section({
   id,
   label,
-  bgClass = "bg-[var(--bg-page)]",
+  intro,
+  action,
+  tone = "bg-bg",
+  wide = false,
   children,
 }: {
   id: string;
   label: string;
-  bgClass?: string;
+  intro: string;
+  action?: { href: string; label: string };
+  tone?: string;
+  wide?: boolean;
   children: React.ReactNode;
 }) {
   return (
     <section
       id={id}
+      data-home-section={id}
+      data-home-divider
+      tabIndex={-1}
       aria-labelledby={`${id}-heading`}
-      className={`py-20 ${bgClass}`}
+      className={`border-t border-border py-12 sm:py-20 focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-accent ${tone}`}
     >
-      <div className="mx-auto px-6 max-w-[var(--container-max)]">
-        <FadeIn>
-          <div className="flex flex-col md:flex-row gap-x-12 gap-y-6">
-            {/* Label column */}
-            <header className="shrink-0 w-[var(--label-col)]">
-              <h2
-                id={`${id}-heading`}
-                className="font-[var(--font-heading)] text-[36px] leading-[44px] font-bold tracking-[-0.01em] text-[var(--text-primary)]"
-              >
-                {label}
-              </h2>
-              <span
-                className="block w-10 h-[2px] bg-[var(--accent)] mt-3"
-                aria-hidden="true"
-              />
-            </header>
-
-            {/* Content column */}
-            <div className="flex-1 min-w-0">{children}</div>
-          </div>
-        </FadeIn>
+      <div className={`mx-auto grid max-w-[var(--container-max)] gap-6 px-5 sm:px-6 lg:gap-12 ${wide ? "" : "lg:grid-cols-[minmax(0,14rem)_minmax(0,1fr)]"}`}>
+        <header className={id === "events" ? "lg:sticky lg:top-[calc(var(--site-header-height,70px)+var(--space-6))] lg:self-start" : undefined}>
+          <h2 id={`${id}-heading`} data-scroll-reveal="heading" className="text-3xl font-bold tracking-tight sm:text-4xl">
+            <span>{label}</span>
+          </h2>
+          <p className="mt-3 text-sm leading-relaxed text-muted" data-scroll-reveal="intro">{intro}</p>
+        </header>
+        <div className="min-w-0">
+          {children}
+          {action && (
+            <div className="mt-6" data-scroll-reveal="intro">
+              <Button href={action.href} variant="ghost" className="motion-reduce:transition-none">
+                {action.label}
+              </Button>
+            </div>
+          )}
+        </div>
       </div>
     </section>
   );
 }
 
 /* --- Dynamic data mapping ------------------------------------------------ */
-interface ProjectData {
-  id: string;
-  title: string;
-  tagline: string;
-  description?: string;
-  status?: string;
-  github?: string;
-  href?: string;
-  hrefLabel?: string;
-  meta?: string;
-}
-
-interface WingData {
-  id: string;
-  name?: string;
-  title?: string;
-  tagline?: string;
-  description?: string;
-  mission?: string;
-  head?: {
-    name: string;
-    status?: string;
-    confirmed?: boolean;
-    role?: string;
-    note?: string;
-  };
-  status?: string;
-  href?: string;
-  hrefLabel?: string;
-  detail?: string;
-  meta?: string;
-}
-
-const PROJECTS: RuleItem[] = (projectsData as ProjectData[]).map((p) => ({
-  id: p.id,
-  title: p.title,
-  summary: p.tagline,
-  status: p.status,
-  href: p.github ?? p.href,
-  hrefLabel: p.hrefLabel ?? "GitHub",
-  detail: p.description,
-  meta: p.meta,
+const projects: RuleItem[] = projectsData.map((project) => ({
+  id: project.id,
+  title: project.title,
+  summary: project.tagline,
+  status: project.status,
+  href: project.github,
+  hrefLabel: "GitHub",
+  detail: project.description,
+  meta: project.stack.slice(0, 3).join(", "),
 }));
 
-const WINGS: RuleItem[] = (wingsData as WingData[]).map((w) => ({
-  id: w.id,
-  title: w.title ?? w.name ?? w.id,
-  summary: w.tagline ?? w.description ?? "",
-  status: w.status,
-  href: w.href,
-  hrefLabel: w.hrefLabel ?? "View",
-  detail: w.detail ?? w.description ?? w.mission,
-  meta: w.meta ?? (w.head?.name ? `Head: ${w.head.name}` : undefined),
-}));
-
+const eventDate = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "Asia/Kolkata",
+});
 
 /* --- Page ----------------------------------------------------------------- */
 export default function HomePage() {
   return (
     <>
-      <Header />
+      <Header homepage />
 
-      <main>
+      <main id="main" className="home-story">
+        <HomeScrollReveals />
         {/* -- Hero ---------------------------------------------------------- */}
         <section
-          aria-label="Introduction"
-          className="relative pt-24 pb-0 overflow-hidden"
-          style={{
-            background:
-              "linear-gradient(135deg, #0F172A 0%, #164E63 50%, #0F172A 100%)",
-          }}
+          id="home"
+          data-home-section="home"
+          tabIndex={-1}
+          aria-labelledby="home-heading"
+          className="home-hero"
         >
-          {/* Subtle CSS-only dot grid pattern */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0"
-            style={{
-              backgroundImage:
-                "radial-gradient(rgba(248, 250, 252, 0.08) 1px, transparent 1px)",
-              backgroundSize: "24px 24px",
-            }}
+          <HeroEntrance
+            enabled={process.env.NODE_ENV === "development" || process.env.HERO_STARTUP_MOTION_APPROVED === "true"}
+            interactive={process.env.NODE_ENV === "development" || process.env.SILICON_PROCESSOR_MOTION_APPROVED === "true"}
+            heading={
+              <h1 id="home-heading" className={`home-hero__title ${archivoBlack.className}`}>
+                <span>Building</span>{" "}
+                <span>intelligent</span>{" "}
+                <span>systems,</span>{" "}
+                <span className="home-hero__closing">from silicon to software.</span>
+              </h1>
+            }
+            actions={
+              <div className="home-hero__actions">
+                <Button href="#projects" variant="primary">
+                  See our projects
+                </Button>
+                <Button href="#join" variant="ghost" className="home-hero__join">
+                  Join the club
+                </Button>
+              </div>
+            }
           />
-
-          <div className="relative mx-auto px-6 max-w-[var(--container-max)]">
-            <h1 className="font-[var(--font-heading)] font-extrabold text-[40px] sm:text-[56px] leading-[1.07] tracking-[-0.02em] text-white max-w-[20ch]">
-              Building intelligent systems, from silicon to software.
-            </h1>
-
-            <p className="mt-6 font-[var(--font-body)] text-[18px] leading-[28px] font-normal text-slate-300 max-w-[var(--measure)]">
-              We are a student-led engineering team at Amrita Vishwa Vidyapeetham exploring the intersection of artificial intelligence, backend systems, and physical computing.
-            </p>
-
-            <div className="mt-10 flex flex-wrap gap-4">
-              <Button
-                href="/projects"
-                variant="primary"
-                className="bg-[var(--accent)] hover:bg-[var(--accent-hover)] border-[var(--accent)] text-white font-semibold rounded-[var(--radius-sm)]"
-              >
-                See our projects
-              </Button>
-              <Button
-                href="/join"
-                variant="ghost"
-                className="bg-transparent border-white/40 !text-white hover:border-white hover:bg-white/10 hover:!text-white rounded-[var(--radius-sm)]"
-              >
-                Join the club
-              </Button>
-            </div>
-          </div>
-
-          {/* Signature oscilloscope trace — draws once on mount */}
-          <div className="relative mt-16">
-            <SignalTrace />
-          </div>
         </section>
 
         {/* -- Domains & Technologies We Explore --------------------------- */}
         <section
           id="domains"
+          data-home-section="home"
+          data-home-divider="bottom"
           aria-labelledby="domains-heading"
           className="py-20 bg-[var(--bg-page)] border-b border-[var(--border)]"
         >
@@ -196,14 +156,15 @@ export default function HomePage() {
                 </div>
                 <h2
                   id="domains-heading"
+                  data-scroll-reveal="heading"
                   className="font-[var(--font-heading)] text-[32px] sm:text-[44px] font-bold leading-[1.12] tracking-[-0.02em] text-[var(--text-primary)]"
                 >
-                  Domains we explore
+                  <span>Domains we explore</span>
                 </h2>
-                <p className="text-[15px] sm:text-[16px] text-[var(--text-secondary)] leading-relaxed font-[var(--font-body)]">
+                <p data-scroll-reveal="intro" className="text-[15px] sm:text-[16px] text-[var(--text-secondary)] leading-relaxed font-[var(--font-body)]">
                   Pick a track, follow a learning path, and go as deep as you want. Move your pointer over the sphere to spin it.
                 </p>
-                <div className="pt-2 flex flex-wrap gap-2 text-xs font-[var(--font-mono)]">
+                <div data-scroll-reveal="text" className="pt-2 flex flex-wrap gap-2 text-xs font-[var(--font-mono)]">
                   <span className="px-2.5 py-1 bg-[var(--bg-page)] border border-[var(--border)] rounded-[var(--radius-sm)] text-[var(--text-secondary)]">
                     20+ Technologies
                   </span>
@@ -214,59 +175,148 @@ export default function HomePage() {
               </div>
 
               {/* Right Column: 3D Tech Sphere */}
-              <div className="flex-1 w-full min-w-0">
+              <div className="flex-1 w-full min-w-0" data-scroll-reveal="sphere">
                 <TechSphere3D />
               </div>
             </div>
           </div>
         </section>
 
-        {/* -- Projects ------------------------------------------------------ */}
-        <Section id="projects" label="Recent Work" bgClass="bg-[var(--bg-card)]">
-          <RuleList items={PROJECTS} />
-          <footer className="mt-6 flex flex-wrap items-center justify-between gap-4">
-            <p className="text-[13px] leading-[20px] text-[var(--text-secondary)]">
-              Select a project title to read more about the project.
-            </p>
-            <Link
-              href="/projects"
-              className="text-xs font-semibold text-[var(--accent-text)] hover:text-[var(--accent-hover)] underline underline-offset-2 hover:decoration-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] rounded-[var(--radius-sm)] transition-all duration-200"
-            >
-              Explore all projects →
-            </Link>
-          </footer>
+        <Section
+          id="projects"
+          label="Engineering projects"
+          intro="See how the club combines embedded hardware and software to solve campus problems."
+          action={{ href: "/projects", label: "View all projects" }}
+          tone="bg-surface"
+          wide
+        >
+          <RuleList items={projects} revealRows />
         </Section>
 
-        {/* -- Wings --------------------------------------------------------- */}
         <Section
           id="wings"
-          label="Our Focus Areas"
-          bgClass="bg-[var(--bg-page)]"
+          label="Club wings"
+          intro="Explore the teams behind the club’s engineering work and community."
+          action={{ href: "/wings", label: "Explore all wings" }}
+          wide
         >
-          <RuleList items={WINGS} />
-          <footer className="mt-6 flex flex-wrap items-center justify-between gap-4">
-            <p className="text-[13px] leading-[20px] text-[var(--text-secondary)]">
-              Click a wing to view its core mission and focus areas.
-            </p>
-            <Link
-              href="/wings"
-              className="text-xs font-semibold text-[var(--accent-text)] hover:text-[var(--accent-hover)] underline underline-offset-2 hover:decoration-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] rounded-[var(--radius-sm)] transition-all duration-200"
-            >
-              Learn about our wings →
-            </Link>
-          </footer>
+          <ul className="grid gap-5 md:grid-cols-3">
+            {wingsData.map((wing, index) => (
+              <li key={wing.id} className="home-wing" data-scroll-reveal="wing">
+                <Link
+                  href={`/wings#${wing.id}`}
+                  aria-labelledby={`home-wing-${wing.id}`}
+                  className="home-wing__card block h-full overflow-hidden rounded-[var(--radius-panel)] border border-border bg-surface"
+                >
+                  <div className="home-wing__banner relative aspect-[2/1] overflow-hidden bg-card-hover">
+                    <Image src={wing.image} alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
+                  </div>
+                  <div className="space-y-2 p-5">
+                    <div className="home-wing__index" aria-hidden="true">
+                      <span>{String(index + 1).padStart(2, "0")}</span>
+                      <span className="home-wing__arrow">↗</span>
+                    </div>
+                    <h3 id={`home-wing-${wing.id}`} className="home-wing__title text-2xl font-bold">
+                      {wing.title}
+                    </h3>
+                    <p className="text-sm leading-relaxed text-muted">{wing.tagline}</p>
+                  </div>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </Section>
 
-        {/* -- Programme ----------------------------------------------------- */}
+        <Section
+          id="lab"
+          label="Engineering lab"
+          intro="Explore how engineers read sensor streams and inspect digital waveforms."
+          tone="bg-surface"
+          wide
+        >
+          <div data-scroll-reveal="panel" className="rounded-[var(--radius-panel)] bg-dark p-4 sm:p-6">
+            <p className="mb-4 text-sm leading-relaxed text-[var(--text-inverse)]">
+              The telemetry console and waveform inspector use simulated signals. The demo runs in your browser.
+            </p>
+            <HomeTelemetryPreview />
+          </div>
+        </Section>
+
+        <Section
+          id="events"
+          label="Events and workshops"
+          intro="Photos and highlights from the club’s 2025 hackathon and workshops."
+          action={{ href: "/events", label: "View all events" }}
+        >
+          <ul className="divide-y divide-border border-y border-border">
+            {eventsData.map((event) => (
+              <li key={event.id} data-scroll-reveal="event" className="grid gap-3 py-4 sm:grid-cols-[9rem_minmax(0,1fr)] sm:items-center sm:gap-5">
+                <div className="relative aspect-[16/10] overflow-hidden rounded-[var(--radius-control)] bg-card-hover sm:aspect-[4/3]">
+                  <Image src={event.image} alt={event.imageAlt} fill sizes="(min-width: 640px) 144px, 100vw" className="object-contain" />
+                </div>
+                <div className="space-y-1">
+                  <time dateTime={event.date} className="text-xs text-muted">{eventDate.format(new Date(event.date))}</time>
+                  <h3 className="text-lg font-semibold">{event.title}</h3>
+                  <p className="text-sm leading-relaxed text-muted">{event.tagline}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </Section>
+
         <Section
           id="programme"
-          label="Trainee Journey"
-          bgClass="bg-[var(--bg-card)]"
+          label="Trainee journey"
+          intro="Follow the stages from learning the fundamentals to contributing to club projects."
+          action={{ href: "/programme", label: "Explore the trainee programme" }}
+          tone="bg-surface"
+          wide
         >
-          <p className="text-[16px] leading-[24px] text-[var(--text-secondary)] max-w-[var(--measure)]">
-            Every new member starts as a trainee. Here is how you will progress from learning the basics to shipping real features alongside the team.
+          <div className="-mx-3 sm:mx-0"><StageList revealOnScroll /></div>
+        </Section>
+
+        <Section
+          id="team"
+          label="Club leadership"
+          intro="Meet the 2026–2027 president, wing heads, and co-heads."
+          action={{ href: "/team", label: "View the full team" }}
+          tone="bg-surface"
+        >
+          <ul className="grid grid-cols-1 gap-x-6 sm:grid-cols-2">
+            {teamData.map((member) => (
+              <li key={member.id} data-scroll-reveal="text" className="space-y-1 border-b border-border py-3">
+                <h3 className="text-base font-semibold">{member.confirmed ? member.name : "Appointment pending"}</h3>
+                <p className="text-sm text-muted">{member.role}</p>
+              </li>
+            ))}
+          </ul>
+        </Section>
+
+        <Section
+          id="join"
+          label="Join the club"
+          intro="Recruitment is open to Amrita Coimbatore students across branches and years."
+          action={{ href: "/join", label: "See how to apply" }}
+          tone="bg-accent-light/40"
+        >
+          <p data-scroll-reveal="text" className="text-sm leading-relaxed text-muted">
+            Start as a trainee in AI &amp; Software, Physical AI, or PR. The recruitment page covers eligibility, screening, and induction.
           </p>
-          <StageList />
+        </Section>
+
+        <Section
+          id="contact"
+          label="Contact"
+          intro="Talk to the club about membership, project collaboration, or events."
+          action={{ href: "/contact", label: "Contact the club" }}
+        >
+          <div data-scroll-reveal="contact" className="space-y-2 text-sm leading-relaxed text-muted">
+            <p>Intel IoT Lab, AB-3 Academic Block</p>
+            <p>Amrita Vishwa Vidyapeetham, Ettimadai, Coimbatore</p>
+            <a href="mailto:inteliotclub@amrita.edu" className="break-words rounded-sm text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
+              inteliotclub@amrita.edu
+            </a>
+          </div>
         </Section>
       </main>
 

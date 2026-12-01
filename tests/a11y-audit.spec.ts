@@ -10,7 +10,8 @@ for (const route of routes) {
     await page.evaluate(async () => {
       await document.fonts.ready;
       await Promise.all(document.getAnimations()
-        .filter(animation => animation.effect?.getComputedTiming().iterations !== Infinity)
+        .filter(animation => animation.timeline === document.timeline &&
+          animation.effect?.getComputedTiming().iterations !== Infinity)
         .map(animation => animation.finished.catch(() => {})));
     });
     const results = await auditPage(page);

@@ -1,6 +1,11 @@
 import React from "react";
 import Link from "next/link";
+import { Inter } from "next/font/google";
 import { SocialLinks } from "./SocialLinks";
+import { FooterWordmark } from "./FooterWordmark";
+import "./FooterWordmark.css";
+
+const wordmarkFont = Inter({ subsets: ["latin"], weight: "variable", display: "swap", preload: false });
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -105,6 +110,7 @@ export function Footer() {
           Vidyapeetham. &copy; {year}.
         </p>
       </div>
+      <FooterWordmark fontClass={wordmarkFont.className} />
     </footer>
   );
 }

@@ -20,12 +20,14 @@ interface RuleListProps {
   items: RuleItem[];
   className?: string;
   onItemSelect?: (item: RuleItem) => void;
+  revealRows?: boolean;
 }
 
 export function RuleList({
   items,
   className = "",
   onItemSelect,
+  revealRows = false,
 }: RuleListProps) {
   const [openId, setOpenId] = useState<string | null>(null);
 
@@ -44,7 +46,7 @@ export function RuleList({
         const isClickable = Boolean(onItemSelect) || hasDetail;
 
         return (
-          <li key={item.id} id={item.id} className="group">
+          <li key={item.id} id={item.id} className="group" data-scroll-reveal={revealRows ? "project" : undefined}>
             <div
               className={[
                 "flex flex-col sm:flex-row sm:items-baseline gap-x-6 gap-y-1",

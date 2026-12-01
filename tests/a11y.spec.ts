@@ -11,9 +11,10 @@ for (const route of routes) {
     await expect(page.getByRole("main")).toBeVisible();
     await page.evaluate(async () => {
       await document.fonts.ready;
-      // Audit the settled page, not partially transparent entrance animations.
+      // Wait for timed entrances. Scroll-driven animations can stop at any position.
       await Promise.all(document.getAnimations()
-        .filter(animation => animation.effect?.getComputedTiming().iterations !== Infinity)
+        .filter(animation => animation.timeline === document.timeline &&
+          animation.effect?.getComputedTiming().iterations !== Infinity)
         .map(animation => animation.finished.catch(() => {})));
     });
 
