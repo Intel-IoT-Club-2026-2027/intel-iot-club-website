@@ -6,10 +6,7 @@ import {
   GitPullRequest,
   Compass,
   Rocket,
-  CheckCircle2,
   ArrowRight,
-  ZoomIn,
-  ZoomOut,
   RotateCw,
 } from "lucide-react";
 import { useReducedMotion } from "@/src/hooks/useReducedMotion";
@@ -84,7 +81,7 @@ export function StageList({ revealOnScroll = false }: { revealOnScroll?: boolean
 
   const activeStage =
     STAGES.find((s) => s.number === selectedStageNumber) || STAGES[0];
-  const ActiveIcon = activeStage.icon;
+  const nextStage = STAGES[activeStage.number % STAGES.length];
 
   const handleStageClick = (stageNumber: number) => {
     if (selectedStageNumber === stageNumber && isZoomedIn) {
@@ -101,47 +98,7 @@ export function StageList({ revealOnScroll = false }: { revealOnScroll?: boolean
   };
 
   return (
-    <div className="mt-8 space-y-10">
-      {/* Top Controller Bar */}
-      <div data-scroll-reveal={revealOnScroll ? "text" : undefined} className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-[var(--border)]">
-        <div>
-          <div className="flex items-center gap-2">
-            <RotateCw size={14} className="text-[var(--accent)]" aria-hidden="true" />
-            <span className="text-xs font-[var(--font-mono)] font-semibold uppercase tracking-wider text-[var(--accent)]">
-              Trainee Engineering Cycle
-            </span>
-          </div>
-          <p className="text-xs font-[var(--font-body)] text-[var(--text-secondary)] mt-1">
-            Click any node on the circular flowchart to zoom in on its technical deliverables.
-          </p>
-        </div>
-
-        <div className="flex items-center gap-2">
-          {isZoomedIn ? (
-            <button
-              type="button"
-              onClick={resetZoom}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-[var(--font-mono)] rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--bg-card)] hover:bg-[var(--bg-card-hover)] text-[var(--text-primary)] transition-all duration-200 cursor-pointer shadow-sm"
-            >
-              <ZoomOut size={13} aria-hidden="true" />
-              <span>Zoom Out to Overview</span>
-            </button>
-          ) : (
-            <button
-              type="button"
-              onClick={() => {
-                setSelectedStageNumber(1);
-                setIsZoomedIn(true);
-              }}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-[var(--font-mono)] rounded-[var(--radius-sm)] bg-[var(--accent)] text-white hover:bg-[var(--accent-hover)] transition-all duration-200 cursor-pointer shadow-sm"
-            >
-              <ZoomIn size={13} aria-hidden="true" />
-              <span>Inspect Stage 1</span>
-            </button>
-          )}
-        </div>
-      </div>
-
+    <div className="mt-4">
       {/* Main Flowchart & Detail Grid */}
       <div data-scroll-reveal={revealOnScroll ? "stages" : undefined} className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
         {/* Left Column: Circular Flowchart Diagram */}
@@ -219,18 +176,18 @@ export function StageList({ revealOnScroll = false }: { revealOnScroll?: boolean
 
             {/* Central Orbital Core / Status Hub */}
             <div
-              className={`w-28 h-28 sm:w-32 sm:h-32 rounded-full border border-[var(--border)] bg-[var(--bg-card)] flex flex-col items-center justify-center text-center p-3 transition-all duration-300 shadow-[var(--shadow-card)] ${
-                isZoomedIn ? "scale-95 border-[var(--accent)]" : "scale-100"
+              style={{
+                background: "color-mix(in srgb, var(--bg-page) 74%, transparent)",
+              }}
+              className={`w-28 h-28 sm:w-32 sm:h-32 rounded-full border border-white/70 backdrop-blur-md flex flex-col items-center justify-center text-center p-3 transition-all duration-300 shadow-[var(--shadow-card)] ${
+                isZoomedIn ? "scale-95 border-[var(--accent-dark)]/40" : "scale-100"
               }`}
             >
-              <span className="text-[10px] font-[var(--font-mono)] uppercase tracking-wider text-[var(--accent)] font-semibold">
+              <span className="text-[10px] font-[var(--font-mono)] uppercase tracking-wider text-[var(--accent-dark)] font-bold">
                 Trainee Path
               </span>
-              <span className="text-sm font-bold font-[var(--font-heading)] text-[var(--text-primary)] mt-0.5">
+              <span className="text-base font-extrabold font-[var(--font-heading)] text-[var(--text-primary)] mt-1">
                 4 Stages
-              </span>
-              <span className="text-[10px] font-[var(--font-mono)] text-[var(--text-secondary)] mt-0.5">
-                Continuous Cycle
               </span>
             </div>
 
@@ -280,9 +237,9 @@ export function StageList({ revealOnScroll = false }: { revealOnScroll?: boolean
 
                   {/* Stage Label Under Node */}
                   <span
-                    className={`mt-1.5 px-2 py-0.5 rounded-[var(--radius-sm)] text-[11px] font-[var(--font-mono)] font-medium transition-colors duration-200 whitespace-nowrap ${
+                    className={`mt-1.5 px-2.5 py-0.5 rounded-[var(--radius-sm)] text-[11px] font-[var(--font-mono)] font-bold transition-colors duration-200 whitespace-nowrap ${
                       isSelected
-                        ? "bg-[var(--accent)] text-white font-semibold"
+                        ? "bg-[var(--accent-dark)] text-white"
                         : "bg-[var(--bg-page)] text-[var(--text-primary)] border border-[var(--border)] group-hover:border-[var(--accent)]"
                     }`}
                   >
@@ -294,110 +251,91 @@ export function StageList({ revealOnScroll = false }: { revealOnScroll?: boolean
           </div>
         </div>
 
-        {/* Right Column: Zoom In / Out Stage Details Card */}
+        {/* Right Column: Clean Architectural Stage Dossier */}
         <div className="lg:col-span-7">
           {isZoomedIn ? (
-            /* Zoomed-In Interactive Details Card */
             <div
               key={activeStage.id}
-              className={`p-6 sm:p-8 bg-[var(--bg-card)] border-2 border-[var(--accent)] rounded-[var(--radius-lg)] shadow-[var(--shadow-card)] transition-all duration-300 ${
-                !prefersReduced ? "animate-in fade-in zoom-in-95" : ""
+              style={{
+                background: "color-mix(in srgb, var(--bg-page) 72%, transparent)",
+              }}
+              className={`p-6 sm:p-8 backdrop-blur-md border border-white/70 rounded-[16px] shadow-[0_18px_40px_-24px_rgba(15,23,42,0.24)] transition-all duration-300 ${
+                !prefersReduced ? "animate-[section-text-in_280ms_cubic-bezier(0.22,1,0.36,1)]" : ""
               }`}
             >
-              <div className="flex flex-row items-center justify-between gap-4 pb-4 mb-5 border-b border-[var(--border)]">
-                <div className="flex items-center gap-3 min-w-0">
-                  <span className="w-10 h-10 rounded-full bg-[var(--accent)] text-white flex items-center justify-center shrink-0 shadow-sm">
-                    <ActiveIcon size={20} aria-hidden="true" />
-                  </span>
-                  <div className="min-w-0">
-                    <span className="text-[11px] font-[var(--font-mono)] uppercase tracking-wider text-[var(--accent)] font-semibold block">
-                      {activeStage.phase}
-                    </span>
-                    <h2 className="font-[var(--font-heading)] text-xl sm:text-2xl font-bold text-[var(--text-primary)] leading-tight truncate">
-                      Stage {activeStage.number}: {activeStage.title}
-                    </h2>
-                  </div>
-                </div>
-
-                <div className="shrink-0">
-                  <span className="text-xs font-[var(--font-mono)] px-3.5 py-1.5 rounded-full bg-[var(--accent-light)] text-[var(--accent-dark)] font-semibold whitespace-nowrap inline-block">
-                    Step {activeStage.number} of 4
-                  </span>
-                </div>
+              {/* Crisp hairline metadata header */}
+              <div className="flex items-center justify-between gap-4 pb-3.5 mb-5 border-b border-[var(--text-primary)]/15 font-[var(--font-mono)] text-xs text-[var(--text-primary)]">
+                <span className="font-bold text-[var(--accent-dark)] tracking-wider">
+                  STAGE 0{activeStage.number} / 04
+                </span>
+                <span className="font-semibold">{activeStage.phase}</span>
               </div>
 
-              {/* Stage Description */}
-              <p className="text-[15px] font-[var(--font-body)] text-[var(--text-secondary)] leading-relaxed mb-6">
+              {/* Clean typographic title & natural summary */}
+              <h2 className="font-[var(--font-heading)] text-2xl sm:text-[30px] font-extrabold tracking-tight text-[var(--text-primary)] mb-3">
+                {activeStage.title}
+              </h2>
+
+              <p className="text-[15px] font-medium font-[var(--font-body)] text-[var(--text-primary)] leading-relaxed mb-6">
                 {activeStage.description}
               </p>
 
-              {/* Milestone Deliverable Box */}
-              <div className="p-4 rounded-[var(--radius-md)] bg-[var(--bg-page)] border border-[var(--border)] mb-6 flex items-start gap-3">
-                <CheckCircle2 size={18} className="text-emerald-500 shrink-0 mt-0.5" aria-hidden="true" />
-                <div>
-                  <span className="text-xs font-[var(--font-mono)] uppercase tracking-wider text-[var(--text-primary)] font-bold block mb-0.5">
-                    Stage Milestone Deliverable
+              {/* Inline structural focus items (no pill clutter) */}
+              <div className="border-t border-[var(--text-primary)]/15 pt-4 mb-6 flex flex-wrap items-center gap-x-3 gap-y-1.5 font-[var(--font-mono)] text-xs font-semibold text-[var(--text-primary)]">
+                {activeStage.focusTools.map((tool, index) => (
+                  <span key={tool} className="inline-flex items-center gap-3">
+                    {index > 0 && (
+                      <span aria-hidden="true" className="text-[var(--text-secondary)]">
+                        /
+                      </span>
+                    )}
+                    <span>{tool}</span>
                   </span>
-                  <p className="text-xs font-[var(--font-body)] text-[var(--text-secondary)] leading-relaxed">
-                    {activeStage.deliverables}
-                  </p>
-                </div>
+                ))}
               </div>
 
-              {/* Toolchain & Competency Chips */}
-              <div className="mb-6">
-                <span className="text-[11px] font-[var(--font-mono)] text-[var(--text-secondary)] uppercase tracking-wider block mb-2 font-semibold">
-                  Required Competencies:
-                </span>
-                <div className="flex flex-wrap gap-2">
-                  {activeStage.focusTools.map((tool) => (
-                    <span
-                      key={tool}
-                      className="text-xs font-[var(--font-mono)] px-3 py-1 rounded-[var(--radius-sm)] bg-[var(--bg-page)] border border-[var(--border)] text-[var(--text-primary)]"
-                    >
-                      {tool}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Next Stage Navigation Footer */}
-              <div className="pt-4 border-t border-[var(--border)] flex items-center justify-between gap-3">
+              {/* Prominent Interactive Navigation Footer */}
+              <div className="pt-5 border-t border-[var(--text-primary)]/15 flex flex-wrap items-center justify-between gap-3 font-[var(--font-mono)]">
                 <button
                   type="button"
                   onClick={resetZoom}
-                  className="text-xs font-[var(--font-mono)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:underline cursor-pointer"
+                  className="inline-flex items-center justify-center rounded-[10px] border-2 border-[var(--text-primary)]/35 bg-[var(--bg-page)]/85 px-4 py-2 text-sm font-bold text-[var(--text-primary)] hover:border-[var(--accent-dark)] hover:text-[var(--accent-dark)] transition-all duration-200 cursor-pointer shadow-xs"
                 >
-                  ← Overview flowchart
+                  Overview
                 </button>
 
                 <button
                   type="button"
                   onClick={() => {
-                    const nextNum = (activeStage.number % 4) + 1;
-                    setSelectedStageNumber(nextNum);
+                    setSelectedStageNumber(nextStage.number);
                     setIsZoomedIn(true);
                   }}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-[var(--font-mono)] font-semibold rounded-[var(--radius-sm)] bg-[var(--accent)] text-white hover:bg-[var(--accent-hover)] transition-colors duration-200 cursor-pointer shadow-sm"
+                  className="inline-flex items-center gap-2 rounded-[10px] bg-[var(--accent-dark)] px-5 py-2.5 text-sm font-bold !text-white shadow-md hover:bg-[var(--accent-hover)] hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
                 >
-                  <span>Advance to Stage {(activeStage.number % 4) + 1}</span>
-                  <ArrowRight size={13} aria-hidden="true" />
+                  <span>Next: {nextStage.title}</span>
+                  <ArrowRight size={16} aria-hidden="true" />
                 </button>
               </div>
             </div>
           ) : (
             /* Zoomed-Out Overview Guidance Card */
-            <div className="p-8 bg-[var(--bg-card)] border border-[var(--border)] rounded-[var(--radius-lg)] shadow-[var(--shadow-card)] text-center space-y-4">
-              <div className="w-12 h-12 rounded-full bg-[var(--bg-page)] border border-[var(--border)] flex items-center justify-center mx-auto text-[var(--accent)]">
-                <RotateCw size={22} />
+            <div
+              style={{
+                background: "color-mix(in srgb, var(--bg-page) 72%, transparent)",
+              }}
+              className="p-8 backdrop-blur-md border border-white/70 rounded-[16px] shadow-[0_18px_40px_-24px_rgba(15,23,42,0.24)] space-y-4"
+            >
+              <div className="flex items-center gap-2 font-[var(--font-mono)] text-xs font-bold text-[var(--accent-dark)]">
+                <RotateCw size={14} aria-hidden="true" />
+                <span>OVERVIEW</span>
               </div>
 
-              <h2 className="font-[var(--font-heading)] text-[22px] font-bold text-[var(--text-primary)]">
-                The 4-Stage Trainee Flowchart
+              <h2 className="font-[var(--font-heading)] text-[28px] font-extrabold text-[var(--text-primary)]">
+                4-Stage Trainee Cycle
               </h2>
 
-              <p className="text-sm font-[var(--font-body)] text-[var(--text-secondary)] max-w-md mx-auto leading-relaxed">
-                Trainees progress through a continuous 4-stage cycle from onboarding fundamentals to active contribution, module ownership, and shipping physical or web deployments.
+              <p className="text-[15px] font-medium font-[var(--font-body)] text-[var(--text-primary)] max-w-md leading-relaxed">
+                Trainees progress through onboarding fundamentals, active repository contribution, subsystem ownership, and live deployment.
               </p>
 
               <div className="pt-2">
@@ -407,10 +345,10 @@ export function StageList({ revealOnScroll = false }: { revealOnScroll?: boolean
                     setSelectedStageNumber(1);
                     setIsZoomedIn(true);
                   }}
-                  className="inline-flex items-center gap-2 px-4 py-2 text-xs font-[var(--font-mono)] font-semibold rounded-[var(--radius-sm)] bg-[var(--accent)] text-white hover:bg-[var(--accent-hover)] transition-all duration-200 cursor-pointer shadow-sm"
+                  className="inline-flex items-center gap-2 rounded-[10px] bg-[var(--accent-dark)] px-5 py-2.5 text-sm font-[var(--font-mono)] font-bold !text-white shadow-md hover:bg-[var(--accent-hover)] hover:-translate-y-0.5 transition-all duration-200 cursor-pointer"
                 >
-                  <ZoomIn size={14} />
-                  <span>Click to zoom in on Stage 1</span>
+                  <span>Inspect Stage 1</span>
+                  <ArrowRight size={16} aria-hidden="true" />
                 </button>
               </div>
             </div>

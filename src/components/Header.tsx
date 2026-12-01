@@ -3,6 +3,7 @@ import { HeaderNavigation } from "./HeaderNavigation";
 import { homeNavigation } from "@/src/lib/home-navigation";
 
 const NAV_LINKS = [
+  { href: "/", label: "Home" },
   { href: "/projects", label: "Projects" },
   { href: "/events", label: "Events" },
   { href: "/wings", label: "Wings" },

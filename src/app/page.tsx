@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { Archivo_Black } from "next/font/google";
 import { Header } from "@/src/components/Header";
 import { Footer } from "@/src/components/Footer";
@@ -8,7 +7,10 @@ import { Button } from "@/src/components/Button";
 import { RuleList, type RuleItem } from "@/src/components/RuleList";
 import { StageList } from "@/src/components/StageList";
 import { TechSphere3D } from "@/src/components/TechSphere3D";
-import { HomeTelemetryPreview } from "@/src/components/HomeTelemetryPreview";
+import { WingsDeck } from "@/src/components/WingsDeck";
+import { EventsSlideshow } from "@/src/components/EventsSlideshow";
+import { LeadershipShowcase } from "@/src/components/LeadershipShowcase";
+import type { TeamMember } from "@/src/components/TeamDirectory";
 import { HomeScrollReveals } from "@/src/components/HomeScrollReveals";
 import projectsData from "@/content/projects.json";
 import wingsData from "@/content/wings.json";
@@ -144,9 +146,37 @@ export default function HomePage() {
           data-home-section="home"
           data-home-divider="bottom"
           aria-labelledby="domains-heading"
-          className="py-20 bg-[var(--bg-page)] border-b border-[var(--border)]"
+          className="relative overflow-hidden py-20 bg-[var(--bg-page)] border-b border-[var(--border)]"
         >
-          <div className="mx-auto px-6 max-w-[var(--container-max)]">
+          {/* Ambient classroom workshop photo brightly visible, feathering softly into --bg-page */}
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 select-none overflow-hidden">
+            <Image
+              src="/images/domains-workshop-bg.jpg"
+              alt=""
+              fill
+              sizes="100vw"
+              unoptimized
+              className="object-cover object-[center_64%] opacity-[0.86] saturate-[0.96]"
+            />
+            {/* Soft top & bottom border feather into --bg-page */}
+            <div
+              className="absolute inset-0"
+              style={{
+                background:
+                  "linear-gradient(180deg, color-mix(in srgb, var(--bg-page) 88%, transparent) 0%, transparent 16%, transparent 84%, color-mix(in srgb, var(--bg-page) 88%, transparent) 100%)",
+              }}
+            />
+            {/* Gentle readability veil behind the left copy, letting the workshop photo shine clearly across the right & outer scene */}
+            <div
+              className="absolute inset-0"
+              style={{
+                background:
+                  "linear-gradient(90deg, color-mix(in srgb, var(--bg-page) 92%, transparent) 0%, color-mix(in srgb, var(--bg-page) 78%, transparent) 28%, color-mix(in srgb, var(--bg-page) 22%, transparent) 52%, color-mix(in srgb, var(--bg-page) 12%, transparent) 88%, color-mix(in srgb, var(--bg-page) 60%, transparent) 100%)",
+              }}
+            />
+          </div>
+
+          <div className="relative z-10 mx-auto px-6 max-w-[var(--container-max)]">
             <div className="flex flex-col lg:flex-row gap-12 items-center">
               {/* Left Column Text */}
               <div className="lg:w-[380px] shrink-0 space-y-4">
@@ -165,10 +195,10 @@ export default function HomePage() {
                   Pick a track, follow a learning path, and go as deep as you want. Move your pointer over the sphere to spin it.
                 </p>
                 <div data-scroll-reveal="text" className="pt-2 flex flex-wrap gap-2 text-xs font-[var(--font-mono)]">
-                  <span className="px-2.5 py-1 bg-[var(--bg-page)] border border-[var(--border)] rounded-[var(--radius-sm)] text-[var(--text-secondary)]">
+                  <span className="px-2.5 py-1 bg-[var(--bg-page)]/75 backdrop-blur-sm border border-[var(--border)] rounded-[var(--radius-sm)] text-[var(--text-secondary)]">
                     20+ Technologies
                   </span>
-                  <span className="px-2.5 py-1 bg-[var(--bg-page)] border border-[var(--border)] rounded-[var(--radius-sm)] text-[var(--accent-dark)] font-medium">
+                  <span className="px-2.5 py-1 bg-[var(--bg-page)]/75 backdrop-blur-sm border border-[var(--border)] rounded-[var(--radius-sm)] text-[var(--accent-dark)] font-medium">
                     Intel oneAPI &amp; OpenVINO
                   </span>
                 </div>
@@ -193,87 +223,118 @@ export default function HomePage() {
           <RuleList items={projects} revealRows />
         </Section>
 
-        <Section
+        <section
           id="wings"
-          label="Club wings"
-          intro="Explore the teams behind the club’s engineering work and community."
-          action={{ href: "/wings", label: "Explore all wings" }}
-          wide
+          data-home-section="wings"
+          data-home-divider
+          tabIndex={-1}
+          aria-labelledby="wings-heading"
+          className="relative border-t border-cyan-200/70 focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-accent"
+          style={{
+            background:
+              "linear-gradient(180deg, #f0f9ff 0%, #ecfeff 32%, #e0f7fa 65%, #f0fdfa 100%)",
+          }}
         >
-          <ul className="grid gap-5 md:grid-cols-3">
-            {wingsData.map((wing, index) => (
-              <li key={wing.id} className="home-wing" data-scroll-reveal="wing">
-                <Link
-                  href={`/wings#${wing.id}`}
-                  aria-labelledby={`home-wing-${wing.id}`}
-                  className="home-wing__card block h-full overflow-hidden rounded-[var(--radius-panel)] border border-border bg-surface"
-                >
-                  <div className="home-wing__banner relative aspect-[2/1] overflow-hidden bg-card-hover">
-                    <Image src={wing.image} alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
-                  </div>
-                  <div className="space-y-2 p-5">
-                    <div className="home-wing__index" aria-hidden="true">
-                      <span>{String(index + 1).padStart(2, "0")}</span>
-                      <span className="home-wing__arrow">↗</span>
-                    </div>
-                    <h3 id={`home-wing-${wing.id}`} className="home-wing__title text-2xl font-bold">
-                      {wing.title}
-                    </h3>
-                    <p className="text-sm leading-relaxed text-muted">{wing.tagline}</p>
-                  </div>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </Section>
-
-        <Section
-          id="lab"
-          label="Engineering lab"
-          intro="Explore how engineers read sensor streams and inspect digital waveforms."
-          tone="bg-surface"
-          wide
-        >
-          <div data-scroll-reveal="panel" className="rounded-[var(--radius-panel)] bg-dark p-4 sm:p-6">
-            <p className="mb-4 text-sm leading-relaxed text-[var(--text-inverse)]">
-              The telemetry console and waveform inspector use simulated signals. The demo runs in your browser.
-            </p>
-            <HomeTelemetryPreview />
+          {/* Subtle light architectural accent glow matching Club Wings palette */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              backgroundImage:
+                "radial-gradient(circle at 20% 22%, rgba(8, 145, 178, 0.08) 0%, transparent 45%), radial-gradient(circle at 82% 70%, rgba(14, 116, 144, 0.09) 0%, transparent 48%), radial-gradient(rgba(14, 116, 144, 0.14) 1px, transparent 1px)",
+              backgroundSize: "100% 100%, 100% 100%, 28px 28px",
+            }}
+          />
+          <div className="relative z-10">
+            <WingsDeck wings={wingsData} />
           </div>
-        </Section>
+        </section>
 
         <Section
           id="events"
           label="Events and workshops"
           intro="Photos and highlights from the club’s 2025 hackathon and workshops."
           action={{ href: "/events", label: "View all events" }}
-        >
-          <ul className="divide-y divide-border border-y border-border">
-            {eventsData.map((event) => (
-              <li key={event.id} data-scroll-reveal="event" className="grid gap-3 py-4 sm:grid-cols-[9rem_minmax(0,1fr)] sm:items-center sm:gap-5">
-                <div className="relative aspect-[16/10] overflow-hidden rounded-[var(--radius-control)] bg-card-hover sm:aspect-[4/3]">
-                  <Image src={event.image} alt={event.imageAlt} fill sizes="(min-width: 640px) 144px, 100vw" className="object-contain" />
-                </div>
-                <div className="space-y-1">
-                  <time dateTime={event.date} className="text-xs text-muted">{eventDate.format(new Date(event.date))}</time>
-                  <h3 className="text-lg font-semibold">{event.title}</h3>
-                  <p className="text-sm leading-relaxed text-muted">{event.tagline}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </Section>
-
-        <Section
-          id="programme"
-          label="Trainee journey"
-          intro="Follow the stages from learning the fundamentals to contributing to club projects."
-          action={{ href: "/programme", label: "Explore the trainee programme" }}
           tone="bg-surface"
           wide
         >
-          <div className="-mx-3 sm:mx-0"><StageList revealOnScroll /></div>
+          <EventsSlideshow
+            events={eventsData.map((event) => ({
+              id: event.id,
+              title: event.title,
+              tagline: event.tagline,
+              category: event.category,
+              date: event.date,
+              formattedDate: eventDate.format(new Date(event.date)),
+              venue: "venue" in event ? event.venue : undefined,
+              mode: "mode" in event ? event.mode : undefined,
+              participants: event.participants,
+              image: event.image,
+              imageAlt: event.imageAlt,
+              galleryCount: event.gallery?.length ?? 0,
+            }))}
+          />
         </Section>
+
+        <section
+          id="programme"
+          data-home-section="programme"
+          data-home-divider
+          tabIndex={-1}
+          aria-labelledby="programme-heading"
+          className="relative overflow-hidden border-t border-border bg-bg py-12 sm:py-20 focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-accent"
+        >
+          {/* Ambient hands-on trainee mentoring photo softly fading into --bg-page */}
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 select-none overflow-hidden">
+            <Image
+              src="/images/programme-trainee-bg.jpg"
+              alt=""
+              fill
+              sizes="100vw"
+              unoptimized
+              className="object-cover object-[center_58%] opacity-[0.9] saturate-[0.98]"
+            />
+            {/* Gentle top & bottom edge feather so the full photo reads clearly across the section */}
+            <div
+              className="absolute inset-0"
+              style={{
+                background:
+                  "linear-gradient(180deg, color-mix(in srgb, var(--bg-page) 88%, transparent) 0%, transparent 15%, transparent 85%, color-mix(in srgb, var(--bg-page) 90%, transparent) 100%)",
+              }}
+            />
+            <div
+              className="absolute inset-0"
+              style={{
+                background:
+                  "linear-gradient(90deg, color-mix(in srgb, var(--bg-page) 36%, transparent) 0%, color-mix(in srgb, var(--bg-page) 8%, transparent) 48%, color-mix(in srgb, var(--bg-page) 28%, transparent) 100%)",
+              }}
+            />
+          </div>
+
+          <div className="relative z-10 mx-auto grid max-w-[var(--container-max)] gap-6 px-5 sm:px-6 lg:gap-10">
+            <header
+              style={{
+                background: "color-mix(in srgb, var(--bg-page) 64%, transparent)",
+              }}
+              className="max-w-2xl rounded-[14px] backdrop-blur-md p-4 sm:p-5 border border-white/60 w-fit"
+            >
+              <h2 id="programme-heading" data-scroll-reveal="heading" className="text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+                <span>Trainee journey</span>
+              </h2>
+              <p className="mt-2.5 text-sm font-semibold leading-relaxed text-[var(--text-primary)]" data-scroll-reveal="intro">
+                Follow the stages from learning the fundamentals to contributing to club projects.
+              </p>
+            </header>
+            <div className="min-w-0">
+              <div className="-mx-3 sm:mx-0"><StageList revealOnScroll /></div>
+              <div className="mt-6" data-scroll-reveal="intro">
+                <Button href="/programme" variant="primary" className="shadow-md font-bold motion-reduce:transition-none">
+                  Explore the trainee programme
+                </Button>
+              </div>
+            </div>
+          </div>
+        </section>
 
         <Section
           id="team"
@@ -281,15 +342,9 @@ export default function HomePage() {
           intro="Meet the 2026–2027 president, wing heads, and co-heads."
           action={{ href: "/team", label: "View the full team" }}
           tone="bg-surface"
+          wide
         >
-          <ul className="grid grid-cols-1 gap-x-6 sm:grid-cols-2">
-            {teamData.map((member) => (
-              <li key={member.id} data-scroll-reveal="text" className="space-y-1 border-b border-border py-3">
-                <h3 className="text-base font-semibold">{member.confirmed ? member.name : "Appointment pending"}</h3>
-                <p className="text-sm text-muted">{member.role}</p>
-              </li>
-            ))}
-          </ul>
+          <LeadershipShowcase members={teamData as TeamMember[]} />
         </Section>
 
         <Section

@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { ArrowLeft } from "lucide-react";
 import { homeNavigation } from "@/src/lib/home-navigation";
 import { ScrollProgressBar } from "./ScrollProgressBar";
 import "./HeaderNavigation.css";
@@ -27,10 +28,108 @@ export function HeaderNavigation({ logoLink, navLinks, homepage }: HeaderNavigat
   const headerRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const desktopLinksRef = useRef<HTMLUListElement>(null);
+  const activeSectionRef = useRef("home");
   const pathname = usePathname();
+  const router = useRouter();
   const returnSection = !homepage
     ? homeNavigation.find((item) => "route" in item && item.route === pathname)
     : undefined;
+
+  useEffect(() => {
+    activeSectionRef.current = activeSection;
+  }, [activeSection]);
+
+  useEffect(() => {
+    // Restore exact checkpoint scroll position after returning via Previous button
+    try {
+      const savedScroll = sessionStorage.getItem("intel-club:restore-scroll");
+      if (savedScroll !== null) {
+        sessionStorage.removeItem("intel-club:restore-scroll");
+        const targetY = Number(savedScroll);
+        if (Number.isFinite(targetY) && targetY >= 0) {
+          requestAnimationFrame(() => {
+            window.scrollTo({ top: targetY, behavior: "instant" });
+          });
+        }
+      }
+    } catch {
+      // Ignore storage access errors in restricted contexts
+    }
+
+    const recordCheckpoint = (event: MouseEvent) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+        return;
+      }
+      const target = event.target instanceof Element ? event.target.closest("a[href]") : null;
+      if (!(target instanceof HTMLAnchorElement)) return;
+
+      let dest: URL;
+      try {
+        dest = new URL(target.href, window.location.href);
+      } catch {
+        return;
+      }
+      if (dest.origin !== window.location.origin) return;
+
+      // Skip recording in-page anchor jumps on the homepage so Previous returns across routes cleanly,
+      // OR record route-level checkpoints with exact active homepage section + scrollY.
+      const destKey = `${dest.pathname}${dest.hash}`;
+      const currentRawKey = `${window.location.pathname}${window.location.hash}`;
+      if (dest.pathname === window.location.pathname && dest.pathname === "/") {
+        return;
+      }
+      if (destKey === currentRawKey) return;
+
+      const checkpointUrl =
+        window.location.pathname === "/"
+          ? `/#${window.location.hash ? window.location.hash.slice(1) : activeSectionRef.current || "home"}`
+          : currentRawKey;
+
+      try {
+        sessionStorage.removeItem("intel-club:restore-scroll");
+        const raw = sessionStorage.getItem("intel-club:checkpoints");
+        const parsed = raw ? (JSON.parse(raw) as { url: string; scrollY: number }[]) : [];
+        const stack = Array.isArray(parsed) ? parsed : [];
+        const top = stack[stack.length - 1];
+        if (!top || top.url !== checkpointUrl || Math.abs(top.scrollY - window.scrollY) > 48) {
+          stack.push({ url: checkpointUrl, scrollY: Math.round(window.scrollY) });
+          sessionStorage.setItem("intel-club:checkpoints", JSON.stringify(stack.slice(-30)));
+        }
+      } catch {
+        // Ignore storage errors
+      }
+    };
+
+    document.addEventListener("click", recordCheckpoint, { capture: true });
+    return () => document.removeEventListener("click", recordCheckpoint, { capture: true });
+  }, [pathname]);
+
+  const handlePreviousCheckpoint = () => {
+    setMenuOpen(false);
+    try {
+      const raw = sessionStorage.getItem("intel-club:checkpoints");
+      const parsed = raw ? (JSON.parse(raw) as { url: string; scrollY: number }[]) : [];
+      const stack = Array.isArray(parsed) ? parsed : [];
+      const currentKey = `${window.location.pathname}${window.location.hash}`;
+
+      while (stack.length > 0) {
+        const last = stack.pop()!;
+        if (last && last.url && last.url !== currentKey) {
+          sessionStorage.setItem("intel-club:checkpoints", JSON.stringify(stack));
+          if (typeof last.scrollY === "number" && last.scrollY > 0 && !last.url.startsWith("/#")) {
+            sessionStorage.setItem("intel-club:restore-scroll", String(last.scrollY));
+          }
+          router.push(last.url);
+          return;
+        }
+      }
+      sessionStorage.removeItem("intel-club:checkpoints");
+    } catch {
+      // Fallback below
+    }
+
+    router.push(returnSection && returnSection.id !== "home" ? `/#${returnSection.id}` : "/");
+  };
 
   useEffect(() => {
     const header = headerRef.current;
@@ -147,10 +246,15 @@ export function HeaderNavigation({ logoLink, navLinks, homepage }: HeaderNavigat
     });
   }
 
-  const returnLink = returnSection && (
-    <Link href={`/#${returnSection.id}`} className={`text-sm text-accent underline underline-offset-4 ${focus}`}>
-      Homepage {returnSection.label.toLowerCase()} section
-    </Link>
+  const previousButton = !homepage && (
+    <button
+      type="button"
+      onClick={handlePreviousCheckpoint}
+      className={`club-nav__previous inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-[var(--font-mono)] font-medium text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--accent-dark)] transition-colors duration-200 cursor-pointer ${focus}`}
+    >
+      <ArrowLeft size={13} aria-hidden="true" />
+      <span>Previous</span>
+    </button>
   );
 
   return (
@@ -161,7 +265,7 @@ export function HeaderNavigation({ logoLink, navLinks, homepage }: HeaderNavigat
         <nav aria-label="Primary navigation" className={homepage ? "hidden lg:block" : "hidden md:block"}>
           <ul ref={desktopLinksRef} role="list" className="club-nav__links flex items-center gap-2 xl:gap-3">
             {renderLinks(false)}
-            {returnLink && <li className="border-l border-border pl-3">{returnLink}</li>}
+            {previousButton && <li className="border-l border-border pl-3">{previousButton}</li>}
           </ul>
         </nav>
 
@@ -196,7 +300,7 @@ export function HeaderNavigation({ logoLink, navLinks, homepage }: HeaderNavigat
         >
           <ul role="list">
             {renderLinks(true)}
-            {returnLink && <li className="px-5 py-3">{returnLink}</li>}
+            {previousButton && <li className="px-5 py-3">{previousButton}</li>}
           </ul>
         </nav>
       </div>

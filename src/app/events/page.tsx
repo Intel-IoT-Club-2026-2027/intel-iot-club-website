@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Header } from "@/src/components/Header";
 import { Footer } from "@/src/components/Footer";
 import { Breadcrumbs } from "@/src/components/Breadcrumbs";
@@ -22,7 +22,30 @@ export default function EventsPage() {
   const [activeFilter, setActiveFilter] = useState<EventItem["status"]>(
     eventsByStatus.upcoming.length > 0 ? "upcoming" : "concluded",
   );
+  const [highlightedId, setHighlightedId] = useState<string | null>(null);
   const filteredEvents = eventsByStatus[activeFilter];
+
+  useEffect(() => {
+    const syncFromHash = () => {
+      const hashId = decodeURIComponent(window.location.hash.replace(/^#/, ""));
+      if (!hashId) return;
+      const targetEvent = events.find((e) => e.id === hashId);
+      if (!targetEvent) return;
+
+      setActiveFilter(targetEvent.status);
+      setHighlightedId(targetEvent.id);
+      requestAnimationFrame(() => {
+        document.getElementById(targetEvent.id)?.scrollIntoView({
+          behavior: "smooth",
+          block: "center",
+        });
+      });
+    };
+
+    syncFromHash();
+    window.addEventListener("hashchange", syncFromHash);
+    return () => window.removeEventListener("hashchange", syncFromHash);
+  }, []);
 
   return (
     <>
@@ -80,7 +103,7 @@ export default function EventsPage() {
             <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {filteredEvents.map((event) => (
                 <StaggerItem key={event.id}>
-                  <EventCard event={event} />
+                  <EventCard event={event} highlighted={highlightedId === event.id} />
                 </StaggerItem>
               ))}
             </StaggerContainer>
