@@ -52,32 +52,88 @@ export default function ContactPage() {
             </div>
 
             <aside className="border border-[var(--border)] rounded-[var(--radius-md)] p-6 bg-[var(--bg-card)] shadow-[var(--shadow-card)] space-y-6">
+              {/* Faculty Coordinators */}
               <div>
-                <h2 className="text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)] font-[var(--font-mono)] mb-2">
-                  Official Channels
+                <h2 className="text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)] font-[var(--font-mono)] mb-3">
+                  Faculty Coordinators
                 </h2>
-                <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
-                  For open-source projects, repository discussions, and technical contributions, reach us via our official GitHub organization.
-                </p>
-              </div>
-
-              <div className="flex flex-col gap-3 pt-4 border-t border-[var(--border)]">
-                <a
-                  href={GITHUB_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-sm font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] underline decoration-1 underline-offset-2 hover:decoration-2 transition-all rounded-[var(--radius-sm)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
-                >
-                  GitHub Organization →
-                </a>
-                <div className="flex items-center justify-between gap-2 p-2.5 bg-[var(--bg-page)] rounded-[var(--radius-sm)] border border-[var(--border)]">
-                  <code className="text-xs text-[var(--text-secondary)] font-[var(--font-mono)] truncate">
-                    {GITHUB_URL}
-                  </code>
-                  <CopyButton textToCopy={GITHUB_URL} label="Copy URL" />
+                <div className="space-y-4">
+                  <div className="text-xs space-y-1">
+                    <p className="font-semibold text-[var(--text-primary)] text-sm">Dr. Anbazhagan Mahadevan</p>
+                    <p className="text-[var(--text-secondary)]">CSE — Faculty Coordinator</p>
+                    <a
+                      href="mailto:m_anbazhagan@cb.amrita.edu"
+                      className="text-[var(--accent)] hover:underline break-all block font-[var(--font-mono)] text-[11px]"
+                    >
+                      m_anbazhagan@cb.amrita.edu
+                    </a>
+                  </div>
+                  <div className="text-xs space-y-1 pt-3 border-t border-[var(--border)]">
+                    <p className="font-semibold text-[var(--text-primary)] text-sm">Dr. Anantha Narayanan V</p>
+                    <p className="text-[var(--text-secondary)]">CSE — IoT Lab Faculty Incharge</p>
+                    <a
+                      href="mailto:v_ananthanarayanan@cb.amrita.edu"
+                      className="text-[var(--accent)] hover:underline break-all block font-[var(--font-mono)] text-[11px]"
+                    >
+                      v_ananthanarayanan@cb.amrita.edu
+                    </a>
+                  </div>
                 </div>
               </div>
 
+              {/* Official Channels */}
+              <div className="border-t border-[var(--border)] pt-5">
+                <h2 className="text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)] font-[var(--font-mono)] mb-2">
+                  Official Channels
+                </h2>
+                <p className="text-xs text-[var(--text-secondary)] mb-4 leading-relaxed">
+                  For projects, event notifications, hackathon registrations, and community updates:
+                </p>
+                <div className="space-y-3">
+                  <div>
+                    <span className="text-[11px] text-[var(--text-secondary)] uppercase tracking-wider block font-medium mb-1">
+                      GitHub Organization
+                    </span>
+                    <div className="flex items-center justify-between gap-2 p-2 bg-[var(--bg-page)] rounded-[var(--radius-sm)] border border-[var(--border)]">
+                      <a
+                        href={GITHUB_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-xs text-[var(--accent)] underline decoration-1 underline-offset-2 hover:decoration-2 transition-all font-[var(--font-mono)] truncate"
+                      >
+                        Intel-IoT-Club-2026-2027
+                      </a>
+                      <CopyButton textToCopy={GITHUB_URL} label="Copy URL" />
+                    </div>
+                  </div>
+
+                  <div className="pt-2 border-t border-[var(--border)] flex items-center justify-between gap-2">
+                    <span className="text-xs text-[var(--text-secondary)]">Instagram</span>
+                    <a
+                      href="https://www.instagram.com/inteliotclub/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-xs text-[var(--accent)] hover:underline font-[var(--font-mono)]"
+                    >
+                      @inteliotclub ↗
+                    </a>
+                  </div>
+
+                  <div className="pt-2 border-t border-[var(--border)] flex items-center justify-between gap-2">
+                    <span className="text-xs text-[var(--text-secondary)]">Linktree</span>
+                    <a
+                      href="https://linktr.ee/inteliotclub"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-xs text-[var(--accent)] hover:underline font-[var(--font-mono)]"
+                    >
+                      linktr.ee/inteliotclub ↗
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              {/* Location */}
               <div className="border-t border-[var(--border)] pt-4">
                 <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)] font-[var(--font-mono)] mb-1.5">
                   Lab Location
