@@ -1,57 +1,107 @@
 [
   {
-    "id": "edge-ai-ros2-hackathon-2026",
-    "title": "Edge AI & ROS2 Autonomous Systems Hackathon 2026",
-    "tagline": "Build real-time autonomous robotics algorithms powered by Intel OpenVINO and ROS2.",
-    "category": "Hackathon",
-    "date": "2026-11-15T09:00:00Z",
-    "time": "09:00 AM - 06:00 PM IST",
-    "venue": "Intel IoT Lab, AB-3, Amrita Coimbatore",
-    "status": "upcoming",
-    "wing": "AI & Software",
-    "registrationUrl": "#",
-    "agenda": [
-      { "time": "09:00 AM", "title": "Opening Keynote & Problem Statement Release" },
-      { "time": "10:00 AM", "title": "Hacking Phase 1: Model Optimization with OpenVINO" },
-      { "time": "01:00 PM", "title": "Networking Lunch" },
-      { "time": "02:00 PM", "title": "Hacking Phase 2 & Hardware Testing" },
-      { "time": "05:00 PM", "title": "Project Demos & Winner Announcement" }
-    ],
-    "prerequisites": ["Basic Python/C++", "Fundamentals of ROS2", "Laptop with Linux or WSL2"]
-  },
-  {
-    "id": "tinyml-esp32-hands-on-lab",
-    "title": "TinyML on ESP32 Hands-on Lab",
-    "tagline": "Deploy low-power edge neural networks onto microcontroller hardware.",
+    "id": "ar-with-iot-workshop",
+    "title": "AR with IoT Workshop (ARcade)",
+    "tagline": "A workshop combining augmented reality with IoT systems, integrating ESP32 sensor readings into Unity 3D environments for interactive visualisation.",
     "category": "Workshop",
-    "date": "2026-11-28T10:00:00Z",
-    "time": "10:00 AM - 01:00 PM IST",
-    "venue": "Intel IoT Lab, AB-3, Amrita Coimbatore",
-    "status": "upcoming",
-    "wing": "Physical AI",
-    "registrationUrl": "#",
-    "agenda": [
-      { "time": "10:00 AM", "title": "Introduction to TinyML & Quantization" },
-      { "time": "11:00 AM", "title": "Flash Models to ESP32 Microcontrollers" },
-      { "time": "12:15 PM", "title": "Live Sensor Data Inference Demo" }
-    ],
-    "prerequisites": ["Basic C/C++ knowledge", "Arduino IDE installed"]
+    "date": "2025-08-07",
+    "time": "10:30 AM – 1:00 PM",
+    "venue": "AB2 - E405",
+    "resourcePeople": ["Senurettika"],
+    "participants": "25 students",
+    "status": "concluded",
+    "registrationUrl": "",
+    "image": "/images/events/ar-iot-workshop.jpg",
+    "imageAlt": "ARcade participants working at laptops in the classroom",
+    "gallery": [
+      { "src": "/images/events/ar-iot-presentation.jpg", "alt": "ARcade presenter beside a projected software demo" },
+      { "src": "/images/events/ar-iot-poster.jpg", "alt": "ARcade workshop poster with an augmented-reality illustration" }
+    ]
   },
   {
-    "id": "industry-keynote-industrial-iot-at-scale",
-    "title": "Industry Keynote: Industrial IoT at Scale",
-    "tagline": "Explore architectural insights on industrial edge telemetry from industry leaders.",
-    "category": "Tech Talk",
-    "date": "2026-09-10T14:00:00Z",
-    "time": "02:00 PM - 04:00 PM IST",
-    "venue": "Main Auditorium, AB-1, Amrita Coimbatore",
+    "id": "aiot-esp32-workshop",
+    "title": "AIoT Workshop – ESP32 & ESP32-CAM Hands-On-Workshop",
+    "tagline": "A hands-on workshop introducing ESP32 and ESP32-CAM programming, deployment of 1D and 2D AI models, model quantization, ESP-IDF and real-time image inference.",
+    "category": "Workshop",
+    "date": "2025-07-30",
+    "time": "1:45 PM – 4:30 PM",
+    "venue": "AB2 - E405",
+    "mode": "Offline",
+    "resourcePeople": ["Vaishak T", "Aditya Menon"],
+    "participants": "30 students",
     "status": "concluded",
-    "wing": "PR",
     "registrationUrl": "",
-    "agenda": [
-      { "time": "02:00 PM", "title": "Keynote Address: Scaling IIoT Platforms" },
-      { "time": "03:15 PM", "title": "Interactive Q&A Session" }
-    ],
-    "prerequisites": ["Open to all students"]
+    "image": "/images/events/aiot-esp32-workshop.jpg",
+    "imageAlt": "AIoT workshop group posing behind classroom desks set up with laptops",
+    "gallery": [
+      { "src": "/images/events/aiot-esp32-module-demo.jpg", "alt": "Presenter explaining the MPU6050 sensor module beside a projected slide" },
+      { "src": "/images/events/aiot-esp32-model-demo.jpg", "alt": "Presenter demonstrating a two-dimensional AI model to the class" },
+      { "src": "/images/events/aiot-esp32-hands-on.jpg", "alt": "AIoT workshop participants using laptops during the hands-on session" },
+      { "src": "/images/events/aiot-esp32-classroom.jpg", "alt": "Classroom audience facing the projected ESP32 workshop demo" },
+      { "src": "/images/events/aiot-esp32-poster.jpg", "alt": "AIoT DeployX workshop poster with an illustrated ESP32 chip" }
+    ]
+  },
+  {
+    "id": "esp-nexus",
+    "title": "ESP Nexus – ESP32 Communication Workshop",
+    "tagline": "A practical workshop exploring ESP-NOW, peer-to-peer ESP32 communication, RSSI-based proximity detection and an interactive wireless quiz game.",
+    "category": "Workshop",
+    "date": "2025-07-24",
+    "time": "10:30 AM – 1:30 PM",
+    "venue": "AB2 - E405",
+    "resourcePeople": ["Vishal M", "Mugilan", "Sreeaswin R"],
+    "participants": "27 students",
+    "status": "concluded",
+    "registrationUrl": "",
+    "image": "/images/events/esp-nexus.jpg",
+    "imageAlt": "ESP Nexus workshop participants posing together in the classroom",
+    "gallery": [
+      { "src": "/images/events/esp-nexus-classroom.jpg", "alt": "ESP Nexus participants working at desks across the classroom" },
+      { "src": "/images/events/esp-nexus-hands-on.jpg", "alt": "ESP Nexus mentor leaning over to help a participant at a laptop" },
+      { "src": "/images/events/esp-nexus-cloud-presentation.jpg", "alt": "ESP Nexus presenter pointing to a cloud architecture diagram" },
+      { "src": "/images/events/esp-nexus-project-presentation.jpg", "alt": "ESP Nexus participant explaining a project beside the projected screen" },
+      {
+        "src": "/images/events/esp-nexus-poster.jpg",
+        "alt": "ESP Nexus poster promoting hands-on learning with ESP-NOW and IoT Cloud",
+        "caption": "The original poster lists 2024. The workshop took place on 24 July 2025."
+      }
+    ]
+  },
+  {
+    "id": "smartcityx",
+    "title": "SmartCityX – The AIoT Hackathon",
+    "tagline": "An AIoT hackathon addressing smart healthcare, child safety and sustainable urban automation. Participants progressed through ideation, prototyping and deployment using Wokwi simulations and ESP32 hardware.",
+    "category": "Hackathon",
+    "date": "2025-07-15",
+    "mode": "Hybrid (Online + Offline Deployment)",
+    "resourcePeople": ["Sreeaswin R"],
+    "participants": "123 teams (446 students)",
+    "status": "concluded",
+    "registrationUrl": "",
+    "image": "/images/events/smartcityx.jpg",
+    "imageAlt": "SmartCityX prototype with a microcontroller and sensors wired on a breadboard",
+    "gallery": [
+      { "src": "/images/events/smartcityx-poster.jpg", "alt": "SmartCityX hackathon poster listing the AIoT problem themes and event format" }
+    ]
+  },
+  {
+    "id": "wokwi-simulator-workshop",
+    "title": "Wokwi Simulator Workshop (Wokwi Verse)",
+    "tagline": "An introductory virtual workshop covering circuit simulation, ESP32 and Arduino programming, virtual sensor integration and IoT cloud connectivity using Wokwi.",
+    "category": "Workshop",
+    "date": "2025-07-14",
+    "time": "8:00 PM",
+    "mode": "Online (Microsoft Teams)",
+    "resourcePeople": ["Subarni M"],
+    "participants": "All registered SmartCityX participants",
+    "status": "concluded",
+    "registrationUrl": "",
+    "image": "/images/events/wokwi-workshop.jpg",
+    "imageAlt": "Microsoft Teams screen share showing Wokwi code and a simulated ESP32 circuit",
+    "gallery": [
+      { "src": "/images/events/wokwi-circuit-demo.jpg", "alt": "Wokwi simulator screen showing code and a wired breadboard circuit" },
+      { "src": "/images/events/wokwi-iot-ecosystem.jpg", "alt": "Online Wokwi workshop slide introducing the IoT ecosystem" },
+      { "src": "/images/events/wokwi-poster.jpg", "alt": "Wokwi Verse simulator workshop poster with the online session details" }
+    ]
   }
 ]

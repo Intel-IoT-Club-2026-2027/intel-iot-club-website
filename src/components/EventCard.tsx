@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import Image from "next/image";
 import { Camera } from "lucide-react";
+import EventGallery, { type EventGalleryImage } from "./EventGallery";
 
 export interface EventItem {
   id: string;
@@ -10,44 +11,62 @@ export interface EventItem {
   tagline: string;
   category: "Hackathon" | "Workshop" | "Tech Talk";
   date: string;
-  time: string;
-  venue: string;
+  time?: string;
+  venue?: string;
+  mode?: string;
+  resourcePeople?: string[];
+  participants?: string;
   status: "upcoming" | "concluded";
-  wing: "AI & Software" | "Physical AI" | "PR";
+  wing?: "AI & Software" | "Physical AI" | "PR";
   registrationUrl: string;
   image?: string | null;
+  imageAlt?: string;
+  gallery?: EventGalleryImage[];
   agenda?: { time: string; title: string }[];
   prerequisites?: string[];
 }
 
 export default function EventCard({ event }: { event: EventItem }) {
   const [isAgendaOpen, setIsAgendaOpen] = useState(false);
+  const [failedImage, setFailedImage] = useState<string>();
+  const headingRef = useRef<HTMLHeadingElement>(null);
 
-  const formattedDate = new Date(event.date).toLocaleDateString("en-US", {
-    weekday: "short",
-    month: "short",
+  const formattedDate = new Date(event.date).toLocaleDateString("en-GB", {
     day: "numeric",
+    month: "long",
     year: "numeric",
+    timeZone: "Asia/Kolkata",
   });
+  const details = [
+    { label: "Time", value: event.time },
+    { label: "Venue", value: event.venue },
+    { label: "Mode", value: event.mode },
+    {
+      label: event.resourcePeople?.length === 1 ? "Resource person" : "Resource people",
+      value: event.resourcePeople?.join(", "),
+    },
+    { label: "Participants", value: event.participants },
+  ];
 
   const googleCalendarUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(
     event.title
-  )}&details=${encodeURIComponent(event.tagline)}&location=${encodeURIComponent(event.venue)}`;
+  )}&details=${encodeURIComponent(event.tagline)}&location=${encodeURIComponent(event.venue ?? "")}`;
 
   const hasValidRegistrationLink =
     Boolean(event.registrationUrl) && event.registrationUrl.startsWith("http");
 
   return (
-    <div className="hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 transition-all duration-200 border border-[var(--border)] hover:border-[var(--accent)] bg-[var(--bg-card)] text-[var(--text-primary)] rounded-[var(--radius-md)] shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-hover)] p-6 flex flex-col justify-between h-full">
+    <div className="hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 transition-all motion-reduce:transition-none duration-200 border border-[var(--border)] hover:border-[var(--accent)] bg-[var(--bg-card)] text-[var(--text-primary)] rounded-[var(--radius-md)] shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-hover)] p-6 flex flex-col justify-between h-full">
       <div>
-        {/* Image placeholder slot */}
-        <div className="relative w-full h-[200px] mb-5 rounded-[var(--radius-sm)] overflow-hidden bg-[linear-gradient(135deg,#F1F5F9,#E2E8F0)] flex items-center justify-center border border-[var(--border)]">
-          {event.image ? (
+        <div className="relative w-full aspect-video mb-5 rounded-[var(--radius-sm)] overflow-hidden bg-[var(--bg-card-hover)] flex items-center justify-center border border-[var(--border)]">
+          {event.image && event.image !== failedImage ? (
             <Image
               src={event.image}
-              alt={event.title}
+              alt={event.imageAlt ?? event.title}
               fill
-              className="object-cover"
+              sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+              className="object-contain"
+              onError={() => setFailedImage(event.image ?? undefined)}
             />
           ) : (
             <Camera
@@ -63,25 +82,42 @@ export default function EventCard({ event }: { event: EventItem }) {
             <span className="bg-[var(--accent-light)] text-[var(--accent-dark)] rounded-[var(--radius-full)] px-3 py-1 text-xs font-medium">
               {event.category}
             </span>
-            <span className="text-xs font-[var(--font-mono)] text-[var(--text-secondary)]">
-              {event.wing}
-            </span>
+            {event.wing && (
+              <span className="text-xs font-[var(--font-mono)] text-[var(--text-secondary)]">
+                {event.wing}
+              </span>
+            )}
           </div>
         </div>
 
-        <h2 className="font-[var(--font-heading)] text-[20px] leading-[28px] font-semibold text-[var(--text-primary)] mb-2">
+        <h2 ref={headingRef} tabIndex={-1} className="font-[var(--font-heading)] text-[20px] leading-[28px] font-semibold text-[var(--text-primary)] mb-2">
           {event.title}
         </h2>
         <p className="text-sm text-[var(--text-secondary)] mb-4">
           {event.tagline}
         </p>
 
-        <div className="space-y-1 text-xs font-[var(--font-mono)] text-[var(--text-secondary)] mb-4">
+        <dl className="space-y-1.5 text-sm text-[var(--text-secondary)] mb-4">
           <div>
-            Date: {formattedDate} ({event.time})
+            <dt className="inline font-semibold">Date</dt>{" "}
+            <dd className="inline"><time dateTime={event.date}>{formattedDate}</time></dd>
           </div>
-          <div>Location: {event.venue}</div>
-        </div>
+          {details.map(({ label, value }) => value && (
+            <div key={label}>
+              <dt className="inline font-semibold">{label}</dt>{" "}
+              <dd className="inline">{value}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <EventGallery
+          title={event.title}
+          cover={event.image && event.image !== failedImage
+            ? { src: event.image, alt: event.imageAlt ?? event.title }
+            : undefined}
+          gallery={event.gallery}
+          headingRef={headingRef}
+        />
 
         {event.prerequisites && event.prerequisites.length > 0 && (
           <div className="mb-4">
@@ -151,13 +187,10 @@ export default function EventCard({ event }: { event: EventItem }) {
             </button>
           )
         ) : (
-          <button
-            type="button"
-            disabled
-            className="w-full sm:w-auto text-center bg-[var(--bg-card-hover)] border border-[var(--border)] text-[var(--text-muted)] cursor-not-allowed font-semibold px-4 py-2 text-xs rounded-[var(--radius-sm)]"
-          >
-            Registration Closed
-          </button>
+          <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[var(--text-secondary)]">
+            <span className="font-semibold text-[var(--text-primary)]">Concluded</span>
+            <span>Registration closed</span>
+          </p>
         )}
 
         {event.status === "upcoming" && (
