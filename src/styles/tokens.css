@@ -10,6 +10,12 @@
   --bg-card-hover:  #F1F5F9;
   --bg-dark:        #0F172A;
 
+  /* Homepage editorial hero */
+  --hero-bg:        #151515;
+  --hero-heading:   #EEE8D8;
+  --hero-copy:      #B4B4AE;
+  --hero-border:    #414141;
+
   /* Text */
   --text-primary:   #0F172A;
   --text-secondary: #475569;

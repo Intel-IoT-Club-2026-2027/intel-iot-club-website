@@ -77,7 +77,7 @@ const STAGES: Stage[] = [
   },
 ];
 
-export function StageList() {
+export function StageList({ revealOnScroll = false }: { revealOnScroll?: boolean }) {
   const [selectedStageNumber, setSelectedStageNumber] = useState<number | null>(1);
   const [isZoomedIn, setIsZoomedIn] = useState<boolean>(true);
   const prefersReduced = useReducedMotion();
@@ -103,7 +103,7 @@ export function StageList() {
   return (
     <div className="mt-8 space-y-10">
       {/* Top Controller Bar */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-[var(--border)]">
+      <div data-scroll-reveal={revealOnScroll ? "text" : undefined} className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-[var(--border)]">
         <div>
           <div className="flex items-center gap-2">
             <RotateCw size={14} className="text-[var(--accent)]" aria-hidden="true" />
@@ -143,7 +143,7 @@ export function StageList() {
       </div>
 
       {/* Main Flowchart & Detail Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      <div data-scroll-reveal={revealOnScroll ? "stages" : undefined} className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
         {/* Left Column: Circular Flowchart Diagram */}
         <div className="lg:col-span-5 flex flex-col items-center justify-center p-2 sm:p-4">
           <div className="relative w-[300px] h-[300px] sm:w-[360px] sm:h-[360px] flex items-center justify-center select-none">

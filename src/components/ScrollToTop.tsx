@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 
 /**
  * ScrollToTop — fixed button at the bottom-right corner.
@@ -9,34 +10,44 @@ import React, { useState, useEffect } from "react";
  */
 export function ScrollToTop() {
   const [isVisible, setIsVisible] = useState(false);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const pathname = usePathname();
 
   useEffect(() => {
     const handleScroll = () => {
       setIsVisible(window.scrollY > 300);
+
+      const wordmark = document.querySelector("[data-footer-wordmark]");
+      const offset = wordmark ? Math.max(0, window.innerHeight - wordmark.getBoundingClientRect().top) : 0;
+      buttonRef.current?.style.setProperty("--footer-wordmark-offset", `${offset}px`);
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll);
 
     // Check initial scroll position (e.g. if user refreshes mid-page)
     handleScroll();
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
     };
-  }, []);
+  }, [pathname]);
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduceMotion ? "instant" : "smooth" });
   };
 
   return (
     <button
+      ref={buttonRef}
       type="button"
       aria-label="Scroll to top"
       onClick={scrollToTop}
       className={[
         /* positioning */
-        "fixed bottom-6 right-6 z-50",
+        "fixed bottom-[max(var(--space-6),calc(var(--footer-wordmark-offset,0px)+var(--space-2)))] right-6 z-50",
         /* size & shape */
         "flex items-center justify-center w-10 h-10",
         "rounded-[var(--radius-panel)]",
@@ -48,7 +59,7 @@ export function ScrollToTop() {
         /* focus */
         "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
         /* transition & visibility */
-        "transition-all duration-[var(--dur-base)]",
+        "transition-[opacity,translate,background-color,border-color,color] duration-[var(--dur-base)] motion-reduce:transition-none",
         isVisible
           ? "opacity-100 translate-y-0 pointer-events-auto"
           : "opacity-0 translate-y-2 pointer-events-none",

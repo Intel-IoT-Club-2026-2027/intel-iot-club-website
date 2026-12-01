@@ -1,0 +1,45 @@
+[data-footer-wordmark] {
+  container-type: inline-size;
+  display: grid;
+  justify-items: center;
+  /* Keep the oversized line's font metrics from extending the page past the footer. */
+  overflow: clip;
+  padding-block-end: clamp(var(--space-2), 1vw, var(--space-4));
+}
+
+[data-footer-wordmark] > span {
+  color: var(--text-muted);
+  font-size: 28vw;
+  font-size: 29cqi;
+  font-weight: 700;
+  /* Balance Inter's different left and right ink margins. */
+  position: relative;
+  inset-inline-start: -0.045em;
+  letter-spacing: -0.055em;
+  line-height: 0.86;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-wordmark-letter] { font-weight: inherit !important; }
+}
+
+@supports (background-clip: text) and (color: color-mix(in oklab, white, black)) {
+  [data-footer-wordmark] > span {
+    background-image: linear-gradient(
+      167deg,
+      color-mix(in oklab, var(--text-muted) 70%, var(--border-strong)),
+      var(--text-muted) 55%,
+      color-mix(in oklab, var(--text-secondary) 85%, var(--bg-dark))
+    );
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+@media (forced-colors: active) {
+  [data-footer-wordmark] > span {
+    background-image: none;
+    color: CanvasText;
+  }
+}

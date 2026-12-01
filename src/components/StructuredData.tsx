@@ -24,7 +24,7 @@ export const organizationSchema: OrganizationSchema = {
   "@type": "Organization",
   name: "Intel IoT Club",
   url: "https://intel-iot-club.vercel.app",
-  logo: "https://intel-iot-club.vercel.app/logo.jpeg",
+  logo: "https://intel-iot-club.vercel.app/club-logo.jpg",
   description:
     "An engineering club at Amrita Vishwa Vidyapeetham, Coimbatore, working at the edge of AI and physical systems.",
   sameAs: ["https://github.com/Intel-IoT-Club-2026-2027"],
