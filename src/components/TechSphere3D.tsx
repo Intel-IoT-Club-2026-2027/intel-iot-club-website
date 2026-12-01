@@ -241,13 +241,13 @@ export function TechSphere3D({ tags = DEFAULT_TAGS }: { tags?: TechTag[] }) {
           ctx.strokeStyle = "#0E7490";
           ctx.stroke();
         } else {
-          ctx.fillStyle = `rgba(255, 255, 255, ${Math.max(0.6, alpha)})`;
+          ctx.fillStyle = `rgba(255, 255, 255, ${Math.max(0.88, alpha)})`;
           ctx.fill();
           ctx.shadowColor = "transparent";
           ctx.lineWidth = 1;
           ctx.strokeStyle = p.tag.highlight
-            ? `rgba(14, 116, 144, ${Math.max(0.35, alpha)})`
-            : `rgba(226, 232, 240, ${alpha})`;
+            ? `rgba(14, 116, 144, ${Math.max(0.48, alpha)})`
+            : `rgba(148, 163, 184, ${Math.max(0.45, alpha)})`;
           ctx.stroke();
         }
 
@@ -296,11 +296,14 @@ export function TechSphere3D({ tags = DEFAULT_TAGS }: { tags?: TechTag[] }) {
   return (
     <div
       ref={containerRef}
-      className="relative w-full h-[460px] flex items-center justify-center select-none overflow-hidden rounded-[var(--radius-lg)] bg-[var(--bg-page)] border border-[var(--border)] shadow-[var(--shadow-card)]"
+      className="relative w-full h-[460px] flex items-center justify-center select-none overflow-hidden rounded-[var(--radius-lg)] border border-white/45 shadow-[0_14px_34px_-22px_rgba(15,23,42,0.18)] backdrop-blur-[2px]"
+      style={{
+        background: "color-mix(in srgb, var(--bg-page) 12%, transparent)",
+      }}
     >
-      {/* Background radial highlight */}
+      {/* Ultra-light ambient glow keeping the photo sharp behind the sphere */}
       <div
-        className="pointer-events-none absolute inset-0 opacity-40"
+        className="pointer-events-none absolute inset-0 opacity-20"
         style={{
           background:
             "radial-gradient(circle at 50% 50%, rgba(14, 116, 144, 0.12) 0%, transparent 65%)",

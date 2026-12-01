@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef, useState, useEffect, useCallback } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { TeamMember, WingId } from "@/src/components/TeamDirectory";
@@ -196,18 +195,8 @@ export function TeamSlider({ members }: TeamSliderProps) {
               className="snap-start shrink-0 w-[290px] sm:w-[320px] md:w-[340px] flex flex-col justify-between p-6 bg-[var(--bg-card)] border border-[var(--border)] rounded-[var(--radius-lg)] shadow-[var(--shadow-card)] transition-all duration-300 ease-[cubic-bezier(0.25,1,0.5,1)] hover:scale-[1.03] hover:-translate-y-2 hover:border-[var(--accent)] hover:shadow-[var(--shadow-hover)] motion-reduce:hover:transform-none group select-none"
             >
               <div>
-                {/* Header: Blank Avatar & Wing Label */}
-                <div className="flex items-start justify-between gap-4 mb-5">
-                  <div className="relative w-20 h-20 rounded-full border-2 border-[var(--accent-light)] bg-[var(--bg-card-hover)] overflow-hidden shrink-0 shadow-inner group-hover:border-[var(--accent)] transition-colors duration-300">
-                    <Image
-                      src={member.avatar || "/images/blank-avatar.svg"}
-                      alt={`${member.name}'s profile avatar`}
-                      width={80}
-                      height={80}
-                      className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-105 motion-reduce:group-hover:scale-100"
-                    />
-                  </div>
-
+                {/* Header: Wing Label */}
+                <div className="flex items-center justify-between gap-4 mb-4">
                   <span className="text-[11px] font-[var(--font-mono)] text-[var(--text-secondary)] bg-[var(--bg-page)] border border-[var(--border)] px-2.5 py-1 rounded-[var(--radius-sm)]">
                     {getWingLabel(member.wing)}
                   </span>

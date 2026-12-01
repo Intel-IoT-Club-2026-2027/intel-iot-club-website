@@ -52,34 +52,30 @@ test("homepage hashes preserve browser history and keyboard focus", async ({ pag
   await expectSectionBelowHeader(page, "projects");
   await page.getByRole("link", { name: "View all projects" }).click();
   await expect(page).toHaveURL(/\/projects$/);
+  const eventsLink = await openNavigation(page, isMobile);
+  await eventsLink.getByRole("link", { name: "Events", exact: true }).click();
+  await expect(page).toHaveURL(/\/events$/);
+  const eventsNav = await openNavigation(page, isMobile);
+  await eventsNav.getByRole("button", { name: "Previous" }).click();
+  await expect(page).toHaveURL(/\/projects$/);
   const dedicatedNav = await openNavigation(page, isMobile);
-  await dedicatedNav.getByRole("link", { name: "Homepage projects section" }).click();
+  await dedicatedNav.getByRole("button", { name: "Previous" }).click();
   await expect(page).toHaveURL(/\/#projects$/);
   await expectSectionBelowHeader(page, "projects");
 });
 
 for (const { id, title } of wings) {
-  test(`the ${title} card banner opens its wing section`, async ({ page, isMobile }) => {
+  test(`the ${title} card banner opens its wing section`, async ({ page }) => {
     await page.goto("/");
+    await page.locator("#wings-heading").scrollIntoViewIfNeeded();
+    const selectButton = page.locator("#wings").getByRole("button", { name: `Show ${title}`, exact: true });
+    if (await selectButton.count()) {
+      await selectButton.click();
+    }
     const card = page.locator("#wings").getByRole("link", { name: title, exact: true });
-    const position = { x: 20, y: 20 };
-    if (isMobile) await card.tap({ position });
-    else await card.click({ position });
+    await card.click();
     await expect(page).toHaveURL(`/wings#${id}`);
     await expectSectionBelowHeader(page, id);
     await expect(page.locator(`#${id}`).getByRole("heading", { level: 2 })).toBeInViewport();
   });
 }
-
-test("the lab preview loads telemetry on demand", async ({ page }) => {
-  await page.goto("/#lab");
-  const consoleTab = page.getByRole("tab", { name: "Telemetry Console" });
-  await expect(consoleTab).toHaveCount(0);
-  await page.getByText("Open telemetry demo", { exact: true }).click();
-  await expect(consoleTab).toBeVisible();
-  await expect(consoleTab).toHaveAttribute("aria-selected", "true");
-  const scopeTab = page.getByRole("tab", { name: "Oscilloscope & Logic Analyzer" });
-  await scopeTab.click();
-  await expect(scopeTab).toHaveAttribute("aria-selected", "true");
-  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
-});

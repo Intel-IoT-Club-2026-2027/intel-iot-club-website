@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from "next";
 import { Syne, Inter, JetBrains_Mono } from "next/font/google";
 import { ScrollToTop } from "@/src/components/ScrollToTop";
 import { StructuredData } from "@/src/components/StructuredData";
+import { KineticPlexusBackground } from "@/src/components/KineticPlexusBackground";
 import { KineticCursor } from "@/src/components/KineticCursor";
 import { cn } from "@/lib/utils";
 
@@ -66,6 +67,7 @@ export default function RootLayout({
         <StructuredData />
       </head>
       <body className="bg-[var(--bg-page)] text-[var(--text-primary)] font-[var(--font-body)] antialiased relative">
+        <KineticPlexusBackground />
         <KineticCursor />
         {children}
         <ScrollToTop />

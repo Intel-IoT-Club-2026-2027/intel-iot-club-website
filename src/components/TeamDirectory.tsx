@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useMemo, useId, useRef } from "react";
-import Image from "next/image";
 import { Play, Pause, LayoutGrid, SlidersHorizontal } from "lucide-react";
 import { StaggerContainer, StaggerItem } from "@/src/components/FadeIn";
 
@@ -55,45 +54,70 @@ function getWingLabel(wing: WingId): string {
   }
 }
 
+function getMemberOutline(member: TeamMember): { frame: string; badge: string; avatar: string; label: string } {
+  if (member.confirmed === false) {
+    return {
+      frame: "border-2 border-dotted border-[var(--border-strong)] hover:border-[var(--text-secondary)]",
+      badge: "bg-[var(--bg-surface)] text-[var(--text-secondary)] border border-dotted border-[var(--border-strong)]",
+      avatar: "border-2 border-dotted border-[var(--border-strong)]",
+      label: "Pending",
+    };
+  }
+  const roleLower = member.role.toLowerCase();
+  if (roleLower.includes("president")) {
+    return {
+      frame: "border-2 border-solid border-[var(--text-primary)] shadow-[inset_0_0_0_3px_var(--bg-card),inset_0_0_0_4px_var(--accent-dark)]",
+      badge: "bg-[var(--bg-surface)] text-[var(--text-primary)] border border-[var(--text-primary)]",
+      avatar: "border-2 border-solid border-[var(--text-primary)]",
+      label: "Executive",
+    };
+  }
+  if (roleLower.includes("co-head")) {
+    return {
+      frame: "border-2 border-dashed border-[var(--text-secondary)]/65 hover:border-[var(--accent-dark)]",
+      badge: "bg-[var(--bg-surface)] text-[var(--text-primary)] border border-dashed border-[var(--accent-dark)]",
+      avatar: "border-2 border-dashed border-[var(--accent-dark)]",
+      label: "Co-Head",
+    };
+  }
+  return {
+    frame: "border-2 border-solid border-[var(--accent-dark)]",
+    badge: "bg-[var(--accent-light)]/60 text-[var(--accent-dark)] border border-solid border-[var(--accent-dark)]",
+    avatar: "border-2 border-solid border-[var(--accent-dark)]",
+    label: "Head",
+  };
+}
+
 function MemberCard({ member, elementId }: { member: TeamMember; elementId?: string }) {
+  const outline = getMemberOutline(member);
   return (
     <article
       id={elementId}
-      className="transition-all duration-300 ease-[cubic-bezier(0.25,1,0.5,1)] hover:scale-[1.03] hover:-translate-y-2 hover:border-[var(--accent)] hover:shadow-[var(--shadow-hover)] motion-reduce:hover:transform-none group h-full border border-[var(--border)] bg-[var(--bg-card)] rounded-[var(--radius-lg)] shadow-[var(--shadow-card)] p-6 flex flex-col justify-between select-none"
+      className={`transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.03] hover:-translate-y-2 hover:shadow-[var(--shadow-hover)] motion-reduce:hover:transform-none group h-full bg-[var(--bg-card)] rounded-[var(--radius-lg)] shadow-[var(--shadow-card)] p-6 flex flex-col justify-between select-none ${outline.frame}`}
     >
       <div>
-        {/* Photo circle (80px diameter) with blank image placeholder */}
-        <div className="flex items-start justify-between gap-4 mb-4">
-          <div
-            className="relative w-20 h-20 rounded-full border-2 border-[var(--accent-light)] group-hover:border-[var(--accent)] bg-[var(--bg-card-hover)] flex items-center justify-center shrink-0 overflow-hidden transition-colors duration-300 shadow-inner"
-            aria-hidden="true"
-          >
-            <Image
-              src={member.avatar || "/images/blank-avatar.svg"}
-              alt={`${member.name}'s profile avatar`}
-              width={80}
-              height={80}
-              className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-105 motion-reduce:group-hover:scale-100"
-            />
-          </div>
-
-          <span className="text-xs font-[var(--font-mono)] text-[var(--text-secondary)] bg-[var(--bg-page)] border border-[var(--border)] px-2.5 py-1 rounded-[var(--radius-sm)]">
+        {/* Header Row: Wing & Role Tier Outline Badge (No photo placeholder) */}
+        <div className="flex items-center justify-between gap-3 mb-4">
+          <span className="text-xs font-[var(--font-mono)] font-bold text-[var(--text-primary)] bg-[var(--bg-page)] border border-[var(--border)] px-2.5 py-1 rounded-[var(--radius-sm)]">
             {getWingLabel(member.wing)}
+          </span>
+          <span className={`text-[10px] font-[var(--font-mono)] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${outline.badge}`}>
+            {outline.label}
           </span>
         </div>
 
         {/* Name (h4 Syne scale, kept as h2 for semantic heading order) */}
-        <h2 className="font-[var(--font-heading)] text-[var(--text-primary)] text-[18px] leading-[28px] font-semibold truncate group-hover:text-[var(--accent-text)] transition-colors duration-200">
+        <h2 className="font-[var(--font-heading)] text-[var(--text-primary)] text-[19px] leading-[28px] font-extrabold truncate group-hover:text-[var(--accent-text)] transition-colors duration-200">
           {member.name}
         </h2>
 
         {/* Role badge pill */}
         <div className="mt-2 flex items-center gap-2 flex-wrap">
-          <span className="inline-block bg-[var(--accent-light)] text-[var(--accent-dark)] rounded-[var(--radius-full)] px-3 py-1 text-[12px] font-medium">
+          <span className="inline-block bg-[var(--accent-light)] text-[var(--accent-dark)] rounded-[var(--radius-full)] px-3 py-1 text-[12px] font-bold">
             {member.role}
           </span>
           {member.confirmed === false && (
-            <span className="inline-block border border-[var(--border)] text-[var(--text-muted)] rounded-[var(--radius-full)] px-2.5 py-0.5 text-[11px] font-[var(--font-mono)]">
+            <span className="inline-block border border-[var(--border)] text-[var(--text-primary)] rounded-[var(--radius-full)] px-2.5 py-0.5 text-[11px] font-[var(--font-mono)] font-semibold">
               In appointment
             </span>
           )}
@@ -101,13 +125,13 @@ function MemberCard({ member, elementId }: { member: TeamMember; elementId?: str
 
         {/* Optional Co-Head display */}
         {member.coHead && (
-          <div className="mt-2 text-xs text-[var(--text-secondary)] font-[var(--font-body)]">
-            Co-Head: <span className="font-medium text-[var(--text-primary)]">{member.coHead}</span>
+          <div className="mt-2 text-xs font-semibold text-[var(--text-primary)] font-[var(--font-body)]">
+            Co-Head: <span className="font-bold">{member.coHead}</span>
           </div>
         )}
 
         {/* Concise engineering bio */}
-        <p className="mt-4 text-[var(--text-secondary)] text-sm font-[var(--font-body)] leading-relaxed line-clamp-2">
+        <p className="mt-4 text-[var(--text-primary)] text-sm font-medium font-[var(--font-body)] leading-relaxed line-clamp-2">
           {member.bio || member.summary}
         </p>
 
@@ -116,7 +140,7 @@ function MemberCard({ member, elementId }: { member: TeamMember; elementId?: str
           {member.keySkills.map((skill) => (
             <span
               key={skill}
-              className="bg-[#F1F5F9] text-[var(--text-secondary)] text-xs font-[var(--font-mono)] px-2.5 py-0.5 rounded-[var(--radius-sm)]"
+              className="bg-[#F1F5F9] text-[var(--text-primary)] text-xs font-[var(--font-mono)] font-bold px-2.5 py-0.5 rounded-[var(--radius-sm)]"
             >
               {skill}
             </span>
@@ -150,7 +174,7 @@ function MemberCard({ member, elementId }: { member: TeamMember; elementId?: str
             </a>
           )}
 
-          {member.linkedin && (
+          {member.linkedin ? (
             <a
               href={member.linkedin}
               target="_blank"
@@ -167,6 +191,23 @@ function MemberCard({ member, elementId }: { member: TeamMember; elementId?: str
               </svg>
               <span>LinkedIn</span>
             </a>
+          ) : (
+            <button
+              type="button"
+              disabled
+              title="LinkedIn URL will be connected soon"
+              aria-label={`LinkedIn profile for ${member.name} (to be connected)`}
+              className="inline-flex items-center gap-1.5 text-xs font-[var(--font-mono)] text-[var(--text-secondary)] border border-dashed border-[var(--border-strong)] bg-[var(--bg-page)] px-2.5 py-1 rounded-[var(--radius-sm)] opacity-75 cursor-not-allowed"
+            >
+              <svg
+                className="w-3.5 h-3.5 fill-current shrink-0"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76a1.62 1.62 0 1 0 0-3.24 1.62 1.62 0 0 0 0 3.24m1.39 9.74v-8.37H5.07v8.37h2.78z" />
+              </svg>
+              <span>LinkedIn</span>
+            </button>
           )}
         </div>
 

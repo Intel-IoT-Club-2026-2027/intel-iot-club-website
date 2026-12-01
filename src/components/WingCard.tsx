@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Image from "next/image";
 import { Camera, ChevronRight, Cpu, Layers, Sparkles, CheckCircle2, ArrowUpRight } from "lucide-react";
 import { WingIcon } from "@/src/components/WingIcon";
+import { InteractiveImageFrame } from "@/src/components/InteractiveImageFrame";
 
 export interface WingHead {
   name: string;
@@ -129,66 +130,73 @@ export function WingCard({ wing, index }: WingCardProps) {
         {/* Wide content column */}
         <div className="flex-1 min-w-0 space-y-8">
           {/* Dynamic Interactive Banner Slot */}
-          <div className="group/banner relative w-full h-[240px] sm:h-[280px] rounded-[var(--radius-lg)] overflow-hidden border border-[var(--border)] bg-[var(--bg-card)] shadow-[var(--shadow-card)] transition-all duration-500 ease-out hover:shadow-[var(--shadow-hover)] hover:border-[var(--accent)]">
-            {wing.image ? (
-              <>
-                <Image
-                  src={wing.image}
-                  alt={`${wing.name} division banner`}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 850px"
-                  priority={index === 1}
-                  className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover/banner:scale-105 motion-reduce:group-hover/banner:scale-100"
-                />
-                {/* Cinematic gradient scrim */}
-                <div
-                  className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/30 to-transparent pointer-events-none"
-                  aria-hidden="true"
-                />
+          {wing.image ? (
+            <InteractiveImageFrame
+              className="w-full h-[240px] sm:h-[280px] bg-slate-900 rounded-tl-[28px] rounded-tr-[16px] rounded-br-[28px] rounded-bl-[16px] hover:rounded-[22px]"
+              maxTilt={3.5}
+              maxPan={8}
+              hoverScale={1.06}
+              overlay={
+                <>
+                  {/* Cinematic gradient scrim */}
+                  <div
+                    className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/30 to-transparent pointer-events-none"
+                    aria-hidden="true"
+                  />
 
-                {/* Top badge bar */}
-                <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-3 pointer-events-none">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[var(--radius-full)] bg-black/60 backdrop-blur-md border border-white/20 text-white text-xs font-[var(--font-mono)]">
-                    <WingIcon id={wing.id} className="w-3.5 h-3.5 text-[var(--accent)]" />
-                    <span>{wing.name}</span>
-                  </span>
-
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[var(--radius-full)] bg-black/60 backdrop-blur-md border border-white/20 text-white text-xs font-[var(--font-mono)]">
-                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                    <span>Active Division</span>
-                  </span>
-                </div>
-
-                {/* Bottom stats overlay */}
-                <div className="absolute bottom-4 left-4 right-4 flex flex-col sm:flex-row sm:items-end justify-between gap-3 pointer-events-none text-white">
-                  <div>
-                    <span className="text-[11px] font-[var(--font-mono)] uppercase tracking-wider text-white/70 block mb-1">
-                      Division Scope
+                  {/* Top badge bar */}
+                  <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-3 pointer-events-none">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[var(--radius-full)] bg-black/60 backdrop-blur-md border border-white/20 text-white text-xs font-[var(--font-mono)]">
+                      <WingIcon id={wing.id} className="w-3.5 h-3.5 text-[var(--accent)]" />
+                      <span>{wing.name}</span>
                     </span>
-                    <p className="text-sm font-medium line-clamp-1 drop-shadow-sm max-w-lg">
-                      {wing.tagline || wing.mission}
-                    </p>
-                  </div>
 
-                  <div className="flex items-center gap-2 shrink-0">
-                    <span className="text-xs font-[var(--font-mono)] bg-white/20 backdrop-blur-md px-2.5 py-1 rounded-[var(--radius-sm)] border border-white/20">
-                      {wing.focusAreas.length} Domains
-                    </span>
-                    <span className="text-xs font-[var(--font-mono)] bg-white/20 backdrop-blur-md px-2.5 py-1 rounded-[var(--radius-sm)] border border-white/20">
-                      {wing.technologies.length} Stacks
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[var(--radius-full)] bg-black/60 backdrop-blur-md border border-white/20 text-white text-xs font-[var(--font-mono)]">
+                      <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                      <span>Active Division</span>
                     </span>
                   </div>
-                </div>
-              </>
-            ) : (
-              <div className="w-full h-full flex flex-col items-center justify-center gap-2 bg-[linear-gradient(135deg,#F1F5F9,#E2E8F0)]">
-                <Camera size={28} className="text-[var(--text-muted)]" aria-hidden="true" />
-                <span className="text-xs font-[var(--font-mono)] text-[var(--text-secondary)]">
-                  Visual banner slot
-                </span>
-              </div>
-            )}
-          </div>
+
+                  {/* Bottom stats overlay */}
+                  <div className="absolute bottom-4 left-4 right-4 flex flex-col sm:flex-row sm:items-end justify-between gap-3 pointer-events-none text-white">
+                    <div>
+                      <span className="text-[11px] font-[var(--font-mono)] uppercase tracking-wider text-white/70 block mb-1">
+                        Division Scope
+                      </span>
+                      <p className="text-sm font-medium line-clamp-1 drop-shadow-sm max-w-lg">
+                        {wing.tagline || wing.mission}
+                      </p>
+                    </div>
+
+                    <div className="flex items-center gap-2 shrink-0">
+                      <span className="text-xs font-[var(--font-mono)] bg-white/20 backdrop-blur-md px-2.5 py-1 rounded-[var(--radius-sm)] border border-white/20">
+                        {wing.focusAreas.length} Domains
+                      </span>
+                      <span className="text-xs font-[var(--font-mono)] bg-white/20 backdrop-blur-md px-2.5 py-1 rounded-[var(--radius-sm)] border border-white/20">
+                        {wing.technologies.length} Stacks
+                      </span>
+                    </div>
+                  </div>
+                </>
+              }
+            >
+              <Image
+                src={wing.image}
+                alt={`${wing.name} division banner`}
+                fill
+                sizes="(max-width: 1024px) 100vw, 850px"
+                priority={index === 1}
+                className="object-cover"
+              />
+            </InteractiveImageFrame>
+          ) : (
+            <div className="relative w-full h-[240px] sm:h-[280px] rounded-tl-[28px] rounded-tr-[16px] rounded-br-[28px] rounded-bl-[16px] overflow-hidden border border-[var(--border)] shadow-[var(--shadow-card)] flex flex-col items-center justify-center gap-2 bg-[linear-gradient(135deg,#F1F5F9,#E2E8F0)]">
+              <Camera size={28} className="text-[var(--text-muted)]" aria-hidden="true" />
+              <span className="text-xs font-[var(--font-mono)] text-[var(--text-secondary)]">
+                Visual banner slot
+              </span>
+            </div>
+          )}
 
           {/* Mission overview */}
           <div className="p-6 bg-[var(--bg-card)] border border-[var(--border)] rounded-[var(--radius-md)] shadow-[var(--shadow-card)]">

@@ -4,6 +4,7 @@ import React, { useRef, useState } from "react";
 import Image from "next/image";
 import { Camera } from "lucide-react";
 import EventGallery, { type EventGalleryImage } from "./EventGallery";
+import { InteractiveImageFrame } from "./InteractiveImageFrame";
 
 export interface EventItem {
   id: string;
@@ -26,7 +27,13 @@ export interface EventItem {
   prerequisites?: string[];
 }
 
-export default function EventCard({ event }: { event: EventItem }) {
+export default function EventCard({
+  event,
+  highlighted = false,
+}: {
+  event: EventItem;
+  highlighted?: boolean;
+}) {
   const [isAgendaOpen, setIsAgendaOpen] = useState(false);
   const [failedImage, setFailedImage] = useState<string>();
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -56,26 +63,80 @@ export default function EventCard({ event }: { event: EventItem }) {
     Boolean(event.registrationUrl) && event.registrationUrl.startsWith("http");
 
   return (
-    <div className="hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 transition-all motion-reduce:transition-none duration-200 border border-[var(--border)] hover:border-[var(--accent)] bg-[var(--bg-card)] text-[var(--text-primary)] rounded-[var(--radius-md)] shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-hover)] p-6 flex flex-col justify-between h-full">
+    <div
+      id={event.id}
+      className={[
+        "scroll-mt-24 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 transition-all motion-reduce:transition-none duration-200 border bg-[var(--bg-card)] text-[var(--text-primary)] rounded-2xl shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-hover)] p-5 sm:p-6 flex flex-col justify-between h-full",
+        highlighted
+          ? "border-[var(--accent-dark)] ring-2 ring-[var(--accent)]/30 ring-offset-2 ring-offset-[var(--bg-page)]"
+          : "border-[var(--border)] hover:border-[var(--accent)]",
+      ].join(" ")}
+    >
       <div>
-        <div className="relative w-full aspect-video mb-5 rounded-[var(--radius-sm)] overflow-hidden bg-[var(--bg-card-hover)] flex items-center justify-center border border-[var(--border)]">
-          {event.image && event.image !== failedImage ? (
-            <Image
-              src={event.image}
-              alt={event.imageAlt ?? event.title}
-              fill
-              sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-              className="object-contain"
-              onError={() => setFailedImage(event.image ?? undefined)}
-            />
-          ) : (
+        {event.image && event.image !== failedImage ? (
+          <div className="group/deck relative mb-6">
+            {/* Stacked gallery layers peeking behind the cover card */}
+            {event.gallery && event.gallery.length > 0 && (
+              <>
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 rounded-tl-[26px] rounded-tr-[14px] rounded-br-[26px] rounded-bl-[14px] bg-slate-200/80 border border-[var(--border)] translate-y-2 translate-x-1.5 rotate-[2.5deg] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/deck:translate-y-3 group-hover/deck:translate-x-2.5 group-hover/deck:rotate-[4deg] motion-reduce:transform-none motion-reduce:transition-none"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 rounded-tl-[26px] rounded-tr-[14px] rounded-br-[26px] rounded-bl-[14px] overflow-hidden border border-[var(--border)] bg-slate-800 translate-y-1 -translate-x-1 -rotate-[1.8deg] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/deck:translate-y-2 group-hover/deck:-translate-x-2 group-hover/deck:-rotate-[3.2deg] motion-reduce:transform-none motion-reduce:transition-none"
+                >
+                  <Image
+                    src={event.gallery[0].src}
+                    alt=""
+                    fill
+                    sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                    className="object-cover opacity-80"
+                  />
+                </div>
+              </>
+            )}
+
+            <EventGallery
+              title={event.title}
+              cover={{ src: event.image, alt: event.imageAlt ?? event.title }}
+              gallery={event.gallery}
+              headingRef={headingRef}
+              triggerClassName="relative z-10 block w-full cursor-pointer text-left rounded-tl-[26px] rounded-tr-[14px] rounded-br-[26px] rounded-bl-[14px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--accent)]"
+            >
+              <InteractiveImageFrame
+                className="w-full aspect-[16/10] bg-slate-900"
+                overlay={
+                  event.gallery && event.gallery.length > 0 ? (
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute bottom-2.5 right-3 z-20 inline-flex items-center gap-1 rounded-full bg-slate-950/80 backdrop-blur-md border border-white/15 px-2.5 py-0.5 text-[11px] font-[var(--font-mono)] font-medium text-white shadow-sm transition-transform duration-200 group-hover/deck:scale-105"
+                    >
+                      +{event.gallery.length} photos
+                    </span>
+                  ) : undefined
+                }
+              >
+                <Image
+                  src={event.image}
+                  alt={event.imageAlt ?? event.title}
+                  fill
+                  sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                  className="object-cover"
+                  onError={() => setFailedImage(event.image ?? undefined)}
+                />
+              </InteractiveImageFrame>
+            </EventGallery>
+          </div>
+        ) : (
+          <div className="relative w-full aspect-[16/10] mb-5 rounded-tl-[26px] rounded-tr-[14px] rounded-br-[26px] rounded-bl-[14px] overflow-hidden bg-[var(--bg-card-hover)] flex items-center justify-center border border-[var(--border)]">
             <Camera
               size={24}
               className="text-[var(--text-muted)]"
               aria-hidden="true"
             />
-          )}
-        </div>
+          </div>
+        )}
 
         <div className="flex items-center justify-between gap-2 mb-3 flex-wrap">
           <div className="flex items-center gap-2">
@@ -109,15 +170,6 @@ export default function EventCard({ event }: { event: EventItem }) {
             </div>
           ))}
         </dl>
-
-        <EventGallery
-          title={event.title}
-          cover={event.image && event.image !== failedImage
-            ? { src: event.image, alt: event.imageAlt ?? event.title }
-            : undefined}
-          gallery={event.gallery}
-          headingRef={headingRef}
-        />
 
         {event.prerequisites && event.prerequisites.length > 0 && (
           <div className="mb-4">
