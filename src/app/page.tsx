@@ -59,8 +59,8 @@ function Section({
       aria-labelledby={`${id}-heading`}
       className={`border-t border-border py-12 sm:py-20 focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-accent ${tone}`}
     >
-      <div className={`mx-auto grid max-w-[var(--container-max)] gap-6 px-5 sm:px-6 lg:gap-12 ${wide ? "" : "lg:grid-cols-[minmax(0,14rem)_minmax(0,1fr)]"}`}>
-        <header className={id === "events" ? "lg:sticky lg:top-[calc(var(--site-header-height,70px)+var(--space-6))] lg:self-start" : undefined}>
+      <div className={`mx-auto grid max-w-[var(--container-max)] gap-6 px-5 sm:px-6 ${wide ? "lg:gap-8" : "lg:gap-12 lg:grid-cols-[minmax(0,14rem)_minmax(0,1fr)]"}`}>
+        <header className={!wide && id === "events" ? "lg:sticky lg:top-[calc(var(--site-header-height,70px)+var(--space-6))] lg:self-start" : undefined}>
           <h2 id={`${id}-heading`} data-scroll-reveal="heading" className="text-3xl font-bold tracking-tight sm:text-4xl">
             <span>{label}</span>
           </h2>
@@ -194,14 +194,6 @@ export default function HomePage() {
                 <p data-scroll-reveal="intro" className="text-[15px] sm:text-[16px] text-[var(--text-secondary)] leading-relaxed font-[var(--font-body)]">
                   Pick a track, follow a learning path, and go as deep as you want. Move your pointer over the sphere to spin it.
                 </p>
-                <div data-scroll-reveal="text" className="pt-2 flex flex-wrap gap-2 text-xs font-[var(--font-mono)]">
-                  <span className="px-2.5 py-1 bg-[var(--bg-page)]/75 backdrop-blur-sm border border-[var(--border)] rounded-[var(--radius-sm)] text-[var(--text-secondary)]">
-                    20+ Technologies
-                  </span>
-                  <span className="px-2.5 py-1 bg-[var(--bg-page)]/75 backdrop-blur-sm border border-[var(--border)] rounded-[var(--radius-sm)] text-[var(--accent-dark)] font-medium">
-                    Intel oneAPI &amp; OpenVINO
-                  </span>
-                </div>
               </div>
 
               {/* Right Column: 3D Tech Sphere */}
@@ -211,17 +203,6 @@ export default function HomePage() {
             </div>
           </div>
         </section>
-
-        <Section
-          id="projects"
-          label="Engineering projects"
-          intro="See how the club combines embedded hardware and software to solve campus problems."
-          action={{ href: "/projects", label: "View all projects" }}
-          tone="bg-surface"
-          wide
-        >
-          <RuleList items={projects} revealRows />
-        </Section>
 
         <section
           id="wings"
@@ -327,11 +308,6 @@ export default function HomePage() {
             </header>
             <div className="min-w-0">
               <div className="-mx-3 sm:mx-0"><StageList revealOnScroll /></div>
-              <div className="mt-6" data-scroll-reveal="intro">
-                <Button href="/programme" variant="primary" className="shadow-md font-bold motion-reduce:transition-none">
-                  Explore the trainee programme
-                </Button>
-              </div>
             </div>
           </div>
         </section>
@@ -344,7 +320,18 @@ export default function HomePage() {
           tone="bg-surface"
           wide
         >
-          <LeadershipShowcase members={teamData as TeamMember[]} />
+          <LeadershipShowcase members={(teamData as TeamMember[]).filter((m) => m.confirmed !== false)} />
+        </Section>
+
+        <Section
+          id="projects"
+          label="Engineering projects"
+          intro="See how the club combines embedded hardware and software to solve campus problems."
+          action={{ href: "/projects", label: "View all projects" }}
+          tone="bg-bg"
+          wide
+        >
+          <RuleList items={projects} revealRows />
         </Section>
 
         <Section
@@ -366,7 +353,7 @@ export default function HomePage() {
           action={{ href: "/contact", label: "Contact the club" }}
         >
           <div data-scroll-reveal="contact" className="space-y-2 text-sm leading-relaxed text-muted">
-            <p>Intel IoT Lab, AB-3 Academic Block</p>
+            <p>Intel IoT Lab, E-405, AB-2 Academic Block</p>
             <p>Amrita Vishwa Vidyapeetham, Ettimadai, Coimbatore</p>
             <a href="mailto:inteliotclub@amrita.edu" className="break-words rounded-sm text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
               inteliotclub@amrita.edu

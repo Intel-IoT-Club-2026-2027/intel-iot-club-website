@@ -55,15 +55,6 @@ export default function EventsPage() {
         <header className="bg-[var(--bg-card)] border-b border-[var(--border)]">
           <div className="mx-auto px-6 pt-12 pb-8 max-w-[var(--container-max)]">
             <Breadcrumbs pathname="/events" />
-            <div className="flex items-center gap-2 mb-3">
-              <span className="font-[var(--font-mono)] text-xs text-[var(--accent)]">
-                {String(events.length).padStart(2, "0")} events
-              </span>
-              <span className="font-[var(--font-mono)] text-xs text-[var(--text-secondary)]">
-                / workshops &amp; hackathons
-              </span>
-            </div>
-
             <h1 className="font-[var(--font-heading)] font-extrabold text-[40px] sm:text-[56px] leading-[1.07] tracking-[-0.02em] text-[var(--text-primary)] mb-3">
               Technical events &amp; workshops
             </h1>

@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { Inter } from "next/font/google";
 import { SocialLinks } from "./SocialLinks";
+import { SectionLink } from "./SectionLink";
 import { FooterWordmark } from "./FooterWordmark";
 import "./FooterWordmark.css";
 
@@ -56,12 +57,12 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link
-                  href="/programme"
+                <SectionLink
+                  href="/#programme"
                   className="text-xs text-slate-400 hover:text-[var(--accent)] transition-colors duration-200 underline decoration-transparent hover:decoration-[var(--accent)] decoration-1 underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] rounded-[var(--radius-sm)]"
                 >
                   Programme
-                </Link>
+                </SectionLink>
               </li>
               <li>
                 <Link

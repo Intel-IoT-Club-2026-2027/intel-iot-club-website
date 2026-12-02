@@ -53,9 +53,8 @@
 **Goal:** Add the real Faculty Coordinators and official social/Linktree links found in the PDF (pages 1, 3, and 18) without modifying the 2026–2027 student leadership in `content/team.json`.
 
 ### Tasks
-1. **Add Faculty Coordinators to `src/app/contact/page.tsx`** (in the right-hand `Official Channels` / info sidebar):
+1. **Add Faculty Coordinator to `src/app/contact/page.tsx`** (in the right-hand `Official Channels` / info sidebar):
    - **Dr. Anbazhagan Mahadevan** — CSE, Faculty Coordinator (`m_anbazhagan@cb.amrita.edu`)
-   - **Dr. Anantha Narayanan V** — CSE, IoT Lab Faculty Incharge (`v_ananthanarayanan@cb.amrita.edu`)
 
 2. **Add Official Social & Linktree Links** (from PDF p. 3 / p. 10 / p. 14):
    - **Instagram:** `@inteliotclub` (`https://www.instagram.com/inteliotclub/`)

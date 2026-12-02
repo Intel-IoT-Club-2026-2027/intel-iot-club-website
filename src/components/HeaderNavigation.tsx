@@ -47,9 +47,15 @@ export function HeaderNavigation({ logoLink, navLinks, homepage }: HeaderNavigat
         sessionStorage.removeItem("intel-club:restore-scroll");
         const targetY = Number(savedScroll);
         if (Number.isFinite(targetY) && targetY >= 0) {
-          requestAnimationFrame(() => {
+          let attempts = 0;
+          const restore = () => {
             window.scrollTo({ top: targetY, behavior: "instant" });
-          });
+            attempts += 1;
+            if (Math.abs(window.scrollY - targetY) > 4 && attempts < 12) {
+              requestAnimationFrame(restore);
+            }
+          };
+          requestAnimationFrame(restore);
         }
       }
     } catch {
@@ -62,6 +68,9 @@ export function HeaderNavigation({ logoLink, navLinks, homepage }: HeaderNavigat
       }
       const target = event.target instanceof Element ? event.target.closest("a[href]") : null;
       if (!(target instanceof HTMLAnchorElement)) return;
+      if ((target.target && target.target !== "_self") || target.hasAttribute("download")) {
+        return;
+      }
 
       let dest: URL;
       try {
@@ -71,18 +80,33 @@ export function HeaderNavigation({ logoLink, navLinks, homepage }: HeaderNavigat
       }
       if (dest.origin !== window.location.origin) return;
 
-      // Skip recording in-page anchor jumps on the homepage so Previous returns across routes cleanly,
-      // OR record route-level checkpoints with exact active homepage section + scrollY.
+      // Skip in-page anchor jumps on the current route so Previous returns across routes cleanly,
+      // and record route-level checkpoints with the active homepage section + scrollY.
       const destKey = `${dest.pathname}${dest.hash}`;
       const currentRawKey = `${window.location.pathname}${window.location.hash}`;
-      if (dest.pathname === window.location.pathname && dest.pathname === "/") {
+      if (dest.pathname === window.location.pathname) {
         return;
       }
       if (destKey === currentRawKey) return;
 
+      const getActiveHomeSection = () => {
+        const clickedSection = target.closest<HTMLElement>("[data-home-section]")?.dataset.homeSection;
+        if (clickedSection) return clickedSection;
+        const headerBottom = headerRef.current?.getBoundingClientRect().bottom ?? 70;
+        const sections = [...document.querySelectorAll<HTMLElement>("[data-home-section]")];
+        const current = sections.findLast(
+          (section) => section.getBoundingClientRect().top <= headerBottom + 24,
+        );
+        return (
+          current?.dataset.homeSection ||
+          activeSectionRef.current ||
+          (window.location.hash ? window.location.hash.slice(1) : "home")
+        );
+      };
+
       const checkpointUrl =
         window.location.pathname === "/"
-          ? `/#${window.location.hash ? window.location.hash.slice(1) : activeSectionRef.current || "home"}`
+          ? `/#${getActiveHomeSection()}`
           : currentRawKey;
 
       try {
@@ -110,11 +134,21 @@ export function HeaderNavigation({ logoLink, navLinks, homepage }: HeaderNavigat
       const raw = sessionStorage.getItem("intel-club:checkpoints");
       const parsed = raw ? (JSON.parse(raw) as { url: string; scrollY: number }[]) : [];
       const stack = Array.isArray(parsed) ? parsed : [];
-      const currentKey = `${window.location.pathname}${window.location.hash}`;
+      const currentPath = window.location.pathname;
+      const currentKey = `${currentPath}${window.location.hash}`;
 
       while (stack.length > 0) {
         const last = stack.pop()!;
-        if (last && last.url && last.url !== currentKey) {
+        if (!last || !last.url) continue;
+        let lastPath = "";
+        try {
+          lastPath = new URL(last.url, window.location.origin).pathname;
+        } catch {
+          continue;
+        }
+        const sameRouteAsCurrent =
+          last.url === currentKey || (lastPath !== "/" && lastPath === currentPath);
+        if (!sameRouteAsCurrent) {
           sessionStorage.setItem("intel-club:checkpoints", JSON.stringify(stack));
           if (typeof last.scrollY === "number" && last.scrollY > 0 && !last.url.startsWith("/#")) {
             sessionStorage.setItem("intel-club:restore-scroll", String(last.scrollY));
@@ -148,6 +182,7 @@ export function HeaderNavigation({ logoLink, navLinks, homepage }: HeaderNavigat
       if (homepage) {
         const current = bounds.findLast(section => section.top <= y + headerHeight + 24);
         const nextId = current?.id ?? "home";
+        activeSectionRef.current = nextId;
         if (nextId !== activeId) {
           activeId = nextId;
           setActiveSection(nextId);
@@ -178,7 +213,7 @@ export function HeaderNavigation({ logoLink, navLinks, homepage }: HeaderNavigat
     const fragmentFrame = requestAnimationFrame(() => {
       if (!initialTarget || location.hash !== initialHash) return;
       const { top } = initialTarget.getBoundingClientRect();
-      if ((window.scrollY === 0 && top >= innerHeight) || (top >= -2 && top < headerHeight - 1)) {
+      if (top >= innerHeight || top < headerHeight - 1) {
         initialTarget.scrollIntoView({ behavior: "instant" });
       }
     });

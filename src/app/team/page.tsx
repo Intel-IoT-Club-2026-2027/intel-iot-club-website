@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     "The executive leads and wing heads of Intel IoT Club at Amrita Vishwa Vidyapeetham, Coimbatore.",
 };
 
-const members = teamData as TeamMember[];
+const members = (teamData as TeamMember[]).filter((member) => member.confirmed !== false);
 
 export default function TeamPage() {
   return (
@@ -24,15 +24,6 @@ export default function TeamPage() {
         <header className="bg-[var(--bg-card)] border-b border-[var(--border)]">
           <div className="mx-auto px-6 pt-12 pb-8 max-w-[var(--container-max)]">
             <Breadcrumbs pathname="/team" />
-            <div className="flex items-center gap-2 mb-3">
-              <span className="font-[var(--font-mono)] text-xs text-[var(--accent)]">
-                07 leadership positions
-              </span>
-              <span className="font-[var(--font-mono)] text-xs text-[var(--text-secondary)]">
-                / club direction
-              </span>
-            </div>
-
             <h1 className="font-[var(--font-heading)] font-extrabold text-[40px] sm:text-[56px] leading-[1.07] tracking-[-0.02em] text-[var(--text-primary)] mb-3">
               Team
             </h1>
@@ -65,12 +56,6 @@ export default function TeamPage() {
                 </p>
               </div>
               <div className="flex items-center gap-4 shrink-0">
-                <Link
-                  href="/programme"
-                  className="inline-flex items-center text-xs font-medium text-[var(--accent)] hover:text-[var(--accent-hover)] hover:underline decoration-1 underline-offset-2 transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] rounded-[var(--radius-sm)]"
-                >
-                  Programme roadmap
-                </Link>
                 <Link
                   href="/join"
                   className="inline-flex items-center text-xs font-medium text-white bg-[var(--accent)] hover:bg-[var(--accent-hover)] px-4 py-2 rounded-[var(--radius-sm)] transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
