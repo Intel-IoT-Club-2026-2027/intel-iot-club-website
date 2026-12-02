@@ -132,7 +132,7 @@ export function WingCard({ wing, index }: WingCardProps) {
           {/* Dynamic Interactive Banner Slot */}
           {wing.image ? (
             <InteractiveImageFrame
-              className="w-full aspect-video bg-[var(--bg-dark)] rounded-tl-[28px] rounded-tr-[16px] rounded-br-[28px] rounded-bl-[16px] hover:rounded-[22px]"
+              className="w-full aspect-[4/3] sm:aspect-video bg-[var(--bg-dark)] rounded-tl-[28px] rounded-tr-[16px] rounded-br-[28px] rounded-bl-[16px] hover:rounded-[22px]"
               maxTilt={3.5}
               maxPan={8}
               hoverScale={1.06}
@@ -190,7 +190,7 @@ export function WingCard({ wing, index }: WingCardProps) {
               />
             </InteractiveImageFrame>
           ) : (
-            <div className="relative w-full aspect-video rounded-tl-[28px] rounded-tr-[16px] rounded-br-[28px] rounded-bl-[16px] overflow-hidden border border-[var(--border)] shadow-[var(--shadow-card)] flex flex-col items-center justify-center gap-2 bg-[linear-gradient(135deg,#F1F5F9,#E2E8F0)]">
+            <div className="relative w-full aspect-[4/3] sm:aspect-video rounded-tl-[28px] rounded-tr-[16px] rounded-br-[28px] rounded-bl-[16px] overflow-hidden border border-[var(--border)] shadow-[var(--shadow-card)] flex flex-col items-center justify-center gap-2 bg-[linear-gradient(135deg,#F1F5F9,#E2E8F0)]">
               <Camera size={28} className="text-[var(--text-muted)]" aria-hidden="true" />
               <span className="text-xs font-[var(--font-mono)] text-[var(--text-secondary)]">
                 Visual banner slot
