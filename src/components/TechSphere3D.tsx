@@ -38,6 +38,90 @@ interface Point3D {
   tag: TechTag;
 }
 
+interface PillLayout {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  z: number;
+  tag: TechTag;
+}
+
+/**
+ * Resolve 2D bounding-box collisions between projected pills so labels never
+ * overlap on desktop or mobile viewports while staying inside the canvas.
+ */
+function resolvePillCollisions(
+  xs: number[],
+  ys: number[],
+  widths: number[],
+  heights: number[],
+  targetXs: number[],
+  targetYs: number[],
+  canvasWidth: number,
+  canvasHeight: number,
+  gapX: number,
+  gapY: number,
+  marginX: number,
+  marginY: number,
+  iterations: number,
+  springStrength: number
+) {
+  const n = xs.length;
+  const clampPoint = (idx: number) => {
+    const minX = widths[idx] / 2 + marginX;
+    const maxX = Math.max(minX, canvasWidth - widths[idx] / 2 - marginX);
+    const minY = heights[idx] / 2 + marginY;
+    const maxY = Math.max(minY, canvasHeight - heights[idx] / 2 - marginY);
+    if (xs[idx] < minX) xs[idx] = minX;
+    else if (xs[idx] > maxX) xs[idx] = maxX;
+    if (ys[idx] < minY) ys[idx] = minY;
+    else if (ys[idx] > maxY) ys[idx] = maxY;
+  };
+
+  for (let iter = 0; iter < iterations; iter++) {
+    if (springStrength > 0) {
+      for (let i = 0; i < n; i++) {
+        xs[i] += (targetXs[i] - xs[i]) * springStrength;
+        ys[i] += (targetYs[i] - ys[i]) * springStrength;
+      }
+    }
+
+    for (let i = 0; i < n; i++) {
+      for (let j = i + 1; j < n; j++) {
+        const minSepX = (widths[i] + widths[j]) / 2 + gapX;
+        const minSepY = (heights[i] + heights[j]) / 2 + gapY;
+
+        const dx = xs[j] - xs[i];
+        const dy = ys[j] - ys[i];
+        const ox = minSepX - Math.abs(dx);
+        const oy = minSepY - Math.abs(dy);
+
+        if (ox > 0 && oy > 0) {
+          // Prefer vertical separation for wide horizontal pills to minimize drift
+          if (oy / minSepY <= ox / minSepX) {
+            const sign = dy === 0 ? (i % 2 === 0 ? 1 : -1) : Math.sign(dy);
+            const push = (oy * 0.52) * sign;
+            ys[i] -= push;
+            ys[j] += push;
+          } else {
+            const sign = dx === 0 ? (i % 2 === 0 ? 1 : -1) : Math.sign(dx);
+            const push = (ox * 0.52) * sign;
+            xs[i] -= push;
+            xs[j] += push;
+          }
+          clampPoint(i);
+          clampPoint(j);
+        }
+      }
+    }
+
+    for (let i = 0; i < n; i++) {
+      clampPoint(i);
+    }
+  }
+}
+
 export function TechSphere3D({ tags = DEFAULT_TAGS }: { tags?: TechTag[] }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -83,8 +167,11 @@ export function TechSphere3D({ tags = DEFAULT_TAGS }: { tags?: TechTag[] }) {
 
     // Clone points for live rotation
     const points = initialPoints.map((p) => ({ ...p }));
-
-    let sphereRadius = Math.min(width, height) * 0.38;
+    const n = points.length;
+    const smoothXs = new Array<number>(n).fill(width / 2);
+    const smoothYs = new Array<number>(n).fill(height / 2);
+    let hasInitializedLayout = false;
+    let latestLayouts: PillLayout[] = [];
 
     // Mouse velocity & rotational physics
     let mouseX = 0;
@@ -94,16 +181,17 @@ export function TechSphere3D({ tags = DEFAULT_TAGS }: { tags?: TechTag[] }) {
     let speedX = 0.0012;
     let speedY = 0.0018;
     let isHovered = false;
+    let tappedTagId: string | null = null;
 
     const handleResize = () => {
       if (!container || !canvas) return;
       width = container.clientWidth || 500;
       height = container.clientHeight || 460;
-      canvas.width = width * dpr;
-      canvas.height = height * dpr;
+      const currentDpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * currentDpr);
+      canvas.height = Math.round(height * currentDpr);
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
-      sphereRadius = Math.min(width, height) * 0.38;
     };
 
     window.addEventListener("resize", handleResize);
@@ -113,6 +201,9 @@ export function TechSphere3D({ tags = DEFAULT_TAGS }: { tags?: TechTag[] }) {
     resizeObserver.observe(container);
 
     const onPointerMove = (e: PointerEvent) => {
+      // Never call preventDefault() so vertical mobile touch swipes scroll freely
+      if (e.pointerType === "touch") return;
+
       const rect = canvas.getBoundingClientRect();
       const x = e.clientX - rect.left - width / 2;
       const y = e.clientY - rect.top - height / 2;
@@ -125,21 +216,61 @@ export function TechSphere3D({ tags = DEFAULT_TAGS }: { tags?: TechTag[] }) {
       targetSpeedX = -(y / height) * 0.0085;
     };
 
+    const onPointerDown = (e: PointerEvent) => {
+      const rect = canvas.getBoundingClientRect();
+      const px = e.clientX - rect.left;
+      const py = e.clientY - rect.top;
+
+      // Hit-test front-to-back against resolved pill positions for mobile tap & click
+      let tapped: TechTag | null = null;
+      for (let i = latestLayouts.length - 1; i >= 0; i--) {
+        const pill = latestLayouts[i];
+        if (
+          Math.abs(px - pill.x) <= pill.width / 2 + 4 &&
+          Math.abs(py - pill.y) <= pill.height / 2 + 4
+        ) {
+          tapped = pill.tag;
+          break;
+        }
+      }
+
+      if (e.pointerType === "touch") {
+        tappedTagId = tapped ? tapped.id : null;
+        setActiveTag(tapped);
+        // Gentle horizontal nudge on tap without locking vertical scroll
+        const offsetX = px - width / 2;
+        targetSpeedY = Math.max(-0.006, Math.min(0.006, (offsetX / width) * 0.008));
+      } else if (tapped) {
+        setActiveTag(tapped);
+      }
+    };
+
     const onPointerLeave = () => {
       isHovered = false;
       targetSpeedX = 0.0008;
       targetSpeedY = 0.0014;
-      setActiveTag(null);
+      if (!tappedTagId) {
+        setActiveTag(null);
+      }
     };
 
-    canvas.addEventListener("pointermove", onPointerMove);
+    const onPointerCancel = () => {
+      isHovered = false;
+      targetSpeedX = 0.0008;
+      targetSpeedY = 0.0014;
+    };
+
+    canvas.addEventListener("pointermove", onPointerMove, { passive: true });
+    canvas.addEventListener("pointerdown", onPointerDown, { passive: true });
     canvas.addEventListener("pointerleave", onPointerLeave);
+    canvas.addEventListener("pointercancel", onPointerCancel);
 
     // Main render loop
     const render = () => {
+      const currentDpr = Math.min(window.devicePixelRatio || 1, 2);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.save();
-      ctx.scale(dpr, dpr);
+      ctx.scale(currentDpr, currentDpr);
 
       // Buttery smooth inertial easing
       if (!shouldReduceMotion) {
@@ -156,7 +287,7 @@ export function TechSphere3D({ tags = DEFAULT_TAGS }: { tags?: TechTag[] }) {
       const cosY = Math.cos(speedY);
       const sinY = Math.sin(speedY);
 
-      for (let i = 0; i < points.length; i++) {
+      for (let i = 0; i < n; i++) {
         const p = points[i];
 
         // Rotate Y (horizontal movement)
@@ -172,41 +303,147 @@ export function TechSphere3D({ tags = DEFAULT_TAGS }: { tags?: TechTag[] }) {
         p.z = z2;
       }
 
-      // Sort points from back to front (painter's algorithm)
-      const sorted = [...points].sort((a, b) => a.z - b.z);
-
       const centerX = width / 2;
       const centerY = height / 2;
+      const isCompact = width < 520;
+      const radiusX = isCompact ? Math.max(76, width * 0.34) : Math.min(width, height) * 0.38;
+      const radiusY = isCompact ? height * 0.4 : Math.min(width, height) * 0.38;
+
+      const fontSize = isCompact ? 11 : 12;
+      const pillHeight = isCompact ? 24 : 26;
+      const pillPad = isCompact ? 18 : 24;
+      const gapX = isCompact ? 8 : 12;
+      const gapY = isCompact ? 8 : 10;
+      const marginX = isCompact ? 10 : 14;
+      const marginY = isCompact ? 14 : 16;
+
+      // Measure pills & compute raw 3D projections in stable point-index order
+      const targetXs = new Array<number>(n);
+      const targetYs = new Array<number>(n);
+      const workXs = new Array<number>(n);
+      const workYs = new Array<number>(n);
+      const pillWidths = new Array<number>(n);
+      const pillHeights = new Array<number>(n).fill(pillHeight);
+
+      for (let i = 0; i < n; i++) {
+        const p = points[i];
+        ctx.font = `${p.tag.highlight ? "600" : "500"} ${fontSize}px 'Inter', -apple-system, BlinkMacSystemFont, sans-serif`;
+        const textWidth = ctx.measureText(p.tag.name).width;
+        const pw = textWidth + pillPad;
+        pillWidths[i] = pw;
+
+        const rawX = centerX + p.x * radiusX;
+        const rawY = centerY + p.y * radiusY;
+        targetXs[i] = rawX;
+        targetYs[i] = rawY;
+        workXs[i] = rawX;
+        workYs[i] = rawY;
+      }
+
+      // 1) Resolve target positions with gentle spring-back + repulsion
+      resolvePillCollisions(
+        workXs,
+        workYs,
+        pillWidths,
+        pillHeights,
+        targetXs,
+        targetYs,
+        width,
+        height,
+        gapX,
+        gapY,
+        marginX,
+        marginY,
+        14,
+        0.12
+      );
+      // 2) Guarantee zero residual overlap
+      resolvePillCollisions(
+        workXs,
+        workYs,
+        pillWidths,
+        pillHeights,
+        targetXs,
+        targetYs,
+        width,
+        height,
+        gapX,
+        gapY,
+        marginX,
+        marginY,
+        8,
+        0
+      );
+
+      if (!hasInitializedLayout || shouldReduceMotion) {
+        for (let i = 0; i < n; i++) {
+          smoothXs[i] = workXs[i];
+          smoothYs[i] = workYs[i];
+        }
+        hasInitializedLayout = true;
+      } else {
+        for (let i = 0; i < n; i++) {
+          smoothXs[i] += (workXs[i] - smoothXs[i]) * 0.32;
+          smoothYs[i] += (workYs[i] - smoothYs[i]) * 0.32;
+        }
+        // Keep interpolated frame strictly non-overlapping as pills glide
+        resolvePillCollisions(
+          smoothXs,
+          smoothYs,
+          pillWidths,
+          pillHeights,
+          workXs,
+          workYs,
+          width,
+          height,
+          gapX,
+          gapY,
+          marginX,
+          marginY,
+          6,
+          0
+        );
+      }
+
+      // Sort indices back-to-front (painter's algorithm)
+      const sortedIndices = Array.from({ length: n }, (_, idx) => idx).sort(
+        (a, b) => points[a].z - points[b].z
+      );
 
       let hoveredTagFound: TechTag | null = null;
+      const frameLayouts: PillLayout[] = [];
 
-      for (let i = 0; i < sorted.length; i++) {
-        const p = sorted[i];
+      for (let k = 0; k < sortedIndices.length; k++) {
+        const idx = sortedIndices[k];
+        const p = points[idx];
+        const screenX = smoothXs[idx];
+        const screenY = smoothYs[idx];
+        const pillWidth = pillWidths[idx];
 
-        // Smooth 3D projection without distracting size expansion/shrinking
-        // Elements maintain consistent typography and pill size
-        const screenX = centerX + p.x * sphereRadius;
-        const screenY = centerY + p.y * sphereRadius;
+        frameLayouts.push({
+          x: screenX,
+          y: screenY,
+          width: pillWidth,
+          height: pillHeight,
+          z: p.z,
+          tag: p.tag,
+        });
 
         // Depth from 0 (deepest back, z = -1) to 1 (frontmost, z = +1)
         const depth = (p.z + 1) / 2;
         // Smooth opacity falloff creates authentic 3D depth
         const alpha = Math.max(0.24, Math.min(1.0, 0.28 + depth * 0.72));
 
-        // Uniform readable typography - no jarring size jumping
-        const fontSize = 12;
         const text = p.tag.name;
         ctx.font = `${p.tag.highlight ? "600" : "500"} ${fontSize}px 'Inter', -apple-system, BlinkMacSystemFont, sans-serif`;
-        const textMetrics = ctx.measureText(text);
-        const textWidth = textMetrics.width;
-        const pillWidth = textWidth + 24;
-        const pillHeight = 26;
 
         const isMouseOver =
           isHovered &&
           Math.abs(mouseX + width / 2 - screenX) < pillWidth / 2 &&
           Math.abs(mouseY + height / 2 - screenY) < pillHeight / 2 &&
           p.z > -0.15; // Only front/mid facing pills can be hovered
+
+        const isActive = isMouseOver || tappedTagId === p.tag.id;
 
         if (isMouseOver) {
           hoveredTagFound = p.tag;
@@ -221,11 +458,11 @@ export function TechSphere3D({ tags = DEFAULT_TAGS }: { tags?: TechTag[] }) {
         const top = -pillHeight / 2;
 
         // Elegant subtle shadow for foreground pills
-        if (depth > 0.45) {
-          ctx.shadowColor = isMouseOver
+        if (depth > 0.45 || isActive) {
+          ctx.shadowColor = isActive
             ? "rgba(14, 116, 144, 0.3)"
             : "rgba(15, 23, 42, 0.06)";
-          ctx.shadowBlur = isMouseOver ? 14 : 6;
+          ctx.shadowBlur = isActive ? 14 : 6;
           ctx.shadowOffsetY = 2;
         }
 
@@ -233,7 +470,7 @@ export function TechSphere3D({ tags = DEFAULT_TAGS }: { tags?: TechTag[] }) {
         ctx.beginPath();
         ctx.roundRect(left, top, pillWidth, pillHeight, pillRadius);
 
-        if (isMouseOver) {
+        if (isActive) {
           ctx.fillStyle = "#FFFFFF";
           ctx.fill();
           ctx.shadowColor = "transparent";
@@ -252,9 +489,11 @@ export function TechSphere3D({ tags = DEFAULT_TAGS }: { tags?: TechTag[] }) {
         }
 
         // Pill dot indicator
+        const dotOffset = isCompact ? 9 : 11;
+        const textOffset = isCompact ? 15 : 18;
         ctx.beginPath();
-        ctx.arc(left + 11, 0, 2.5, 0, Math.PI * 2);
-        ctx.fillStyle = isMouseOver
+        ctx.arc(left + dotOffset, 0, isCompact ? 2.2 : 2.5, 0, Math.PI * 2);
+        ctx.fillStyle = isActive
           ? "#0E7490"
           : p.tag.highlight
           ? `rgba(14, 116, 144, ${alpha})`
@@ -264,19 +503,23 @@ export function TechSphere3D({ tags = DEFAULT_TAGS }: { tags?: TechTag[] }) {
         // Pill text
         ctx.textAlign = "left";
         ctx.textBaseline = "middle";
-        ctx.fillStyle = isMouseOver
+        ctx.fillStyle = isActive
           ? "#0E7490"
           : p.tag.highlight
           ? `rgba(14, 116, 144, ${Math.max(0.85, alpha)})`
           : `rgba(30, 41, 59, ${alpha})`;
-        ctx.fillText(text, left + 18, 1);
+        ctx.fillText(text, left + textOffset, 1);
 
         ctx.restore();
       }
 
+      latestLayouts = frameLayouts;
       ctx.restore();
 
-      setActiveTag((prev) => (prev?.id === hoveredTagFound?.id ? prev : hoveredTagFound));
+      if (isHovered) {
+        tappedTagId = null;
+        setActiveTag((prev) => (prev?.id === hoveredTagFound?.id ? prev : hoveredTagFound));
+      }
       canvas.style.cursor = hoveredTagFound ? "pointer" : isHovered ? "grabbing" : "grab";
 
       animationFrameId = requestAnimationFrame(render);
@@ -289,16 +532,19 @@ export function TechSphere3D({ tags = DEFAULT_TAGS }: { tags?: TechTag[] }) {
       window.removeEventListener("resize", handleResize);
       resizeObserver.disconnect();
       canvas.removeEventListener("pointermove", onPointerMove);
+      canvas.removeEventListener("pointerdown", onPointerDown);
       canvas.removeEventListener("pointerleave", onPointerLeave);
+      canvas.removeEventListener("pointercancel", onPointerCancel);
     };
   }, [initialPoints, shouldReduceMotion]);
 
   return (
     <div
       ref={containerRef}
-      className="relative w-full h-[460px] flex items-center justify-center select-none overflow-hidden rounded-[var(--radius-lg)] border border-white/45 shadow-[0_14px_34px_-22px_rgba(15,23,42,0.18)] backdrop-blur-[2px]"
+      className="relative w-full h-[460px] flex items-center justify-center select-none touch-pan-y overflow-hidden rounded-[var(--radius-lg)] border border-white/45 shadow-[0_14px_34px_-22px_rgba(15,23,42,0.18)] backdrop-blur-[2px]"
       style={{
         background: "color-mix(in srgb, var(--bg-page) 12%, transparent)",
+        touchAction: "pan-y",
       }}
     >
       {/* Ultra-light ambient glow keeping the photo sharp behind the sphere */}
@@ -333,7 +579,8 @@ export function TechSphere3D({ tags = DEFAULT_TAGS }: { tags?: TechTag[] }) {
       <canvas
         ref={canvasRef}
         aria-label="Interactive 3D Sphere of club technology domains and engineering stacks"
-        className="relative z-0 touch-none block"
+        className="relative z-0 touch-pan-y block"
+        style={{ touchAction: "pan-y" }}
       />
 
       {/* Screen-reader accessible semantic list */}

@@ -197,7 +197,7 @@ export default function HomePage() {
               </div>
 
               {/* Right Column: 3D Tech Sphere */}
-              <div className="flex-1 w-full min-w-0" data-scroll-reveal="sphere">
+              <div className="flex-1 w-full min-w-0 touch-pan-y" data-scroll-reveal="sphere">
                 <TechSphere3D />
               </div>
             </div>

@@ -84,6 +84,7 @@ export function KineticPlexusBackground() {
     window.addEventListener("resize", handleResize);
 
     const handlePointerMove = (e: PointerEvent) => {
+      if (e.pointerType === "touch") return;
       mouse.targetX = e.clientX;
       mouse.targetY = e.clientY;
       mouse.isActive = true;
@@ -96,7 +97,7 @@ export function KineticPlexusBackground() {
     };
 
     const handlePointerDown = (e: PointerEvent) => {
-      // Mild shockwave ripple on click
+      // Mild shockwave ripple on click/tap without blocking touch scroll
       pulseWaves.push({
         x: e.clientX,
         y: e.clientY,
@@ -120,7 +121,7 @@ export function KineticPlexusBackground() {
 
     window.addEventListener("pointermove", handlePointerMove, { passive: true });
     window.addEventListener("pointerleave", handlePointerLeave);
-    window.addEventListener("pointerdown", handlePointerDown);
+    window.addEventListener("pointerdown", handlePointerDown, { passive: true });
 
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -254,7 +255,8 @@ export function KineticPlexusBackground() {
   return (
     <div
       aria-hidden="true"
-      className="fixed inset-0 pointer-events-none z-10 overflow-hidden select-none"
+      className="fixed inset-0 pointer-events-none touch-pan-y z-10 overflow-hidden select-none"
+      style={{ touchAction: "pan-y" }}
     >
       {/* Subtle blueprint dot grid */}
       <div
@@ -267,7 +269,11 @@ export function KineticPlexusBackground() {
         }}
       />
       {/* Interactive Plexus Canvas */}
-      <canvas ref={canvasRef} className="block w-full h-full" />
+      <canvas
+        ref={canvasRef}
+        className="block w-full h-full touch-pan-y"
+        style={{ touchAction: "pan-y" }}
+      />
     </div>
   );
 }
