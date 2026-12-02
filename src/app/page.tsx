@@ -156,7 +156,7 @@ export default function HomePage() {
               fill
               sizes="100vw"
               unoptimized
-              className="object-cover object-[center_64%] opacity-[0.86] saturate-[0.96]"
+              className="object-cover object-[65%_64%] sm:object-[center_64%] opacity-[0.86] saturate-[0.96]"
             />
             {/* Soft top & bottom border feather into --bg-page */}
             <div
@@ -273,7 +273,7 @@ export default function HomePage() {
               fill
               sizes="100vw"
               unoptimized
-              className="object-cover object-[center_58%] opacity-[0.9] saturate-[0.98]"
+              className="object-cover object-[25%_50%] sm:object-[center_58%] opacity-[0.9] saturate-[0.98]"
             />
             {/* Gentle top & bottom edge feather so the full photo reads clearly across the section */}
             <div
