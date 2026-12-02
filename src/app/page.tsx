@@ -117,8 +117,8 @@ export default function HomePage() {
           className="home-hero"
         >
           <HeroEntrance
-            enabled={process.env.NODE_ENV === "development" || process.env.HERO_STARTUP_MOTION_APPROVED === "true"}
-            interactive={process.env.NODE_ENV === "development" || process.env.SILICON_PROCESSOR_MOTION_APPROVED === "true"}
+            enabled
+            interactive
             heading={
               <h1 id="home-heading" className={`home-hero__title ${archivoBlack.className}`}>
                 <span>Building</span>{" "}
