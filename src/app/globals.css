@@ -367,15 +367,3 @@ p {
   }
 }
 
-/* --- Custom Kinetic Cursor (Hide Native Pointer When Custom Cursor Active) --- */
-html.kinetic-cursor-active,
-html.kinetic-cursor-active *,
-html.kinetic-cursor-active *::before,
-html.kinetic-cursor-active *::after {
-  cursor: none !important;
-}
-
-html.kinetic-cursor-active dialog::backdrop {
-  cursor: none !important;
-}
-

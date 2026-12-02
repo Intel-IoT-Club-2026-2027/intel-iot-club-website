@@ -2,6 +2,7 @@
 
 import React, { useState, useRef } from "react";
 import { Button } from "@/src/components/Button";
+import { CopyButton } from "@/src/components/CopyButton";
 
 interface FormData {
   name: string;
@@ -30,6 +31,26 @@ interface ContactFormProps {
   className?: string;
 }
 
+interface SubmissionResult {
+  delivered: boolean;
+  mode: "email" | "webhook" | "mailto";
+  recipient: string;
+  mailtoUrl: string;
+  formattedMessage: string;
+  data: FormData;
+}
+
+interface ContactApiResponse {
+  ok?: boolean;
+  delivered?: boolean;
+  mode?: "email" | "webhook" | "mailto";
+  recipient?: string;
+  mailtoUrl?: string;
+  formattedMessage?: string;
+  error?: string;
+  fieldErrors?: FormErrors;
+}
+
 export function ContactForm({ className = "" }: ContactFormProps) {
   const [formData, setFormData] = useState<FormData>({
     name: "",
@@ -39,9 +60,9 @@ export function ContactForm({ className = "" }: ContactFormProps) {
   });
 
   const [errors, setErrors] = useState<FormErrors>({});
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSubmitted, setIsSubmitted] = useState(false);
-  const [submittedData, setSubmittedData] = useState<FormData | null>(null);
+  const [submissionResult, setSubmissionResult] = useState<SubmissionResult | null>(null);
 
   const nameInputRef = useRef<HTMLInputElement>(null);
   const emailInputRef = useRef<HTMLInputElement>(null);
@@ -87,6 +108,8 @@ export function ContactForm({ className = "" }: ContactFormProps) {
       [name]: value,
     }));
 
+    if (submitError) setSubmitError(null);
+
     if (errors[name as keyof FormErrors]) {
       setErrors((prev) => {
         const next = { ...prev };
@@ -96,8 +119,19 @@ export function ContactForm({ className = "" }: ContactFormProps) {
     }
   }
 
+  function openMailDraft(mailtoUrl: string) {
+    if (typeof document === "undefined") return;
+    const anchor = document.createElement("a");
+    anchor.href = mailtoUrl;
+    anchor.style.display = "none";
+    document.body.appendChild(anchor);
+    anchor.click();
+    document.body.removeChild(anchor);
+  }
+
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    setSubmitError(null);
 
     const validationErrors = validate(formData);
     if (Object.keys(validationErrors).length > 0) {
@@ -119,28 +153,68 @@ export function ContactForm({ className = "" }: ContactFormProps) {
     setErrors({});
 
     try {
-      // Simulate client-side transmission delay
-      await new Promise((resolve) => setTimeout(resolve, 600));
-      setSubmittedData({ ...formData });
-      setIsSubmitted(true);
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+      const payload = (await response.json()) as ContactApiResponse;
+
+      if (!response.ok || !payload.ok) {
+        if (payload.fieldErrors) {
+          setErrors(payload.fieldErrors);
+        }
+        setSubmitError(payload.error || "Unable to process your message. Please try again.");
+        return;
+      }
+
+      const recipient = payload.recipient || "inteliotclub@amrita.edu";
+      const subject = `[Intel IoT Club] ${formData.topic.trim()} — ${formData.name.trim()}`;
+      const formattedMessage =
+        payload.formattedMessage ||
+        `Name: ${formData.name.trim()}\nEmail: ${formData.email.trim()}\nTopic: ${formData.topic.trim()}\n\nMessage:\n${formData.message.trim()}`;
+      const mailtoUrl =
+        payload.mailtoUrl ||
+        `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(formattedMessage)}`;
+
+      const nextResult: SubmissionResult = {
+        delivered: Boolean(payload.delivered),
+        mode: payload.mode || "mailto",
+        recipient,
+        mailtoUrl,
+        formattedMessage,
+        data: { ...formData },
+      };
+
+      setSubmissionResult(nextResult);
+      if (!nextResult.delivered) {
+        openMailDraft(mailtoUrl);
+      }
+
       setFormData({
         name: "",
         email: "",
         topic: "General",
         message: "",
       });
+    } catch {
+      setSubmitError(
+        "Unable to reach the server. Please check your connection or email inteliotclub@amrita.edu directly.",
+      );
     } finally {
       setIsSubmitting(false);
     }
   }
 
   function handleReset() {
-    setIsSubmitted(false);
-    setSubmittedData(null);
+    setSubmissionResult(null);
+    setSubmitError(null);
     setErrors({});
   }
 
-  if (isSubmitted && submittedData) {
+  if (submissionResult) {
+    const { delivered, recipient, mailtoUrl, formattedMessage, data } = submissionResult;
+
     return (
       <div
         role="status"
@@ -148,15 +222,50 @@ export function ContactForm({ className = "" }: ContactFormProps) {
         className={`border border-[var(--border)] bg-[var(--bg-card)] rounded-[var(--radius-md)] p-6 sm:p-8 space-y-4 shadow-[var(--shadow-card)] ${className}`}
       >
         <h2 className="text-lg font-semibold text-[var(--text-primary)] font-[var(--font-heading)]">
-          Message sent successfully
+          {delivered ? "Message sent successfully" : "Email draft ready to send"}
         </h2>
-        <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
-          Thank you, <span className="text-[var(--text-primary)] font-semibold">{submittedData.name}</span>.
-          Your inquiry regarding <span className="text-[var(--text-primary)] font-semibold">{submittedData.topic}</span> has
-          been received. A club lead will follow up at{" "}
-          <span className="text-[var(--text-primary)] font-semibold">{submittedData.email}</span>.
-        </p>
-        <div className="pt-2">
+        {delivered ? (
+          <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+            Thank you, <span className="text-[var(--text-primary)] font-semibold">{data.name}</span>.
+            Your inquiry regarding <span className="text-[var(--text-primary)] font-semibold">{data.topic}</span> has
+            been delivered to <span className="text-[var(--text-primary)] font-semibold">{recipient}</span>. A club
+            lead will follow up at{" "}
+            <span className="text-[var(--text-primary)] font-semibold">{data.email}</span>.
+          </p>
+        ) : (
+          <div className="space-y-3">
+            <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+              Your message to <span className="text-[var(--text-primary)] font-semibold">{recipient}</span> has been
+              formatted for your email app. If your mail app did not open automatically, click{" "}
+              <strong className="text-[var(--text-primary)]">Open in email app</strong> or copy the message below.
+            </p>
+            <div className="rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--bg-page)] p-3.5 text-xs text-[var(--text-secondary)] space-y-1 font-[var(--font-mono)]">
+              <p>
+                <span className="text-[var(--text-primary)] font-semibold">To:</span> {recipient}
+              </p>
+              <p>
+                <span className="text-[var(--text-primary)] font-semibold">Topic:</span> {data.topic}
+              </p>
+              <p>
+                <span className="text-[var(--text-primary)] font-semibold">From:</span> {data.name} ({data.email})
+              </p>
+              <p className="whitespace-pre-wrap pt-1 text-[var(--text-primary)] font-sans">{data.message}</p>
+            </div>
+          </div>
+        )}
+        <div className="flex flex-wrap items-center gap-3 pt-2">
+          {!delivered && (
+            <>
+              <a
+                href={mailtoUrl}
+                className="inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold leading-none rounded-[var(--radius-control)] bg-[var(--accent)] text-white border border-[var(--accent)] hover:bg-[var(--accent-hover)] hover:border-[var(--accent-hover)] transition-all duration-200 no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+              >
+                Open in email app
+              </a>
+              <CopyButton textToCopy={formattedMessage} label="Copy message" className="py-2 px-3" />
+              <CopyButton textToCopy={recipient} label="Copy club email" className="py-2 px-3" />
+            </>
+          )}
           <Button type="button" variant="ghost" onClick={handleReset}>
             Send another message
           </Button>
@@ -172,6 +281,14 @@ export function ContactForm({ className = "" }: ContactFormProps) {
       className={`space-y-6 ${className}`}
       aria-label="Contact form"
     >
+      {submitError && (
+        <div
+          role="alert"
+          className="rounded-[var(--radius-sm)] border border-red-300 bg-red-50 px-4 py-3 text-xs font-medium text-red-700"
+        >
+          {submitError}
+        </div>
+      )}
       {/* Full Name */}
       <div>
         <label
