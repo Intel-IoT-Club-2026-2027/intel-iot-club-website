@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback } from "react";
+import Image from "next/image";
 import { useUsdInrRate } from "@/src/hooks/useUsdInrRate";
 
 /* ── Types ─────────────────────────────────────────────────────────── */
@@ -225,6 +226,19 @@ export function ProjectDetailDrawer({
 
         {/* Content */}
         <div className="px-6 py-6 space-y-8">
+          {/* Hardware / Project preview (if available) */}
+          {project.image && (
+            <div className="relative w-full aspect-[4/3] overflow-hidden rounded-[var(--radius-md)] border border-[var(--border)] bg-[var(--bg-page)]">
+              <Image
+                src={project.image}
+                alt={project.title}
+                fill
+                sizes="(max-width: 640px) 100vw, 528px"
+                className="object-contain object-center p-2"
+              />
+            </div>
+          )}
+
           {/* Overview */}
           <DrawerSection title="Overview">
             <p className="text-sm text-muted leading-relaxed">

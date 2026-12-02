@@ -210,7 +210,7 @@ export default function EventGallery({
         {isOpen && current && (
           <>
             {/* Interactive 3D Layered Photo Stack Stage */}
-            <div className="relative h-[min(52dvh,31rem)] w-full flex items-center justify-center overflow-hidden select-none py-2">
+            <div className="relative mx-auto w-full max-w-4xl aspect-[4/3] sm:aspect-[16/10] flex items-center justify-center overflow-hidden select-none">
               {images.map((image, index) => {
                 const offset = getStackOffset(index, currentIndex, images.length);
                 const absOffset = Math.abs(offset);
@@ -239,7 +239,7 @@ export default function EventGallery({
                     onPointerUp={isFront ? handleCardPointerEnd : undefined}
                     onPointerCancel={isFront ? handleCardPointerEnd : undefined}
                     className={[
-                      "absolute w-[84%] sm:w-[74%] md:w-[68%] h-[92%] overflow-hidden",
+                      "absolute w-[84%] sm:w-[76%] md:w-[70%] aspect-[4/3] sm:aspect-[16/10] overflow-hidden bg-slate-900",
                       "rounded-tl-[28px] rounded-tr-[14px] rounded-br-[28px] rounded-bl-[14px]",
                       "border shadow-[0_24px_48px_-12px_rgba(0,0,0,0.75)]",
                       isFront
@@ -262,8 +262,8 @@ export default function EventGallery({
                       alt=""
                       fill
                       aria-hidden="true"
-                      sizes="300px"
-                      className="object-cover scale-115 blur-2xl opacity-45 brightness-75 pointer-events-none"
+                      sizes="(max-width: 640px) 84vw, (max-width: 1024px) 76vw, 680px"
+                      className="object-cover object-center scale-115 blur-2xl opacity-45 brightness-75 pointer-events-none"
                     />
 
                     {/* Crisp dark glass sheen */}
@@ -277,10 +277,10 @@ export default function EventGallery({
                       src={image.src}
                       alt={isFront ? image.alt : ""}
                       fill
-                      sizes="(min-width: 1048px) 720px, 85vw"
+                      sizes="(max-width: 640px) 84vw, (max-width: 1024px) 76vw, 720px"
                       priority={isFront}
                       draggable={false}
-                      className="object-contain p-1.5 sm:p-2 pointer-events-none drop-shadow-[0_12px_24px_rgba(0,0,0,0.5)]"
+                      className="object-contain object-center p-1.5 sm:p-2 pointer-events-none drop-shadow-[0_12px_24px_rgba(0,0,0,0.5)]"
                       onError={() => removeFailedImage(image.src)}
                     />
                   </div>
@@ -340,7 +340,7 @@ export default function EventGallery({
                       aria-pressed={active}
                       onClick={() => setSelectedSrc(image.src)}
                       className={[
-                        "group relative size-12 sm:h-14 sm:w-20 cursor-pointer overflow-hidden",
+                        "group relative w-14 sm:w-20 aspect-[4/3] bg-slate-900 cursor-pointer overflow-hidden",
                         "rounded-tl-[12px] rounded-tr-[6px] rounded-br-[12px] rounded-bl-[6px] hover:rounded-lg",
                         "border-2 transition-all duration-300 motion-reduce:transition-none motion-reduce:transform-none",
                         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400",
@@ -353,9 +353,9 @@ export default function EventGallery({
                         src={image.src}
                         alt=""
                         fill
-                        sizes="(min-width: 640px) 80px, 48px"
+                        sizes="(max-width: 640px) 56px, 80px"
                         loading="lazy"
-                        className="object-cover transition-transform duration-300 ease-out group-hover:scale-110 motion-reduce:transform-none"
+                        className="object-contain object-center p-0.5 transition-transform duration-300 ease-out group-hover:scale-105 motion-reduce:transform-none"
                         onError={() => removeFailedImage(image.src)}
                       />
                     </button>

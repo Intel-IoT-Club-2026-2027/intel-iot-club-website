@@ -191,8 +191,8 @@ export function WingsDeck({ wings }: WingsDeckProps) {
                           src={wing.image}
                           alt=""
                           fill
-                          sizes="(min-width: 768px) 60vw, 100vw"
-                          className="object-cover blur-[2px] scale-110"
+                          sizes="(max-width: 767px) 100vw, 60vw"
+                          className="object-cover object-center blur-[2px] scale-110"
                         />
                       </div>
                     )}
@@ -280,7 +280,7 @@ export function WingsDeck({ wings }: WingsDeckProps) {
                     {wing.image && (
                       <div className="relative z-10 flex items-center justify-center px-4 pb-4 md:py-6 md:pl-0 md:pr-7">
                         <div
-                          className="relative h-28 w-full sm:h-36 md:h-full overflow-hidden rounded-[14px] sm:rounded-[18px] border border-cyan-200/30 bg-slate-950/60 shadow-[0_18px_38px_-12px_rgba(8,145,178,0.45)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+                          className="relative w-full aspect-video overflow-hidden rounded-[14px] sm:rounded-[18px] border border-cyan-200/30 bg-[var(--bg-dark)] shadow-[0_18px_38px_-12px_rgba(8,145,178,0.45)] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
                           style={{
                             transform:
                               prefersReduced || manualIndex !== null
@@ -292,8 +292,8 @@ export function WingsDeck({ wings }: WingsDeckProps) {
                             src={wing.image}
                             alt={`${wing.title} wing artwork`}
                             fill
-                            sizes="(min-width: 768px) 380px, 90vw"
-                            className="object-cover transition-transform duration-700 ease-out"
+                            sizes="(max-width: 767px) 100vw, 420px"
+                            className="object-contain object-center transition-transform duration-700 ease-out"
                           />
                           <div
                             aria-hidden="true"
@@ -324,7 +324,7 @@ export function WingsDeck({ wings }: WingsDeckProps) {
                           alt=""
                           fill
                           sizes="120px"
-                          className="object-cover scale-110 transition-transform duration-500 group-hover:scale-100"
+                          className="object-cover object-center scale-110 transition-transform duration-500 group-hover:scale-100"
                         />
                         <div className="absolute inset-0 bg-[var(--bg-card)]/75" />
                       </div>

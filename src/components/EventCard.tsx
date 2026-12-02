@@ -90,8 +90,8 @@ export default function EventCard({
                     src={event.gallery[0].src}
                     alt=""
                     fill
-                    sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-                    className="object-cover opacity-80"
+                    sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
+                    className="object-cover object-top opacity-80"
                   />
                 </div>
               </>
@@ -121,8 +121,8 @@ export default function EventCard({
                   src={event.image}
                   alt={event.imageAlt ?? event.title}
                   fill
-                  sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-                  className="object-cover"
+                  sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
+                  className="object-cover object-center"
                   onError={() => setFailedImage(event.image ?? undefined)}
                 />
               </InteractiveImageFrame>

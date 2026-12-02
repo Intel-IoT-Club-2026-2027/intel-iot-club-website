@@ -111,7 +111,7 @@ export function InteractiveImageFrame({
     >
       {/* Parallax & zoom inner media layer */}
       <div
-        className="relative w-full h-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none motion-reduce:transform-none"
+        className="absolute inset-0 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none motion-reduce:transform-none"
         style={{
           transform: innerTransform,
           willChange: prefersReduced ? "auto" : "transform",

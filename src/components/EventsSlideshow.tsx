@@ -138,8 +138,8 @@ export function EventsSlideshow({ events }: EventsSlideshowProps) {
                     src={item.image}
                     alt={isCurrent ? item.imageAlt : ""}
                     fill
-                    sizes="(min-width: 768px) 460px, 100vw"
-                    className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03] motion-reduce:group-hover:scale-100"
+                    sizes="(max-width: 767px) 100vw, (max-width: 1152px) 55vw, 630px"
+                    className="object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03] motion-reduce:group-hover:scale-100"
                   />
                 </div>
               );
@@ -226,14 +226,14 @@ export function EventsSlideshow({ events }: EventsSlideshowProps) {
                   : "border-[var(--border)] bg-[var(--bg-card)]/60 hover:border-[var(--border-strong)] hover:bg-[var(--bg-card)]",
               ].join(" ")}
             >
-              <div className="relative h-8 w-11 shrink-0 overflow-hidden rounded-[5px] bg-slate-200">
+              <div className="relative w-12 aspect-[4/3] shrink-0 overflow-hidden rounded-[5px] bg-slate-200">
                 <Image
                   src={item.image}
                   alt=""
                   aria-hidden="true"
                   fill
                   sizes="48px"
-                  className="object-cover"
+                  className="object-cover object-center"
                 />
               </div>
               <div className="min-w-0 flex-1">

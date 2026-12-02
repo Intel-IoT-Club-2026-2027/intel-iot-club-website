@@ -135,14 +135,15 @@ export function ProjectsContent({
                   className="hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 transition-transform duration-200 bg-[var(--bg-card)] border border-[var(--border)] hover:border-[var(--accent)] rounded-[var(--radius-md)] shadow-[var(--shadow-card)] hover:shadow-[var(--shadow-hover)] p-6"
                 >
                   <div className="flex flex-col sm:flex-row gap-6 items-start">
-                    {/* Left Image Placeholder Slot (160x120px) */}
-                    <div className="relative w-full sm:w-[160px] h-[160px] sm:h-[120px] shrink-0 rounded-[var(--radius-sm)] overflow-hidden border border-[var(--border)] bg-[linear-gradient(135deg,#F1F5F9,#E2E8F0)] flex items-center justify-center">
+                    {/* Left Image Placeholder Slot (4:3 responsive aspect) */}
+                    <div className="relative w-full sm:w-[180px] aspect-[4/3] shrink-0 rounded-[var(--radius-sm)] overflow-hidden border border-[var(--border)] bg-[linear-gradient(135deg,#F8FAFC,#F1F5F9)] flex items-center justify-center">
                       {raw?.image ? (
                         <Image
                           src={raw.image}
                           alt={item.title}
                           fill
-                          className="object-cover"
+                          sizes="(max-width: 639px) 100vw, 180px"
+                          className="object-contain object-center p-1.5"
                         />
                       ) : (
                         <Camera
