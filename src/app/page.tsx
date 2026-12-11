@@ -234,7 +234,7 @@ export default function HomePage() {
         <Section
           id="events"
           label="Events and workshops"
-          intro="Photos and highlights from the club’s 2025 hackathon and workshops."
+          intro="Photos and highlights from the club’s hackathons and workshops."
           action={{ href: "/events", label: "View all events" }}
           tone="bg-surface"
           wide

@@ -32,11 +32,12 @@ export function EventsSlideshow({ events }: EventsSlideshowProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
+  const [hasFocus, setHasFocus] = useState(false);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const total = events.length;
   const current = events[activeIndex] ?? events[0];
-  const autoplayActive = !prefersReduced && !isPaused && !isHovered && total > 1;
+  const autoplayActive = !prefersReduced && !isPaused && !isHovered && !hasFocus && total > 1;
 
   useEffect(() => {
     if (!autoplayActive) {
@@ -63,8 +64,10 @@ export function EventsSlideshow({ events }: EventsSlideshowProps) {
       className="space-y-3"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      onFocusCapture={() => setIsHovered(true)}
-      onBlurCapture={() => setIsHovered(false)}
+      onFocusCapture={() => setHasFocus(true)}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setHasFocus(false);
+      }}
       role="region"
       aria-roledescription="carousel"
       aria-label="Events slideshow"
@@ -103,12 +106,12 @@ export function EventsSlideshow({ events }: EventsSlideshowProps) {
         className="group relative block overflow-hidden rounded-[16px] border border-[var(--border-strong)] bg-[var(--bg-card)] shadow-[var(--shadow-card)] transition-all duration-300 hover:border-[var(--accent-dark)] hover:shadow-[var(--shadow-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       >
         {/* Top segmented progress indicators across slides */}
-        <div aria-hidden="true" className="grid grid-cols-5 gap-px bg-[var(--border)] h-[3px]">
+        <div aria-hidden="true" className="flex gap-px bg-[var(--border)] h-[3px]">
           {events.map((item, idx) => (
             <span
               key={item.id}
               className={[
-                "block h-full transition-colors duration-500 ease-out",
+                "flex-1 transition-colors duration-500 ease-out",
                 idx <= activeIndex ? "bg-[var(--accent-dark)]" : "bg-[var(--bg-surface)]",
               ].join(" ")}
             />
@@ -209,7 +212,7 @@ export function EventsSlideshow({ events }: EventsSlideshowProps) {
       <div
         role="group"
         aria-label="Choose event slide"
-        className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-5"
+        className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-[repeat(auto-fit,minmax(9rem,1fr))]"
       >
         {events.map((item, idx) => {
           const isSelected = idx === activeIndex;
@@ -218,6 +221,9 @@ export function EventsSlideshow({ events }: EventsSlideshowProps) {
               key={item.id}
               type="button"
               aria-pressed={isSelected}
+              onPointerEnter={(event) => {
+                if (event.pointerType === "mouse") setActiveIndex(idx);
+              }}
               onClick={() => setActiveIndex(idx)}
               className={[
                 "group/tab flex cursor-pointer items-center gap-2.5 rounded-[10px] border p-2 text-left transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
