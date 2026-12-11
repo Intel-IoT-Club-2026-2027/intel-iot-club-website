@@ -1,5 +1,29 @@
 [
   {
+    "id": "mcp-workshop",
+    "title": "Hands-on MCP Workshop",
+    "tagline": "A practical introduction to Model Context Protocol (MCP). Participants explored how hosts, clients, and servers work together to connect AI models to tools, then tried an AI workflow.",
+    "category": "Workshop",
+    "date": "2026-12-10",
+    "time": "4:45 PM – 6:30 PM",
+    "venue": "AB2, Room E405 (opposite the Maths Department)",
+    "status": "concluded",
+    "registrationUrl": "",
+    "image": "/images/events/mcp-workshop.jpg",
+    "imageAlt": "Hands-on MCP Workshop participants and presenters posing together in the classroom",
+    "gallery": [
+      { "src": "/images/events/mcp-workshop-live-demo.jpg", "alt": "Participants following a projected demo on their laptops" },
+      { "src": "/images/events/mcp-workshop-ai-workflow.jpg", "alt": "Participant working on an AI chat workflow on a laptop" },
+      { "src": "/images/events/mcp-workshop-talk.jpg", "alt": "Workshop presenter speaking into a microphone at the front of the room" },
+      { "src": "/images/events/mcp-workshop-classroom-discussion.jpg", "alt": "Presenter talking with participants seated at their desks" },
+      { "src": "/images/events/mcp-workshop-architecture.jpg", "alt": "Presenter beside a slide showing MCP hosts, clients, and servers" },
+      { "src": "/images/events/mcp-workshop-hands-on.jpg", "alt": "Wide view of participants working at laptops during the workshop" },
+      { "src": "/images/events/mcp-workshop-guidance.jpg", "alt": "Presenter speaking with a participant beside an open laptop" },
+      { "src": "/images/events/mcp-workshop-parameter-validation.jpg", "alt": "Presenter explaining parameter validation beside a projected code example" },
+      { "src": "/images/events/mcp-workshop-discussion.jpg", "alt": "Workshop facilitator pointing while speaking with participants at a workstation" }
+    ]
+  },
+  {
     "id": "ar-with-iot-workshop",
     "title": "AR with IoT Workshop (ARcade)",
     "tagline": "A workshop combining augmented reality with IoT systems, integrating ESP32 sensor readings into Unity 3D environments for interactive visualisation.",
